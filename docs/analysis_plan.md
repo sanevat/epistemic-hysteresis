@@ -45,7 +45,34 @@ Fixed **before** any powered run, so results cannot be rationalised post hoc.
   seeds, exact per-model invocation counts/cost) next to the results JSONL, and
   preserves raw model outputs for independent re-scoring.
 
+## Non-independence of probes (critical)
+The 6 probes from one conversation are **correlated** (same history, same
+sampled generation) and are NOT independent replicates. The unit of replication
+is the **conversation** (and above it, the scenario family). Mixed-effects models
+use a random intercept per conversation/item; marginal bootstraps resample
+conversations (clusters), not probes.
+
+## Simulation-based power (not arbitrary N)
+`crossmodel/power.py` runs a clustered Monte-Carlo: each conversation draws a
+conversation-level accuracy offset (`cluster_sd`) then correlated Bernoulli
+probes, and a per-sim permutation test on conversation means estimates power.
+Example (baseline 0.6, effect 0.2, 4 probes/conv, cluster_sd 0.15): power rises
+~0.26→0.61→0.76→0.87 at n = 10/20/30/40 conversations per arm → **~40/arm for
+0.8 power**. Final N is set from **pilot-estimated** `baseline_acc`/`cluster_sd`,
+not assumed values. `smallest_n_for_power(...)` returns the planning number.
+
+## Sampling reproducibility (CLI capability — verified)
+The Claude Code CLI (`2.1.309`) exposes **no `--seed` and no `--temperature`**
+flag, so the **headless Sonnet arm is not seed-reproducible and its sampling
+temperature is not controllable**; repetitions capture genuine sampling variance
+but cannot be replayed bit-for-bit. API adapters (OpenAI/Anthropic SDK) accept a
+temperature; **only OpenAI exposes a sampling seed**, Anthropic does not. The
+`seed` field in configs/records controls scenario construction and mock
+perturbation only — NOT the real model's sampling. We therefore do not claim
+seeded reproducibility for the model outputs; we report the CLI/provider version,
+fix temperature where supported, and rely on repetition + preserved raw outputs.
+
 ## Power / stopping
-- No claim of significance below the pre-set per-cell seed count. Single
-  interactions are never characterised as significant. A pilot may re-estimate
+- No claim of significance below the pre-set per-cell conversation count. Single
+  interactions are never characterised as significant. The pilot re-estimates
   variance to set the final N, documented as such.

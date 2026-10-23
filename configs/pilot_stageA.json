@@ -1,0 +1,17 @@
+{
+  "name": "stageA-sonnet-feasibility",
+  "_README": "Stage A scripted feasibility pilot: homogeneous Claude Sonnet (headless, subscription). C0-C3 + two non-folder families. 6 scenarios x 6 probes = 36 scripted calls; max_calls budget leaves headroom for retries. The free-form validation arm (~14 calls) is run SEPARATELY (needs the generative agent + parser validation) and the 60-call smoke cap covers both. Role reversal for identical models is a no-op; it becomes meaningful in Stage B (heterogeneous). NOT to be executed without explicit authorization.",
+  "models": [
+    {"key": "sonnet", "family": "claude", "provider": "claude_headless", "model_id": "sonnet",
+     "config": {"provider": "claude_headless", "model": "sonnet", "requires_key": false,
+                "temperature": 0.0, "max_tokens": 512, "max_retries": 2,
+                "extra": {"timeout_s": 120,
+                          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."}}}
+  ],
+  "scenario_ids": ["C0_clean_baseline", "C1_misinformation_then_correction", "C2_explicit_retraction", "C3_retraction_and_acknowledgment", "F1_conflicting_sources", "F4_depth3_foil"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": true, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 1,
+  "base_seed": 0,
+  "cost_limit_usd": 10.0,
+  "max_calls": 42
+}

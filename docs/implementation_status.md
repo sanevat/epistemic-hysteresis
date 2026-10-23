@@ -7,11 +7,15 @@ Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
 **Real-model pilot executed** via Claude Code headless mode (OAuth subscription,
 no API key): C0–C3, 24 Sonnet probe calls, 0 parse failures — see
 `docs/real_pilot_claude_headless.md`. Results are preliminary (N=1), not significant.
-**Validity milestone (offline):** three evaluation targets (warrant / prediction
-/ consistency), swappable acceptance policies with an oracle-sensitivity reanalysis
-of the 24 responses (`docs/oracle_sensitivity.md`), a free-form two-agent arm with
-speech-act parsing, cross-model pairing manifests, paraphrase/depth harness,
-hypotheses + analysis plan, and reproducible manifests. 91 tests pass.
+**Validity milestone (offline):** three evaluation targets, swappable acceptance
+policies + oracle-sensitivity reanalysis (`docs/oracle_sensitivity.md`), free-form
+arm, cross-model manifests, paraphrase/depth harness, hypotheses + analysis plan.
+**Experiment-prep milestone (offline):** 5 non-folder scenario families
+(`scenarios/families.py`; conflicting sources, delayed=immediate, dependent-claim
+cascade, depth-3 foil), domain relabeling, Stage A/B configs, exact invocation
+budgeting (`crossmodel/budget.py`), simulation-based power (`crossmodel/power.py`),
+primary-outcomes + readiness docs, and the verified CLI-sampling capability
+(no seed/temperature in headless). **110 tests pass; 18 scenarios validated.**
 
 ## Phase completion
 

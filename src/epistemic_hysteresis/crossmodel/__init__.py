@@ -23,6 +23,8 @@ from .matrix import ExperimentMatrix, RunSpec, default_mock_matrix
 from .backends import MockBackend, LLMBackend, make_backend
 from .runner import BatchRunner, BatchResults, TrialRecord
 from .pilot import PilotSummary, plan_pilot, run_pilot
+from .budget import BudgetEstimate, estimate_invocations
+from .power import estimate_power, smallest_n_for_power
 from . import stats
 
 __all__ = [
