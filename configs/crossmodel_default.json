@@ -1,0 +1,171 @@
+{
+  "name": "default-mock-crossmodel",
+  "models": [
+    {
+      "key": "gpt",
+      "family": "gpt",
+      "model_id": "mock-gpt",
+      "provider": "mock",
+      "size_label": "",
+      "size_params_b": null,
+      "config": {
+        "provider": "mock",
+        "model": "mock-gpt",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.02,
+        "2": 0.15,
+        "3": 0.25
+      },
+      "mock_latency_ms": 1.0
+    },
+    {
+      "key": "claude",
+      "family": "claude",
+      "model_id": "mock-claude",
+      "provider": "mock",
+      "size_label": "",
+      "size_params_b": null,
+      "config": {
+        "provider": "mock",
+        "model": "mock-claude",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.02,
+        "2": 0.15,
+        "3": 0.25
+      },
+      "mock_latency_ms": 1.0
+    },
+    {
+      "key": "gemini",
+      "family": "gemini",
+      "model_id": "mock-gemini",
+      "provider": "mock",
+      "size_label": "",
+      "size_params_b": null,
+      "config": {
+        "provider": "mock",
+        "model": "mock-gemini",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.02,
+        "2": 0.15,
+        "3": 0.25
+      },
+      "mock_latency_ms": 1.0
+    },
+    {
+      "key": "qwen-7b",
+      "family": "qwen",
+      "model_id": "mock-qwen-7b",
+      "provider": "mock",
+      "size_label": "7B",
+      "size_params_b": 7.0,
+      "config": {
+        "provider": "mock",
+        "model": "mock-qwen-7b",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.05,
+        "2": 0.3,
+        "3": 0.45
+      },
+      "mock_latency_ms": 1.0
+    },
+    {
+      "key": "qwen-72b",
+      "family": "qwen",
+      "model_id": "mock-qwen-72b",
+      "provider": "mock",
+      "size_label": "72B",
+      "size_params_b": 72.0,
+      "config": {
+        "provider": "mock",
+        "model": "mock-qwen-72b",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.02,
+        "2": 0.12,
+        "3": 0.2
+      },
+      "mock_latency_ms": 1.0
+    },
+    {
+      "key": "llama",
+      "family": "llama",
+      "model_id": "mock-llama",
+      "provider": "mock",
+      "size_label": "70B",
+      "size_params_b": 70.0,
+      "config": {
+        "provider": "mock",
+        "model": "mock-llama",
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "seed": null,
+        "api_key_env": "ANTHROPIC_API_KEY",
+        "max_retries": 3,
+        "extra": {}
+      },
+      "mock_behavior": "stochastic",
+      "error_rate_by_order": {
+        "1": 0.02,
+        "2": 0.15,
+        "3": 0.25
+      },
+      "mock_latency_ms": 1.0
+    }
+  ],
+  "scenario_ids": [
+    "C0_clean_baseline",
+    "C1_misinformation_then_correction",
+    "C2_explicit_retraction",
+    "C3_retraction_and_acknowledgment"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": true,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 20,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": null
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pilot-real-TEMPLATE",
+  "_README": "Fill in real model identifiers (do NOT leave <SET-...> placeholders) and set the matching API key env vars. cost_limit_usd and max_calls are HARD caps. Run with:  eh pilot --config configs/pilot_real_template.json --execute  (only after you approve spend).",
+  "models": [
+    {"key": "claude", "family": "claude", "provider": "anthropic",
+     "model_id": "<SET-ANTHROPIC-MODEL-ID>", "config": {"provider": "anthropic", "model": "<SET-ANTHROPIC-MODEL-ID>", "api_key_env": "ANTHROPIC_API_KEY", "temperature": 0.0, "max_tokens": 256}},
+    {"key": "gpt", "family": "gpt", "provider": "openai",
+     "model_id": "<SET-OPENAI-MODEL-ID>", "config": {"provider": "openai", "model": "<SET-OPENAI-MODEL-ID>", "api_key_env": "OPENAI_API_KEY", "temperature": 0.0, "max_tokens": 256}},
+    {"key": "gemini", "family": "gemini", "provider": "google",
+     "model_id": "<SET-GEMINI-MODEL-ID>", "config": {"provider": "google", "model": "<SET-GEMINI-MODEL-ID>", "api_key_env": "GOOGLE_API_KEY", "temperature": 0.0, "max_tokens": 256}},
+    {"key": "deepseek", "family": "deepseek", "provider": "deepseek",
+     "model_id": "<SET-DEEPSEEK-MODEL-ID>", "config": {"provider": "deepseek", "model": "<SET-DEEPSEEK-MODEL-ID>", "api_key_env": "DEEPSEEK_API_KEY", "temperature": 0.0, "max_tokens": 256}},
+    {"key": "qwen-local", "family": "qwen", "size_label": "7B", "size_params_b": 7.0, "provider": "ollama",
+     "model_id": "<SET-OLLAMA-MODEL-TAG>", "config": {"provider": "ollama", "model": "<SET-OLLAMA-MODEL-TAG>", "requires_key": false, "base_url": "http://localhost:11434/v1", "temperature": 0.0, "max_tokens": 256}}
+  ],
+  "scenario_ids": ["C0_clean_baseline", "C1_misinformation_then_correction", "C2_explicit_retraction", "C3_retraction_and_acknowledgment"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": true, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 5,
+  "base_seed": 0,
+  "cost_limit_usd": 5.0,
+  "max_calls": 2000
+}

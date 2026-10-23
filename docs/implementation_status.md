@@ -1,0 +1,121 @@
+# Implementation Status and Next Steps
+
+Session date: 2026-10-23. Python 3.14 venv. `pytest`: **71 passed**.
+`eh check`: all 13 scenarios match hand-verified expectations.
+`eh crossmodel` / `eh pilot` / `eh session`: run end-to-end on mock backends at zero cost.
+Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
+
+## Phase completion
+
+| Phase | Status |
+|---|---|
+| **0 Repository inspection + research spec** | **Done.** `docs/{research_specification, literature_matrix, novelty_risks, formal_semantics, experimental_design}.md`; all 6 PDFs read and cited by page. |
+| **1 Symbolic oracle + core environment** | **Done (core).** Typed language, events, belief state, transitions, oracle, provenance; 9 hand-verified scenario families + matched C0–C3; unit tests. |
+| **2 Two-agent interaction engine** | **Done.** `ConversationController` (message delivery with isolation, non-invasive probing, SessionLog→JSONL), prompt renderer + answer parser with **parse-status** (value/unknown/parse_failure/error — never a fabricated belief), `RemoteAdapter` (retry/cost/latency/credential-gate) + concrete provider adapters, counterfactual replay (`scenarios/replay.py`), per-agent views, mock agents. |
+| **Cross-Model Family Evaluation (RQ5/H6)** | **Done (mock), real-pilot-ready.** `crossmodel/`: `ModelSpec`, pairing (homo/hetero, both roles, size scaling), `ExperimentMatrix` + `BatchRunner` + `run_pilot` (cost/call gates, spend-approval, JSONL), `stats` (bootstrap CI, permutation, H6, family/scaling, recovery gap). Default all-mock matrix spans 6 models / 5 families. **Not done:** live API pilot (needs keys + budget + approval). |
+| **3 Pilot experiments** | **Not started** (needs 20–40 families + LLM runs). |
+| **4 Benchmark expansion** | Not started. |
+| **5 Recovery method** | Interface only (`provenance.RepairMechanism`, `BaselineRepair`). |
+| **6 Statistics + paper artifacts** | Not started. |
+
+## What is implemented (files)
+
+- `formal/language.py` — variables, multi-valued values + `UNKNOWN`, agent paths
+  with K45-introspection normalization, formula AST + parser.
+- `formal/events.py` — `EventKind`, `Reliability`, `Event`, `EventFactory`;
+  FACT vs ATTRIBUTED classification.
+- `formal/belief_state.py` — provenance-ranked `Support`, value resolution,
+  retraction/dependency deactivation, projection, formal equivalence.
+- `formal/transitions.py` — fact/attributed update primitives; per-event semantics.
+- `formal/oracle.py` — formula/value queries; `StandardQueries` (Q1–Q5/Q2b).
+- `formal/provenance.py` — provenance graph + repair interface (`BaselineRepair`).
+- `scenarios/schema.py` — Pydantic `VariableSpec`/`EventSpec`/`ScenarioSpec`,
+  deterministic build.
+- `scenarios/conditions.py` — C0–C3 protocol builders.
+- `scenarios/library.py` — 9 hand-verified families + matched C0–C3, with
+  expected answers.
+- `agents/{base,mock,llm}.py` — Agent protocol, views + isolation, mock agents,
+  LLM adapter/config/run-record.
+- `eval/{metrics,runner}.py` — the metric suite + scenario/agent scoring.
+- `agents/prompting.py` — view→prompt renderer and answer parser (parse-status).
+- `agents/controller.py` — `ConversationController`, `SessionLog` (Phase 2 engine).
+- `agents/providers.py` — Anthropic / OpenAI-compatible / Gemini adapters.
+- `scenarios/replay.py` — counterfactual replay (reorder / ablate / equivalence).
+- `crossmodel/` — `models.py` (ModelSpec/pairing), `matrix.py` (ExperimentMatrix,
+  default all-mock matrix), `backends.py` (mock + LLM bound models),
+  `runner.py` (BatchRunner), `pilot.py` (plan/run pilot, spend gate),
+  `stats.py` (bootstrap CI, permutation, H6, family/scaling, recovery gap).
+- `cli.py` — `list-scenarios`, `oracle`, `check`, `demo`, `score`, `export`,
+  `crossmodel-config`, `crossmodel`, `session`, `pilot`.
+- `configs/` — `crossmodel_default.json`, `pilot_real_template.json`.
+- `docs/formal_audit.md` — the Task-1 audit and the retraction-semantics fix.
+- `tests/` — 10 files, 71 tests.
+
+## Formal semantics adopted
+
+Doxastic, **non-factive K45** (false beliefs representable); multi-valued
+variables with three-way believed value; **provenance-ranked belief revision**
+(rank then recency); FACT (common-belief-in-audience) vs ATTRIBUTED (speaker's
+belief) updates; local retraction via support/dependency deactivation; history
+equivalence by full nested projection. Restrictions R1–R4 in
+`docs/formal_semantics.md §7`.
+
+## Which hypotheses can be exercised now vs. later
+
+- **Instrument validated now (not evidence about LLMs):** the metrics detect
+  first- vs higher-order errors, justified vs unjustified lag, and order
+  (non-)commutativity (`tests/test_metrics.py`, `eh demo`).
+- **H1/H2/H4** become testable as soon as the real LLM adapter + prompt renderer
+  are wired (Phase 2 finish): the matched C0–C3 set and the oracle targets are
+  ready.
+- **H3** has its order-pair scenarios and the justified/unjustified classifier
+  ready.
+- **H5** has only an interface; needs a concrete provenance-aware repair operator
+  and baselines (Phase 5).
+- **RQ5/H6** have the full analysis pipeline (matrix, pairing, roles, scaling,
+  bootstrap CIs, permutation H6 test) validated on mock backends; they become
+  *evidence* once a live provider `_invoke` is added and a budgeted pilot runs.
+  The H6 output already behaves falsifiably (mock yields a null, p≈0.87).
+
+## Known methodological limitations
+
+- Two-agent public/private coincidence (R3); baseline retraction is local (R2) —
+  by design, motivating H5.
+- Mock agents validate plumbing only; **no real-LLM numbers exist and none are
+  simulated.**
+- Scenario class is folder-style (small finite domains); linguistic/structural
+  diversity is Phase 4.
+- UNAVAILABLE references (HopToM, DEL-ToM, "Public Lies and Recoveries", …) must
+  be obtained before novelty/related-work claims are finalized.
+
+## Model families: implemented vs. interface-only
+
+| family | adapter | status |
+|---|---|---|
+| Anthropic Claude | `AnthropicAdapter` (SDK `anthropic`) | **implemented** (untested without key/SDK) |
+| OpenAI GPT | `OpenAICompatibleAdapter` (SDK `openai`) | **implemented** |
+| Google Gemini | `GeminiAdapter` (SDK `google-generativeai`) | **implemented** |
+| DeepSeek | `OpenAICompatibleAdapter` (OpenAI-compatible endpoint) | **implemented** |
+| Qwen / Llama | `OpenAICompatibleAdapter` via Ollama/vLLM/DashScope-compat `base_url` | **implemented** (local or hosted) |
+
+All call their SDK lazily and read the key from the environment; none has been
+run against a live endpoint in this session (no keys, offline). Model
+identifiers are **user-supplied** — none are invented or defaulted.
+
+## Ready for real experiments?
+
+Yes, pending credentials and approval. The renderer, parser (with parse-failure
+reporting), adapters, controller (non-invasive probing), matrix, pilot runner,
+cost/call gates, and stats are implemented and mock-tested. What remains is
+operational: supply real model ids + keys in a pilot config and run with
+`--execute`.
+
+## Next recommended task (single, concrete)
+
+**Run the budgeted real pilot.** Provider adapters now exist. Remaining:
+fill `configs/pilot_real_template.json` with real model ids + set the key env
+vars (or point Qwen/Llama at a local Ollama/vLLM `base_url`), confirm
+`cost_limit_usd`/`max_calls`, then `eh pilot --config ... --execute` with user
+approval. Validate parse-failure rates on each model before trusting its
+answers, label all numbers as model output, and add the Phase-6 hierarchical
+model for the capability/role/difficulty-adjusted H6 test.
