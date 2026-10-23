@@ -105,7 +105,7 @@ class MockBoundModel(_BoundModel):
 
     def _answer(self, path: Path, var: str):
         value = self._maybe_perturb(path, var, self._base_value(path, var))
-        prompt = render_prompt(self.name, self.view_events, self.variables, path, var)
+        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents)
         output = f"ANSWER: {value}"
         itok, otok = estimate_tokens(prompt), estimate_tokens(output)
         rec = RunRecord(
@@ -126,7 +126,7 @@ class LLMBoundModel(_BoundModel):
         self._adapter = make_adapter(self.spec.config)
 
     def _answer(self, path: Path, var: str):
-        prompt = render_prompt(self.name, self.view_events, self.variables, path, var)
+        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents)
         rec = self._adapter.complete(prompt, scenario_id=self.scenario_id, agent=self.name)
         if rec.error:
             rec.parse_status = "error"

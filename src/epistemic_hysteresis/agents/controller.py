@@ -153,7 +153,7 @@ class ConversationController:
                         agent_value=str(value), parse_status=status,
                         oracle_value=str(oval), world_value=str(world),
                         matches_oracle=(value == oval), matches_truth=(value == world),
-                        raw_output=rec.output[:200]))
+                        raw_output=(rec.output or "")[:1000]))
                 results[me] = res
 
             log.metrics = {

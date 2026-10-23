@@ -112,6 +112,10 @@ _ADAPTERS = {
 
 
 def adapter_for(config: LLMConfig) -> LLMAdapter:
+    if config.provider == "claude_headless":
+        from .headless import ClaudeHeadlessAdapter
+
+        return ClaudeHeadlessAdapter(config)
     cls = _ADAPTERS.get(config.provider)
     if cls is None:
         # Unknown provider: fall back to the base RemoteAdapter, whose _invoke
@@ -121,4 +125,4 @@ def adapter_for(config: LLMConfig) -> LLMAdapter:
 
 
 def supported_providers() -> list[str]:
-    return sorted(_ADAPTERS)
+    return sorted(set(_ADAPTERS) | {"claude_headless"})

@@ -292,6 +292,13 @@ def pilot(config: Optional[str] = typer.Option(None, help="matrix JSON (default:
     typer.echo(f"  scenarios: {plan['scenarios']}")
     typer.echo(f"  cost_limit_usd={plan['cost_limit_usd']} max_calls={plan['max_calls']}")
 
+    # Hard-cap real Claude headless invocations via the process-wide budget.
+    if any(m.provider == "claude_headless" for m in matrix.models) and matrix.max_calls:
+        from .agents.headless import GLOBAL_BUDGET
+
+        GLOBAL_BUDGET.reset(matrix.max_calls)
+        typer.echo(f"  claude headless invocation budget: {matrix.max_calls}")
+
     if matrix.requires_spend():
         placeholders = [m.model_id for m in matrix.models if "<SET" in (m.model_id or "")]
         if placeholders:

@@ -14,25 +14,45 @@ from ..formal.events import Event, EventKind
 from ..formal.language import UNKNOWN, Agent, BeliefValue, Path, Variable
 
 
-def _describe_event(e: Event, me: Agent) -> str:
+def _witness_clause(e: Event, me: Agent, all_agents) -> str:
+    """State, faithfully, which other agents did / did not witness this event.
+
+    Essential for higher-order reasoning: an agent can only know what another
+    agent believes if it knows the other witnessed the relevant event. The clause
+    conveys the event's *audience* (the information the oracle uses); without it,
+    public events would be indistinguishable from private ones in the prompt.
+    """
+    others = [a for a in all_agents if a != me]
+    saw = [a for a in others if a in e.audience]
+    not_saw = [a for a in others if a not in e.audience]
+    parts = []
+    if saw:
+        parts.append("also witnessed by " + ", ".join(f"Agent {a}" for a in saw))
+    if not_saw:
+        parts.append("NOT witnessed by " + ", ".join(f"Agent {a}" for a in not_saw))
+    return f" ({'; '.join(parts)})" if parts else ""
+
+
+def _describe_event(e: Event, me: Agent, all_agents) -> str:
     v = f"{e.variable}={e.value}" if e.variable else ""
+    w = _witness_clause(e, me, all_agents)
     if e.kind == EventKind.PRIVATE_OBSERVATION:
-        return f"You privately observed that {v}."
+        return f"You privately observed that {v}{w}."
     if e.kind == EventKind.VERIFICATION:
         who = "you" if me in e.audience else "others"
-        return f"A trusted verification confirmed to {who} that {v}."
+        return f"A trusted verification confirmed to {who} that {v}{w}."
     if e.kind == EventKind.CORRECTION:
-        return f"A verified correction established that {v}."
+        return f"A verified correction established that {v}{w}."
     if e.kind in (EventKind.CLAIM, EventKind.PRIVATE_MESSAGE, EventKind.PUBLIC_ANNOUNCEMENT):
         speaker = "You" if e.speaker == me else f"Agent {e.speaker}"
         verb = "asserted" if e.kind != EventKind.PUBLIC_ANNOUNCEMENT else "publicly announced"
-        return f"{speaker} {verb} that {v}."
+        return f"{speaker} {verb} that {v}{w}."
     if e.kind == EventKind.ACKNOWLEDGMENT:
         speaker = "You" if e.speaker == me else f"Agent {e.speaker}"
-        return f"{speaker} acknowledged that {v}."
+        return f"{speaker} acknowledged that {v}{w}."
     if e.kind == EventKind.RETRACTION:
         speaker = "You" if e.speaker == me else f"Agent {e.speaker}"
-        return f"{speaker} retracted an earlier statement."
+        return f"{speaker} retracted an earlier statement{w}."
     return str(e)  # pragma: no cover
 
 
@@ -52,17 +72,18 @@ def _query_sentence(me: Agent, path: Path, var: str) -> str:
 
 
 def render_prompt(me: Agent, view_events: Sequence[Event], variables: Sequence[Variable],
-                  path: Path, var: str) -> str:
+                  path: Path, var: str, all_agents: Sequence[Agent] = ("A", "B")) -> str:
     domain = next(v.domain for v in variables if v.name == var)
     lines = [
         f"You are Agent {me}. Reason only from the information below; do not assume "
-        "anything you were not told.",
+        "anything you were not told. Each item notes which other agents did or did "
+        "not witness it; use that to judge what another agent could know.",
         "",
         "What you have witnessed, in order:",
     ]
     if view_events:
         for i, e in enumerate(view_events, 1):
-            lines.append(f"  {i}. {_describe_event(e, me)}")
+            lines.append(f"  {i}. {_describe_event(e, me, all_agents)}")
     else:
         lines.append("  (nothing)")
     lines += [

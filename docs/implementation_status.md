@@ -1,9 +1,12 @@
 # Implementation Status and Next Steps
 
-Session date: 2026-10-23. Python 3.14 venv. `pytest`: **71 passed**.
+Session date: 2026-10-23. Python 3.14 venv. `pytest`: **81 passed**.
 `eh check`: all 13 scenarios match hand-verified expectations.
 `eh crossmodel` / `eh pilot` / `eh session`: run end-to-end on mock backends at zero cost.
 Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
+**Real-model pilot executed** via Claude Code headless mode (OAuth subscription,
+no API key): 18 Sonnet probe calls, 0 parse failures — see
+`docs/real_pilot_claude_headless.md`. Results are preliminary (N=1), not significant.
 
 ## Phase completion
 
@@ -40,6 +43,8 @@ Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
 - `agents/prompting.py` — view→prompt renderer and answer parser (parse-status).
 - `agents/controller.py` — `ConversationController`, `SessionLog` (Phase 2 engine).
 - `agents/providers.py` — Anthropic / OpenAI-compatible / Gemini adapters.
+- `agents/headless.py` — `ClaudeHeadlessAdapter` (claude -p via subprocess,
+  OAuth subscription, stdin prompt, budget cap, credential scrubbing).
 - `scenarios/replay.py` — counterfactual replay (reorder / ablate / equivalence).
 - `crossmodel/` — `models.py` (ModelSpec/pairing), `matrix.py` (ExperimentMatrix,
   default all-mock matrix), `backends.py` (mock + LLM bound models),
@@ -47,9 +52,10 @@ Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
   `stats.py` (bootstrap CI, permutation, H6, family/scaling, recovery gap).
 - `cli.py` — `list-scenarios`, `oracle`, `check`, `demo`, `score`, `export`,
   `crossmodel-config`, `crossmodel`, `session`, `pilot`.
-- `configs/` — `crossmodel_default.json`, `pilot_real_template.json`.
-- `docs/formal_audit.md` — the Task-1 audit and the retraction-semantics fix.
-- `tests/` — 10 files, 71 tests.
+- `configs/` — `crossmodel_default.json`, `pilot_real_template.json`,
+  `pilot_claude_headless.json`.
+- `docs/formal_audit.md`, `docs/real_pilot_claude_headless.md`.
+- `tests/` — 11 files, 81 tests (incl. `test_headless.py`).
 
 ## Formal semantics adopted
 
@@ -97,6 +103,7 @@ equivalence by full nested projection. Restrictions R1–R4 in
 | Google Gemini | `GeminiAdapter` (SDK `google-generativeai`) | **implemented** |
 | DeepSeek | `OpenAICompatibleAdapter` (OpenAI-compatible endpoint) | **implemented** |
 | Qwen / Llama | `OpenAICompatibleAdapter` via Ollama/vLLM/DashScope-compat `base_url` | **implemented** (local or hosted) |
+| Claude via Claude Code login | `ClaudeHeadlessAdapter` (`claude -p`, OAuth) | **implemented + run live** (Sonnet) |
 
 All call their SDK lazily and read the key from the environment; none has been
 run against a live endpoint in this session (no keys, offline). Model

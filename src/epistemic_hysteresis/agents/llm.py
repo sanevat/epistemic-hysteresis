@@ -71,6 +71,7 @@ class RunRecord:
     cost_usd: float = 0.0
     latency_ms: float = 0.0
     parse_status: str = "value"            # value | unknown | parse_failure | error
+    raw_response: Optional[str] = None     # full provider payload (e.g. CLI JSON) for audit
 
     def to_json_dict(self) -> dict:
         return asdict(self)
