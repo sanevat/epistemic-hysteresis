@@ -1,0 +1,18 @@
+{
+  "name": "stageB-causal-sonnet-headless",
+  "_README": "Stage B causal core: homogeneous Claude Sonnet headless (subscription). Two tightest oracle-EQUIVALENT matched pairs -- MP1 order-commute (MP_order_claim_then_verify vs MP_order_verify_then_claim) and MP2 recovered-vs-clean (C3 vs MP_clean_sixstep) -- with R repetitions to estimate the history-dependent-error (TV) estimand and its variance. 4 scenarios x 5 trials x 6 probes = 120 calls; max_calls leaves retry headroom. Add MP3 (F2a/F2b) and MP4 control (C0/C1) in a follow-up. NOT to be executed without explicit authorization.",
+  "models": [
+    {"key": "sonnet", "family": "claude", "provider": "claude_headless", "model_id": "sonnet",
+     "harness": "claude_headless",
+     "config": {"provider": "claude_headless", "model": "sonnet", "requires_key": false,
+                "temperature": 0.0, "max_tokens": 512, "max_retries": 2,
+                "extra": {"timeout_s": 120,
+                          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."}}}
+  ],
+  "scenario_ids": ["MP_order_claim_then_verify", "MP_order_verify_then_claim", "C3_retraction_and_acknowledgment", "MP_clean_sixstep"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": true, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 5,
+  "base_seed": 0,
+  "cost_limit_usd": 15.0,
+  "max_calls": 132
+}

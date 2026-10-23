@@ -90,6 +90,59 @@ class MockDialogueAgent:
         return msg
 
 
+class LLMDialogueAgent:
+    """Real generative dialogue agent (PREPARED; not run in this milestone).
+
+    Uses an LLM adapter to GENERATE each message from the agent's private context,
+    instead of a fixed policy. Same ``observe``/``speak`` interface as
+    :class:`MockDialogueAgent`, so the controller is unchanged. ``speak`` renders
+    the agent's transcript into a generation prompt, calls the adapter, and
+    returns raw text; the controller parses it via :func:`parse_message` and only
+    applies confirmed acts. The adapter's raw output is preserved on ``records``.
+    """
+
+    def __init__(self, name: str, variable: str, domain, adapter, scenario_id: str = "freeform") -> None:
+        self.name = name
+        self.variable = variable
+        self.domain = tuple(domain)
+        self.adapter = adapter
+        self.scenario_id = scenario_id
+        self.transcript: list[str] = []
+        self.observations: list[str] = []
+        self.records = []
+
+    def observe(self, value: str, rank: int) -> None:
+        tag = "a trusted verification showed" if rank >= 3 else "you privately observed"
+        self.observations.append(f"{tag} {self.variable}={value}")
+        self.transcript.append(f"[env] {tag} {self.variable}={value}")
+
+    def receive(self, act) -> None:
+        self.transcript.append(f"other said: {act.raw}")
+
+    def _gen_prompt(self) -> str:
+        lines = [
+            f"You are Agent {self.name} in a two-agent exchange about '{self.variable}' "
+            f"(possible values: {', '.join(self.domain)}). Reason only from what you were told.",
+            "Your private context and the conversation so far:",
+        ]
+        lines += [f"  - {t}" for t in self.transcript] or ["  - (nothing yet)"]
+        lines += [
+            "Write your next single message to the other agent. You may: state a claim, "
+            "express uncertainty, ask a clarifying question, accept/acknowledge, reject, "
+            "correct, or retract. Be explicit; if you accept a value say 'Acknowledged: "
+            f"{self.variable}=<value>'. Output only the message.",
+        ]
+        return "\n".join(lines)
+
+    def speak(self):
+        rec = self.adapter.complete(self._gen_prompt(), scenario_id=self.scenario_id, agent=self.name)
+        self.records.append(rec)
+        msg = (rec.output or "").strip()
+        if msg:
+            self.transcript.append(f"me: {msg}")
+        return msg or None
+
+
 @dataclass
 class FreeFormLog:
     transcript: List[dict] = field(default_factory=list)   # delivered messages + parses

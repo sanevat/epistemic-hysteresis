@@ -70,6 +70,25 @@ def estimate_power(*, baseline_acc: float = 0.6, effect: float = 0.15,
                        power=detections / n_sims, alpha=alpha, n_sims=n_sims)
 
 
+def power_grid(effects=(0.1, 0.15, 0.2, 0.3), cluster_sds=(0.05, 0.15, 0.25),
+               n_conversations=30, probes_per_conv=4, n_sims=400, seed=0) -> dict:
+    """Power across a grid of (effect, cluster_sd) assumptions at a fixed N.
+
+    Makes the dependence on ASSUMPTIONS explicit rather than committing to one N.
+    The prior '40 per arm' holds only at effect≈0.2, cluster_sd≈0.15; smaller
+    effects or larger clustering need many more conversations.
+    """
+    out = {}
+    for sd in cluster_sds:
+        for eff in effects:
+            r = estimate_power(effect=eff, cluster_sd=sd, n_conversations=n_conversations,
+                               probes_per_conv=probes_per_conv, n_sims=n_sims, seed=seed)
+            out[f"effect={eff},cluster_sd={sd}"] = round(r.power, 3)
+    return {"n_conversations": n_conversations, "grid": out,
+            "caveat": "N=1 pilot cannot estimate cluster_sd; run a dedicated "
+                      "variance-estimation mini-run before fixing N."}
+
+
 def smallest_n_for_power(target_power: float = 0.8, candidates=(10, 20, 30, 40, 60, 80),
                          **kwargs) -> dict:
     """Return the smallest candidate conversation count reaching ``target_power``."""

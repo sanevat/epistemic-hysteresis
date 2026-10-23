@@ -24,7 +24,7 @@ from .backends import MockBackend, LLMBackend, make_backend
 from .runner import BatchRunner, BatchResults, TrialRecord
 from .pilot import PilotSummary, plan_pilot, run_pilot
 from .budget import BudgetEstimate, estimate_invocations
-from .power import estimate_power, smallest_n_for_power
+from .power import estimate_power, smallest_n_for_power, power_grid
 from . import stats
 
 __all__ = [

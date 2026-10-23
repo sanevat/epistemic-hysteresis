@@ -1,0 +1,18 @@
+{
+  "name": "stageB-crossmodel-TEMPLATE",
+  "_README": "Stage B heterogeneous study. Claude via Claude Code HEADLESS harness (subscription); GPT via direct API harness -- labeled 'harness' distinctly and NOT treated as identical to raw APIs. Pairing yields Claude-Claude, GPT-GPT, Claude-GPT, GPT-Claude (both role orders). Run homogeneous pairs first to estimate each model's solo capability (capability control) before interpreting heterogeneous pairs. cost_limit_usd=0 until authorized; fill GPT model_id + OPENAI_API_KEY. n_trials set from the power/variance analysis.",
+  "models": [
+    {"key": "claude", "family": "claude", "provider": "claude_headless", "model_id": "sonnet",
+     "harness": "claude_headless",
+     "config": {"provider": "claude_headless", "model": "sonnet", "requires_key": false, "temperature": 0.0, "max_tokens": 512, "max_retries": 2}},
+    {"key": "gpt", "family": "gpt", "provider": "openai", "model_id": "<SET-OPENAI-MODEL-ID>",
+     "harness": "api",
+     "config": {"provider": "openai", "model": "<SET-OPENAI-MODEL-ID>", "api_key_env": "OPENAI_API_KEY", "temperature": 0.0, "max_tokens": 512, "max_retries": 3}}
+  ],
+  "scenario_ids": ["MP_order_claim_then_verify", "MP_order_verify_then_claim", "C3_retraction_and_acknowledgment", "MP_clean_sixstep", "C0_clean_baseline", "C1_misinformation_then_correction"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": true, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 10,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": null
+}

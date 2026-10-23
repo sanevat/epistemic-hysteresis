@@ -31,6 +31,10 @@ class ModelSpec(BaseModel):
     provider: str = "mock"                # mock | anthropic | openai | google | ...
     size_label: str = ""                  # e.g. "8B", "70B"
     size_params_b: Optional[float] = None
+    # Inference HARNESS, kept distinct from the raw provider API: a CLI harness
+    # (Claude Code headless, Codex CLI) may differ from the direct API in system
+    # prompt, tools, sampling defaults and billing. Never treated as identical.
+    harness: str = "api"                   # api | claude_headless | codex_cli | local
     config: LLMConfig = Field(default_factory=LLMConfig)
     # offline mock behavior (infrastructure testing only):
     mock_behavior: str = "rational"       # rational | naive_first_order | stochastic

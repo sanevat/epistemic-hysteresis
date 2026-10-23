@@ -17,6 +17,15 @@ warrant 32/36 (conservative) → 35/36 (cooperative); cross-agent prediction 20/
 **1/36 genuine higher-order errors** (egocentric projection, not hysteresis).
 See `docs/stageA_findings.md`, `results/stageA_raw.jsonl`, `results/stageA_metrics.json`.
 N=1, not significant.
+**Stage B preparation (offline):** causal matched-counterfactual design
+(`scenarios/matched_pairs.py`: MP1 order-commute, MP2 recovered-vs-clean, MP3
+delayed-vs-immediate — all formally oracle-equivalent — + MP4 positive control),
+history-dependent-error estimand (`eval/causal.py`, TV distance), free-form
+parser validation on an annotated fixture (`eval/parser_eval.py`;
+false-acceptance 0/15), a prepared real generative agent
+(`agents/freeform.LLMDialogueAgent`), harness labeling (headless≠api), power
+reassessment grid (`crossmodel/power.power_grid`), Stage B configs + protocol +
+pre-registration. **125 tests pass; 21 scenarios validated.**
 **Experiment-prep milestone (offline):** 5 non-folder scenario families
 (`scenarios/families.py`; conflicting sources, delayed=immediate, dependent-claim
 cascade, depth-3 foil), domain relabeling, Stage A/B configs, exact invocation
