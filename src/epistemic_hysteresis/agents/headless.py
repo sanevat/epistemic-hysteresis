@@ -116,10 +116,12 @@ class ClaudeHeadlessAdapter:
 
     # ------------------------------------------------------------------ #
     def complete(self, prompt: str, *, scenario_id: str, agent: str) -> RunRecord:
-        self.budget.charge()  # raises BudgetExceeded past the cap (before spending)
         argv = self._argv()
         last_err: Optional[str] = None
         for attempt in range(1, self.config.max_retries + 1):
+            # Charge the budget per ACTUAL subprocess attempt, so the hard cap
+            # counts failed calls and retries, not just logical probes.
+            self.budget.charge()  # raises BudgetExceeded past the cap (before spending)
             start = time.time()
             tmp = tempfile.mkdtemp(prefix="eh_headless_")
             try:
