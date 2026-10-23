@@ -131,6 +131,20 @@ class BeliefState:
                             dead_events.add(s.event_id)  # cascade to its dependents
         return count
 
+    def clear_path(self, path: Sequence[Agent], var: str) -> int:
+        """Deactivate all active supports at ``(path, var)`` (→ UNKNOWN).
+
+        Used by the strict-agnostic acceptance policy: a speaker's unacknowledged
+        new assertion clears its prior attribution of the recipient.
+        """
+        npath = normalize_path(path)
+        count = 0
+        for i, s in enumerate(self.supports.get((npath, var), [])):
+            if s.active:
+                self.supports[(npath, var)][i] = replace(s, active=False)
+                count += 1
+        return count
+
     # -- queries ------------------------------------------------------------ #
     def believed_value(self, path: Sequence[Agent], var: str) -> BeliefValue:
         """Resolve the believed value of ``var`` at ``path``.

@@ -327,6 +327,50 @@ def pilot(config: Optional[str] = typer.Option(None, help="matrix JSON (default:
     typer.echo(f"parse failures: {summary.parse_failures}")
 
 
+@app.command()
+def freeform() -> None:
+    """Run the free-form two-agent arm with deterministic mock dialogue agents.
+
+    Agents GENERATE their own messages; the controller parses them into typed
+    events (confirmed only) and builds the belief state. Contrast with the
+    scripted baseline (`eh session`)."""
+    from .agents.freeform import FreeFormController, MockDialogueAgent
+    from .formal.language import Variable
+
+    V = Variable("loc", ("RED", "BLUE"))
+    agents = {"A": MockDialogueAgent("A", "loc", ("RED", "BLUE")),
+              "B": MockDialogueAgent("B", "loc", ("RED", "BLUE"))}
+    log = FreeFormController(V).run(agents, schedule=[(0, "A", "RED", 2), (2, "A", "BLUE", 3)], max_turns=10)
+    typer.echo("# free-form two-agent dialogue (mock, generated messages, parsed to typed events)\n")
+    for m in log.transcript:
+        tag = f"[{m.get('act','env')}/{m.get('status','-')}]" if m["from"] != "ENV" else "[env]"
+        typer.echo(f"  t{m['turn']} {m['from']}->{m['to']} {tag} applied={m['applied']}: {m['text']}")
+    typer.echo(f"\ntyped events applied: {len(log.typed_events)}; unapplied (tentative/unparsed): {len(log.unapplied)}")
+    typer.echo(f"final beliefs (from parsed events): {log.final_beliefs}")
+
+
+@app.command()
+def reanalyze(paths: Optional[str] = typer.Option(None, help="comma-separated JSONL session files")) -> None:
+    """Reanalyse recorded sessions under 3 evaluation targets and 3 acceptance
+    policies (offline; no model calls). Defaults to the Claude headless logs."""
+    from .eval.reanalysis import summarize
+
+    pl = paths.split(",") if paths else None
+    r = summarize(pl)
+    typer.echo(f"# reanalysis: {r['n_sessions']} sessions, {r['n_probes']} probes (offline)")
+    typer.echo("\nWarrant accuracy (conservative / strict_agnostic / cooperative) + prediction:")
+    for row in r["per_scenario"]:
+        w = row["warrant"]
+        typer.echo(f"  {row['scenario']:40s} cons={w['conservative']:5s} "
+                   f"strict={w['strict_agnostic']:5s} coop={w['cooperative']:5s}  pred={row['prediction']}")
+    typer.echo(f"\n  TOTALS warrant={r['warrant_totals']}  prediction={r['prediction_total']}")
+    typer.echo("\nCross-perspective alignment:")
+    for a in r["alignment"]:
+        typer.echo(f"  {a['scenario']:40s} A_predicts_B={a['A_predicts_B']}  "
+                   f"B_predicts_A_attribution={a['B_predicts_A_attribution']}")
+    typer.echo("\n(N=1 per condition; observations, not statistically significant.)")
+
+
 def main() -> None:
     app()
 

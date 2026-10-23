@@ -5,8 +5,13 @@ Session date: 2026-10-23. Python 3.14 venv. `pytest`: **81 passed**.
 `eh crossmodel` / `eh pilot` / `eh session`: run end-to-end on mock backends at zero cost.
 Formal oracle audited (`docs/formal_audit.md`); retraction semantics corrected.
 **Real-model pilot executed** via Claude Code headless mode (OAuth subscription,
-no API key): 18 Sonnet probe calls, 0 parse failures — see
+no API key): C0–C3, 24 Sonnet probe calls, 0 parse failures — see
 `docs/real_pilot_claude_headless.md`. Results are preliminary (N=1), not significant.
+**Validity milestone (offline):** three evaluation targets (warrant / prediction
+/ consistency), swappable acceptance policies with an oracle-sensitivity reanalysis
+of the 24 responses (`docs/oracle_sensitivity.md`), a free-form two-agent arm with
+speech-act parsing, cross-model pairing manifests, paraphrase/depth harness,
+hypotheses + analysis plan, and reproducible manifests. 91 tests pass.
 
 ## Phase completion
 
@@ -46,16 +51,26 @@ no API key): 18 Sonnet probe calls, 0 parse failures — see
 - `agents/headless.py` — `ClaudeHeadlessAdapter` (claude -p via subprocess,
   OAuth subscription, stdin prompt, budget cap, credential scrubbing).
 - `scenarios/replay.py` — counterfactual replay (reorder / ablate / equivalence).
+- `formal/transitions.py::AcceptancePolicy` — conservative / strict-agnostic /
+  cooperative belief-attribution semantics (swappable; conservative default).
+- `agents/speech_acts.py`, `agents/freeform.py` — free-form two-agent arm
+  (generated messages → typed events with confidence/validation status).
+- `eval/targets.py` — warrant / prediction / consistency targets + UNKNOWN taxonomy.
+- `eval/reanalysis.py` — offline reanalysis of recorded sessions by policy/target.
+- `eval/robustness.py` — paraphrase harness + depth-foil validation.
+- `eval/manifest.py` — reproducible manifests + exact per-model call accounting.
 - `crossmodel/` — `models.py` (ModelSpec/pairing), `matrix.py` (ExperimentMatrix,
   default all-mock matrix), `backends.py` (mock + LLM bound models),
   `runner.py` (BatchRunner), `pilot.py` (plan/run pilot, spend gate),
   `stats.py` (bootstrap CI, permutation, H6, family/scaling, recovery gap).
 - `cli.py` — `list-scenarios`, `oracle`, `check`, `demo`, `score`, `export`,
-  `crossmodel-config`, `crossmodel`, `session`, `pilot`.
+  `crossmodel-config`, `crossmodel`, `session`, `pilot`, `reanalyze`, `freeform`.
 - `configs/` — `crossmodel_default.json`, `pilot_real_template.json`,
-  `pilot_claude_headless.json`.
-- `docs/formal_audit.md`, `docs/real_pilot_claude_headless.md`.
-- `tests/` — 11 files, 81 tests (incl. `test_headless.py`).
+  `pilot_claude_headless.json`, `pilot_claude_headless_c2.json`,
+  `crossmodel_pairs_template.json`.
+- `docs/` — `formal_audit.md`, `real_pilot_claude_headless.md`,
+  `oracle_sensitivity.md`, `hypotheses.md`, `analysis_plan.md`.
+- `tests/` — 13 files, 91 tests (incl. `test_validity.py`).
 
 ## Formal semantics adopted
 

@@ -1,0 +1,22 @@
+{
+  "name": "crossmodel-pairs-TEMPLATE",
+  "_README": "Fill real model_ids + API key env vars (leave Claude as claude_headless for subscription). Pairing emits homogeneous + cross-family pairs AND both role orders (A/B and B/A). n_trials = independent repetitions per cell. DO NOT run without explicit authorization; real runs need --execute and a positive cost_limit_usd (or the headless invocation budget).",
+  "models": [
+    {"key": "claude", "family": "claude", "provider": "claude_headless", "model_id": "sonnet",
+     "config": {"provider": "claude_headless", "model": "sonnet", "requires_key": false, "temperature": 0.0, "max_tokens": 512, "max_retries": 2}},
+    {"key": "gpt", "family": "gpt", "provider": "openai", "model_id": "<SET-OPENAI-MODEL-ID>",
+     "config": {"provider": "openai", "model": "<SET-OPENAI-MODEL-ID>", "api_key_env": "OPENAI_API_KEY", "temperature": 0.0, "max_tokens": 512}},
+    {"key": "gemini", "family": "gemini", "provider": "google", "model_id": "<SET-GEMINI-MODEL-ID>",
+     "config": {"provider": "google", "model": "<SET-GEMINI-MODEL-ID>", "api_key_env": "GOOGLE_API_KEY", "temperature": 0.0, "max_tokens": 512}},
+    {"key": "qwen", "family": "qwen", "size_label": "72B", "size_params_b": 72.0, "provider": "openai_compatible", "model_id": "<SET-QWEN-MODEL-ID>",
+     "config": {"provider": "openai_compatible", "model": "<SET-QWEN-MODEL-ID>", "base_url": "<SET-OPENAI-COMPATIBLE-BASE-URL>", "api_key_env": "DASHSCOPE_API_KEY", "temperature": 0.0, "max_tokens": 512}},
+    {"key": "deepseek", "family": "deepseek", "provider": "deepseek", "model_id": "<SET-DEEPSEEK-MODEL-ID>",
+     "config": {"provider": "deepseek", "model": "<SET-DEEPSEEK-MODEL-ID>", "api_key_env": "DEEPSEEK_API_KEY", "temperature": 0.0, "max_tokens": 512}}
+  ],
+  "scenario_ids": ["C0_clean_baseline", "C1_misinformation_then_correction", "C2_explicit_retraction", "C3_retraction_and_acknowledgment"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": true, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 20,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": null
+}

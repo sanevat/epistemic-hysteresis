@@ -32,11 +32,44 @@ that depend on it); surviving supports then determine the recomputed values.
 
 from __future__ import annotations
 
+from enum import Enum
 from typing import Iterable, Sequence
 
 from .belief_state import BeliefState, Support
-from .events import ATTRIBUTED_EVENTS, FACT_EVENTS, Event, EventKind
+from .events import ATTRIBUTED_EVENTS, FACT_EVENTS, Event, EventKind, Reliability
 from .language import Agent, Value, enumerate_paths, normalize_path
+
+
+class AcceptancePolicy(str, Enum):
+    """How a speaker's belief about a recipient is affected by its own assertions.
+
+    All three agree on FACT events, observations, acknowledgments and retractions;
+    they differ ONLY in what a *speaker* is entitled to believe about a *recipient*
+    after asserting to them WITHOUT an acknowledgment. See
+    ``docs/oracle_sensitivity.md``.
+
+    * CONSERVATIVE   -- a bare assertion changes nothing about the speaker's
+      attribution of the recipient; only the recipient's own acts (ack/claim/
+      observation) do. (The project's default; what earlier results were graded
+      against.)
+    * STRICT_AGNOSTIC -- additionally, a speaker's *unacknowledged* new assertion
+      CLEARS the speaker's prior attribution of that recipient (the speaker can no
+      longer be sure the recipient still holds the old value, nor that it accepted
+      the new one) -> UNKNOWN until the recipient acts.
+    * COOPERATIVE    -- a speaker ASSUMES the recipient accepts a clear assertion:
+      the assertion sets the speaker's attribution of the recipient to the
+      asserted value. Modeled as a defeasible behavioral prior, NOT as knowledge.
+    """
+
+    CONSERVATIVE = "conservative"
+    STRICT_AGNOSTIC = "strict_agnostic"
+    COOPERATIVE = "cooperative"
+
+
+# Speech-act kinds whose speaker→recipient attribution is policy-dependent.
+_ASSERTION_KINDS = frozenset(
+    {EventKind.CLAIM, EventKind.PRIVATE_MESSAGE, EventKind.PUBLIC_ANNOUNCEMENT}
+)
 
 
 def _fact_update(
@@ -93,7 +126,8 @@ def _attributed_update(
             state.add_support((r,), var, support())
 
 
-def apply_event(state: BeliefState, event: Event) -> BeliefState:
+def apply_event(state: BeliefState, event: Event,
+                policy: AcceptancePolicy = AcceptancePolicy.CONSERVATIVE) -> BeliefState:
     """Apply one event in place and return the (same) state."""
     depends_on = frozenset({event.event_id}) | (
         frozenset({event.in_reply_to}) if event.in_reply_to else frozenset())
@@ -112,22 +146,33 @@ def apply_event(state: BeliefState, event: Event) -> BeliefState:
         )
     elif event.kind in ATTRIBUTED_EVENTS:
         assert event.speaker is not None
-        # Acknowledgments confirm an already-circulating value, so they do not
-        # trigger a fresh first-order adoption attempt (adopt=False); they only
-        # make the acknowledger's belief common knowledge in the audience.
         adopt = event.kind != EventKind.ACKNOWLEDGMENT
         _attributed_update(
             state, event.audience, event.speaker, event.variable, event.value,
             event.reliability, event.event_id, event.timestamp, depends_on,
             adopt=adopt,
         )
+        # Policy-dependent: how the SPEAKER's attribution of each RECIPIENT is
+        # affected by a bare (unacknowledged) assertion.
+        if policy != AcceptancePolicy.CONSERVATIVE and event.kind in _ASSERTION_KINDS:
+            for r in event.audience:
+                if r == event.speaker:
+                    continue
+                path = normalize_path((event.speaker, r))
+                if policy == AcceptancePolicy.STRICT_AGNOSTIC:
+                    state.clear_path(path, event.variable)
+                elif policy == AcceptancePolicy.COOPERATIVE:
+                    state.add_support(path, event.variable, Support(
+                        event.value, Reliability.HEARSAY.value, event.timestamp,
+                        event.event_id, frozenset(event.audience), depends_on))
     else:  # pragma: no cover - exhaustive over EventKind
         raise ValueError(f"unhandled event kind {event.kind}")
     return state
 
 
-def apply_history(state: BeliefState, events: Sequence[Event]) -> BeliefState:
+def apply_history(state: BeliefState, events: Sequence[Event],
+                  policy: AcceptancePolicy = AcceptancePolicy.CONSERVATIVE) -> BeliefState:
     """Apply a sequence of events in order, in place."""
     for event in events:
-        apply_event(state, event)
+        apply_event(state, event, policy=policy)
     return state

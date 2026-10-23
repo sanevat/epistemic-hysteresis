@@ -26,7 +26,7 @@ from .language import (
 )
 from .oracle import StandardQueries, SymbolicOracle
 from .provenance import BaselineRepair, ProvenanceGraph, RepairMechanism
-from .transitions import apply_event, apply_history
+from .transitions import AcceptancePolicy, apply_event, apply_history
 
 __all__ = [
     "BeliefState", "Support", "new_state",
@@ -35,6 +35,6 @@ __all__ = [
     "Variable", "boolean", "Formula", "Fact", "Bel", "Not", "And", "Or",
     "believes", "parse", "normalize_path", "enumerate_paths", "UNKNOWN",
     "SymbolicOracle", "StandardQueries",
-    "apply_event", "apply_history",
+    "apply_event", "apply_history", "AcceptancePolicy",
     "ProvenanceGraph", "RepairMechanism", "BaselineRepair",
 ]

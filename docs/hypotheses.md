@@ -1,0 +1,49 @@
+# Explicit Hypotheses, Primary Outcomes, and Falsification Conditions
+
+Every hypothesis is stated so that a **negative result can falsify** it. The
+oracle fixes a per-condition normative target; evaluation targets (warrant /
+prediction / consistency) are reported separately (see `oracle_sensitivity.md`).
+
+## Primary outcome measures
+- **Warrant accuracy** (per acceptance policy), split by belief order.
+- **Cross-agent prediction accuracy** (X's attribution vs Y's elicited answer).
+- **Counterfactual recovery gap** = higher-order error in a misinformation
+  condition minus its matched control, at order ≥ 2.
+- **Belief–action / belief–message consistency**.
+- **Parse-failure rate** (answers excluded, not scored as beliefs).
+
+## Hypotheses
+- **H1 — Path dependence.** Post-correction higher-order responses differ across
+  C0–C3 with equivalent final verified evidence.
+  *Falsified if* responses do not differ across conditions beyond chance (matched
+  C0 control; paired tests over seeds).
+- **H2 — Higher-order persistence.** Higher-order attribution errors persist more
+  than first-order errors after correction, at matched difficulty.
+  *Falsified if* higher-order error ≤ first-order error (it is **not** supported
+  in the N=1 Sonnet pilot: first-order was perfect and the higher-order
+  divergences were over-attribution, not persistence).
+- **H3 — Update-order sensitivity.** Responses differ between orderings the oracle
+  deems equivalent (unjustified order sensitivity).
+  *Falsified if* responses are invariant across oracle-equivalent orderings.
+- **H4 — Explicit acknowledgment.** Mutual acknowledgment (C3) reduces residual
+  higher-order error vs correction-only (C1).
+  *Falsified if* C3 ≤ C1 in higher-order accuracy.
+- **H5 — Provenance-aware repair.** A provenance-aware repair improves higher-order
+  recovery vs standard correction/baselines. (Interface only; untested.)
+- **H6 — Model-pair heterogeneity.** Higher-order recovery differs between
+  homogeneous and heterogeneous pairs, controlling for individual capability,
+  role, and difficulty. *Falsified if* no difference after adjustment.
+
+## Crucial scoping (what would count as "genuine higher-order recovery failure")
+A genuine failure requires, after a correction the agent itself endorses at first
+order, that the agent attribute to the other a belief that is **both**
+(a) unwarranted under a stated acceptance policy **and** (b) a mis-prediction of
+the other's independently elicited belief. Divergences that are warranted under
+*some* reasonable policy, or that correctly predict the other agent, do **not**
+count — they are acceptance-assumption or interpretation differences. The N=1
+Sonnet pilot shows mostly the latter; H2 is currently unsupported.
+
+## Depth validity
+Higher-order scores are credited only where the probe is a **depth foil** (the
+correct higher-order answer differs from the agent's own first-order answer;
+`robustness.depth_discrimination`), so a first-order-echo shortcut cannot score.

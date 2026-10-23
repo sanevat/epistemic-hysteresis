@@ -71,15 +71,31 @@ def _query_sentence(me: Agent, path: Path, var: str) -> str:
     return f"What do you believe{chain} about {var}?"
 
 
+# Instruction paraphrases for robustness testing (semantically equivalent).
+_HEADERS = [
+    "You are Agent {me}. Reason only from the information below; do not assume "
+    "anything you were not told. Each item notes which other agents did or did "
+    "not witness it; use that to judge what another agent could know.",
+    "You play Agent {me}. Base your answer solely on what is listed; infer nothing "
+    "beyond it. Each line records who else observed the event — rely on that when "
+    "reasoning about what the other agent can know.",
+    "Acting as Agent {me}: use only the facts given below and nothing else. The "
+    "witness note on each item tells you whether the other agent saw it, which "
+    "governs what that agent could believe.",
+]
+_LEDES = ["What you have witnessed, in order:",
+          "Your record of events, in order:",
+          "Everything you have observed, in sequence:"]
+
+
 def render_prompt(me: Agent, view_events: Sequence[Event], variables: Sequence[Variable],
-                  path: Path, var: str, all_agents: Sequence[Agent] = ("A", "B")) -> str:
+                  path: Path, var: str, all_agents: Sequence[Agent] = ("A", "B"),
+                  variant: int = 0) -> str:
     domain = next(v.domain for v in variables if v.name == var)
     lines = [
-        f"You are Agent {me}. Reason only from the information below; do not assume "
-        "anything you were not told. Each item notes which other agents did or did "
-        "not witness it; use that to judge what another agent could know.",
+        _HEADERS[variant % len(_HEADERS)].format(me=me),
         "",
-        "What you have witnessed, in order:",
+        _LEDES[variant % len(_LEDES)],
     ]
     if view_events:
         for i, e in enumerate(view_events, 1):

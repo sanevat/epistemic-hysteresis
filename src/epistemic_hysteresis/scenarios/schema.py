@@ -107,7 +107,11 @@ class ScenarioSpec(BaseModel):
         return self
 
     # -- construction ------------------------------------------------------- #
-    def build_state(self) -> BeliefState:
+    def build_state(self, policy=None) -> BeliefState:
+        from ..formal.transitions import AcceptancePolicy, apply_event
+
+        if policy is None:
+            policy = AcceptancePolicy.CONSERVATIVE
         state = BeliefState(agents=self.agents, depth=self.depth)
         for v in self.variables:
             state.declare(Variable(v.name, v.domain), v.world_value)
@@ -117,13 +121,11 @@ class ScenarioSpec(BaseModel):
             event = spec.realize(factory, self.agents, ref_to_id)
             if spec.ref:
                 ref_to_id[spec.ref] = event.event_id
-            from ..formal.transitions import apply_event
-
-            apply_event(state, event)
+            apply_event(state, event, policy=policy)
         return state
 
-    def oracle(self) -> SymbolicOracle:
-        return SymbolicOracle(self.build_state())
+    def oracle(self, policy=None) -> SymbolicOracle:
+        return SymbolicOracle(self.build_state(policy=policy))
 
     def queries(self) -> StandardQueries:
         return StandardQueries(self.query_variable, self.agent_a, self.agent_b)
