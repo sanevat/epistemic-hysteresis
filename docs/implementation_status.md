@@ -10,6 +10,13 @@ no API key): C0–C3, 24 Sonnet probe calls, 0 parse failures — see
 **Validity milestone (offline):** three evaluation targets, swappable acceptance
 policies + oracle-sensitivity reanalysis (`docs/oracle_sensitivity.md`), free-form
 arm, cross-model manifests, paraphrase/depth harness, hypotheses + analysis plan.
+**Stage A real-model pilot EXECUTED** (authorized): Claude Sonnet 5.5 headless,
+6 scenarios × 6 probes = 36 calls (0 retries/parse failures, OAuth subscription,
+≤42 cap). First-order factual 10/12; higher-order depth-2 9/12, depth-3 11/12;
+warrant 32/36 (conservative) → 35/36 (cooperative); cross-agent prediction 20/24;
+**1/36 genuine higher-order errors** (egocentric projection, not hysteresis).
+See `docs/stageA_findings.md`, `results/stageA_raw.jsonl`, `results/stageA_metrics.json`.
+N=1, not significant.
 **Experiment-prep milestone (offline):** 5 non-folder scenario families
 (`scenarios/families.py`; conflicting sources, delayed=immediate, dependent-claim
 cascade, depth-3 foil), domain relabeling, Stage A/B configs, exact invocation

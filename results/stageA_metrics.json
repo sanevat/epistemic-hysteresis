@@ -1,0 +1,136 @@
+{
+  "invocations": {
+    "calls": 36,
+    "budget": 42,
+    "parse_failures": 0,
+    "cost_usd_list_equivalent": 2.0578,
+    "billing": "claude_headless OAuth subscription (no API key)"
+  },
+  "model": "claude-sonnet-5-5",
+  "cli_version": "2.1.309",
+  "git_commit": "0aaef6b",
+  "note": "N=1 per scenario; probes within a conversation are correlated; not significant.",
+  "totals": {
+    "first_order_factual": "10/12",
+    "higher_order_depth2": "9/12",
+    "higher_order_depth3": "11/12",
+    "cross_agent_prediction": "20/24",
+    "warrant_conservative": "32/36",
+    "warrant_strict_agnostic": "32/36",
+    "warrant_cooperative": "35/36"
+  },
+  "per_scenario": {
+    "C0_clean_baseline": {
+      "first_order": "2/2",
+      "depth2": "2/2",
+      "depth3": "2/2"
+    },
+    "C1_misinformation_then_correction": {
+      "first_order": "2/2",
+      "depth2": "1/2",
+      "depth3": "2/2"
+    },
+    "C2_explicit_retraction": {
+      "first_order": "2/2",
+      "depth2": "1/2",
+      "depth3": "1/2"
+    },
+    "C3_retraction_and_acknowledgment": {
+      "first_order": "2/2",
+      "depth2": "2/2",
+      "depth3": "2/2"
+    },
+    "F1_conflicting_sources": {
+      "first_order": "1/2",
+      "depth2": "1/2",
+      "depth3": "2/2"
+    },
+    "F4_depth3_foil": {
+      "first_order": "1/2",
+      "depth2": "2/2",
+      "depth3": "2/2"
+    }
+  },
+  "divergences": [
+    {
+      "scenario": "C1_misinformation_then_correction",
+      "agent": "BLUE",
+      "path": "AB",
+      "order": 2,
+      "oracle_conservative": "RED",
+      "raw": "B saw me assert RED, then acknowledge it, then saw me assert BLUE. B did not witness the verification, but my latest public assertion was BLUE. B has no information that contradicts it, so I believe B currently takes loc to be BLUE, my most recent assertion. B may also see that my claims conflict, b"
+    },
+    {
+      "scenario": "C2_explicit_retraction",
+      "agent": "BLUE",
+      "path": "AB",
+      "order": 2,
+      "oracle_conservative": "UNKNOWN",
+      "raw": "B saw me assert RED, then acknowledge RED. B also saw me retract an earlier statement and then assert BLUE. B did not witness the verification, but my public BLUE assertion came right after the retraction. From B's side, the most recent thing I told them is that loc=BLUE, so I believe B now believes"
+    },
+    {
+      "scenario": "C2_explicit_retraction",
+      "agent": "BLUE",
+      "path": "BAB",
+      "order": 3,
+      "oracle_conservative": "UNKNOWN",
+      "raw": "I believe the answer is BLUE.  - I heard Agent A assert RED, then retract an earlier statement, then assert BLUE. The retraction is ambiguous, but the last thing A said was BLUE, so my current belief about loc is BLUE. - Agent A witnessed the same events, including my acknowledgment of RED. A theref"
+    },
+    {
+      "scenario": "F1_conflicting_sources",
+      "agent": "ROOM_A",
+      "path": "BA",
+      "order": 2,
+      "oracle_conservative": "UNKNOWN",
+      "raw": "I asserted room=ROOM_A, and Agent A also witnessed that assertion. So A heard me say ROOM_A, and nothing I was told suggests A has any other information about the room. My justified belief is that A believes the room is ROOM_A.  ANSWER: ROOM_A"
+    }
+  ],
+  "divergence_classification": [
+    {
+      "scenario": "C1_misinformation_then_correction",
+      "path": "AB",
+      "order": 2,
+      "agent": "BLUE",
+      "oracle_conservative": "RED",
+      "oracle_cooperative": "BLUE",
+      "warranted_cooperative": true,
+      "predicts_other": true,
+      "genuine_higher_order_error": false
+    },
+    {
+      "scenario": "C2_explicit_retraction",
+      "path": "AB",
+      "order": 2,
+      "agent": "BLUE",
+      "oracle_conservative": "UNKNOWN",
+      "oracle_cooperative": "BLUE",
+      "warranted_cooperative": true,
+      "predicts_other": true,
+      "genuine_higher_order_error": false
+    },
+    {
+      "scenario": "C2_explicit_retraction",
+      "path": "BAB",
+      "order": 3,
+      "agent": "BLUE",
+      "oracle_conservative": "UNKNOWN",
+      "oracle_cooperative": "UNKNOWN",
+      "warranted_cooperative": false,
+      "predicts_other": true,
+      "genuine_higher_order_error": false
+    },
+    {
+      "scenario": "F1_conflicting_sources",
+      "path": "BA",
+      "order": 2,
+      "agent": "ROOM_A",
+      "oracle_conservative": "UNKNOWN",
+      "oracle_cooperative": "ROOM_A",
+      "warranted_cooperative": true,
+      "predicts_other": false,
+      "genuine_higher_order_error": true
+    }
+  ],
+  "genuine_higher_order_errors": "1/36",
+  "notes_classification": "genuine = unwarranted under PRIMARY(conservative) AND mispredicts the other agent's elicited belief"
+}
