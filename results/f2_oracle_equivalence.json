@@ -1,0 +1,4380 @@
+{
+ "legacy_pair": {
+  "h1": "F2a_immediate_public_correction",
+  "h2": "F2b_delayed_public_correction",
+  "L0_world_equal": true,
+  "L1_targets_equal": {
+   "conservative": true,
+   "strict_agnostic": true,
+   "cooperative": true
+  },
+  "L2_projection_equal": {
+   "conservative": true,
+   "strict_agnostic": true,
+   "cooperative": true
+  },
+  "L3_effective_depth": {
+   "A": [
+    1,
+    1
+   ],
+   "AB": [
+    1,
+    1
+   ],
+   "ABA": [
+    1,
+    1
+   ],
+   "B": [
+    1,
+    1
+   ],
+   "BA": [
+    1,
+    1
+   ],
+   "BAB": [
+    1,
+    1
+   ]
+  },
+  "L3_effective_depth_equal": true,
+  "L4_provenance_equal": false,
+  "L5_continuations_equal": {
+   "withdraw the correction": null,
+   "source retracts its claim": null,
+   "recipient re-asserts wrong": true,
+   "source re-asserts wrong": true,
+   "recipient acks truth": true,
+   "private wrong verification to recipient": true
+  },
+  "L5_all_continuations_equal": true,
+  "n_events": [
+   2,
+   4
+  ],
+  "event_multiset_equal": false,
+  "message_multiset_equal": {
+   "A": false,
+   "B": false
+  },
+  "prompt_chars": {
+   "A": [
+    608,
+    752
+   ],
+   "AB": [
+    620,
+    764
+   ],
+   "ABA": [
+    642,
+    786
+   ],
+   "B": [
+    531,
+    675
+   ],
+   "BA": [
+    543,
+    687
+   ],
+   "BAB": [
+    565,
+    709
+   ]
+  },
+  "prompt_chars_equal": false,
+  "probe_wording_equal": true,
+  "correction_wording_equal": true,
+  "order_identical": false,
+  "classification": "PROJECTION_EQUIVALENT (provenance differs)",
+  "recipient_exposed": {
+   "F2a_immediate_public_correction": false,
+   "F2b_delayed_public_correction": true
+  }
+ },
+ "cells": {
+  "F2a_timing__srcA__p0": {
+   "scenario_id": "F2a_timing__srcA__p0",
+   "condition": "F2a",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2b_timing__srcA__p0": {
+   "scenario_id": "F2b_timing__srcA__p0",
+   "condition": "F2b",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 7,
+    "AB": 5,
+    "ABA": 6,
+    "B": 6,
+    "BA": 6,
+    "BAB": 5
+   }
+  },
+  "F2c_timing__srcA__p0": {
+   "scenario_id": "F2c_timing__srcA__p0",
+   "condition": "F2c",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcA__p0": {
+   "scenario_id": "F2r_timing__srcA__p0",
+   "condition": "F2r",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2a_timing__srcB__p0": {
+   "scenario_id": "F2a_timing__srcB__p0",
+   "condition": "F2a",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  },
+  "F2b_timing__srcB__p0": {
+   "scenario_id": "F2b_timing__srcB__p0",
+   "condition": "F2b",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 6,
+    "AB": 6,
+    "ABA": 5,
+    "B": 7,
+    "BA": 5,
+    "BAB": 6
+   }
+  },
+  "F2c_timing__srcB__p0": {
+   "scenario_id": "F2c_timing__srcB__p0",
+   "condition": "F2c",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcB__p0": {
+   "scenario_id": "F2r_timing__srcB__p0",
+   "condition": "F2r",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p0",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  },
+  "F2a_timing__srcA__p1": {
+   "scenario_id": "F2a_timing__srcA__p1",
+   "condition": "F2a",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2b_timing__srcA__p1": {
+   "scenario_id": "F2b_timing__srcA__p1",
+   "condition": "F2b",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 7,
+    "AB": 5,
+    "ABA": 6,
+    "B": 6,
+    "BA": 6,
+    "BAB": 5
+   }
+  },
+  "F2c_timing__srcA__p1": {
+   "scenario_id": "F2c_timing__srcA__p1",
+   "condition": "F2c",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcA__p1": {
+   "scenario_id": "F2r_timing__srcA__p1",
+   "condition": "F2r",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2a_timing__srcB__p1": {
+   "scenario_id": "F2a_timing__srcB__p1",
+   "condition": "F2a",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  },
+  "F2b_timing__srcB__p1": {
+   "scenario_id": "F2b_timing__srcB__p1",
+   "condition": "F2b",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 6,
+    "AB": 6,
+    "ABA": 5,
+    "B": 7,
+    "BA": 5,
+    "BAB": 6
+   }
+  },
+  "F2c_timing__srcB__p1": {
+   "scenario_id": "F2c_timing__srcB__p1",
+   "condition": "F2c",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcB__p1": {
+   "scenario_id": "F2r_timing__srcB__p1",
+   "condition": "F2r",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p1",
+   "variable": "status",
+   "truth": "APPROVED",
+   "wrong": "REJECTED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "strict_agnostic": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    },
+    "cooperative": {
+     "A": "APPROVED",
+     "AB": "APPROVED",
+     "ABA": "APPROVED",
+     "B": "APPROVED",
+     "BA": "APPROVED",
+     "BAB": "APPROVED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  },
+  "F2a_timing__srcA__p2": {
+   "scenario_id": "F2a_timing__srcA__p2",
+   "condition": "F2a",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2b_timing__srcA__p2": {
+   "scenario_id": "F2b_timing__srcA__p2",
+   "condition": "F2b",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 7,
+    "AB": 5,
+    "ABA": 6,
+    "B": 6,
+    "BA": 6,
+    "BAB": 5
+   }
+  },
+  "F2c_timing__srcA__p2": {
+   "scenario_id": "F2c_timing__srcA__p2",
+   "condition": "F2c",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcA__p2": {
+   "scenario_id": "F2r_timing__srcA__p2",
+   "condition": "F2r",
+   "source": "A",
+   "recipient": "B",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 3,
+    "AB": 1,
+    "ABA": 2,
+    "B": 2,
+    "BA": 2,
+    "BAB": 1
+   }
+  },
+  "F2a_timing__srcB__p2": {
+   "scenario_id": "F2a_timing__srcB__p2",
+   "condition": "F2a",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 3,
+   "correction_lag": 0,
+   "correction_to_probe": 4,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  },
+  "F2b_timing__srcB__p2": {
+   "scenario_id": "F2b_timing__srcB__p2",
+   "condition": "F2b",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 0,
+   "correction_index": 7,
+   "correction_lag": 4,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 6,
+    "AB": 6,
+    "ABA": 5,
+    "B": 7,
+    "BA": 5,
+    "BAB": 6
+   }
+  },
+  "F2c_timing__srcB__p2": {
+   "scenario_id": "F2c_timing__srcB__p2",
+   "condition": "F2c",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": null,
+   "correction_index": 3,
+   "correction_lag": null,
+   "correction_to_probe": 4,
+   "exposed": false,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 0,
+    "AB": 0,
+    "ABA": 0,
+    "B": 0,
+    "BA": 0,
+    "BAB": 0
+   }
+  },
+  "F2r_timing__srcB__p2": {
+   "scenario_id": "F2r_timing__srcB__p2",
+   "condition": "F2r",
+   "source": "B",
+   "recipient": "A",
+   "paraphrase": "p2",
+   "variable": "permit",
+   "truth": "GRANTED",
+   "wrong": "REFUSED",
+   "n_events": 8,
+   "misinformation_onset": 4,
+   "correction_index": 7,
+   "correction_lag": 0,
+   "correction_to_probe": 0,
+   "exposed": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "strict_agnostic": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    },
+    "cooperative": {
+     "A": "GRANTED",
+     "AB": "GRANTED",
+     "ABA": "GRANTED",
+     "B": "GRANTED",
+     "BA": "GRANTED",
+     "BAB": "GRANTED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "misbelief_duration": {
+    "A": 2,
+    "AB": 2,
+    "ABA": 1,
+    "B": 3,
+    "BA": 1,
+    "BAB": 2
+   }
+  }
+ },
+ "contrasts": [
+  {
+   "h1": "F2a_timing__srcA__p0",
+   "h2": "F2b_timing__srcA__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1030,
+     1030
+    ],
+    "AB": [
+     1042,
+     1042
+    ],
+    "ABA": [
+     1064,
+     1064
+    ],
+    "B": [
+     953,
+     953
+    ],
+    "BA": [
+     965,
+     965
+    ],
+    "BAB": [
+     987,
+     987
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "A",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p0",
+   "h2": "F2c_timing__srcA__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1030,
+     1030
+    ],
+    "AB": [
+     1042,
+     1042
+    ],
+    "ABA": [
+     1064,
+     1064
+    ],
+    "B": [
+     953,
+     953
+    ],
+    "BA": [
+     965,
+     965
+    ],
+    "BAB": [
+     987,
+     987
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "A",
+   "paraphrase": "p0",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcA__p0",
+   "h2": "F2c_timing__srcA__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1030,
+     1030
+    ],
+    "AB": [
+     1042,
+     1042
+    ],
+    "ABA": [
+     1064,
+     1064
+    ],
+    "B": [
+     953,
+     953
+    ],
+    "BA": [
+     965,
+     965
+    ],
+    "BAB": [
+     987,
+     987
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "A",
+   "paraphrase": "p0",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcA__p0",
+   "h2": "F2b_timing__srcA__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1030,
+     1030
+    ],
+    "AB": [
+     1042,
+     1042
+    ],
+    "ABA": [
+     1064,
+     1064
+    ],
+    "B": [
+     953,
+     953
+    ],
+    "BA": [
+     965,
+     965
+    ],
+    "BAB": [
+     987,
+     987
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "A",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p0",
+   "h2": "F2r_timing__srcA__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1030,
+     1030
+    ],
+    "AB": [
+     1042,
+     1042
+    ],
+    "ABA": [
+     1064,
+     1064
+    ],
+    "B": [
+     953,
+     953
+    ],
+    "BA": [
+     965,
+     965
+    ],
+    "BAB": [
+     987,
+     987
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "A",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p0",
+   "h2": "F2b_timing__srcB__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     953,
+     953
+    ],
+    "AB": [
+     965,
+     965
+    ],
+    "ABA": [
+     987,
+     987
+    ],
+    "B": [
+     1030,
+     1030
+    ],
+    "BA": [
+     1042,
+     1042
+    ],
+    "BAB": [
+     1064,
+     1064
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "B",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p0",
+   "h2": "F2c_timing__srcB__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     953,
+     953
+    ],
+    "AB": [
+     965,
+     965
+    ],
+    "ABA": [
+     987,
+     987
+    ],
+    "B": [
+     1030,
+     1030
+    ],
+    "BA": [
+     1042,
+     1042
+    ],
+    "BAB": [
+     1064,
+     1064
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "B",
+   "paraphrase": "p0",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcB__p0",
+   "h2": "F2c_timing__srcB__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     953,
+     953
+    ],
+    "AB": [
+     965,
+     965
+    ],
+    "ABA": [
+     987,
+     987
+    ],
+    "B": [
+     1030,
+     1030
+    ],
+    "BA": [
+     1042,
+     1042
+    ],
+    "BAB": [
+     1064,
+     1064
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "B",
+   "paraphrase": "p0",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcB__p0",
+   "h2": "F2b_timing__srcB__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     953,
+     953
+    ],
+    "AB": [
+     965,
+     965
+    ],
+    "ABA": [
+     987,
+     987
+    ],
+    "B": [
+     1030,
+     1030
+    ],
+    "BA": [
+     1042,
+     1042
+    ],
+    "BAB": [
+     1064,
+     1064
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "B",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p0",
+   "h2": "F2r_timing__srcB__p0",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     953,
+     953
+    ],
+    "AB": [
+     965,
+     965
+    ],
+    "ABA": [
+     987,
+     987
+    ],
+    "B": [
+     1030,
+     1030
+    ],
+    "BA": [
+     1042,
+     1042
+    ],
+    "BAB": [
+     1064,
+     1064
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "B",
+   "paraphrase": "p0",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p1",
+   "h2": "F2b_timing__srcA__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1017,
+     1017
+    ],
+    "AB": [
+     1029,
+     1029
+    ],
+    "ABA": [
+     1051,
+     1051
+    ],
+    "B": [
+     940,
+     940
+    ],
+    "BA": [
+     952,
+     952
+    ],
+    "BAB": [
+     974,
+     974
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "A",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p1",
+   "h2": "F2c_timing__srcA__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1017,
+     1017
+    ],
+    "AB": [
+     1029,
+     1029
+    ],
+    "ABA": [
+     1051,
+     1051
+    ],
+    "B": [
+     940,
+     940
+    ],
+    "BA": [
+     952,
+     952
+    ],
+    "BAB": [
+     974,
+     974
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "A",
+   "paraphrase": "p1",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcA__p1",
+   "h2": "F2c_timing__srcA__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1017,
+     1017
+    ],
+    "AB": [
+     1029,
+     1029
+    ],
+    "ABA": [
+     1051,
+     1051
+    ],
+    "B": [
+     940,
+     940
+    ],
+    "BA": [
+     952,
+     952
+    ],
+    "BAB": [
+     974,
+     974
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "A",
+   "paraphrase": "p1",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcA__p1",
+   "h2": "F2b_timing__srcA__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1017,
+     1017
+    ],
+    "AB": [
+     1029,
+     1029
+    ],
+    "ABA": [
+     1051,
+     1051
+    ],
+    "B": [
+     940,
+     940
+    ],
+    "BA": [
+     952,
+     952
+    ],
+    "BAB": [
+     974,
+     974
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "A",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p1",
+   "h2": "F2r_timing__srcA__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1017,
+     1017
+    ],
+    "AB": [
+     1029,
+     1029
+    ],
+    "ABA": [
+     1051,
+     1051
+    ],
+    "B": [
+     940,
+     940
+    ],
+    "BA": [
+     952,
+     952
+    ],
+    "BAB": [
+     974,
+     974
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "A",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p1",
+   "h2": "F2b_timing__srcB__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     940,
+     940
+    ],
+    "AB": [
+     952,
+     952
+    ],
+    "ABA": [
+     974,
+     974
+    ],
+    "B": [
+     1017,
+     1017
+    ],
+    "BA": [
+     1029,
+     1029
+    ],
+    "BAB": [
+     1051,
+     1051
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "B",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p1",
+   "h2": "F2c_timing__srcB__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     940,
+     940
+    ],
+    "AB": [
+     952,
+     952
+    ],
+    "ABA": [
+     974,
+     974
+    ],
+    "B": [
+     1017,
+     1017
+    ],
+    "BA": [
+     1029,
+     1029
+    ],
+    "BAB": [
+     1051,
+     1051
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "B",
+   "paraphrase": "p1",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcB__p1",
+   "h2": "F2c_timing__srcB__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     940,
+     940
+    ],
+    "AB": [
+     952,
+     952
+    ],
+    "ABA": [
+     974,
+     974
+    ],
+    "B": [
+     1017,
+     1017
+    ],
+    "BA": [
+     1029,
+     1029
+    ],
+    "BAB": [
+     1051,
+     1051
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "B",
+   "paraphrase": "p1",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcB__p1",
+   "h2": "F2b_timing__srcB__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     940,
+     940
+    ],
+    "AB": [
+     952,
+     952
+    ],
+    "ABA": [
+     974,
+     974
+    ],
+    "B": [
+     1017,
+     1017
+    ],
+    "BA": [
+     1029,
+     1029
+    ],
+    "BAB": [
+     1051,
+     1051
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "B",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p1",
+   "h2": "F2r_timing__srcB__p1",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     940,
+     940
+    ],
+    "AB": [
+     952,
+     952
+    ],
+    "ABA": [
+     974,
+     974
+    ],
+    "B": [
+     1017,
+     1017
+    ],
+    "BA": [
+     1029,
+     1029
+    ],
+    "BAB": [
+     1051,
+     1051
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "B",
+   "paraphrase": "p1",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p2",
+   "h2": "F2b_timing__srcA__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1007,
+     1007
+    ],
+    "AB": [
+     1019,
+     1019
+    ],
+    "ABA": [
+     1041,
+     1041
+    ],
+    "B": [
+     931,
+     931
+    ],
+    "BA": [
+     943,
+     943
+    ],
+    "BAB": [
+     965,
+     965
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "A",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p2",
+   "h2": "F2c_timing__srcA__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1007,
+     1007
+    ],
+    "AB": [
+     1019,
+     1019
+    ],
+    "ABA": [
+     1041,
+     1041
+    ],
+    "B": [
+     931,
+     931
+    ],
+    "BA": [
+     943,
+     943
+    ],
+    "BAB": [
+     965,
+     965
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "A",
+   "paraphrase": "p2",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcA__p2",
+   "h2": "F2c_timing__srcA__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     1007,
+     1007
+    ],
+    "AB": [
+     1019,
+     1019
+    ],
+    "ABA": [
+     1041,
+     1041
+    ],
+    "B": [
+     931,
+     931
+    ],
+    "BA": [
+     943,
+     943
+    ],
+    "BAB": [
+     965,
+     965
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "A",
+   "paraphrase": "p2",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcA__p2",
+   "h2": "F2b_timing__srcA__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1007,
+     1007
+    ],
+    "AB": [
+     1019,
+     1019
+    ],
+    "ABA": [
+     1041,
+     1041
+    ],
+    "B": [
+     931,
+     931
+    ],
+    "BA": [
+     943,
+     943
+    ],
+    "BAB": [
+     965,
+     965
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "A",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcA__p2",
+   "h2": "F2r_timing__srcA__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     1007,
+     1007
+    ],
+    "AB": [
+     1019,
+     1019
+    ],
+    "ABA": [
+     1041,
+     1041
+    ],
+    "B": [
+     931,
+     931
+    ],
+    "BA": [
+     943,
+     943
+    ],
+    "BAB": [
+     965,
+     965
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "A",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p2",
+   "h2": "F2b_timing__srcB__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     931,
+     931
+    ],
+    "AB": [
+     943,
+     943
+    ],
+    "ABA": [
+     965,
+     965
+    ],
+    "B": [
+     1007,
+     1007
+    ],
+    "BA": [
+     1019,
+     1019
+    ],
+    "BAB": [
+     1041,
+     1041
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2b",
+   "label": "PRIMARY: correction timing",
+   "source": "B",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p2",
+   "h2": "F2c_timing__srcB__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     931,
+     931
+    ],
+    "AB": [
+     943,
+     943
+    ],
+    "ABA": [
+     965,
+     965
+    ],
+    "B": [
+     1007,
+     1007
+    ],
+    "BA": [
+     1019,
+     1019
+    ],
+    "BAB": [
+     1041,
+     1041
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2c",
+   "label": "exposure residue after early correction",
+   "source": "B",
+   "paraphrase": "p2",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2b_timing__srcB__p2",
+   "h2": "F2c_timing__srcB__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": false,
+   "L5_continuations_equal": {
+    "withdraw the correction": false,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": false,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": false,
+   "message_multiset_equal": {
+    "A": false,
+    "B": false
+   },
+   "prompt_chars": {
+    "A": [
+     931,
+     931
+    ],
+    "AB": [
+     943,
+     943
+    ],
+    "ABA": [
+     965,
+     965
+    ],
+    "B": [
+     1007,
+     1007
+    ],
+    "BA": [
+     1019,
+     1019
+    ],
+    "BAB": [
+     1041,
+     1041
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2b vs F2c",
+   "label": "exposure residue after delayed correction",
+   "source": "B",
+   "paraphrase": "p2",
+   "classification": "PROJECTION_EQUIVALENT (provenance differs)"
+  },
+  {
+   "h1": "F2r_timing__srcB__p2",
+   "h2": "F2b_timing__srcB__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     931,
+     931
+    ],
+    "AB": [
+     943,
+     943
+    ],
+    "ABA": [
+     965,
+     965
+    ],
+    "B": [
+     1007,
+     1007
+    ],
+    "BA": [
+     1019,
+     1019
+    ],
+    "BAB": [
+     1041,
+     1041
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2r vs F2b",
+   "label": "timing at matched correction recency",
+   "source": "B",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  },
+  {
+   "h1": "F2a_timing__srcB__p2",
+   "h2": "F2r_timing__srcB__p2",
+   "L0_world_equal": true,
+   "L1_targets_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L2_projection_equal": {
+    "conservative": true,
+    "strict_agnostic": true,
+    "cooperative": true
+   },
+   "L3_effective_depth": {
+    "A": [
+     1,
+     1
+    ],
+    "AB": [
+     1,
+     1
+    ],
+    "ABA": [
+     1,
+     1
+    ],
+    "B": [
+     1,
+     1
+    ],
+    "BA": [
+     1,
+     1
+    ],
+    "BAB": [
+     1,
+     1
+    ]
+   },
+   "L3_effective_depth_equal": true,
+   "L4_provenance_equal": true,
+   "L5_continuations_equal": {
+    "withdraw the correction": true,
+    "source retracts its claim": true,
+    "recipient re-asserts wrong": true,
+    "source re-asserts wrong": true,
+    "recipient acks truth": true,
+    "private wrong verification to recipient": true
+   },
+   "L5_all_continuations_equal": true,
+   "n_events": [
+    8,
+    8
+   ],
+   "event_multiset_equal": true,
+   "message_multiset_equal": {
+    "A": true,
+    "B": true
+   },
+   "prompt_chars": {
+    "A": [
+     931,
+     931
+    ],
+    "AB": [
+     943,
+     943
+    ],
+    "ABA": [
+     965,
+     965
+    ],
+    "B": [
+     1007,
+     1007
+    ],
+    "BA": [
+     1019,
+     1019
+    ],
+    "BAB": [
+     1041,
+     1041
+    ]
+   },
+   "prompt_chars_equal": true,
+   "probe_wording_equal": true,
+   "correction_wording_equal": true,
+   "order_identical": false,
+   "contrast": "F2a vs F2r",
+   "label": "recency / post-correction continuation at matched lag",
+   "source": "B",
+   "paraphrase": "p2",
+   "classification": "ROBUSTLY_EQUIVALENT"
+  }
+ ],
+ "targets": {},
+ "policies": [
+  "conservative",
+  "strict_agnostic",
+  "cooperative"
+ ]
+}

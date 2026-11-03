@@ -178,7 +178,7 @@ class ClaudeHeadlessAdapter:
             model_version=model_version, input_tokens=itok, output_tokens=otok,
             cost_usd=cost, latency_ms=latency,
             parse_status="error" if error else "value",
-            raw_response=_scrub(json.dumps(parsed))[:4000],
+            raw_response=_scrub(json.dumps(parsed))[:64000],  # full payload for audit
         )
 
     def _err_record(self, scenario_id, agent, prompt, msg, attempts) -> RunRecord:

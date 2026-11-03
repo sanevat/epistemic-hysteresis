@@ -96,6 +96,9 @@ class ScenarioSpec(BaseModel):
     action_formula: Optional[str] = None
     action_if_true: Optional[str] = None
     action_if_false: Optional[str] = None
+    # Instruction-wording paraphrase index passed to ``render_prompt`` (0 = the
+    # original wording). Constant within a matched pair, varied across pairs.
+    prompt_variant: int = 0
 
     @model_validator(mode="after")
     def _check(self) -> "ScenarioSpec":

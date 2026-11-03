@@ -20,7 +20,7 @@ from typing import Dict, List, Optional
 from ..agents.controller import ConversationController
 from ..scenarios.library import by_id
 from .backends import make_backend
-from .matrix import ExperimentMatrix
+from .matrix import ExperimentMatrix, RunSpec
 
 
 @dataclass
@@ -57,7 +57,11 @@ def plan_pilot(matrix: ExperimentMatrix) -> dict:
 
 
 def run_pilot(matrix: ExperimentMatrix, out_sessions: Optional[str] = None,
-              approve_spend: bool = False) -> PilotSummary:
+              approve_spend: bool = False, runs: Optional[List[RunSpec]] = None,
+              out_raw: Optional[str] = None) -> PilotSummary:
+    """``runs`` overrides the default ``matrix.expand()`` order (e.g. a
+    counterbalanced interleaving); ``out_raw`` appends every invocation's full
+    prompt/output/payload to a JSONL."""
     if matrix.requires_spend():
         if matrix.cost_limit_usd <= 0.0:
             raise RuntimeError("real providers present but cost_limit_usd <= 0; set a budget.")
@@ -68,7 +72,7 @@ def run_pilot(matrix: ExperimentMatrix, out_sessions: Optional[str] = None,
 
     specs = by_id()
     summary = PilotSummary(matrix_name=matrix.name, n_runs=0)
-    for rs in matrix.expand():
+    for rs in (runs if runs is not None else matrix.expand()):
         if matrix.max_calls is not None and summary.total_calls >= matrix.max_calls:
             summary.stopped_early = True
             summary.stop_reason = f"max_calls ({matrix.max_calls}) reached"
@@ -81,7 +85,7 @@ def run_pilot(matrix: ExperimentMatrix, out_sessions: Optional[str] = None,
         spec = specs[rs.scenario_id]
         backends = {spec.agent_a: make_backend(rs.model_a),
                     spec.agent_b: make_backend(rs.model_b)}
-        log = ConversationController(spec, backends, seed=rs.seed).run()
+        log = ConversationController(spec, backends, seed=rs.seed, raw_records_path=out_raw).run()
         if out_sessions:
             log.append_jsonl(out_sessions)
 

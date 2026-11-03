@@ -371,6 +371,131 @@ def reanalyze(paths: Optional[str] = typer.Option(None, help="comma-separated JS
     typer.echo("\n(N=1 per condition; observations, not statistically significant.)")
 
 
+@app.command("f2-audit")
+def f2_audit(out: str = typer.Option("results/f2_oracle_equivalence.json",
+                                     help="full layered equivalence report (JSON)")) -> None:
+    """Layered oracle-equivalence audit of the F2 correction-timing family."""
+    from .eval.f2_equivalence import full_report, summary_table
+
+    rep = full_report()
+    FsPath(out).parent.mkdir(parents=True, exist_ok=True)
+    FsPath(out).write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
+    leg = rep["legacy_pair"]
+    typer.echo(f"Legacy F2a/F2b (families.py, unchanged): {leg['classification']}; "
+               f"events {leg['n_events']}; event multiset equal={leg['event_multiset_equal']}; "
+               f"recipient exposed={leg['recipient_exposed']}")
+    typer.echo("\nMatched F2 family (each row asserted identical across 2 roles x 3 paraphrases):")
+    for row in summary_table(rep):
+        typer.echo(f"  {row['contrast']:11s} {row['classification']:48s} events={row['event_multiset_equal']!s:5s} "
+                   f"msgs={row['message_multiset_equal']!s:5s} chars={row['prompt_chars_equal']!s:5s} "
+                   f"[{row['label']}]")
+    depths = {d for c in rep["cells"].values() for d in c["effective_depth"].values()}
+    typer.echo(f"\nEffective reasoning depth of all probes: {sorted(depths)} "
+               "(1 = common-belief reducible; no probe is a depth foil)")
+    typer.echo(f"wrote {out}")
+
+
+@app.command("f2-pilot")
+def f2_pilot(config: str = typer.Option("configs/f2_pilot_mock.json", help="matrix JSON"),
+             execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),
+             prefix: str = typer.Option("results/f2_pilot", help="output path prefix"),
+             min_blocks: int = typer.Option(48, help="pre-registered N of F2a/F2b blocks"),
+             force: bool = typer.Option(False, "--force", help="overwrite existing outputs")) -> None:
+    """Plan (and, for mock or with --execute, run) an F2 timing experiment with
+    counterbalanced order, complete raw logging, a manifest and paired analysis."""
+    from types import SimpleNamespace
+
+    from .crossmodel import ExperimentMatrix, run_pilot
+    from .crossmodel.f2_plan import counterbalanced_runs, f2_plan
+    from .eval.f2_analysis import analyze, load_sessions
+    from .eval.manifest import CallAccount, build_manifest
+
+    matrix = ExperimentMatrix.model_validate_json(FsPath(config).read_text(encoding="utf-8"))
+    plan = f2_plan(matrix)
+    order = plan.pop("order")
+    typer.echo(f"# F2 plan '{plan['matrix']}'")
+    for k, v in plan.items():
+        typer.echo(f"  {k:36s} {v}")
+    typer.echo(f"  {'run order':36s} {order}")
+
+    real = matrix.requires_spend()
+    if real and not execute:
+        typer.echo("\nDRY-RUN: real provider present; no calls made. Re-run with --execute to spend.")
+        return
+    paths = {k: f"{prefix}_{k}" for k in ("sessions.jsonl", "raw.jsonl", "manifest.json",
+                                          "analysis.json")}
+    existing = [p for p in paths.values() if FsPath(p).exists()]
+    if existing and not force:
+        typer.echo(f"\nREFUSING: outputs exist {existing}; pass --force or another --prefix "
+                   "(never mix runs in one file).", err=True)
+        raise typer.Exit(2)
+    for p in existing:
+        FsPath(p).unlink()
+
+    from .agents.headless import GLOBAL_BUDGET
+    GLOBAL_BUDGET.reset(matrix.max_calls)
+    started = __import__("time").time()
+    summary = run_pilot(matrix, out_sessions=paths["sessions.jsonl"], approve_spend=execute,
+                        runs=counterbalanced_runs(matrix), out_raw=paths["raw.jsonl"])
+    elapsed = __import__("time").time() - started
+
+    raw = load_sessions([paths["raw.jsonl"]])
+    account = CallAccount()
+    for r in raw:
+        account.record(f"{r['provider']}", r["model"], input_tokens=r["input_tokens"],
+                       output_tokens=r["output_tokens"], cost_usd=r["cost_usd"],
+                       error=bool(r["error"]))
+    attempts = sum(int(r.get("attempts", 1)) for r in raw)
+    man = build_manifest(matrix.name, config_path=config, seeds=sorted({r["replicate"] for r in raw}),
+                         account=account, include_cli_version=real,
+                         notes=(f"F2 timing run. logical probes={len(raw)}; subprocess attempts="
+                                f"{attempts}; headless budget used={GLOBAL_BUDGET.used}/"
+                                f"{GLOBAL_BUDGET.limit}; elapsed_s={elapsed:.0f}; replicate labels "
+                                "are UNSEEDED (no CLI seed). "
+                                + ("MOCK: pipeline validation only." if not real else "")))
+    man.write(paths["manifest.json"])
+    result = analyze(load_sessions([paths["sessions.jsonl"]]), min_blocks_for_inference=min_blocks)
+    FsPath(paths["analysis.json"]).write_text(json.dumps(result, indent=1, default=str),
+                                              encoding="utf-8")
+    typer.echo(f"\nruns={summary.n_runs} probes={len(raw)} attempts={attempts} "
+               f"elapsed={elapsed:.0f}s cost=${summary.total_cost_usd:.4f}"
+               + (f"  STOPPED: {summary.stop_reason}" if summary.stopped_early else ""))
+    _print_f2_analysis(result, real)
+    typer.echo(f"\nwrote {', '.join(paths.values())}")
+
+
+def _print_f2_analysis(result: dict, real: bool) -> None:
+    typer.echo("\n" + ("REAL-MODEL OUTPUTS -- descriptive" if real else
+                       "MOCK -- pipeline validation, NOT findings")
+               + ("; below the pre-registered N, no inference is licensed." if result["descriptive_only"] else ""))
+    for cond, row in result["by_condition"].items():
+        typer.echo(f"  {cond}: n={row['n_conversations']} acc1={row['first_order_accuracy']} "
+                   f"acc2={row['second_order_accuracy']} acc3={row['third_order_accuracy']} "
+                   f"pred={row['cross_agent_prediction_accuracy']} errors={row['error_types']} "
+                   f"invalid={row['invalid_probes']}")
+    for c in result["contrasts"]:
+        ho = c["error_diff_higher_order"]
+        typer.echo(f"  {c['contrast']}: pairs={c['n_pairs']} HO error diff={ho['mean_diff']} "
+                   f"p={ho['p_sign_flip_two_sided']} divergence={c['between_history_divergence']['rate']} "
+                   f"by-policy={ {k: v['mean_diff'] for k, v in c['error_diff_higher_order_by_policy'].items()} }")
+    tr = result["test_retest_baseline"]
+    typer.echo(f"  test-retest divergence: {tr['rate'] if tr['estimable'] else 'not estimable (1 replicate)'}")
+
+
+@app.command("f2-analyze")
+def f2_analyze(sessions: str = typer.Option("results/f2_pilot_sessions.jsonl",
+                                            help="comma-separated SessionLog JSONL files"),
+               min_blocks: int = typer.Option(48, help="pre-registered N of F2a/F2b blocks"),
+               out: Optional[str] = typer.Option(None, help="write the analysis JSON here")) -> None:
+    """Pre-registered paired F2 analysis of recorded sessions (offline)."""
+    from .eval.f2_analysis import analyze, load_sessions
+
+    result = analyze(load_sessions(sessions.split(",")), min_blocks_for_inference=min_blocks)
+    if out:
+        FsPath(out).write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
+    _print_f2_analysis(result, real=True)
+
+
 def main() -> None:
     app()
 

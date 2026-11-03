@@ -40,6 +40,8 @@ def _subjective_state(view_events: Sequence[Event], variables: Sequence[Variable
 class _BoundModel:
     """Base for bound models; subclasses implement ``_answer``."""
 
+    prompt_variant: int = 0  # set by the controller from ScenarioSpec.prompt_variant
+
     def __init__(self, spec: ModelSpec, name: AgentName, view_events: Sequence[Event],
                  variables: Sequence[Variable], agents: Sequence[AgentName], depth: int,
                  seed: int, scenario_id: str) -> None:
@@ -105,7 +107,8 @@ class MockBoundModel(_BoundModel):
 
     def _answer(self, path: Path, var: str):
         value = self._maybe_perturb(path, var, self._base_value(path, var))
-        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents)
+        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents,
+                               variant=self.prompt_variant)
         output = f"ANSWER: {value}"
         itok, otok = estimate_tokens(prompt), estimate_tokens(output)
         rec = RunRecord(
@@ -126,7 +129,8 @@ class LLMBoundModel(_BoundModel):
         self._adapter = make_adapter(self.spec.config)
 
     def _answer(self, path: Path, var: str):
-        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents)
+        prompt = render_prompt(self.name, self.view_events, self.variables, path, var, self.agents,
+                               variant=self.prompt_variant)
         rec = self._adapter.complete(prompt, scenario_id=self.scenario_id, agent=self.name)
         if rec.error:
             rec.parse_status = "error"

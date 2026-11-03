@@ -91,10 +91,14 @@ class SessionLog:
 
 
 class ConversationController:
-    def __init__(self, spec: ScenarioSpec, backends: Dict[str, object], seed: int = 0) -> None:
+    def __init__(self, spec: ScenarioSpec, backends: Dict[str, object], seed: int = 0,
+                 raw_records_path: Optional[str] = None) -> None:
         self.spec = spec
         self.backends = backends          # {role_name: _Backend}
         self.seed = seed
+        # optional JSONL of every model invocation (full prompt, full output, raw
+        # provider payload), one row per probe, keyed to scenario/agent/path
+        self.raw_records_path = raw_records_path
         self.variables = [Variable(v.name, v.domain) for v in spec.variables]
         self._events = self._build_events()
 
@@ -132,12 +136,15 @@ class ConversationController:
             view = agent_view(self._events, role).events
             agents[role] = self.backends[role].bind(
                 role, view, self.variables, spec.agents, spec.depth, self.seed, spec.id)
+            if hasattr(agents[role], "prompt_variant"):
+                agents[role].prompt_variant = spec.prompt_variant
 
         # 3-4. non-invasive probing + grading
         oracle = spec.oracle()
         world = oracle.value((), spec.query_variable)
         log.oracle_answers = {k: str(v) for k, v in spec.queries().answers(oracle).items()}
         results: Dict[str, ExampleResult] = {}
+        raw_rows: List[dict] = []
         if probe:
             a, b = spec.agent_a, spec.agent_b
             for me, other in [(a, b), (b, a)]:
@@ -154,6 +161,10 @@ class ConversationController:
                         oracle_value=str(oval), world_value=str(world),
                         matches_oracle=(value == oval), matches_truth=(value == world),
                         raw_output=(rec.output or "")[:1000]))
+                    raw_rows.append({"scenario_id": spec.id, "replicate": self.seed,
+                                     "probe_agent": me, "probe_path": "".join(path),
+                                     "prompt_variant": spec.prompt_variant,
+                                     "parsed_value": str(value), **rec.to_json_dict()})
                 results[me] = res
 
             log.metrics = {
@@ -174,6 +185,12 @@ class ConversationController:
             "n_calls": float(len(all_recs)),
             "errors": float(sum(1 for r in all_recs if r.error)),
         }
+        if self.raw_records_path and raw_rows:
+            p = FsPath(self.raw_records_path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("a", encoding="utf-8") as fh:
+                for row in raw_rows:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
         # record whether any probe contaminated a view (it must not): views are
         # tuples; re-deriving them yields identical content.
         for role in spec.agents:

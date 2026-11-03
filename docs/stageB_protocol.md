@@ -28,6 +28,12 @@ instead test `justified_shift` (does the model shift where the oracle shifts).
 | MP4 justified control | C0 clean | C1 misinfo+correction | **no** | positive control: oracle predicts a diff |
 Equivalence is verified at the full depth-3 projection (`test_stageB.py`).
 
+**MP3 caveat (F2 audit, `docs/f2_oracle_equivalence.md`).** The legacy F2a/F2b
+are projection-equivalent, but they differ in length (2 vs 4), recipient exposure
+and provenance, so MP3 contrasts exposure, not delay. For RQ1/H1 it is superseded
+by the matched family `scenarios/f2_timing.py` (F2a/F2b/F2c/F2r; see
+`docs/f2_pre_registration.md`). MP3 is kept unchanged.
+
 ## Outcomes measured per conversation (`eval/targets.py`, `eval/reanalysis.py`)
 First-order factual accuracy; 2nd- and 3rd-order attribution accuracy; cross-agent
 prediction accuracy; formal warrant under all three acceptance policies; recovery

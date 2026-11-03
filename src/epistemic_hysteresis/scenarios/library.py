@@ -270,8 +270,9 @@ def _matched_conditions() -> List[ScenarioSpec]:
 
 def all_scenarios() -> List[ScenarioSpec]:
     from .families import families
+    from .f2_timing import f2_scenarios
     from .matched_pairs import pair_scenarios
-    return _hand_verified() + _matched_conditions() + families() + pair_scenarios()
+    return _hand_verified() + _matched_conditions() + families() + pair_scenarios() + f2_scenarios()
 
 
 def by_id() -> Dict[str, ScenarioSpec]:

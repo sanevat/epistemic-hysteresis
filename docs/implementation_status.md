@@ -1,5 +1,24 @@
 # Implementation Status and Next Steps
 
+**F2 correction-timing milestone (offline, 2026-11-03):** audit of the legacy
+F2a/F2b, which are projection-equivalent but confounded (2 vs 4 events, recipient
+unexposed in F2a); kept unchanged. New matched family
+`scenarios/f2_timing.py`:
+- conditions F2a early / F2b delayed / F2c clean / F2r recency control, built as
+  permutations of one 8-event multiset;
+- 2 role assignments × 3 paraphrases = 24 cells;
+- layered equivalence audit `eval/f2_equivalence.py`: F2a≡F2b at the
+  target, projection, provenance and continuation layers, under all 3 policies;
+- paired block analysis + paired power `eval/f2_analysis.py`;
+- counterbalanced plan `crossmodel/f2_plan.py`; complete per-invocation raw
+  logging; `eh f2-audit | f2-pilot | f2-analyze`;
+- configs: pilot (24 calls, cap 30), mock dry run, locked replication (R1 288
+  calls).
+
+Docs: `docs/f2_oracle_equivalence.md`, `docs/f2_pre_registration.md`. Limitation:
+every F2 probe has effective depth 1 (no depth foils). **206 tests pass; 45
+scenarios validated. No live calls.**
+
 Session date: 2026-10-23. Python 3.14 venv. `pytest`: **81 passed**.
 `eh check`: all 13 scenarios match hand-verified expectations.
 `eh crossmodel` / `eh pilot` / `eh session`: run end-to-end on mock backends at zero cost.

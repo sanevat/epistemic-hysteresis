@@ -1,0 +1,14 @@
+{
+  "name": "f2-timing-pilot-DRYRUN-mock",
+  "_README": "Offline dry run of the F2 pilot: identical scenarios, counterbalanced order, raw logging, manifest and paired analysis, but with deterministic MOCK agents (zero cost, no model calls). Pipeline validation only -- the numbers are NOT findings.",
+  "models": [
+    {"key": "mock", "family": "mock", "provider": "mock", "model_id": "mock-rational",
+     "config": {"provider": "mock", "model": "mock-rational"}, "mock_behavior": "rational"}
+  ],
+  "scenario_ids": ["F2a_timing__srcA__p0", "F2b_timing__srcA__p0", "F2a_timing__srcB__p0", "F2b_timing__srcB__p0"],
+  "pairing": {"include_homogeneous": true, "include_heterogeneous": false, "both_role_orders": true, "cross_family_only_for_hetero": true},
+  "n_trials": 1,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": 30
+}

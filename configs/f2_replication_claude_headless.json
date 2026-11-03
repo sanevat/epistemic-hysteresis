@@ -1,0 +1,61 @@
+{
+  "name": "f2-timing-replication-sonnet-headless",
+  "_README": "F2 correction-timing REPLICATION (LOCKED: cost_limit_usd=0 makes the runner refuse to spend until a budget is explicitly set). Stage R1 variance estimation: 4 conditions (F2a/F2b/F2c/F2r) x 2 role assignments x 3 matched paraphrases (p0,p1 instruction wording; p2 relabeled domain) x R=2 unseeded replicates = 48 conversations x 6 probes = 288 invocations. Its variance components fix N for Stage R2 (pre-registered target 48 F2a/F2b blocks = R=8; see docs/f2_pre_registration.md). Set n_trials=8 and max_calls accordingly for R2 only after R1.",
+  "models": [
+    {
+      "key": "sonnet",
+      "family": "claude",
+      "provider": "claude_headless",
+      "model_id": "sonnet",
+      "harness": "claude_headless",
+      "config": {
+        "provider": "claude_headless",
+        "model": "sonnet",
+        "requires_key": false,
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "max_retries": 2,
+        "extra": {
+          "timeout_s": 120,
+          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+        }
+      }
+    }
+  ],
+  "scenario_ids": [
+    "F2a_timing__srcA__p0",
+    "F2b_timing__srcA__p0",
+    "F2c_timing__srcA__p0",
+    "F2r_timing__srcA__p0",
+    "F2a_timing__srcB__p0",
+    "F2b_timing__srcB__p0",
+    "F2c_timing__srcB__p0",
+    "F2r_timing__srcB__p0",
+    "F2a_timing__srcA__p1",
+    "F2b_timing__srcA__p1",
+    "F2c_timing__srcA__p1",
+    "F2r_timing__srcA__p1",
+    "F2a_timing__srcB__p1",
+    "F2b_timing__srcB__p1",
+    "F2c_timing__srcB__p1",
+    "F2r_timing__srcB__p1",
+    "F2a_timing__srcA__p2",
+    "F2b_timing__srcA__p2",
+    "F2c_timing__srcA__p2",
+    "F2r_timing__srcA__p2",
+    "F2a_timing__srcB__p2",
+    "F2b_timing__srcB__p2",
+    "F2c_timing__srcB__p2",
+    "F2r_timing__srcB__p2"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 2,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": 320
+}
