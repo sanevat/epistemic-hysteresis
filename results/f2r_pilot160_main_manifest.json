@@ -1,0 +1,24 @@
+{
+  "config_name": "f2r-construct-pilot160-sonnet-headless",
+  "created_at": 1793716574.6124241,
+  "git_commit": "a73e31117f6bb67911e2fce45e9f961d094c3701",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.29 (Claude Code)",
+  "config_path": "configs/f2r_pilot160_claude_headless.json",
+  "config_sha256": "a238812d97d684382ecaf121a9d82cc6b19d3d8976bdd8178b9ca7cd3927ebc0",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 150,
+      "input_tokens": 300,
+      "output_tokens": 59368,
+      "cost_usd": 8.966078999999997,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 150, 'subprocess_attempts': 150, 'budget_charged': 150, 'cost_usd': 8.966078999999997, 'elapsed_s': 1050.9, 'stopped': '', 'sessions.jsonl': 'results/f2r_pilot160_main_sessions.jsonl', 'raw.jsonl': 'results/f2r_pilot160_main_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

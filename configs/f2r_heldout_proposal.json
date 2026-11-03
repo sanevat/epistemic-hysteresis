@@ -1,0 +1,507 @@
+{
+  "_README": "PROPOSED independent held-out set for later confirmation (NOT run). Drawn by seeded random stratified sampling (seed 20261103; 2 items per correction x report stratum) from the candidate pool EXCLUDING the 8 frozen items, with NO baseline or model score consulted. Evaluate on paraphrase t2 (relabeled domain) as well as t0.",
+  "seed": 20261103,
+  "pool_size": 136,
+  "items": [
+    {
+      "item_id": "C_retract_flag_d10e11d20e21cr1d31e31",
+      "correction": "retract",
+      "reports": true,
+      "report_kind": "flag",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          0
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_retract_flag_d10e11d21e20cr1d31e30",
+      "correction": "retract",
+      "reports": true,
+      "report_kind": "flag",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          0
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          0
+        ]
+      ]
+    },
+    {
+      "item_id": "C_retract_norep_d10e11d21e21cr1d31e31",
+      "correction": "retract",
+      "reports": false,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_retract_norep_d10e11d21e20cr1d31e31",
+      "correction": "retract",
+      "reports": false,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          0
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_retract_rep_d10e11d21e21cr1d30e31",
+      "correction": "retract",
+      "reports": true,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          0
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_retract_rep_d11e11d20e21cr1d31e30",
+      "correction": "retract",
+      "reports": true,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          1
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          0
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          0
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_flag_d10e11d21e21cr1d30e31",
+      "correction": "value",
+      "reports": true,
+      "report_kind": "flag",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          0
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_flag_d10e11d21e20cr0d31e31",
+      "correction": "value",
+      "reports": true,
+      "report_kind": "flag",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          0
+        ],
+        [
+          "cr",
+          0
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_norep_d11e10d21e21cr0d31e31",
+      "correction": "value",
+      "reports": false,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          1
+        ],
+        [
+          "e1",
+          0
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          0
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_norep_d10e11d21e21cr1d31e31",
+      "correction": "value",
+      "reports": false,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          0
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          1
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_rep_d11e10d21e20cr1d31e31",
+      "correction": "value",
+      "reports": true,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          1
+        ],
+        [
+          "e1",
+          0
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          0
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          1
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    },
+    {
+      "item_id": "C_value_rep_d11e11d21e20cr1d30e31",
+      "correction": "value",
+      "reports": true,
+      "report_kind": "value",
+      "actual": [
+        [
+          "d1",
+          1
+        ],
+        [
+          "e1",
+          1
+        ],
+        [
+          "cs",
+          1
+        ],
+        [
+          "d2",
+          1
+        ],
+        [
+          "e2",
+          0
+        ],
+        [
+          "cr",
+          1
+        ],
+        [
+          "d3",
+          0
+        ],
+        [
+          "e3",
+          1
+        ]
+      ]
+    }
+  ],
+  "baseline_profile_computed_after_draw": {
+    "certified_probes": 130,
+    "of": 192,
+    "scores": {
+      "always_unknown": 0.4,
+      "world_truth": 0.6,
+      "latest_message": 0.5385,
+      "flat_commitment": 0.6,
+      "legacy_bookkeeping": 0.6308,
+      "legacy_oracle": 0.6462,
+      "first_order_tracking": 0.6,
+      "recursive_perspective": 0.6154,
+      "recursive_pessimistic": 0.6462,
+      "skeptical_composite": 0.5385,
+      "probe_position_majority": 0.7385,
+      "role_position_majority": 0.7385,
+      "best_mixture_by_kind": 0.6615,
+      "best_mixture_by_kind_depth": 0.7538
+    }
+  }
+}

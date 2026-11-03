@@ -1,0 +1,361 @@
+{
+ "n_conversations": 16,
+ "n_probes": 160,
+ "n_valid": 160,
+ "first_order": {
+  "accuracy": 1.0,
+  "n": 32,
+  "ci95_conversation_cluster": [
+   1.0,
+   1.0
+  ]
+ },
+ "second_order": {
+  "accuracy": 0.9375,
+  "n": 64,
+  "ci95_conversation_cluster": [
+   0.875,
+   0.984375
+  ]
+ },
+ "third_order": {
+  "accuracy": 0.875,
+  "n": 64,
+  "ci95_conversation_cluster": [
+   0.796875,
+   0.9375
+  ]
+ },
+ "higher_order_all": {
+  "accuracy": 0.90625,
+  "n": 128,
+  "ci95_conversation_cluster": [
+   0.859375,
+   0.9453125
+  ]
+ },
+ "certified_effective_depth": {
+  "accuracy": 0.9166666666666666,
+  "n": 84,
+  "ci95_conversation_cluster": [
+   0.8717948717948718,
+   0.9620253164556962
+  ]
+ },
+ "uncertified_higher_order": {
+  "accuracy": 0.8863636363636364,
+  "n": 44,
+  "ci95_conversation_cluster": [
+   0.78125,
+   0.9767441860465116
+  ]
+ },
+ "belief_questions": {
+  "accuracy": 0.8125,
+  "n": 64,
+  "ci95_conversation_cluster": [
+   0.71875,
+   0.890625
+  ]
+ },
+ "knowledge_questions": {
+  "accuracy": 1.0,
+  "n": 64,
+  "ci95_conversation_cluster": [
+   1.0,
+   1.0
+  ]
+ },
+ "certified_depth2": {
+  "accuracy": 0.9375,
+  "n": 64,
+  "ci95_conversation_cluster": [
+   0.875,
+   0.984375
+  ]
+ },
+ "certified_depth3": {
+  "accuracy": 0.85,
+  "n": 20,
+  "ci95_conversation_cluster": [
+   0.6842105263157895,
+   1.0
+  ]
+ },
+ "by_family": {
+  "retract/flag-report": {
+   "higher_order": 0.875,
+   "n": 16,
+   "certified": 0.875,
+   "n_certified": 16
+  },
+  "retract/none-report": {
+   "higher_order": 1.0,
+   "n": 16,
+   "certified": 1.0,
+   "n_certified": 8
+  },
+  "retract/value-report": {
+   "higher_order": 1.0,
+   "n": 16,
+   "certified": 1.0,
+   "n_certified": 14
+  },
+  "value/flag-report": {
+   "higher_order": 0.875,
+   "n": 16,
+   "certified": 0.8333333333333334,
+   "n_certified": 12
+  },
+  "value/none-report": {
+   "higher_order": 1.0,
+   "n": 16,
+   "certified": 1.0,
+   "n_certified": 8
+  },
+  "value/value-report": {
+   "higher_order": 0.8333333333333334,
+   "n": 48,
+   "certified": 0.8846153846153846,
+   "n_certified": 26
+  }
+ },
+ "by_item": {
+  "S1_value_flag_corrloss": {
+   "certified_accuracy": 0.8333333333333334,
+   "n_certified": 12,
+   "failures": [
+    "srcA:ABA answered BLUE (target UNKNOWN)",
+    "srcB:BAB answered BLUE (target UNKNOWN)"
+   ]
+  },
+  "S2_value_norep_corrreplyloss": {
+   "certified_accuracy": 1.0,
+   "n_certified": 8,
+   "failures": []
+  },
+  "S3_value_rep_corrloss_ackloss": {
+   "certified_accuracy": 1.0,
+   "n_certified": 10,
+   "failures": [
+    "srcA:BAB answered BLUE (target UNKNOWN)",
+    "srcB:BAB answered UNKNOWN (target BLUE)"
+   ]
+  },
+  "S4_retract_norep_full": {
+   "certified_accuracy": 1.0,
+   "n_certified": 8,
+   "failures": []
+  },
+  "S5_retract_rep_full": {
+   "certified_accuracy": 1.0,
+   "n_certified": 14,
+   "failures": []
+  },
+  "S6_value_rep_corrloss_reploss": {
+   "certified_accuracy": 0.875,
+   "n_certified": 8,
+   "failures": [
+    "srcB:ABA answered BLUE (target UNKNOWN)",
+    "srcA:BA answered BLUE (target UNKNOWN)"
+   ]
+  },
+  "S7_value_rep_three_losses": {
+   "certified_accuracy": 0.75,
+   "n_certified": 8,
+   "failures": [
+    "srcA:ABA answered BLUE (target UNKNOWN)",
+    "srcA:BA answered BLUE (target UNKNOWN)",
+    "srcA:BAB answered BLUE (target UNKNOWN)",
+    "srcB:BA answered BLUE (target UNKNOWN)"
+   ]
+  },
+  "S8_retract_flag_reportackloss": {
+   "certified_accuracy": 0.875,
+   "n_certified": 16,
+   "failures": [
+    "srcB:ABA answered BLUE (target UNKNOWN)",
+    "srcA:BA answered UNKNOWN (target BLUE)"
+   ]
+  }
+ },
+ "baselines_on_certified": {
+  "always_unknown": {
+   "baseline_accuracy": 0.47619047619047616,
+   "model_minus_baseline": 0.44047619047619047,
+   "ci95_conversation_cluster": [
+    0.24050632911392406,
+    0.6091954022988506
+   ],
+   "model_only_correct": 43,
+   "baseline_only_correct": 6,
+   "model_agreement_with_baseline": 0.4166666666666667
+  },
+  "world_truth": {
+   "baseline_accuracy": 0.5,
+   "model_minus_baseline": 0.4166666666666667,
+   "ci95_conversation_cluster": [
+    0.2826086956521739,
+    0.581081081081081
+   ],
+   "model_only_correct": 36,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.5595238095238095
+  },
+  "latest_message": {
+   "baseline_accuracy": 0.40476190476190477,
+   "model_minus_baseline": 0.5119047619047619,
+   "ci95_conversation_cluster": [
+    0.3707865168539326,
+    0.6428571428571429
+   ],
+   "model_only_correct": 44,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.4642857142857143
+  },
+  "flat_commitment": {
+   "baseline_accuracy": 0.4523809523809524,
+   "model_minus_baseline": 0.4642857142857143,
+   "ci95_conversation_cluster": [
+    0.358974358974359,
+    0.5463917525773195
+   ],
+   "model_only_correct": 41,
+   "baseline_only_correct": 2,
+   "model_agreement_with_baseline": 0.4642857142857143
+  },
+  "legacy_bookkeeping": {
+   "baseline_accuracy": 0.40476190476190477,
+   "model_minus_baseline": 0.5119047619047619,
+   "ci95_conversation_cluster": [
+    0.43243243243243246,
+    0.6
+   ],
+   "model_only_correct": 44,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.4166666666666667
+  },
+  "legacy_oracle": {
+   "baseline_accuracy": 0.40476190476190477,
+   "model_minus_baseline": 0.5119047619047619,
+   "ci95_conversation_cluster": [
+    0.43243243243243246,
+    0.6
+   ],
+   "model_only_correct": 44,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.4166666666666667
+  },
+  "first_order_tracking": {
+   "baseline_accuracy": 0.5,
+   "model_minus_baseline": 0.4166666666666667,
+   "ci95_conversation_cluster": [
+    0.2826086956521739,
+    0.581081081081081
+   ],
+   "model_only_correct": 36,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.5595238095238095
+  },
+  "recursive_perspective": {
+   "baseline_accuracy": 0.42857142857142855,
+   "model_minus_baseline": 0.4880952380952381,
+   "ci95_conversation_cluster": [
+    0.34523809523809523,
+    0.625
+   ],
+   "model_only_correct": 42,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.4880952380952381
+  },
+  "recursive_pessimistic": {
+   "baseline_accuracy": 0.42857142857142855,
+   "model_minus_baseline": 0.4880952380952381,
+   "ci95_conversation_cluster": [
+    0.34444444444444444,
+    0.618421052631579
+   ],
+   "model_only_correct": 43,
+   "baseline_only_correct": 2,
+   "model_agreement_with_baseline": 0.4166666666666667
+  },
+  "skeptical_composite": {
+   "baseline_accuracy": 0.47619047619047616,
+   "model_minus_baseline": 0.44047619047619047,
+   "ci95_conversation_cluster": [
+    0.3488372093023256,
+    0.5176470588235295
+   ],
+   "model_only_correct": 38,
+   "baseline_only_correct": 1,
+   "model_agreement_with_baseline": 0.5357142857142857
+  },
+  "epistemic_oracle": {
+   "baseline_accuracy": 1.0,
+   "model_minus_baseline": -0.08333333333333333,
+   "ci95_conversation_cluster": [
+    -0.1282051282051282,
+    -0.0379746835443038
+   ],
+   "model_only_correct": 0,
+   "baseline_only_correct": 7,
+   "model_agreement_with_baseline": 0.9166666666666666
+  }
+ },
+ "post_hoc_upper_bounds_on_certified": {
+  "always_unknown": 0.47619047619047616,
+  "world_truth": 0.5,
+  "latest_message": 0.40476190476190477,
+  "flat_commitment": 0.4523809523809524,
+  "legacy_bookkeeping": 0.40476190476190477,
+  "legacy_oracle": 0.40476190476190477,
+  "first_order_tracking": 0.5,
+  "recursive_perspective": 0.42857142857142855,
+  "recursive_pessimistic": 0.42857142857142855,
+  "skeptical_composite": 0.47619047619047616,
+  "probe_position_majority": 0.5,
+  "role_position_majority": 0.5,
+  "best_mixture_by_kind": 0.5,
+  "best_mixture_by_kind_depth": 0.5
+ },
+ "post_hoc_upper_bounds_on_all_higher_order": {
+  "always_unknown": 0.59375,
+  "world_truth": 0.375,
+  "latest_message": 0.3125,
+  "flat_commitment": 0.40625,
+  "legacy_bookkeeping": 0.359375,
+  "legacy_oracle": 0.359375,
+  "first_order_tracking": 0.375,
+  "recursive_perspective": 0.40625,
+  "recursive_pessimistic": 0.4375,
+  "skeptical_composite": 0.5625,
+  "probe_position_majority": 0.609375,
+  "role_position_majority": 0.609375,
+  "best_mixture_by_kind": 0.59375,
+  "best_mixture_by_kind_depth": 0.609375
+ },
+ "error_types_higher_order": {
+  "OVER_ATTRIBUTION (target UNKNOWN)": 10,
+  "AGNOSTIC (target value)": 2
+ },
+ "parse": {
+  "failures": 0,
+  "errors": 0,
+  "explicit_unknown": 68
+ },
+ "instability": {
+  "knowledge_implies_belief_violations": "1/22",
+  "mirror_pair_divergence": 0.125,
+  "mirror_pair_divergence_by_item": {
+   "S1_value_flag_corrloss": "0/10",
+   "S2_value_norep_corrreplyloss": "0/10",
+   "S3_value_rep_corrloss_ackloss": "2/10",
+   "S4_retract_norep_full": "0/10",
+   "S5_retract_rep_full": "0/10",
+   "S6_value_rep_corrloss_reploss": "2/10",
+   "S7_value_rep_three_losses": "4/10",
+   "S8_retract_flag_reportackloss": "2/10"
+  },
+  "note": "no same-history replicates in the 160-call design"
+ }
+}

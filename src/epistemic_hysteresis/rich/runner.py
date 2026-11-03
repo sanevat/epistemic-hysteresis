@@ -127,9 +127,13 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             cost += float(rec.cost_usd or 0.0)
             value, status = ("UNKNOWN", "error") if rec.error else parse_answer(rec.output, DOMAINS[item.para])
             with open(paths["raw.jsonl"], "a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"conversation": conv.conv_id, "probe": p.key,
-                                     "parsed": str(value), "parse_status": status,
-                                     **rec.to_json_dict()}, ensure_ascii=False) + "\n")
+                # runner fields LAST so the adapter record cannot overwrite them
+                # (before the 160-call pilot, the adapter's default parse_status
+                # "value" overwrote the runner's; `parsed` and sessions were correct)
+                fh.write(json.dumps({**rec.to_json_dict(), "adapter_parse_status": rec.parse_status,
+                                     "conversation": conv.conv_id, "probe": p.key,
+                                     "parsed": str(value), "parse_status": status},
+                                    ensure_ascii=False) + "\n")
             ans = all_answers(item, p, sys, i)
             rows.append({"probe": p.key, "agent": p.agent, "kind": p.kind, "depth": p.depth,
                          "answer": str(value), "parse_status": status,

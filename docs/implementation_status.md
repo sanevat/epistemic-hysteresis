@@ -1,5 +1,16 @@
 # Implementation Status and Next Steps
 
+**F2-HO-R 160-call construct-validity pilot (EXECUTED, authorized, 2026-11-03):**
+- Claude Sonnet 5.5 via Claude Code headless 2.1.317 (OAuth subscription);
+  160 invocations, 160 attempts (cap 176), 0 parse failures;
+- certified-depth accuracy 0.917 [0.87, 0.96] vs best shallow/mixture 0.50 on
+  the SAME (adversarially selected) probes; oracle 1.00;
+- errors: 10 over-attributions under explanation ties;
+- role-mirror divergence 12.5%;
+- NOT significant; selection effect disclosed; held-out set proposed.
+
+See `docs/f2r_pilot160_findings.md`.
+
 **F2-HO-R: recursive epistemic uncertainty (offline, 2026-11-03):** an
 independent module `rich/` (the legacy oracle is untouched):
 - interpreted-system semantics with Spohn plausibility (S5 knowledge, KD45

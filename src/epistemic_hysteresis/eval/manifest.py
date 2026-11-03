@@ -28,9 +28,17 @@ def _git_commit() -> Optional[str]:
 
 
 def _claude_cli_version() -> Optional[str]:
+    """Version of the SAME binary the headless adapter executes. The adapter
+    resolves ``claude`` with ``shutil.which`` (PATHEXT-aware, e.g. npm's
+    claude.CMD); a bare ``subprocess.run(["claude", ...])`` on Windows can hit a
+    different install (found before the F2-HO-R pilot: 2.1.29 vs 2.1.317)."""
+    import shutil
+
     try:
-        out = subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=10)
-        return out.stdout.strip() or None
+        cli = shutil.which("claude") or "claude"
+        out = subprocess.run([cli, "--version"], capture_output=True, text=True, timeout=10)
+        v = out.stdout.strip()
+        return f"{v} [{cli}]" if v else None
     except Exception:
         return None
 

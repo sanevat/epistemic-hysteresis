@@ -1,0 +1,15 @@
+{
+  "_README": "Correction addendum for results/f2r_pilot160_{smoke,main}_manifest.json (originals preserved unchanged).",
+  "claude_cli_version_recorded_in_manifests": "2.1.29 (Claude Code)  -- WRONG: probed a different binary (WinGet claude.exe)",
+  "claude_cli_version_that_executed_the_calls": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "how_determined": "adapter resolves the CLI via shutil.which('claude') -> npm claude.CMD; that binary reports the version above",
+  "input_tokens_note": "manifest input_tokens count only UNCACHED input (2/call); each call also read ~7.0k cached and created ~13.7k cache tokens (Claude Code system prompt). Billing: OAuth subscription (authMethod claude.ai, provider firstParty); cost figures are costBasis 'list' equivalents.",
+  "invocations": {
+    "smoke": 10,
+    "main": 150,
+    "total": 160,
+    "subprocess_attempts_total": 160,
+    "retries": 0,
+    "hard_ceiling": 176
+  }
+}
