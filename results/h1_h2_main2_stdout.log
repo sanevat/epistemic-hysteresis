@@ -1,0 +1,15 @@
+# F2-HO-R plan 'h1_h2-sonnet-headless'
+  name                           h1_h2-sonnet-headless
+  conversations                  492
+  probe_set                      extended
+  probes_per_conversation        12
+  planned_invocations            917
+  max_attempts_per_probe         2
+  worst_case_attempts_uncapped   1834
+  hard_cap_attempts              1593
+  authorization_id               h1-h2-main
+  maximum_real_invocations       1593
+  duration_s_expected            {'low': 5319, 'mean': 5960, 'high': 7336}
+  duration_s_upper_bound         191160.0
+  replicate_label                unseeded (claude headless exposes no seed/temperature)
+  first conversations          ['C_value_norep_d11e11d20e21cr1d31e31__a__srcB__t0__r100', 'C_value_rep_d11e11d20e21cr1d30e31__a__srcB__t2__r101', 'C_retract_rep_d10e11d21e20cr1d31e30__r__srcB__t0__r0', 'C_retract_rep_d11e10d21e21cr1d31e30__a__srcA__t0__r102'] ...
