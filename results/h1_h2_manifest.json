@@ -1,5 +1,5 @@
 {
- "git_commit_at_preparation": "e652a0566768a6f50ce13084f4573043999bb564",
+ "git_commit_at_preparation": "a000bc2f2385eb87f036e153c609cb74e96f3659",
  "config_sha256": {
   "configs/h1_h2_items.json": "58d10134517e94f91ac1a28e22883e38b8a5a0bc4cf58f82850d3e360073351d",
   "configs/h1_h2_claude_headless.json": "84e2e63863d2089905817af86d40bc921b09d48dbbdeb8c40cbfa511cff653f4",
