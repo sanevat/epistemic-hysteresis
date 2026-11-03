@@ -1,5 +1,19 @@
 # Implementation Status and Next Steps
 
+**Exact-repeat stability evaluation (EXECUTED, authorized, 2026-11-03):**
+- 160 byte-identical repeat prompts; 160 invocations, 161 attempts (1
+  retry); ledger 161/176;
+- exact-repeat disagreement 19/160 = 0.119 [0.050, 0.188];
+- first-order 0/32; knowledge 1/64; tie-UNKNOWN belief 15/32 (behaves like
+  Bernoulli p ~ 0.64);
+- certified accuracy unchanged (77/84 in both runs);
+- role-mirror vs exact repeat: 0 stable role differences, 0 stable run
+  shifts, so the pilot's 12.5% mirror divergence is explained by sampling
+  noise;
+- smoke-prefix incident disclosed (no duplicate, no overrun).
+
+See `docs/f2r_stability_findings.md`.
+
 **Held-out generalization evaluation (EXECUTED, authorized, 2026-11-03):**
 - 288 invocations, 288 attempts (0 retries; ledger 288/317); Claude Sonnet 5.5
   via headless 2.1.317 (subscription);

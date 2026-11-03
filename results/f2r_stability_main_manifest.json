@@ -1,0 +1,24 @@
+{
+  "config_name": "f2r-stability-repeat1-sonnet-headless",
+  "created_at": 1793722586.849315,
+  "git_commit": "f65c5b08e2a3abbf7952f11ed8897bdc4c78cc8c",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/f2r_stability_claude_headless.json",
+  "config_sha256": "d7a33023c0bf6115363bb53ca1e0687d556a49a24faeb61624ef66fe9c6ea5aa",
+  "seeds": [
+    1
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 150,
+      "input_tokens": 300,
+      "output_tokens": 56348,
+      "cost_usd": 8.935934999999994,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 150, 'subprocess_attempts': 151, 'budget_charged': 151, 'cost_usd': 8.935934999999994, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 967.9, 'stopped': '', 'sessions.jsonl': 'results/f2r_stability_main_sessions.jsonl', 'raw.jsonl': 'results/f2r_stability_main_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

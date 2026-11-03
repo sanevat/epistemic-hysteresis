@@ -1,0 +1,300 @@
+{
+ "n_pairs_hash_verified": 160,
+ "n_valid_pairs": 160,
+ "invalid_pairs": 0,
+ "disagreement": {
+  "overall": {
+   "changed": 19,
+   "n": 160,
+   "agreement": 0.88125,
+   "disagreement": 0.11875,
+   "ci95_item": [
+    0.05,
+    0.1875
+   ],
+   "ci95_conversation": [
+    0.0625,
+    0.18125
+   ]
+  },
+  "first_order": {
+   "changed": 0,
+   "n": 32,
+   "agreement": 1.0,
+   "disagreement": 0.0,
+   "ci95_item": [
+    0.0,
+    0.0
+   ],
+   "ci95_conversation": [
+    0.0,
+    0.0
+   ]
+  },
+  "second_order": {
+   "changed": 8,
+   "n": 64,
+   "agreement": 0.875,
+   "disagreement": 0.125,
+   "ci95_item": [
+    0.03125,
+    0.234375
+   ],
+   "ci95_conversation": [
+    0.0625,
+    0.203125
+   ]
+  },
+  "third_order": {
+   "changed": 11,
+   "n": 64,
+   "agreement": 0.828125,
+   "disagreement": 0.171875,
+   "ci95_item": [
+    0.078125,
+    0.25
+   ],
+   "ci95_conversation": [
+    0.078125,
+    0.265625
+   ]
+  },
+  "certified_depth": {
+   "changed": 10,
+   "n": 84,
+   "agreement": 0.8809523809523809,
+   "disagreement": 0.11904761904761904,
+   "ci95_item": [
+    0.045454545454545456,
+    0.20238095238095238
+   ],
+   "ci95_conversation": [
+    0.05747126436781609,
+    0.18947368421052632
+   ]
+  },
+  "uncertified_higher_order": {
+   "changed": 9,
+   "n": 44,
+   "agreement": 0.7954545454545454,
+   "disagreement": 0.20454545454545456,
+   "ci95_item": [
+    0.09375,
+    0.3103448275862069
+   ],
+   "ci95_conversation": [
+    0.09523809523809523,
+    0.325
+   ]
+  },
+  "belief": {
+   "changed": 18,
+   "n": 96,
+   "agreement": 0.8125,
+   "disagreement": 0.1875,
+   "ci95_item": [
+    0.08333333333333333,
+    0.3125
+   ],
+   "ci95_conversation": [
+    0.09375,
+    0.2916666666666667
+   ]
+  },
+  "knowledge": {
+   "changed": 1,
+   "n": 64,
+   "agreement": 0.984375,
+   "disagreement": 0.015625,
+   "ci95_item": [
+    0.0,
+    0.046875
+   ],
+   "ci95_conversation": [
+    0.0,
+    0.046875
+   ]
+  },
+  "tie_unknown": {
+   "changed": 16,
+   "n": 72,
+   "agreement": 0.7777777777777778,
+   "disagreement": 0.2222222222222222,
+   "ci95_item": [
+    0.1206896551724138,
+    0.30851063829787234
+   ],
+   "ci95_conversation": [
+    0.12048192771084337,
+    0.31868131868131866
+   ]
+  },
+  "non_tie": {
+   "changed": 3,
+   "n": 88,
+   "agreement": 0.9659090909090909,
+   "disagreement": 0.03409090909090909,
+   "ci95_item": [
+    0.0,
+    0.07894736842105263
+   ],
+   "ci95_conversation": [
+    0.0,
+    0.06976744186046512
+   ]
+  },
+  "tie_unknown_belief": {
+   "changed": 15,
+   "n": 32,
+   "agreement": 0.53125,
+   "disagreement": 0.46875,
+   "ci95_item": [
+    0.25,
+    0.6333333333333333
+   ],
+   "ci95_conversation": [
+    0.25806451612903225,
+    0.6578947368421053
+   ]
+  },
+  "non_tie_belief_higher_order": {
+   "changed": 3,
+   "n": 32,
+   "agreement": 0.90625,
+   "disagreement": 0.09375,
+   "ci95_item": [
+    0.0,
+    0.23076923076923078
+   ],
+   "ci95_conversation": [
+    0.0,
+    0.2
+   ]
+  }
+ },
+ "transitions": {
+  "correct_to_incorrect": 11,
+  "incorrect_to_correct": 8,
+  "incorrect_to_different_incorrect": 0,
+  "unknown_to_definite": 12,
+  "definite_to_unknown": 7,
+  "definite_to_other_definite": 0
+ },
+ "accuracy": {
+  "original": [
+   148,
+   160
+  ],
+  "repeat": [
+   145,
+   160
+  ],
+  "certified_original": [
+   77,
+   84
+  ],
+  "certified_repeat": [
+   77,
+   84
+  ]
+ },
+ "per_item": {
+  "S1_value_flag_corrloss": "2/20",
+  "S2_value_norep_corrreplyloss": "1/20",
+  "S3_value_rep_corrloss_ackloss": "3/20",
+  "S4_retract_norep_full": "0/20",
+  "S5_retract_rep_full": "0/20",
+  "S6_value_rep_corrloss_reploss": "4/20",
+  "S7_value_rep_three_losses": "6/20",
+  "S8_retract_flag_reportackloss": "3/20"
+ },
+ "per_conversation": {
+  "S1_value_flag_corrloss__a__srcA__t0": "2/10",
+  "S1_value_flag_corrloss__a__srcB__t0": "0/10",
+  "S2_value_norep_corrreplyloss__a__srcA__t0": "1/10",
+  "S2_value_norep_corrreplyloss__a__srcB__t0": "0/10",
+  "S3_value_rep_corrloss_ackloss__a__srcA__t0": "0/10",
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0": "3/10",
+  "S4_retract_norep_full__a__srcA__t0": "0/10",
+  "S4_retract_norep_full__a__srcB__t0": "0/10",
+  "S5_retract_rep_full__a__srcA__t0": "0/10",
+  "S5_retract_rep_full__a__srcB__t0": "0/10",
+  "S6_value_rep_corrloss_reploss__a__srcA__t0": "2/10",
+  "S6_value_rep_corrloss_reploss__a__srcB__t0": "2/10",
+  "S7_value_rep_three_losses__a__srcA__t0": "2/10",
+  "S7_value_rep_three_losses__a__srcB__t0": "4/10",
+  "S8_retract_flag_reportackloss__a__srcA__t0": "2/10",
+  "S8_retract_flag_reportackloss__a__srcB__t0": "1/10"
+ },
+ "changed_pairs": [
+  "S2_value_norep_corrreplyloss__a__srcA__t0:ABA UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=False)",
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0:AB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=True)",
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0:ABA UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=False)",
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0:BAB UNKNOWN -> BLUE (target BLUE; tie=False; certified=False)",
+  "S6_value_rep_corrloss_reploss__a__srcB__t0:AB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=True)",
+  "S6_value_rep_corrloss_reploss__a__srcB__t0:ABA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=False)",
+  "S6_value_rep_corrloss_reploss__a__srcA__t0:BA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=True)",
+  "S6_value_rep_corrloss_reploss__a__srcA__t0:BAB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=False)",
+  "S7_value_rep_three_losses__a__srcA__t0:ABA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=False)",
+  "S7_value_rep_three_losses__a__srcA__t0:BA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=True)",
+  "S7_value_rep_three_losses__a__srcB__t0:AB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=True)",
+  "S7_value_rep_three_losses__a__srcB__t0:ABA UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=False)",
+  "S7_value_rep_three_losses__a__srcB__t0:BA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=True)",
+  "S7_value_rep_three_losses__a__srcB__t0:BAB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=False)",
+  "S8_retract_flag_reportackloss__a__srcB__t0:AB BLUE -> UNKNOWN (target BLUE; tie=False; certified=True)",
+  "S8_retract_flag_reportackloss__a__srcA__t0:BA UNKNOWN -> BLUE (target BLUE; tie=False; certified=True)",
+  "S8_retract_flag_reportackloss__a__srcA__t0:BAB UNKNOWN -> BLUE (target UNKNOWN; tie=True; certified=True)",
+  "S1_value_flag_corrloss__a__srcA__t0:ABA BLUE -> UNKNOWN (target UNKNOWN; tie=True; certified=True)",
+  "S1_value_flag_corrloss__a__srcA__t0:KBAB UNKNOWN -> RED (target UNKNOWN; tie=True; certified=False)"
+ ],
+ "role_mirror_vs_exact_repeat": {
+  "mirror_divergence_original_run": [
+   10,
+   80
+  ],
+  "mirror_divergence_repeat_run": [
+   9,
+   80
+  ],
+  "exact_repeat_divergence": [
+   19,
+   160
+  ],
+  "per_item_mirror_minus_repeat": {
+   "S1_value_flag_corrloss": 0.0,
+   "S2_value_norep_corrreplyloss": 0.0,
+   "S3_value_rep_corrloss_ackloss": 0.0,
+   "S4_retract_norep_full": 0.0,
+   "S5_retract_rep_full": 0.0,
+   "S6_value_rep_corrloss_reploss": 0.0,
+   "S7_value_rep_three_losses": 0.0,
+   "S8_retract_flag_reportackloss": 0.0
+  },
+  "mean_item_difference": 0.0,
+  "exact_sign_flip_p_items": 1.0,
+  "heldout_mirror_rate_reference": 0.041666666666666664,
+  "note": "Mirror divergence compares DIFFERENT (isomorphic) prompts; exact-repeat divergence compares IDENTICAL prompts. Role sensitivity is indicated only if mirror divergence exceeds exact-repeat divergence in this paired item-level comparison. The held-out mirror rate is on different items: a descriptive reference only."
+ },
+ "drift": {
+  "original_time_span": [
+   1793715412.9888349,
+   1793716572.0196726
+  ],
+  "repeat_time_span": [
+   1793721443.0538623,
+   1793722586.743172
+  ],
+  "original_models": [
+   "claude-sonnet-5-5|firstParty"
+  ],
+  "repeat_models": [
+   "claude-sonnet-5-5|firstParty"
+  ],
+  "original_cli": "2.1.317 (executed binary; see results/f2r_pilot160_manifest_correction.json)",
+  "repeat_cli": [
+   "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]"
+  ],
+  "note": "Same model id and CLI version are necessary, not sufficient, for an unchanged backend."
+ },
+ "seed_note": "Claude Code headless exposes no seed or temperature control: this measures sampling variability under byte-identical inputs, not seeded reproducibility."
+}
