@@ -1,0 +1,27 @@
+{
+ "config_hashes_match": {
+  "configs/h1_h2_items.json": true,
+  "configs/h1_h2_claude_headless.json": true,
+  "configs/h1_h2_feasibility_claude_headless.json": true
+ },
+ "schedule_reproduces_config": true,
+ "plan": 1448,
+ "cap": 1593,
+ "prompts_rerendered": 800,
+ "prompt_hashes_and_targets_identical": true,
+ "preflight_all_ok": true,
+ "leaks": 0,
+ "design_items_pass_equivalence": true,
+ "design_items_equivalent_in_assigned_paraphrase_failures": [],
+ "targets_identical_across_layouts": true,
+ "per_item_diff_source_head": [
+  "def per_item_diff(rows, cls, arm_x, arm_y, score=lambda r: int(r[\"answer\"] != r[\"target\"])):",
+  "    items = sorted({r[\"item\"] for r in rows})",
+  "    out = []",
+  "    for it in items:",
+  "        x = _rate(rows, lambda r: r[\"item\"] == it and r[\"cls\"] == cls and r[\"arm\"] == arm_x, score)",
+  "        y = _rate(rows, lambda r: r[\"item\"] == it and r[\"cls\"] == cls and r[\"arm\"] == arm_y, score)",
+  "        out.append(None if x is None or y is None else x - y)",
+  "    return out"
+ ]
+}
