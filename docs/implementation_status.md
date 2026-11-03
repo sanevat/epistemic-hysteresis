@@ -1,5 +1,20 @@
 # Implementation Status and Next Steps
 
+**Held-out + exact-repeat preflight (offline, 2026-11-03):**
+- held-out draw verified reproducible (seed 20261103; 12 of 136 items);
+- frozen comparators on 130 certified probes: latest 0.538, flat 0.600,
+  first-order 0.600, best individual 0.646, predefined combined (transfer)
+  0.738, post-hoc upper bound 0.754;
+- extended probe set (+ first-order knowledge);
+- configs: held-out 288 planned (cap 317); stability 160 byte-identical repeat
+  prompts (cap 176); optional t2 arm;
+- runner guards for CLI and model drift, plus a persistent global attempt
+  ledger;
+- item-clustered held-out report, hash-paired stability report,
+  explanation-tie analysis.
+
+Doc: `docs/f2r_heldout_stability_prereg.md`. **531 tests pass. No live calls.**
+
 **F2-HO-R 160-call construct-validity pilot (EXECUTED, authorized, 2026-11-03):**
 - Claude Sonnet 5.5 via Claude Code headless 2.1.317 (OAuth subscription);
   160 invocations, 160 attempts (cap 176), 0 parse failures;

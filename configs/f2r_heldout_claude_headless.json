@@ -1,0 +1,193 @@
+{
+  "name": "f2r-heldout-t0-sonnet-headless",
+  "_README": "HELD-OUT GENERALIZATION (NOT to be executed without explicit authorization). 12 held-out items (configs/f2r_heldout_proposal.json; seeded stratified draw, verified reproducible) x early layout x both roles x paraphrase t0 = 24 conversations x 12 probes (extended set: 6 belief, 4 higher-order knowledge, 2 first-order knowledge) = 288 planned invocations. Global attempt cap 317 (10% retry headroom) enforced via the ledger across smoke + main runs.",
+  "model": {
+    "provider": "claude_headless",
+    "model": "sonnet",
+    "requires_key": false,
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "max_retries": 2,
+    "extra": {
+      "timeout_s": 120,
+      "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+    }
+  },
+  "conversations": [
+    {
+      "item": "C_retract_flag_d10e11d20e21cr1d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_flag_d10e11d20e21cr1d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_flag_d10e11d21e20cr1d31e30",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_flag_d10e11d21e20cr1d31e30",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_norep_d10e11d21e21cr1d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_norep_d10e11d21e21cr1d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_norep_d10e11d21e20cr1d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_norep_d10e11d21e20cr1d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_rep_d10e11d21e21cr1d30e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_rep_d10e11d21e21cr1d30e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_rep_d11e11d20e21cr1d31e30",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_retract_rep_d11e11d20e21cr1d31e30",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_flag_d10e11d21e21cr1d30e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_flag_d10e11d21e21cr1d30e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_flag_d10e11d21e20cr0d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_flag_d10e11d21e20cr0d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_norep_d11e10d21e21cr0d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_norep_d11e10d21e21cr0d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_norep_d10e11d21e21cr1d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_norep_d10e11d21e21cr1d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_rep_d11e10d21e20cr1d31e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_rep_d11e10d21e20cr1d31e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_rep_d11e11d21e20cr1d30e31",
+      "layout": "a",
+      "source": "B",
+      "para": "t0",
+      "replicate": 0
+    },
+    {
+      "item": "C_value_rep_d11e11d21e20cr1d30e31",
+      "layout": "a",
+      "source": "A",
+      "para": "t0",
+      "replicate": 0
+    }
+  ],
+  "probe_set": "extended",
+  "max_calls": 317,
+  "cost_limit_usd": 30.0,
+  "authorization_id": "f2r-heldout-t0",
+  "authorized_max_attempts": 317,
+  "expected_model": "claude-sonnet-5-5",
+  "expected_cli_version": "2.1.317"
+}

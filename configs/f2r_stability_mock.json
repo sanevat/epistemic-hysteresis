@@ -1,0 +1,114 @@
+{
+  "name": "f2r-stability-repeat1-sonnet-headless-DRYRUN-mock",
+  "_README": "Offline dry run of f2r-stability-repeat1-sonnet-headless with mock agents (recursive_perspective). NOT findings.",
+  "model": {
+    "provider": "mock",
+    "model": "mock"
+  },
+  "conversations": [
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 1
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    }
+  ],
+  "probe_set": "standard",
+  "max_calls": 176,
+  "cost_limit_usd": 0.0,
+  "authorization_id": "f2r-stability-repeat1",
+  "authorized_max_attempts": 176,
+  "expected_model": "claude-sonnet-5-5",
+  "expected_cli_version": "2.1.317",
+  "mock_policy": "recursive_perspective"
+}

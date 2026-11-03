@@ -568,6 +568,125 @@ def f2r_audit(out: str = typer.Option("results/f2r_validation.json"),
     typer.echo(f"wrote {out}")
 
 
+@app.command("f2r-heldout-preflight")
+def f2r_heldout_preflight(heldout_config: str = typer.Option("configs/f2r_heldout_claude_headless.json"),
+                          stability_config: str = typer.Option("configs/f2r_stability_claude_headless.json"),
+                          out_dir: str = typer.Option("results")) -> None:
+    """Freeze the held-out and exact-repeat evaluations BEFORE any model call:
+    draw verification, item + prompt manifests, frozen baselines, tie table,
+    byte-identity of repeat prompts with the executed pilot prompts."""
+    import hashlib
+    from collections import Counter
+
+    from .eval.manifest import _git_commit
+    from .rich import runner
+    from .rich.heldout import PROPOSAL, SEED, frozen_baselines, heldout_draw, load_heldout, resolve_item
+    from .rich.model import PROBE_SETS
+    from .rich.ties import tie_record
+
+    commit = _git_commit()
+    # ---- held-out ------------------------------------------------------------
+    hcfg = runner.load(heldout_config)
+    draw, pool = heldout_draw()
+    committed = list(load_heldout())
+    reproduced = [it.item_id for it in draw] == committed
+    pf = runner.preflight(hcfg)
+    probes = {p.key: p for p in PROBE_SETS[hcfg.probe_set]()}
+    ties = {}
+    for c in hcfg.conversations:
+        it = resolve_item(c.item, c.layout, c.source, c.para)
+        ties[c.conv_id] = {k: tie_record(it, p) for k, p in probes.items()}
+    fb = frozen_baselines()
+    held = {
+        "git_commit_at_preflight": commit, "config": heldout_config,
+        "config_sha256": hashlib.sha256(FsPath(heldout_config).read_bytes()).hexdigest(),
+        "sampling_procedure": {
+            "proposal_file": PROPOSAL, "seed": SEED, "pool_size": pool,
+            "strata": "correction x report kind (6), 2 items each, sorted strata, items sorted by id",
+            "reproduced_exactly_by_heldout_draw": reproduced,
+            "provenance_note": ("Drawn 2026-11-03 ~15:19 (file mtime) by a seeded mechanical procedure, "
+                                "AFTER the 10 smoke-test responses of the frozen pilot (item S1) had been "
+                                "seen and BEFORE any main-run response existed. The draw is a deterministic "
+                                "function of (pool, strata, seed); no item-level choice was made; no model "
+                                "response and no baseline score was used. Its baseline profile was computed "
+                                "only after the draw.")},
+        "items": committed, "plan": {k: v for k, v in runner.plan(hcfg).items() if k != "order"},
+        "frozen_baselines": fb, "preflight": pf, "tie_table": ties}
+    FsPath(out_dir, "f2r_heldout_preflight.json").write_text(json.dumps(held, indent=1, default=str),
+                                                            encoding="utf-8")
+    # ---- exact repeat --------------------------------------------------------
+    scfg = runner.load(stability_config)
+    spf = runner.preflight(scfg)
+    executed = {}
+    for f in ("results/f2r_pilot160_smoke_raw.jsonl", "results/f2r_pilot160_main_raw.jsonl"):
+        for l in FsPath(f).read_text(encoding="utf-8").splitlines():
+            r = json.loads(l)
+            executed[(r["conversation"].rsplit("__r", 1)[0], r["probe"])] = \
+                hashlib.sha256(r["prompt"].encode("utf-8")).hexdigest()
+    planned = {(c["conversation"].rsplit("__r", 1)[0], r["probe"]): r["prompt_sha256"]
+               for c in spf["conversations"] for r in c["probes"]}
+    identical = sum(planned[k] == executed.get(k) for k in planned)
+    stab = {"git_commit_at_preflight": commit, "config": stability_config,
+            "config_sha256": hashlib.sha256(FsPath(stability_config).read_bytes()).hexdigest(),
+            "planned_prompts": len(planned), "byte_identical_to_executed_pilot_prompts": identical,
+            "same_model_config_as_pilot": runner.load("configs/f2r_pilot160_claude_headless.json").model
+            == scfg.model,
+            "plan": {k: v for k, v in runner.plan(scfg).items() if k != "order"}, "preflight": spf}
+    FsPath(out_dir, "f2r_stability_preflight.json").write_text(json.dumps(stab, indent=1, default=str),
+                                                              encoding="utf-8")
+    certs = Counter(r["certificate"] for c in pf["conversations"] for r in c["probes"])
+    typer.echo(f"git commit at preflight: {commit}")
+    typer.echo(f"held-out: draw reproduced={reproduced}; {len(committed)} items; {pf['n_prompts']} prompts; "
+               f"all checks ok={pf['all_ok']}; certificates={dict(certs)}")
+    typer.echo(f"  frozen comparators (certified, n={fb['certified_probes']}): "
+               f"latest={fb['named']['latest_message']:.3f} flat={fb['named']['flat_commitment']:.3f} "
+               f"first-order={fb['named']['first_order_tracking']:.3f} "
+               f"best-individual={fb['best_individual_shallow_baseline']['name']}"
+               f"({fb['best_individual_shallow_baseline']['accuracy']:.3f}) "
+               f"combined-transfer={fb['predefined_combined_baseline_transfer']['accuracy']:.3f} "
+               f"post-hoc-upper={fb['post_hoc_upper_bounds']['best_mixture_by_kind_depth']:.3f}")
+    typer.echo(f"stability: {identical}/{len(planned)} prompts byte-identical to executed pilot prompts; "
+               f"same model config={stab['same_model_config_as_pilot']}")
+    typer.echo(f"wrote {out_dir}/f2r_heldout_preflight.json, {out_dir}/f2r_stability_preflight.json")
+
+
+@app.command("f2r-heldout-report")
+def f2r_heldout_report(sessions: str = typer.Option(..., help="comma-separated held-out session JSONL files"),
+                       preflight: str = typer.Option("results/f2r_heldout_preflight.json"),
+                       out: str = typer.Option("results/f2r_heldout_report.json")) -> None:
+    """Pre-registered held-out analysis (baselines read from the frozen preflight)."""
+    from .rich.heldout_report import report
+
+    ss = [json.loads(l) for f in sessions.split(",") for l in FsPath(f).read_text(encoding="utf-8").splitlines() if l]
+    frozen = json.loads(FsPath(preflight).read_text(encoding="utf-8"))["frozen_baselines"]
+    r = report(ss, frozen)
+    FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+    p = r["certified_effective_depth_PRIMARY"]
+    typer.echo(f"certified accuracy {p['accuracy']} (item-cluster CI {p['ci95_item_cluster']}); "
+               f"criterion met: {r['pre_registered_criterion']['met']}")
+    for k, v in r["comparisons_certified"].items():
+        typer.echo(f"  vs {k:28s} base={v['baseline_accuracy']} diff={v['model_minus_baseline']} "
+                   f"CI={v['ci95_item_cluster']} p_items={v['exact_sign_flip_p_items']}")
+    typer.echo(f"wrote {out}")
+
+
+@app.command("f2r-stability-report")
+def f2r_stability_report(repeat_prefix: str = typer.Option("results/f2r_stability"),
+                         out: str = typer.Option("results/f2r_stability_report.json")) -> None:
+    """Exact-repeat analysis: pair repeat responses with the pilot by prompt hash."""
+    from .rich.stability import report
+
+    orig = ["results/f2r_pilot160_smoke", "results/f2r_pilot160_main"]
+    reps = sorted(str(p)[: -len("_raw.jsonl")] for p in FsPath(repeat_prefix).parent.glob(
+        FsPath(repeat_prefix).name + "*_raw.jsonl"))
+    r = report([f"{o}_raw.jsonl" for o in orig], [f"{x}_raw.jsonl" for x in reps],
+               [f"{o}_sessions.jsonl" for o in orig], [f"{x}_sessions.jsonl" for x in reps])
+    FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"pairs={r['n_pairs']} exact-repeat disagreement={r['exact_repeat_disagreement']} "
+               f"by order={r['by_order']}")
+    typer.echo(f"wrote {out}")
+
+
 @app.command("f2r-pilot")
 def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
               prefix: str = typer.Option("results/f2r_pilot"),

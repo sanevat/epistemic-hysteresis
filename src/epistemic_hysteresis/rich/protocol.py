@@ -37,6 +37,7 @@ correction happen relative to the filler notices) and the ACTUAL run.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
 from itertools import product
 from typing import Dict, List, Optional, Tuple
 
@@ -171,8 +172,11 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
     return o
 
 
+@lru_cache(maxsize=1024)
 def build_system(item: Item) -> Tuple[System, int]:
-    """All runs of the protocol variant, and the index of the actual run."""
+    """All runs of the protocol variant, and the index of the actual run.
+    Memoized: ``Item`` is a frozen dataclass and systems are never mutated
+    (only their internal query caches fill)."""
     D = DOMAINS[item.para]
     runs = {}
     for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3 in product(D, D, *([(0, 1)] * 8)):

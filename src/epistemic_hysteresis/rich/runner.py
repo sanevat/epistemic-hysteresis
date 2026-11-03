@@ -1,24 +1,32 @@
-"""F2-HO-R pilot runner: plan, dry run, and (only with explicit approval) real
+"""F2-HO-R runner: plan, preflight, dry run, and (only with explicit approval) real
 execution. Each probe is one stateless model invocation over the asked agent's
 fixed local state, so probes cannot modify the conversation.
 
 Config (JSON):
     name, model {LLMConfig fields}, mock_policy (baseline name, mock only),
-    conversations [{item, layout, source, para, replicate}], max_calls,
-    cost_limit_usd
+    conversations [{item, layout, source, para, replicate}], probe_set
+    (standard | extended), max_calls (per-run attempt cap), cost_limit_usd,
+    expected_model / expected_cli_version (drift guards), authorization_id +
+    authorized_max_attempts (GLOBAL cap shared by every run of one
+    authorization, enforced through a persistent ledger).
+
+Items are resolved by ``heldout.resolve_item``: frozen pilot items by SELECTED
+name, held-out items by candidate id.
 
 Outputs (never appended across runs): <prefix>_sessions.jsonl (one row per
-conversation: answers, oracle targets, every baseline's answers, certifiability),
-<prefix>_raw.jsonl (one row per invocation: full prompt, full output, raw CLI
-payload, attempts, latency, tokens), <prefix>_manifest.json, <prefix>_analysis.json.
+conversation: answers, oracle targets, veridical targets, every baseline's
+answers, certifiability), <prefix>_raw.jsonl (one row per invocation: full
+prompt, full output, raw CLI payload, attempts, latency, tokens, timestamp),
+<prefix>_manifest.json, <prefix>_analysis.json.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from pathlib import Path as FsPath
-from typing import Callable, Dict, List, Optional
+from typing import Callable, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -26,14 +34,15 @@ from ..agents.headless import BudgetExceeded
 from ..agents.llm import LLMConfig, RunRecord
 from ..agents.prompting import parse_answer
 from .baselines import all_answers
-from .items import selected_item
-from .model import standard_probes
+from .heldout import resolve_item
+from .model import PROBE_SETS
 from .protocol import DOMAINS, build_system
 from .render import render_prompt
 from .selection import certifiable
 
-# Stage A observed 5.8-8.0 s per headless call (mean 6.5 s). Planning factors only.
+# Observed: Stage A 5.8-8.0 s per headless call; the 160-call pilot median 6.5 s.
 LATENCY_S = {"low": 5.8, "mean": 6.5, "high": 8.0}
+LEDGER = "results/f2r_invocation_ledger.jsonl"
 
 
 class Conversation(BaseModel):
@@ -53,28 +62,57 @@ class RichConfig(BaseModel):
     model: LLMConfig = Field(default_factory=LLMConfig)
     mock_policy: str = "epistemic_oracle"
     conversations: List[Conversation]
+    probe_set: str = "standard"
     max_calls: Optional[int] = None
     cost_limit_usd: float = 0.0
+    expected_model: Optional[str] = None          # e.g. claude-sonnet-5-5 (canonicalModel)
+    expected_cli_version: Optional[str] = None    # e.g. 2.1.317
+    authorization_id: Optional[str] = None
+    authorized_max_attempts: Optional[int] = None
+    ledger_path: str = LEDGER
 
     def is_mock(self) -> bool:
         return self.model.provider in ("mock", "echo")
 
+    def probes(self):
+        return PROBE_SETS[self.probe_set]()
+
 
 def plan(cfg: RichConfig) -> dict:
-    n_probes = len(standard_probes())
+    n_probes = len(cfg.probes())
     calls = len(cfg.conversations) * n_probes
     worst = calls * cfg.model.max_retries
-    cap = cfg.max_calls
+    caps = [c for c in (cfg.max_calls, cfg.authorized_max_attempts) if c]
+    cap = min(caps) if caps else None
     return {
-        "name": cfg.name, "conversations": len(cfg.conversations), "probes_per_conversation": n_probes,
-        "planned_invocations": calls, "max_attempts_per_probe": cfg.model.max_retries,
+        "name": cfg.name, "conversations": len(cfg.conversations), "probe_set": cfg.probe_set,
+        "probes_per_conversation": n_probes, "planned_invocations": calls,
+        "max_attempts_per_probe": cfg.model.max_retries,
         "worst_case_attempts_uncapped": worst, "hard_cap_attempts": cap,
+        "authorization_id": cfg.authorization_id,
         "maximum_real_invocations": min(worst, cap) if cap else worst,
         "duration_s_expected": {k: round(calls * v) for k, v in LATENCY_S.items()},
         "duration_s_upper_bound": (cap or worst) * float(cfg.model.extra.get("timeout_s", 120)),
         "replicate_label": "unseeded (claude headless exposes no seed/temperature)",
         "order": [c.conv_id for c in cfg.conversations],
     }
+
+
+# --------------------------------------------------------------------------- #
+# Global attempt ledger (one hard cap per authorization, across runs)
+# --------------------------------------------------------------------------- #
+def ledger_used(path: str, authorization_id: str) -> int:
+    p = FsPath(path)
+    if not p.exists():
+        return 0
+    return sum(json.loads(l).get("attempts_charged", 0) for l in p.read_text(encoding="utf-8").splitlines()
+               if l.strip() and json.loads(l).get("authorization_id") == authorization_id)
+
+
+def _ledger_append(path: str, entry: dict) -> None:
+    FsPath(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry) + "\n")
 
 
 def _mock_record(item, probe, conv, policy, sys, i, prompt) -> RunRecord:
@@ -84,7 +122,8 @@ def _mock_record(item, probe, conv, policy, sys, i, prompt) -> RunRecord:
 
 
 def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
-        adapter_factory: Optional[Callable[[LLMConfig], object]] = None) -> dict:
+        adapter_factory: Optional[Callable[[LLMConfig], object]] = None,
+        cli_version_probe: Optional[Callable[[], Optional[str]]] = None) -> dict:
     if not cfg.is_mock():
         if cfg.cost_limit_usd <= 0:
             raise RuntimeError("real provider but cost_limit_usd <= 0; set a budget.")
@@ -94,66 +133,93 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
     for p in paths.values():
         if FsPath(p).exists():
             raise RuntimeError(f"output {p} exists; never mix runs (choose another prefix).")
-        FsPath(p).parent.mkdir(parents=True, exist_ok=True)
     adapter = None
+    cli_version = None
+    cap = cfg.max_calls
     if not cfg.is_mock():
         from ..agents.headless import GLOBAL_BUDGET
         from ..agents.llm import make_adapter
-        GLOBAL_BUDGET.reset(cfg.max_calls)
+        from ..eval.manifest import _claude_cli_version
+        cli_version = (cli_version_probe or _claude_cli_version)()
+        if cfg.expected_cli_version and (not cli_version or cfg.expected_cli_version not in cli_version):
+            raise RuntimeError(f"CLI version drift: expected {cfg.expected_cli_version}, found "
+                               f"{cli_version}. Refusing to run (comparability).")
+        if cfg.authorization_id and cfg.authorized_max_attempts:
+            remaining = cfg.authorized_max_attempts - ledger_used(cfg.ledger_path, cfg.authorization_id)
+            if remaining <= 0:
+                raise RuntimeError(f"authorization {cfg.authorization_id} exhausted "
+                                   f"({cfg.authorized_max_attempts} attempts used).")
+            cap = remaining if cap is None else min(cap, remaining)
+        GLOBAL_BUDGET.reset(cap)
         adapter = (adapter_factory or make_adapter)(cfg.model)
-    probes = standard_probes()
+    for p in paths.values():
+        FsPath(p).parent.mkdir(parents=True, exist_ok=True)
+    probes = cfg.probes()
     calls = attempts = 0
     cost = 0.0
     stopped = ""
     t0 = time.time()
-    for conv in cfg.conversations:
-        if cost >= cfg.cost_limit_usd > 0:
-            stopped = f"cost_limit_usd {cfg.cost_limit_usd} reached"
-            break
-        item = selected_item(conv.item, conv.layout, conv.source, conv.para)
-        sys, i = build_system(item)
-        rows = []
-        for p in probes:
-            local = sys.runs[i].local(p.agent)
-            prompt = render_prompt(item, local, p)
-            try:
-                rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
-                       else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
-            except BudgetExceeded as exc:   # hard attempt cap: stop cleanly, keep logs
-                stopped = f"attempt cap reached: {exc}"
+    try:
+        for conv in cfg.conversations:
+            if cost >= cfg.cost_limit_usd > 0:
+                stopped = f"cost_limit_usd {cfg.cost_limit_usd} reached"
                 break
-            calls += 1
-            attempts += int(getattr(rec, "attempts", 1) or 1)
-            cost += float(rec.cost_usd or 0.0)
-            value, status = ("UNKNOWN", "error") if rec.error else parse_answer(rec.output, DOMAINS[item.para])
-            with open(paths["raw.jsonl"], "a", encoding="utf-8") as fh:
-                # runner fields LAST so the adapter record cannot overwrite them
-                # (before the 160-call pilot, the adapter's default parse_status
-                # "value" overwrote the runner's; `parsed` and sessions were correct)
-                fh.write(json.dumps({**rec.to_json_dict(), "adapter_parse_status": rec.parse_status,
-                                     "conversation": conv.conv_id, "probe": p.key,
-                                     "parsed": str(value), "parse_status": status},
+            item = resolve_item(conv.item, conv.layout, conv.source, conv.para)
+            sys, i = build_system(item)
+            rows = []
+            for p in probes:
+                local = sys.runs[i].local(p.agent)
+                prompt = render_prompt(item, local, p)
+                try:
+                    rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
+                           else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
+                except BudgetExceeded as exc:   # hard attempt cap: stop cleanly, keep logs
+                    stopped = f"attempt cap reached: {exc}"
+                    break
+                calls += 1
+                attempts += int(getattr(rec, "attempts", 1) or 1)
+                cost += float(rec.cost_usd or 0.0)
+                value, status = ("UNKNOWN", "error") if rec.error else parse_answer(rec.output, DOMAINS[item.para])
+                with open(paths["raw.jsonl"], "a", encoding="utf-8") as fh:
+                    # runner fields LAST so the adapter record cannot overwrite them
+                    fh.write(json.dumps({**rec.to_json_dict(), "adapter_parse_status": rec.parse_status,
+                                         "conversation": conv.conv_id, "probe": p.key,
+                                         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                                         "cli_version": cli_version,
+                                         "parsed": str(value), "parse_status": status},
+                                        ensure_ascii=False) + "\n")
+                ans = all_answers(item, p, sys, i)
+                rows.append({"probe": p.key, "agent": p.agent, "kind": p.kind, "depth": p.depth,
+                             "answer": str(value), "parse_status": status,
+                             "target": ans["epistemic_oracle"],
+                             "veridical": sys.value(i, p.ops[1:]), "baselines": ans,
+                             "certifiable": certifiable(item, sys, i, p) if p.depth >= 2 else None})
+                if (adapter is not None and cfg.expected_model and rec.model_version
+                        and rec.model_version != cfg.expected_model):
+                    stopped = f"model drift: expected {cfg.expected_model}, got {rec.model_version}"
+                    break
+            with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"conversation": conv.conv_id, **conv.model_dump(),
+                                     "item_id": item.item_id, "probe_set": cfg.probe_set,
+                                     "wrong": item_wrong(item), "truth": sys.runs[i].fact(sys.var),
+                                     "distractor": item_distractor(item), "probes": rows,
+                                     "complete": len(rows) == len(probes)},
                                     ensure_ascii=False) + "\n")
-            ans = all_answers(item, p, sys, i)
-            rows.append({"probe": p.key, "agent": p.agent, "kind": p.kind, "depth": p.depth,
-                         "answer": str(value), "parse_status": status,
-                         "target": ans["epistemic_oracle"], "baselines": ans,
-                         "certifiable": certifiable(item, sys, i, p) if p.depth >= 2 else None})
-        with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"conversation": conv.conv_id, **conv.model_dump(),
-                                 "item_id": item.item_id, "wrong": item_wrong(item),
-                                 "truth": sys.runs[i].fact(sys.var),
-                                 "distractor": item_distractor(item), "probes": rows,
-                                 "complete": len(rows) == len(probes)},
-                                ensure_ascii=False) + "\n")
-        if stopped:
-            break
-    budget_used = None
-    if adapter is not None:
-        from ..agents.headless import GLOBAL_BUDGET
-        budget_used = GLOBAL_BUDGET.used
+            if stopped:
+                break
+    finally:
+        budget_used = None
+        if adapter is not None:
+            from ..agents.headless import GLOBAL_BUDGET
+            budget_used = GLOBAL_BUDGET.used
+            if cfg.authorization_id:
+                _ledger_append(cfg.ledger_path, {
+                    "authorization_id": cfg.authorization_id, "config": cfg.name, "prefix": prefix,
+                    "attempts_charged": budget_used, "invocations": calls,
+                    "started": t0, "finished": time.time(), "cli_version": cli_version,
+                    "stopped": stopped})
     return {"invocations": calls, "subprocess_attempts": attempts, "budget_charged": budget_used,
-            "cost_usd": cost,
+            "cost_usd": cost, "cli_version": cli_version,
             "elapsed_s": round(time.time() - t0, 1), "stopped": stopped, **paths}
 
 
@@ -175,32 +241,33 @@ def preflight(cfg: RichConfig) -> dict:
     """Offline pre-execution checks for every planned invocation: oracle target,
     certificate status (re-verified), information isolation of the exact prompt,
     and a SHA-256 per prompt so executed prompts can be checked against it."""
-    import hashlib
-
     from .validation import accessibility, certificate, semantic_checks, verify_certificate
 
     out = {"conversations": [], "n_prompts": 0, "all_ok": True}
-    probes = standard_probes()
+    probes = cfg.probes()
+    cache = {}
     for conv in cfg.conversations:
-        item = selected_item(conv.item, conv.layout, conv.source, conv.para)
+        item = resolve_item(conv.item, conv.layout, conv.source, conv.para)
         sys, i = build_system(item)
-        sem = all(semantic_checks(item).values())
-        acc = accessibility(item)
+        key = (conv.item, conv.layout, conv.source, conv.para)
+        if key not in cache:
+            acc = accessibility(item)
+            cache[key] = (all(semantic_checks(item).values()), acc,
+                          {p.key: (certificate(item, p) if p.depth >= 2 else None) for p in probes})
+        sem, acc, certs = cache[key]
         rows = []
         for p in probes:
             me = p.agent
             other = "B" if me == "A" else "A"
             local = sys.runs[i].local(me)
             prompt = render_prompt(item, local, p)
-            # isolation: no observation of the OTHER agent's local state that is not
-            # also in mine may appear, and private-event phrasings of the other's
-            # perspective ("You read the display", the other's verification) must not
             mine = {o.text for o in local}
             leaked = [o.text for o in sys.runs[i].local(other)
                       if o.text not in mine and o.text in prompt]
-            cert = certificate(item, p) if p.depth >= 2 else None
+            cert = certs[p.key]
             cert_ok = (cert is None or cert["status"] == "NONE" or verify_certificate(item, cert))
             rows.append({"probe": p.key, "target": sys.value(i, p.ops),
+                         "veridical": sys.value(i, p.ops[1:]),
                          "certificate": None if cert is None else cert["status"],
                          "certificate_verified": cert_ok, "isolation_leaks": leaked,
                          "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()})
@@ -208,6 +275,6 @@ def preflight(cfg: RichConfig) -> dict:
             out["all_ok"] &= cert_ok and not leaked
         ok = sem and acc["target_constant_on_cells"] and acc["rendering_injective"]
         out["all_ok"] &= ok
-        out["conversations"].append({"conversation": conv.conv_id, "semantics": sem,
-                                     "accessibility": acc, "probes": rows})
+        out["conversations"].append({"conversation": conv.conv_id, "item": conv.item,
+                                     "semantics": sem, "accessibility": acc, "probes": rows})
     return out

@@ -308,3 +308,12 @@ def agent_rooted_equivalent(s1: System, i: int, s2: System, j: int, agent: str, 
         if u != v:
             return False
     return True
+
+
+def extended_probes(a: str = "A", b: str = "B") -> List[Probe]:
+    """Standard probes + first-order KNOWLEDGE probes (K_A loc, K_B loc). Used by
+    the held-out evaluation; the frozen pilot used ``standard_probes`` only."""
+    return standard_probes(a, b) + [Probe("K" + a, (("K", a),)), Probe("K" + b, (("K", b),))]
+
+
+PROBE_SETS = {"standard": standard_probes, "extended": extended_probes}
