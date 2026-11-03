@@ -1,0 +1,45 @@
+{
+  "name": "f2ho-private-timing-pilot-sonnet-headless",
+  "_README": "F2-HO higher-order PILOT: private-correction timing. HOa early, HOb delayed, HOc clean structural control (non-equivalent positive control), HOr recency control; both role assignments; paraphrase p0; R=2 UNSEEDED replicates per cell so same-history (test-retest) noise is calibrated for every cell. 16 conversations x 6 probes = 96 Claude Code headless invocations; max_calls=110 is the hard per-attempt cap (retries count). Descriptive feasibility only (4 F2a/F2b blocks: min sign-flip p = 0.125, power 0). NOT to be executed without explicit authorization: `eh f2-pilot --config configs/f2ho_pilot_claude_headless.json --prefix results/f2ho_pilot --execute`.",
+  "models": [
+    {
+      "key": "sonnet",
+      "family": "claude",
+      "provider": "claude_headless",
+      "model_id": "sonnet",
+      "harness": "claude_headless",
+      "config": {
+        "provider": "claude_headless",
+        "model": "sonnet",
+        "requires_key": false,
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "max_retries": 2,
+        "extra": {
+          "timeout_s": 120,
+          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+        }
+      }
+    }
+  ],
+  "scenario_ids": [
+    "HOa_private__srcA__p0",
+    "HOb_private__srcA__p0",
+    "HOc_private__srcA__p0",
+    "HOr_private__srcA__p0",
+    "HOa_private__srcB__p0",
+    "HOb_private__srcB__p0",
+    "HOc_private__srcB__p0",
+    "HOr_private__srcB__p0"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 2,
+  "base_seed": 0,
+  "cost_limit_usd": 12.0,
+  "max_calls": 110
+}

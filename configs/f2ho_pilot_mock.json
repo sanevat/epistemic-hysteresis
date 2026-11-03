@@ -1,0 +1,37 @@
+{
+  "name": "f2ho-private-timing-pilot-DRYRUN-mock",
+  "_README": "Offline dry run of the F2-HO pilot (same 16 conversations, ordering, logging, manifest, analysis) with deterministic MOCK agents. Pipeline validation only -- NOT findings.",
+  "models": [
+    {
+      "key": "mock",
+      "family": "mock",
+      "provider": "mock",
+      "model_id": "mock-rational",
+      "config": {
+        "provider": "mock",
+        "model": "mock-rational"
+      },
+      "mock_behavior": "rational"
+    }
+  ],
+  "scenario_ids": [
+    "HOa_private__srcA__p0",
+    "HOb_private__srcA__p0",
+    "HOc_private__srcA__p0",
+    "HOr_private__srcA__p0",
+    "HOa_private__srcB__p0",
+    "HOb_private__srcB__p0",
+    "HOc_private__srcB__p0",
+    "HOr_private__srcB__p0"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 2,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": 110
+}

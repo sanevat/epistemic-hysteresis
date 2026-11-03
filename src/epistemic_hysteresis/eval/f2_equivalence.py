@@ -175,6 +175,15 @@ def continuation_battery(spec: ScenarioSpec) -> List[Tuple[str, List[EventSpec]]
                                     variable=q, value=truth)]),
         ("private wrong verification to recipient",
          [E(kind=EventKind.VERIFICATION, audience=[r], variable=q, value=wrong)]),
+        # F2-HO private-correction refs (not applicable to the public F2 family)
+        ("withdraw source's private correction",
+         [E(kind=EventKind.RETRACTION, speaker=s, audience=[s, r], target="verify_src")]),
+        ("withdraw recipient's private correction",
+         [E(kind=EventKind.RETRACTION, speaker=r, audience=[s, r], target="verify_rcp")]),
+        ("recipient retracts its reminder",
+         [E(kind=EventKind.RETRACTION, speaker=r, audience=[r, s], target="claim_rcp")]),
+        ("source states truth to recipient", [E(kind=EventKind.CLAIM, speaker=s, audience=[s, r],
+                                                variable=q, value=truth)]),
     ]
 
 

@@ -395,6 +395,32 @@ def f2_audit(out: str = typer.Option("results/f2_oracle_equivalence.json",
     typer.echo(f"wrote {out}")
 
 
+@app.command("f2ho-audit")
+def f2ho_audit(out: str = typer.Option("results/f2ho_validation.json",
+                                       help="full F2-HO validation report (JSON)")) -> None:
+    """Validate the F2-HO family: equivalence, effective depth, shortcut
+    resistance and counterfactual depth foils."""
+    from .eval.f2ho_validation import ho_report, ho_summary
+
+    rep = ho_report()
+    summ = ho_summary(rep)
+    FsPath(out).parent.mkdir(parents=True, exist_ok=True)
+    FsPath(out).write_text(json.dumps({"summary": summ, "report": rep}, indent=1, default=str),
+                           encoding="utf-8")
+    typer.echo("F2-HO contrasts (asserted identical across 2 roles x 3 paraphrases):")
+    for k, row in summ["contrasts"].items():
+        cont = [v for v in row["continuations"].values() if v is not None]
+        typer.echo(f"  {k:11s} {row['classification']:22s} events={row['event_multiset_equal']!s:5s} "
+                   f"msgs={row['message_multiset_equal']!s:5s} chars={row['prompt_chars_equal']} "
+                   f"continuations={sum(cont)}/{len(cont)}  [{row['label']}]")
+    typer.echo("\nDepth validation (source = A; mirrored for source = B):")
+    for cond, row in summ["conditions"].items():
+        typer.echo(f"  {cond}: effective depth {row['effective_depth']}  "
+                   f"best shortcut {row['max_shortcut_score']:.2f}  "
+                   f"counterfactual foils {row['foils_found']}  targets {row['target_roles']}")
+    typer.echo(f"wrote {out}")
+
+
 @app.command("f2-pilot")
 def f2_pilot(config: str = typer.Option("configs/f2_pilot_mock.json", help="matrix JSON"),
              execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),
@@ -480,6 +506,13 @@ def _print_f2_analysis(result: dict, real: bool) -> None:
                    f"by-policy={ {k: v['mean_diff'] for k, v in c['error_diff_higher_order_by_policy'].items()} }")
     tr = result["test_retest_baseline"]
     typer.echo(f"  test-retest divergence: {tr['rate'] if tr['estimable'] else 'not estimable (1 replicate)'}")
+    for c in result["contrasts"]:
+        if c.get("excess_divergence_over_retest") is not None:
+            typer.echo(f"  {c['contrast']}: excess divergence over retest = "
+                       f"{c['excess_divergence_over_retest']:.3f} (oracle-equivalent={c['oracle_equivalent']})")
+    pc = result.get("positive_control_justified_shift")
+    if pc:
+        typer.echo(f"  positive control (clean vs early, justified shift aligned): {pc['aligned_rate']}")
 
 
 @app.command("f2-analyze")

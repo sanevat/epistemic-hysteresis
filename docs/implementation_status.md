@@ -1,5 +1,25 @@
 # Implementation Status and Next Steps
 
+**F2-HO higher-order recovery milestone (offline, 2026-11-03):** a private-correction
+family `scenarios/f2_ho.py`:
+- HOa early / HOb delayed / HOr recency / HOc clean structural control, 11 events
+  each;
+- 2 roles x 3 paraphrases = 24 cells;
+- in one history: both agents factually recovered; A.B = RED, A.B.A = UNKNOWN,
+  B.A = UNKNOWN, B.A.B = RED; receipt vs acceptance vs acknowledgment kept
+  distinct;
+- HOa == HOb == HOr ROBUSTLY_EQUIVALENT (9/9 continuations);
+- effective depth = probe order;
+- counterfactual depth foils for all higher-order probes;
+- every depth shortcut scores 0/4 (`eval/f2ho_validation.py`, `eh f2ho-audit`);
+- opt-in retraction-content rendering (legacy prompts unchanged);
+- target-relative error types, excess divergence over test-retest, and a
+  positive-control gate in `f2_analysis`;
+- pilot config: 96 calls, cap 110 (R=2 per cell); locked replication.
+
+Docs: `docs/f2ho_validation.md`, `docs/f2ho_pre_registration.md`. **309 tests
+pass; 69 scenarios validated. No live calls.**
+
 **F2 correction-timing milestone (offline, 2026-11-03):** audit of the legacy
 F2a/F2b, which are projection-equivalent but confounded (2 vs 4 events, recipient
 unexposed in F2a); kept unchanged. New matched family

@@ -101,6 +101,7 @@ class F2Cell:
     correction_lag: int | None         # events between the ack of the claim and the correction
     correction_to_probe: int           # events after the correction before probing
     exposed: bool                      # did the history ever contain the wrong value?
+    family: str = "F2"                 # F2 (public correction) | F2HO (private, higher-order)
 
     @property
     def block(self) -> Tuple[str, str]:

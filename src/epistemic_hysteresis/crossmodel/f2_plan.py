@@ -9,7 +9,8 @@ from typing import Dict, List
 from ..agents.base import agent_view
 from ..agents.prompting import render_prompt
 from ..formal.language import Variable
-from ..scenarios.f2_timing import f2_cells, probe_paths
+from ..eval.f2_analysis import design_cells
+from ..scenarios.f2_timing import probe_paths
 from ..scenarios.library import by_id
 from .matrix import ExperimentMatrix, RunSpec
 
@@ -23,7 +24,7 @@ def counterbalanced_runs(matrix: ExperimentMatrix) -> List[RunSpec]:
     """Interleave conditions within each (replicate, source, paraphrase) block and
     alternate their order across blocks (ABBA), so time-of-run drift is not
     aligned with condition. Non-F2 scenarios keep their matrix order, first."""
-    cells = f2_cells()
+    cells = design_cells()
     other, blocks = [], defaultdict(list)
     for rs in matrix.expand():
         cell = cells.get(rs.scenario_id)
@@ -57,10 +58,12 @@ def f2_plan(matrix: ExperimentMatrix) -> dict:
     timeout_s = max(float(m.config.extra.get("timeout_s", 120)) for m in matrix.models)
     cap = matrix.max_calls
     chars = sum(_prompt_chars(r.scenario_id) for r in runs)
-    cells = f2_cells()
+    cells = design_cells()
     by_cond: Dict[str, int] = defaultdict(int)
     for r in runs:
-        by_cond[cells[r.scenario_id].condition if r.scenario_id in cells else "other"] += 1
+        c = cells.get(r.scenario_id)
+        by_cond[(c.condition if c.family == "F2" else f"{c.family}:{c.condition}")
+                if c else "other"] += 1
     return {
         "matrix": matrix.name,
         "n_conversations": len(runs),

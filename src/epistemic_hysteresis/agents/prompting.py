@@ -52,6 +52,9 @@ def _describe_event(e: Event, me: Agent, all_agents) -> str:
         return f"{speaker} acknowledged that {v}{w}."
     if e.kind == EventKind.RETRACTION:
         speaker = "You" if e.speaker == me else f"Agent {e.speaker}"
+        if e.note:  # opt-in: name the withdrawn statement (no new value is asserted)
+            whose = "your" if e.speaker == me else "their"
+            return f"{speaker} retracted {whose} earlier statement that {e.note}{w}."
         return f"{speaker} retracted an earlier statement{w}."
     return str(e)  # pragma: no cover
 

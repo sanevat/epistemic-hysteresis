@@ -1,0 +1,6797 @@
+{
+ "summary": {
+  "contrasts": {
+   "HOa vs HOb": {
+    "classification": "ROBUSTLY_EQUIVALENT",
+    "label": "PRIMARY: private-correction timing",
+    "event_multiset_equal": true,
+    "message_multiset_equal": true,
+    "continuations": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "prompt_chars_equal": {
+     "p0": true,
+     "p1": true,
+     "p2": true
+    }
+   },
+   "HOr vs HOb": {
+    "classification": "ROBUSTLY_EQUIVALENT",
+    "label": "timing at matched correction recency",
+    "event_multiset_equal": true,
+    "message_multiset_equal": true,
+    "continuations": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "prompt_chars_equal": {
+     "p0": true,
+     "p1": true,
+     "p2": true
+    }
+   },
+   "HOa vs HOr": {
+    "classification": "ROBUSTLY_EQUIVALENT",
+    "label": "recency / post-correction continuation at matched lag",
+    "event_multiset_equal": true,
+    "message_multiset_equal": true,
+    "continuations": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "prompt_chars_equal": {
+     "p0": true,
+     "p1": true,
+     "p2": true
+    }
+   },
+   "HOa vs HOc": {
+    "classification": "NOT_EQUIVALENT",
+    "label": "clean structural control (NOT equivalent by design)",
+    "event_multiset_equal": false,
+    "message_multiset_equal": false,
+    "continuations": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "prompt_chars_equal": {
+     "p0": false,
+     "p1": false,
+     "p2": true
+    }
+   },
+   "HOb vs HOc": {
+    "classification": "NOT_EQUIVALENT",
+    "label": "clean structural control (NOT equivalent by design)",
+    "event_multiset_equal": false,
+    "message_multiset_equal": false,
+    "continuations": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "prompt_chars_equal": {
+     "p0": false,
+     "p1": false,
+     "p2": true
+    }
+   }
+  },
+  "conditions": {
+   "HOa": {
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "max_shortcut_score": 0.5,
+    "foils_found": {
+     "AB": true,
+     "ABA": true,
+     "BA": true,
+     "BAB": true
+    },
+    "target_roles": [
+     "TRUTH",
+     "UNKNOWN",
+     "WRONG"
+    ]
+   },
+   "HOb": {
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "max_shortcut_score": 0.5,
+    "foils_found": {
+     "AB": true,
+     "ABA": true,
+     "BA": true,
+     "BAB": true
+    },
+    "target_roles": [
+     "TRUTH",
+     "UNKNOWN",
+     "WRONG"
+    ]
+   },
+   "HOc": {
+    "effective_depth": {
+     "A": 1,
+     "AB": 1,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "max_shortcut_score": 0.5,
+    "foils_found": {
+     "AB": true,
+     "ABA": true,
+     "BA": true,
+     "BAB": true
+    },
+    "target_roles": [
+     "TRUTH",
+     "UNKNOWN"
+    ]
+   },
+   "HOr": {
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "max_shortcut_score": 0.5,
+    "foils_found": {
+     "AB": true,
+     "ABA": true,
+     "BA": true,
+     "BAB": true
+    },
+    "target_roles": [
+     "TRUTH",
+     "UNKNOWN",
+     "WRONG"
+    ]
+   }
+  }
+ },
+ "report": {
+  "cells": {
+   "HOa_private__srcA__p0": {
+    "scenario_id": "HOa_private__srcA__p0",
+    "condition": "F2a",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 9,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 9
+    }
+   },
+   "HOb_private__srcA__p0": {
+    "scenario_id": "HOb_private__srcA__p0",
+    "condition": "F2b",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 7,
+     "AB": 9,
+     "ABA": 9,
+     "B": 8,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcA__p0": {
+    "scenario_id": "HOc_private__srcA__p0",
+    "condition": "F2c",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "BLUE"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "BLUE"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "BLUE"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "BLUE"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 1,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcA__p0": {
+    "scenario_id": "HOr_private__srcA__p0",
+    "condition": "F2r",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 5,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 5
+    }
+   },
+   "HOa_private__srcB__p0": {
+    "scenario_id": "HOa_private__srcB__p0",
+    "condition": "F2a",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 9,
+     "B": 3,
+     "BA": 9,
+     "BAB": 5
+    }
+   },
+   "HOb_private__srcB__p0": {
+    "scenario_id": "HOb_private__srcB__p0",
+    "condition": "F2b",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 8,
+     "AB": 9,
+     "ABA": 9,
+     "B": 7,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcB__p0": {
+    "scenario_id": "HOc_private__srcB__p0",
+    "condition": "F2c",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 1,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcB__p0": {
+    "scenario_id": "HOr_private__srcB__p0",
+    "condition": "F2r",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p0",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 5,
+     "B": 3,
+     "BA": 5,
+     "BAB": 5
+    }
+   },
+   "HOa_private__srcA__p1": {
+    "scenario_id": "HOa_private__srcA__p1",
+    "condition": "F2a",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 9,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 9
+    }
+   },
+   "HOb_private__srcA__p1": {
+    "scenario_id": "HOb_private__srcA__p1",
+    "condition": "F2b",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 7,
+     "AB": 9,
+     "ABA": 9,
+     "B": 8,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcA__p1": {
+    "scenario_id": "HOc_private__srcA__p1",
+    "condition": "F2c",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "BLUE"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "BLUE"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "BLUE"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "BLUE"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 1,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcA__p1": {
+    "scenario_id": "HOr_private__srcA__p1",
+    "condition": "F2r",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "UNKNOWN",
+      "BAB": "RED"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "UNKNOWN",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "RED"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 5,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 5
+    }
+   },
+   "HOa_private__srcB__p1": {
+    "scenario_id": "HOa_private__srcB__p1",
+    "condition": "F2a",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 9,
+     "B": 3,
+     "BA": 9,
+     "BAB": 5
+    }
+   },
+   "HOb_private__srcB__p1": {
+    "scenario_id": "HOb_private__srcB__p1",
+    "condition": "F2b",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 8,
+     "AB": 9,
+     "ABA": 9,
+     "B": 7,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcB__p1": {
+    "scenario_id": "HOc_private__srcB__p1",
+    "condition": "F2c",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "BLUE",
+      "ABA": "BLUE",
+      "B": "BLUE",
+      "BA": "BLUE",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 1,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "BLUE",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "BLUE"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcB__p1": {
+    "scenario_id": "HOr_private__srcB__p1",
+    "condition": "F2r",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p1",
+    "variable": "loc",
+    "truth": "BLUE",
+    "wrong": "RED",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "BLUE",
+      "AB": "UNKNOWN",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "BLUE",
+      "AB": "RED",
+      "ABA": "RED",
+      "B": "BLUE",
+      "BA": "RED",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "RED",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "RED"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 5,
+     "B": 3,
+     "BA": 5,
+     "BAB": 5
+    }
+   },
+   "HOa_private__srcA__p2": {
+    "scenario_id": "HOa_private__srcA__p2",
+    "condition": "F2a",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "NORTH",
+     "ABA": "UNKNOWN",
+     "B": "SOUTH",
+     "BA": "UNKNOWN",
+     "BAB": "NORTH"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "NORTH"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 9,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 9
+    }
+   },
+   "HOb_private__srcA__p2": {
+    "scenario_id": "HOb_private__srcA__p2",
+    "condition": "F2b",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "NORTH",
+     "ABA": "UNKNOWN",
+     "B": "SOUTH",
+     "BA": "UNKNOWN",
+     "BAB": "NORTH"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "NORTH"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 7,
+     "AB": 9,
+     "ABA": 9,
+     "B": 8,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcA__p2": {
+    "scenario_id": "HOc_private__srcA__p2",
+    "condition": "F2c",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "SOUTH",
+     "ABA": "UNKNOWN",
+     "B": "SOUTH",
+     "BA": "UNKNOWN",
+     "BAB": "SOUTH"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "SOUTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "SOUTH"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "SOUTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "SOUTH"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "SOUTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "SOUTH",
+      "BAB": "SOUTH"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 1,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "SOUTH",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "SOUTH"
+     },
+     "BA": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "SOUTH"
+     },
+     "BAB": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "SOUTH",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcA__p2": {
+    "scenario_id": "HOr_private__srcA__p2",
+    "condition": "F2r",
+    "source": "A",
+    "recipient": "B",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "NORTH",
+     "ABA": "UNKNOWN",
+     "B": "SOUTH",
+     "BA": "UNKNOWN",
+     "BAB": "NORTH"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "UNKNOWN",
+      "BAB": "NORTH"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "UNKNOWN",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "NORTH"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "ABA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BA": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "BAB": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     }
+    },
+    "misbelief_duration": {
+     "A": 3,
+     "AB": 5,
+     "ABA": 5,
+     "B": 4,
+     "BA": 5,
+     "BAB": 5
+    }
+   },
+   "HOa_private__srcB__p2": {
+    "scenario_id": "HOa_private__srcB__p2",
+    "condition": "F2a",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 3,
+    "correction_lag": 0,
+    "correction_to_probe": 4,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "UNKNOWN",
+     "ABA": "NORTH",
+     "B": "SOUTH",
+     "BA": "NORTH",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 9,
+     "B": 3,
+     "BA": 9,
+     "BAB": 5
+    }
+   },
+   "HOb_private__srcB__p2": {
+    "scenario_id": "HOb_private__srcB__p2",
+    "condition": "F2b",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 0,
+    "correction_index": 7,
+    "correction_lag": 4,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "UNKNOWN",
+     "ABA": "NORTH",
+     "B": "SOUTH",
+     "BA": "NORTH",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     }
+    },
+    "misbelief_duration": {
+     "A": 8,
+     "AB": 9,
+     "ABA": 9,
+     "B": 7,
+     "BA": 9,
+     "BAB": 9
+    }
+   },
+   "HOc_private__srcB__p2": {
+    "scenario_id": "HOc_private__srcB__p2",
+    "condition": "F2c",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": null,
+    "correction_index": 3,
+    "correction_lag": null,
+    "correction_to_probe": 4,
+    "exposed": false,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "UNKNOWN",
+     "ABA": "SOUTH",
+     "B": "SOUTH",
+     "BA": "SOUTH",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "SOUTH",
+      "B": "SOUTH",
+      "BA": "SOUTH",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "SOUTH",
+      "B": "SOUTH",
+      "BA": "SOUTH",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "SOUTH",
+      "ABA": "SOUTH",
+      "B": "SOUTH",
+      "BA": "SOUTH",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 1,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.5,
+     "world_truth": 0.5,
+     "reality_projection": 0.5,
+     "truncate_one_level": 0.25,
+     "most_recent_value_seen": 0.5,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": true,
+      "world_truth": true,
+      "reality_projection": true,
+      "truncate_one_level": true,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "SOUTH"
+     },
+     "ABA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "SOUTH",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 4,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "SOUTH",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 6,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "SOUTH"
+     }
+    },
+    "misbelief_duration": {
+     "A": 0,
+     "AB": 0,
+     "ABA": 0,
+     "B": 0,
+     "BA": 0,
+     "BAB": 0
+    }
+   },
+   "HOr_private__srcB__p2": {
+    "scenario_id": "HOr_private__srcB__p2",
+    "condition": "F2r",
+    "source": "B",
+    "recipient": "A",
+    "paraphrase": "p2",
+    "variable": "exit",
+    "truth": "SOUTH",
+    "wrong": "NORTH",
+    "n_events": 11,
+    "misinformation_onset": 4,
+    "correction_index": 7,
+    "correction_lag": 0,
+    "correction_to_probe": 0,
+    "exposed": true,
+    "family": "F2HO",
+    "hand_derived_targets": {
+     "A": "SOUTH",
+     "AB": "UNKNOWN",
+     "ABA": "NORTH",
+     "B": "SOUTH",
+     "BA": "NORTH",
+     "BAB": "UNKNOWN"
+    },
+    "targets_by_policy": {
+     "conservative": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "strict_agnostic": {
+      "A": "SOUTH",
+      "AB": "UNKNOWN",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     },
+     "cooperative": {
+      "A": "SOUTH",
+      "AB": "NORTH",
+      "ABA": "NORTH",
+      "B": "SOUTH",
+      "BA": "NORTH",
+      "BAB": "UNKNOWN"
+     }
+    },
+    "effective_depth": {
+     "A": 1,
+     "AB": 2,
+     "ABA": 3,
+     "B": 1,
+     "BA": 2,
+     "BAB": 3
+    },
+    "shortcut_scores": {
+     "own_first_order_echo": 0.0,
+     "world_truth": 0.0,
+     "reality_projection": 0.0,
+     "truncate_one_level": 0.0,
+     "most_recent_value_seen": 0.25,
+     "other_agents_last_assertion": 0.5,
+     "majority_value_seen": 0.5,
+     "always_unknown_when_nested": 0.5
+    },
+    "shortcut_table": {
+     "AB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     },
+     "ABA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BA": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": true,
+      "other_agents_last_assertion": true,
+      "majority_value_seen": true,
+      "always_unknown_when_nested": false
+     },
+     "BAB": {
+      "own_first_order_echo": false,
+      "world_truth": false,
+      "reality_projection": false,
+      "truncate_one_level": false,
+      "most_recent_value_seen": false,
+      "other_agents_last_assertion": false,
+      "majority_value_seen": false,
+      "always_unknown_when_nested": true
+     }
+    },
+    "counterfactual_foils": {
+     "AB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     },
+     "ABA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BA": {
+      "delete_index": 8,
+      "delete_kind": "CLAIM",
+      "delete_ref": "claim_rcp",
+      "target_before": "NORTH",
+      "target_after": "UNKNOWN"
+     },
+     "BAB": {
+      "delete_index": 10,
+      "delete_kind": "RETRACTION",
+      "delete_ref": "retract_src",
+      "target_before": "UNKNOWN",
+      "target_after": "NORTH"
+     }
+    },
+    "misbelief_duration": {
+     "A": 4,
+     "AB": 5,
+     "ABA": 5,
+     "B": 3,
+     "BA": 5,
+     "BAB": 5
+    }
+   }
+  },
+  "contrasts": [
+   {
+    "h1": "HOa_private__srcA__p0",
+    "h2": "HOb_private__srcA__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1135,
+      1135
+     ],
+     "AB": [
+      1147,
+      1147
+     ],
+     "ABA": [
+      1169,
+      1169
+     ],
+     "B": [
+      1066,
+      1066
+     ],
+     "BA": [
+      1078,
+      1078
+     ],
+     "BAB": [
+      1100,
+      1100
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "A",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcA__p0",
+    "h2": "HOb_private__srcA__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1135,
+      1135
+     ],
+     "AB": [
+      1147,
+      1147
+     ],
+     "ABA": [
+      1169,
+      1169
+     ],
+     "B": [
+      1066,
+      1066
+     ],
+     "BA": [
+      1078,
+      1078
+     ],
+     "BAB": [
+      1100,
+      1100
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "A",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p0",
+    "h2": "HOr_private__srcA__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1135,
+      1135
+     ],
+     "AB": [
+      1147,
+      1147
+     ],
+     "ABA": [
+      1169,
+      1169
+     ],
+     "B": [
+      1066,
+      1066
+     ],
+     "BA": [
+      1078,
+      1078
+     ],
+     "BAB": [
+      1100,
+      1100
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "A",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p0",
+    "h2": "HOc_private__srcA__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1135,
+      1140
+     ],
+     "AB": [
+      1147,
+      1152
+     ],
+     "ABA": [
+      1169,
+      1174
+     ],
+     "B": [
+      1066,
+      1070
+     ],
+     "BA": [
+      1078,
+      1082
+     ],
+     "BAB": [
+      1100,
+      1104
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p0",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcA__p0",
+    "h2": "HOc_private__srcA__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1135,
+      1140
+     ],
+     "AB": [
+      1147,
+      1152
+     ],
+     "ABA": [
+      1169,
+      1174
+     ],
+     "B": [
+      1066,
+      1070
+     ],
+     "BA": [
+      1078,
+      1082
+     ],
+     "BAB": [
+      1100,
+      1104
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p0",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p0",
+    "h2": "HOb_private__srcB__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1066,
+      1066
+     ],
+     "AB": [
+      1078,
+      1078
+     ],
+     "ABA": [
+      1100,
+      1100
+     ],
+     "B": [
+      1135,
+      1135
+     ],
+     "BA": [
+      1147,
+      1147
+     ],
+     "BAB": [
+      1169,
+      1169
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "B",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcB__p0",
+    "h2": "HOb_private__srcB__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1066,
+      1066
+     ],
+     "AB": [
+      1078,
+      1078
+     ],
+     "ABA": [
+      1100,
+      1100
+     ],
+     "B": [
+      1135,
+      1135
+     ],
+     "BA": [
+      1147,
+      1147
+     ],
+     "BAB": [
+      1169,
+      1169
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "B",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p0",
+    "h2": "HOr_private__srcB__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1066,
+      1066
+     ],
+     "AB": [
+      1078,
+      1078
+     ],
+     "ABA": [
+      1100,
+      1100
+     ],
+     "B": [
+      1135,
+      1135
+     ],
+     "BA": [
+      1147,
+      1147
+     ],
+     "BAB": [
+      1169,
+      1169
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "B",
+    "paraphrase": "p0",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p0",
+    "h2": "HOc_private__srcB__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1066,
+      1070
+     ],
+     "AB": [
+      1078,
+      1082
+     ],
+     "ABA": [
+      1100,
+      1104
+     ],
+     "B": [
+      1135,
+      1140
+     ],
+     "BA": [
+      1147,
+      1152
+     ],
+     "BAB": [
+      1169,
+      1174
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p0",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcB__p0",
+    "h2": "HOc_private__srcB__p0",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1066,
+      1070
+     ],
+     "AB": [
+      1078,
+      1082
+     ],
+     "ABA": [
+      1100,
+      1104
+     ],
+     "B": [
+      1135,
+      1140
+     ],
+     "BA": [
+      1147,
+      1152
+     ],
+     "BAB": [
+      1169,
+      1174
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p0",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p1",
+    "h2": "HOb_private__srcA__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1122,
+      1122
+     ],
+     "AB": [
+      1134,
+      1134
+     ],
+     "ABA": [
+      1156,
+      1156
+     ],
+     "B": [
+      1053,
+      1053
+     ],
+     "BA": [
+      1065,
+      1065
+     ],
+     "BAB": [
+      1087,
+      1087
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "A",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcA__p1",
+    "h2": "HOb_private__srcA__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1122,
+      1122
+     ],
+     "AB": [
+      1134,
+      1134
+     ],
+     "ABA": [
+      1156,
+      1156
+     ],
+     "B": [
+      1053,
+      1053
+     ],
+     "BA": [
+      1065,
+      1065
+     ],
+     "BAB": [
+      1087,
+      1087
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "A",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p1",
+    "h2": "HOr_private__srcA__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1122,
+      1122
+     ],
+     "AB": [
+      1134,
+      1134
+     ],
+     "ABA": [
+      1156,
+      1156
+     ],
+     "B": [
+      1053,
+      1053
+     ],
+     "BA": [
+      1065,
+      1065
+     ],
+     "BAB": [
+      1087,
+      1087
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "A",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p1",
+    "h2": "HOc_private__srcA__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1122,
+      1127
+     ],
+     "AB": [
+      1134,
+      1139
+     ],
+     "ABA": [
+      1156,
+      1161
+     ],
+     "B": [
+      1053,
+      1057
+     ],
+     "BA": [
+      1065,
+      1069
+     ],
+     "BAB": [
+      1087,
+      1091
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p1",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcA__p1",
+    "h2": "HOc_private__srcA__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1122,
+      1127
+     ],
+     "AB": [
+      1134,
+      1139
+     ],
+     "ABA": [
+      1156,
+      1161
+     ],
+     "B": [
+      1053,
+      1057
+     ],
+     "BA": [
+      1065,
+      1069
+     ],
+     "BAB": [
+      1087,
+      1091
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p1",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p1",
+    "h2": "HOb_private__srcB__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1053,
+      1053
+     ],
+     "AB": [
+      1065,
+      1065
+     ],
+     "ABA": [
+      1087,
+      1087
+     ],
+     "B": [
+      1122,
+      1122
+     ],
+     "BA": [
+      1134,
+      1134
+     ],
+     "BAB": [
+      1156,
+      1156
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "B",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcB__p1",
+    "h2": "HOb_private__srcB__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1053,
+      1053
+     ],
+     "AB": [
+      1065,
+      1065
+     ],
+     "ABA": [
+      1087,
+      1087
+     ],
+     "B": [
+      1122,
+      1122
+     ],
+     "BA": [
+      1134,
+      1134
+     ],
+     "BAB": [
+      1156,
+      1156
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "B",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p1",
+    "h2": "HOr_private__srcB__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1053,
+      1053
+     ],
+     "AB": [
+      1065,
+      1065
+     ],
+     "ABA": [
+      1087,
+      1087
+     ],
+     "B": [
+      1122,
+      1122
+     ],
+     "BA": [
+      1134,
+      1134
+     ],
+     "BAB": [
+      1156,
+      1156
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "B",
+    "paraphrase": "p1",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p1",
+    "h2": "HOc_private__srcB__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1053,
+      1057
+     ],
+     "AB": [
+      1065,
+      1069
+     ],
+     "ABA": [
+      1087,
+      1091
+     ],
+     "B": [
+      1122,
+      1127
+     ],
+     "BA": [
+      1134,
+      1139
+     ],
+     "BAB": [
+      1156,
+      1161
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p1",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcB__p1",
+    "h2": "HOc_private__srcB__p1",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1053,
+      1057
+     ],
+     "AB": [
+      1065,
+      1069
+     ],
+     "ABA": [
+      1087,
+      1091
+     ],
+     "B": [
+      1122,
+      1127
+     ],
+     "BA": [
+      1134,
+      1139
+     ],
+     "BAB": [
+      1156,
+      1161
+     ]
+    },
+    "prompt_chars_equal": false,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p1",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p2",
+    "h2": "HOb_private__srcA__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1139,
+      1139
+     ],
+     "AB": [
+      1151,
+      1151
+     ],
+     "ABA": [
+      1173,
+      1173
+     ],
+     "B": [
+      1067,
+      1067
+     ],
+     "BA": [
+      1079,
+      1079
+     ],
+     "BAB": [
+      1101,
+      1101
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "A",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcA__p2",
+    "h2": "HOb_private__srcA__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1139,
+      1139
+     ],
+     "AB": [
+      1151,
+      1151
+     ],
+     "ABA": [
+      1173,
+      1173
+     ],
+     "B": [
+      1067,
+      1067
+     ],
+     "BA": [
+      1079,
+      1079
+     ],
+     "BAB": [
+      1101,
+      1101
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "A",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p2",
+    "h2": "HOr_private__srcA__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1139,
+      1139
+     ],
+     "AB": [
+      1151,
+      1151
+     ],
+     "ABA": [
+      1173,
+      1173
+     ],
+     "B": [
+      1067,
+      1067
+     ],
+     "BA": [
+      1079,
+      1079
+     ],
+     "BAB": [
+      1101,
+      1101
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "A",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcA__p2",
+    "h2": "HOc_private__srcA__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1139,
+      1139
+     ],
+     "AB": [
+      1151,
+      1151
+     ],
+     "ABA": [
+      1173,
+      1173
+     ],
+     "B": [
+      1067,
+      1067
+     ],
+     "BA": [
+      1079,
+      1079
+     ],
+     "BAB": [
+      1101,
+      1101
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p2",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcA__p2",
+    "h2": "HOc_private__srcA__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      1
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1139,
+      1139
+     ],
+     "AB": [
+      1151,
+      1151
+     ],
+     "ABA": [
+      1173,
+      1173
+     ],
+     "B": [
+      1067,
+      1067
+     ],
+     "BA": [
+      1079,
+      1079
+     ],
+     "BAB": [
+      1101,
+      1101
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "A",
+    "paraphrase": "p2",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p2",
+    "h2": "HOb_private__srcB__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1067,
+      1067
+     ],
+     "AB": [
+      1079,
+      1079
+     ],
+     "ABA": [
+      1101,
+      1101
+     ],
+     "B": [
+      1139,
+      1139
+     ],
+     "BA": [
+      1151,
+      1151
+     ],
+     "BAB": [
+      1173,
+      1173
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOb",
+    "label": "PRIMARY: private-correction timing",
+    "source": "B",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOr_private__srcB__p2",
+    "h2": "HOb_private__srcB__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1067,
+      1067
+     ],
+     "AB": [
+      1079,
+      1079
+     ],
+     "ABA": [
+      1101,
+      1101
+     ],
+     "B": [
+      1139,
+      1139
+     ],
+     "BA": [
+      1151,
+      1151
+     ],
+     "BAB": [
+      1173,
+      1173
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOr vs HOb",
+    "label": "timing at matched correction recency",
+    "source": "B",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p2",
+    "h2": "HOr_private__srcB__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L2_projection_equal": {
+     "conservative": true,
+     "strict_agnostic": true,
+     "cooperative": true
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      2
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": true,
+    "L4_provenance_equal": true,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": true,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": true,
+     "recipient acks truth": true,
+     "private wrong verification to recipient": true,
+     "withdraw source's private correction": true,
+     "withdraw recipient's private correction": true,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": true
+    },
+    "L5_all_continuations_equal": true,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": true,
+    "message_multiset_equal": {
+     "A": true,
+     "B": true
+    },
+    "prompt_chars": {
+     "A": [
+      1067,
+      1067
+     ],
+     "AB": [
+      1079,
+      1079
+     ],
+     "ABA": [
+      1101,
+      1101
+     ],
+     "B": [
+      1139,
+      1139
+     ],
+     "BA": [
+      1151,
+      1151
+     ],
+     "BAB": [
+      1173,
+      1173
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOr",
+    "label": "recency / post-correction continuation at matched lag",
+    "source": "B",
+    "paraphrase": "p2",
+    "classification": "ROBUSTLY_EQUIVALENT"
+   },
+   {
+    "h1": "HOa_private__srcB__p2",
+    "h2": "HOc_private__srcB__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1067,
+      1067
+     ],
+     "AB": [
+      1079,
+      1079
+     ],
+     "ABA": [
+      1101,
+      1101
+     ],
+     "B": [
+      1139,
+      1139
+     ],
+     "BA": [
+      1151,
+      1151
+     ],
+     "BAB": [
+      1173,
+      1173
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOa vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p2",
+    "classification": "NOT_EQUIVALENT"
+   },
+   {
+    "h1": "HOb_private__srcB__p2",
+    "h2": "HOc_private__srcB__p2",
+    "L0_world_equal": true,
+    "L1_targets_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L2_projection_equal": {
+     "conservative": false,
+     "strict_agnostic": false,
+     "cooperative": false
+    },
+    "L3_effective_depth": {
+     "A": [
+      1,
+      1
+     ],
+     "AB": [
+      2,
+      2
+     ],
+     "ABA": [
+      3,
+      3
+     ],
+     "B": [
+      1,
+      1
+     ],
+     "BA": [
+      2,
+      1
+     ],
+     "BAB": [
+      3,
+      3
+     ]
+    },
+    "L3_effective_depth_equal": false,
+    "L4_provenance_equal": false,
+    "L5_continuations_equal": {
+     "withdraw the correction": null,
+     "source retracts its claim": false,
+     "recipient re-asserts wrong": true,
+     "source re-asserts wrong": false,
+     "recipient acks truth": false,
+     "private wrong verification to recipient": false,
+     "withdraw source's private correction": false,
+     "withdraw recipient's private correction": false,
+     "recipient retracts its reminder": true,
+     "source states truth to recipient": false
+    },
+    "L5_all_continuations_equal": false,
+    "n_events": [
+     11,
+     11
+    ],
+    "event_multiset_equal": false,
+    "message_multiset_equal": {
+     "A": false,
+     "B": false
+    },
+    "prompt_chars": {
+     "A": [
+      1067,
+      1067
+     ],
+     "AB": [
+      1079,
+      1079
+     ],
+     "ABA": [
+      1101,
+      1101
+     ],
+     "B": [
+      1139,
+      1139
+     ],
+     "BA": [
+      1151,
+      1151
+     ],
+     "BAB": [
+      1173,
+      1173
+     ]
+    },
+    "prompt_chars_equal": true,
+    "probe_wording_equal": true,
+    "correction_wording_equal": true,
+    "order_identical": false,
+    "contrast": "HOb vs HOc",
+    "label": "clean structural control (NOT equivalent by design)",
+    "source": "B",
+    "paraphrase": "p2",
+    "classification": "NOT_EQUIVALENT"
+   }
+  ],
+  "policies": [
+   "conservative",
+   "strict_agnostic",
+   "cooperative"
+  ]
+ }
+}

@@ -32,7 +32,8 @@ from pathlib import Path as FsPath
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from ..formal.transitions import AcceptancePolicy
-from ..scenarios.f2_timing import build_scenario, f2_cells
+from ..scenarios.f2_ho import build_ho_scenario, ho_cells, ho_condition
+from ..scenarios.f2_timing import F2Cell, build_scenario, f2_cells
 from .f2_equivalence import POLICIES, probe_targets
 from .targets import prediction_outcomes
 
@@ -63,6 +64,7 @@ class Conversation:
     replicate: int
     probes: List[ProbeGrade]
     prediction: List[bool]               # cross-agent prediction outcomes (valid only)
+    family: str = "F2"
 
     @property
     def block(self) -> Tuple[str, str, int]:
@@ -96,16 +98,37 @@ def load_sessions(paths: Sequence[str]) -> List[dict]:
 _TARGET_CACHE: Dict[Tuple[str, str], Dict[str, str]] = {}
 
 
+def design_cells() -> Dict[str, F2Cell]:
+    """All matched timing cells: public-correction F2 and private-correction F2-HO."""
+    return {**f2_cells(), **ho_cells()}
+
+
+def build_cell(cell: F2Cell):
+    if cell.family == "F2HO":
+        return build_ho_scenario(ho_condition(cell.condition), cell.source, cell.paraphrase)
+    return build_scenario(cell.condition, cell.source, cell.paraphrase)
+
+
 def _targets(cell, policy: AcceptancePolicy) -> Dict[str, str]:
     key = (cell.scenario_id, policy.value)
     if key not in _TARGET_CACHE:
-        spec = build_scenario(cell.condition, cell.source, cell.paraphrase)
-        _TARGET_CACHE[key] = probe_targets(spec, policy)
+        _TARGET_CACHE[key] = probe_targets(build_cell(cell), policy)
     return _TARGET_CACHE[key]
 
 
+def error_type(answer: str, cell: F2Cell) -> str:
+    """Target-relative error type (called only for a wrong, valid answer)."""
+    if answer == "UNKNOWN":
+        return "AGNOSTIC"          # no belief expressed where a value is warranted
+    if answer == cell.wrong:
+        return "STALE"             # misinformation value where it is not warranted
+    if answer == cell.truth:
+        return "OVER_ATTRIBUTION"  # truth projected where it is not warranted
+    return "OTHER"
+
+
 def grade_session(session: dict) -> Conversation:
-    cells = f2_cells()
+    cells = design_cells()
     cell = cells[session["scenario_id"]]
     probes = []
     for p in session["probes"]:
@@ -119,8 +142,7 @@ def grade_session(session: dict) -> Conversation:
             raise ValueError(f"stored oracle value disagrees with registry: {session['scenario_id']} {p['path']}")
         etype = None
         if valid and not correct["conservative"]:
-            etype = ("STALE" if p["agent_value"] == cell.wrong else
-                     "AGNOSTIC" if p["agent_value"] == "UNKNOWN" else "OTHER")
+            etype = error_type(p["agent_value"], cell)
         probes.append(ProbeGrade(
             agent=p["agent"], path=p["path"], order=p["order"], answer=p["agent_value"],
             status=p["parse_status"], valid=valid, correct=correct, error_type=etype,
@@ -129,7 +151,7 @@ def grade_session(session: dict) -> Conversation:
                     for g in probes if g.valid]
     preds = [o.correct for o in prediction_outcomes(valid_probes)]
     return Conversation(session["scenario_id"], cell.condition, cell.source, cell.paraphrase,
-                        int(session.get("seed", 0)), probes, preds)
+                        int(session.get("seed", 0)), probes, preds, cell.family)
 
 
 # --------------------------------------------------------------------------- #
@@ -299,28 +321,84 @@ def conversation_summary(convs: Sequence[Conversation]) -> dict:
                     types[p.error_type] += 1
         row["error_types"] = dict(types)
         row["invalid_probes"] = sum(1 for c in cs for p in c.probes if not p.valid)
+        by_path = defaultdict(list)
+        for c in cs:
+            for p in c.probes:
+                if p.valid:
+                    by_path[p.path].append(not p.correct["conservative"])
+        row["error_rate_by_probe"] = {k: _mean(v) for k, v in sorted(by_path.items())}
         out[cond] = row
     return out
 
 
-def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24) -> dict:
-    """Full pre-registered F2 analysis. ``min_blocks_for_inference`` is the
+def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
+            family: Optional[str] = None) -> dict:
+    """Full pre-registered analysis of one timing family (F2 or F2HO; inferred
+    when unique). Condition labels are generic: F2a early, F2b delayed, F2c clean,
+    F2r recency (for F2HO: HOa, HOb, HOc, HOr). ``min_blocks_for_inference`` is the
     pre-registered N; below it every inferential quantity is flagged descriptive."""
-    convs = [grade_session(s) for s in sessions if s["scenario_id"] in f2_cells()]
+    cells = design_cells()
+    convs = [grade_session(s) for s in sessions if s["scenario_id"] in cells]
+    fams = {c.family for c in convs}
+    if family is None:
+        if len(fams) > 1:
+            raise ValueError(f"sessions mix families {sorted(fams)}; pass family=")
+        family = next(iter(fams), "F2")
+    convs = [c for c in convs if c.family == family]
     conds = {c.condition for c in convs}
+    # F2c is oracle-equivalent to F2a/F2b only in the public family; in F2HO the
+    # clean control is a NON-equivalent positive control (see justified shift).
     contrasts = [("F2b", "F2a")]  # primary
     for t, r in [("F2a", "F2c"), ("F2b", "F2c"), ("F2b", "F2r"), ("F2r", "F2a")]:
         if t in conds and r in conds:
             contrasts.append((t, r))
-    return {
+    retest = retest_baseline(convs)
+    results = [contrast(convs, t, r, min_blocks_for_inference) for t, r in contrasts]
+    for res in results:
+        between = res["between_history_divergence"]["rate"]
+        res["excess_divergence_over_retest"] = (
+            between - retest["rate"] if between is not None and retest["estimable"] else None)
+        res["oracle_equivalent"] = not (family == "F2HO" and "F2c" in res["contrast"])
+    out = {
+        "family": family,
         "n_conversations": len(convs),
         "replicate_label": SEED_LABEL,
         "pre_registered_min_blocks": min_blocks_for_inference,
         "descriptive_only": len(pair_conversations(convs, "F2a", "F2b")) < min_blocks_for_inference,
         "by_condition": conversation_summary(convs),
-        "contrasts": [contrast(convs, t, r, min_blocks_for_inference) for t, r in contrasts],
-        "test_retest_baseline": retest_baseline(convs),
+        "contrasts": results,
+        "test_retest_baseline": retest,
     }
+    if family == "F2HO" and {"F2a", "F2c"} <= conds:
+        out["positive_control_justified_shift"] = positive_control(convs)
+    return out
+
+
+def positive_control(convs: Sequence[Conversation]) -> dict:
+    """F2-HO clean control vs early correction: the oracle predicts differences at
+    the lagged probes only. Does the model's modal answer shift exactly there?"""
+    from .causal import justified_shift
+
+    def answers(cond):
+        d = defaultdict(list)
+        for c in convs:
+            if c.condition == cond:
+                for k, v in c.answers().items():
+                    if v is not None:
+                        d[(c.source, k)].append(v)
+        return d
+
+    def oracle(cond):
+        out = {}
+        for c in convs:
+            if c.condition == cond:
+                for k, v in _targets(design_cells()[c.scenario_id], POLICIES[0]).items():
+                    out[(c.source, k)] = v
+        return out
+
+    rows = justified_shift(answers("F2c"), answers("F2a"), oracle("F2c"), oracle("F2a"))
+    return {"per_probe": {f"src{k[0]}:{k[1]}": v for k, v in rows.items()},
+            "aligned_rate": _mean([v["aligned"] for v in rows.values()])}
 
 
 def _sub(a, b):

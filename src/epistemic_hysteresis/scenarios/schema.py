@@ -13,6 +13,7 @@ the oracle and its tests run with no third-party dependency.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Dict, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, Field, model_validator
@@ -48,9 +49,17 @@ class EventSpec(BaseModel):
     value: Optional[str] = None
     target: Optional[str] = None         # RETRACTION: ref of the targeted event
     acknowledges: Optional[str] = None   # ref of the claim this ack/reply depends on
+    # Optional rendered content (e.g. "loc=RED" for a RETRACTION, naming what was
+    # withdrawn). Prompt-only: no effect on the formal update. Unset = old wording.
+    note: Optional[str] = None
 
     def realize(self, factory: EventFactory, all_agents: Tuple[str, ...],
                 ref_to_id: Dict[str, str]) -> Event:
+        event = self._realize(factory, all_agents, ref_to_id)
+        return replace(event, note=self.note) if self.note else event
+
+    def _realize(self, factory: EventFactory, all_agents: Tuple[str, ...],
+                 ref_to_id: Dict[str, str]) -> Event:
         k = self.kind
         if k == EventKind.PRIVATE_OBSERVATION:
             return factory.private_observation(self.agent, self.variable, self.value)

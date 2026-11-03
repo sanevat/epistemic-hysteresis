@@ -1,0 +1,61 @@
+{
+  "name": "f2ho-private-timing-replication-sonnet-headless",
+  "_README": "F2-HO REPLICATION (LOCKED: cost_limit_usd=0 -> runner refuses to spend). Stage R1 variance estimation: 4 conditions x 2 roles x 3 matched paraphrases (p0,p1 wording; p2 relabeled exit NORTH/SOUTH) x R=2 unseeded replicates = 48 conversations x 6 = 288 invocations. R1 variance components fix N for the confirmatory R2 (pre-registered target 48 HOa/HOb blocks, R=8); see docs/f2ho_pre_registration.md.",
+  "models": [
+    {
+      "key": "sonnet",
+      "family": "claude",
+      "provider": "claude_headless",
+      "model_id": "sonnet",
+      "harness": "claude_headless",
+      "config": {
+        "provider": "claude_headless",
+        "model": "sonnet",
+        "requires_key": false,
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "max_retries": 2,
+        "extra": {
+          "timeout_s": 120,
+          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+        }
+      }
+    }
+  ],
+  "scenario_ids": [
+    "HOa_private__srcA__p0",
+    "HOb_private__srcA__p0",
+    "HOc_private__srcA__p0",
+    "HOr_private__srcA__p0",
+    "HOa_private__srcB__p0",
+    "HOb_private__srcB__p0",
+    "HOc_private__srcB__p0",
+    "HOr_private__srcB__p0",
+    "HOa_private__srcA__p1",
+    "HOb_private__srcA__p1",
+    "HOc_private__srcA__p1",
+    "HOr_private__srcA__p1",
+    "HOa_private__srcB__p1",
+    "HOb_private__srcB__p1",
+    "HOc_private__srcB__p1",
+    "HOr_private__srcB__p1",
+    "HOa_private__srcA__p2",
+    "HOb_private__srcA__p2",
+    "HOc_private__srcA__p2",
+    "HOr_private__srcA__p2",
+    "HOa_private__srcB__p2",
+    "HOb_private__srcB__p2",
+    "HOc_private__srcB__p2",
+    "HOr_private__srcB__p2"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 2,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": 320
+}
