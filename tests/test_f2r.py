@@ -244,9 +244,62 @@ def test_runner_with_stub_adapter_logs_everything(tmp_path):
                                                           requires_key=False),
                             conversations=[runner.Conversation(item="S1_value_flag_corrloss")],
                             max_calls=20, cost_limit_usd=1.0)
-    res = runner.run(cfg, str(tmp_path / "s"), approve_spend=True, adapter_factory=lambda c: Stub())
+    from epistemic_hysteresis.agents.headless import GLOBAL_BUDGET
+    try:
+        res = runner.run(cfg, str(tmp_path / "s"), approve_spend=True, adapter_factory=lambda c: Stub())
+    finally:
+        GLOBAL_BUDGET.reset(None)
     raw = [json.loads(l) for l in open(res["raw.jsonl"], encoding="utf-8")]
     assert len(raw) == 10 and all(r["parsed"] == "BLUE" and r["output"].endswith("BLUE") for r in raw)
     s = json.loads(open(res["sessions.jsonl"], encoding="utf-8").readline())
     m = analysis.conversation_metrics(s)
     assert m["error_types"].get("OVER_ATTRIBUTION", 0) > 0   # BLUE where UNKNOWN/RED warranted
+
+
+# --------------------------------------------------------------------------- #
+# 160-call construct pilot: config, budget stop, report
+# --------------------------------------------------------------------------- #
+def test_pilot160_config_exact():
+    cfg = runner.load("configs/f2r_pilot160_claude_headless.json")
+    pl = runner.plan(cfg)
+    assert pl["conversations"] == 16 and pl["planned_invocations"] == 160
+    assert cfg.max_calls == 176 and cfg.model.provider == "claude_headless"
+    assert {(c.item, c.source) for c in cfg.conversations} == {(n, s) for n in SELECTED for s in "AB"}
+    assert all(c.layout == "a" and c.replicate == 0 for c in cfg.conversations)
+
+
+def test_runner_stops_cleanly_at_attempt_cap(tmp_path):
+    from epistemic_hysteresis.agents.headless import GLOBAL_BUDGET
+    from epistemic_hysteresis.agents.llm import LLMConfig, RunRecord
+
+    class Charging:
+        def complete(self, prompt, *, scenario_id, agent):
+            GLOBAL_BUDGET.charge()
+            return RunRecord(scenario_id=scenario_id, agent=agent, provider="stub", model="stub",
+                             temperature=0.0, seed=None, prompt=prompt, output="ANSWER: BLUE")
+
+    cfg = runner.RichConfig(name="cap", model=LLMConfig(provider="claude_headless", model="sonnet",
+                                                         requires_key=False),
+                            conversations=[runner.Conversation(item="S1_value_flag_corrloss"),
+                                           runner.Conversation(item="S2_value_norep_corrreplyloss")],
+                            max_calls=13, cost_limit_usd=1.0)
+    try:
+        res = runner.run(cfg, str(tmp_path / "c"), approve_spend=True, adapter_factory=lambda c: Charging())
+    finally:
+        GLOBAL_BUDGET.reset(None)   # the budget is process-wide: never leak a cap into other tests
+    assert res["invocations"] == 13 and res["budget_charged"] == 13 and "cap" in res["stopped"]
+    sess = [json.loads(l) for l in open(res["sessions.jsonl"], encoding="utf-8")]
+    assert [s["complete"] for s in sess] == [True, False]
+
+
+def test_pilot_report_on_mock(tmp_path):
+    from epistemic_hysteresis.rich.pilot_report import report
+    cfg = runner.load("configs/f2r_pilot160_mock.json")
+    res = runner.run(cfg.model_copy(update={"conversations": cfg.conversations[:4]}), str(tmp_path / "r"))
+    ss = [json.loads(l) for l in open(res["sessions.jsonl"], encoding="utf-8")]
+    r = report(ss)
+    rp = r["baselines_on_certified"]["recursive_perspective"]
+    assert rp["model_minus_baseline"] == 0 and rp["model_agreement_with_baseline"] == 1.0
+    assert r["baselines_on_certified"]["epistemic_oracle"]["baseline_accuracy"] == 1.0
+    lo, hi = r["certified_effective_depth"]["ci95_conversation_cluster"]
+    assert lo <= r["certified_effective_depth"]["accuracy"] <= hi

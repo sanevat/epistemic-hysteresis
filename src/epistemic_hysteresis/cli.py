@@ -572,12 +572,20 @@ def f2r_audit(out: str = typer.Option("results/f2r_validation.json"),
 def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
               prefix: str = typer.Option("results/f2r_pilot"),
               execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),
-              min_blocks: int = typer.Option(48)) -> None:
+              min_blocks: int = typer.Option(48),
+              conv_slice: Optional[str] = typer.Option(None, "--slice",
+                                                       help="run conversations[start:end] only, e.g. 0:1"),
+              attempt_cap: Optional[int] = typer.Option(None, help="override max_calls (remaining shared budget)")) -> None:
     """Plan (and, for mock or with --execute, run) the F2-HO-R pilot."""
     from .eval.manifest import CallAccount, build_manifest
     from .rich import analysis, runner
 
     cfg = runner.load(config)
+    if conv_slice:
+        a, b = (int(x) if x else None for x in conv_slice.split(":"))
+        cfg = cfg.model_copy(update={"conversations": cfg.conversations[a:b]})
+    if attempt_cap is not None:
+        cfg = cfg.model_copy(update={"max_calls": attempt_cap})
     pl = runner.plan(cfg)
     order = pl.pop("order")
     typer.echo(f"# F2-HO-R plan '{cfg.name}'")

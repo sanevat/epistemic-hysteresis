@@ -1,0 +1,116 @@
+{
+  "name": "f2r-construct-pilot160-sonnet-headless",
+  "_README": "F2-HO-R CONSTRUCT-VALIDITY PILOT, authorized 2026-11-03: max 160 planned invocations, hard ceiling 176 subprocess attempts incl. retries, Claude Code subscription auth only. 8 frozen v2 items x early layout (a) x both role assignments, replicate 0 = 16 conversations x 10 probes. No timing comparison, no replicates. Smoke test = conversations[0:1]; main run = conversations[1:] with the remaining attempt budget.",
+  "model": {
+    "provider": "claude_headless",
+    "model": "sonnet",
+    "requires_key": false,
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "max_retries": 2,
+    "extra": {
+      "timeout_s": 120,
+      "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+    }
+  },
+  "conversations": [
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    }
+  ],
+  "max_calls": 176,
+  "cost_limit_usd": 20.0
+}

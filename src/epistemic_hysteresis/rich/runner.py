@@ -22,6 +22,7 @@ from typing import Callable, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
+from ..agents.headless import BudgetExceeded
 from ..agents.llm import LLMConfig, RunRecord
 from ..agents.prompting import parse_answer
 from .baselines import all_answers
@@ -115,8 +116,12 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
         for p in probes:
             local = sys.runs[i].local(p.agent)
             prompt = render_prompt(item, local, p)
-            rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
-                   else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
+            try:
+                rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
+                       else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
+            except BudgetExceeded as exc:   # hard attempt cap: stop cleanly, keep logs
+                stopped = f"attempt cap reached: {exc}"
+                break
             calls += 1
             attempts += int(getattr(rec, "attempts", 1) or 1)
             cost += float(rec.cost_usd or 0.0)
@@ -134,9 +139,17 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             fh.write(json.dumps({"conversation": conv.conv_id, **conv.model_dump(),
                                  "item_id": item.item_id, "wrong": item_wrong(item),
                                  "truth": sys.runs[i].fact(sys.var),
-                                 "distractor": item_distractor(item), "probes": rows},
+                                 "distractor": item_distractor(item), "probes": rows,
+                                 "complete": len(rows) == len(probes)},
                                 ensure_ascii=False) + "\n")
-    return {"invocations": calls, "subprocess_attempts": attempts, "cost_usd": cost,
+        if stopped:
+            break
+    budget_used = None
+    if adapter is not None:
+        from ..agents.headless import GLOBAL_BUDGET
+        budget_used = GLOBAL_BUDGET.used
+    return {"invocations": calls, "subprocess_attempts": attempts, "budget_charged": budget_used,
+            "cost_usd": cost,
             "elapsed_s": round(time.time() - t0, 1), "stopped": stopped, **paths}
 
 
@@ -152,3 +165,45 @@ def item_distractor(item):
 
 def load(path: str) -> RichConfig:
     return RichConfig.model_validate_json(FsPath(path).read_text(encoding="utf-8"))
+
+
+def preflight(cfg: RichConfig) -> dict:
+    """Offline pre-execution checks for every planned invocation: oracle target,
+    certificate status (re-verified), information isolation of the exact prompt,
+    and a SHA-256 per prompt so executed prompts can be checked against it."""
+    import hashlib
+
+    from .validation import accessibility, certificate, semantic_checks, verify_certificate
+
+    out = {"conversations": [], "n_prompts": 0, "all_ok": True}
+    probes = standard_probes()
+    for conv in cfg.conversations:
+        item = selected_item(conv.item, conv.layout, conv.source, conv.para)
+        sys, i = build_system(item)
+        sem = all(semantic_checks(item).values())
+        acc = accessibility(item)
+        rows = []
+        for p in probes:
+            me = p.agent
+            other = "B" if me == "A" else "A"
+            local = sys.runs[i].local(me)
+            prompt = render_prompt(item, local, p)
+            # isolation: no observation of the OTHER agent's local state that is not
+            # also in mine may appear, and private-event phrasings of the other's
+            # perspective ("You read the display", the other's verification) must not
+            mine = {o.text for o in local}
+            leaked = [o.text for o in sys.runs[i].local(other)
+                      if o.text not in mine and o.text in prompt]
+            cert = certificate(item, p) if p.depth >= 2 else None
+            cert_ok = (cert is None or cert["status"] == "NONE" or verify_certificate(item, cert))
+            rows.append({"probe": p.key, "target": sys.value(i, p.ops),
+                         "certificate": None if cert is None else cert["status"],
+                         "certificate_verified": cert_ok, "isolation_leaks": leaked,
+                         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()})
+            out["n_prompts"] += 1
+            out["all_ok"] &= cert_ok and not leaked
+        ok = sem and acc["target_constant_on_cells"] and acc["rendering_injective"]
+        out["all_ok"] &= ok
+        out["conversations"].append({"conversation": conv.conv_id, "semantics": sem,
+                                     "accessibility": acc, "probes": rows})
+    return out
