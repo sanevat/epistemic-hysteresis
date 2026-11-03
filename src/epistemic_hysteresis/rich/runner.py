@@ -51,6 +51,11 @@ class Conversation(BaseModel):
     source: str = "A"
     para: str = "t0"
     replicate: int = 0
+    arm: Optional[str] = None            # experimental arm label (e.g. H1/H2: A/B/C/D)
+    probes: Optional[List[str]] = None   # subset of the probe set (stateless probes)
+
+    def select(self, all_probes):
+        return [p for p in all_probes if self.probes is None or p.key in self.probes]
 
     @property
     def conv_id(self) -> str:
@@ -80,7 +85,7 @@ class RichConfig(BaseModel):
 
 def plan(cfg: RichConfig) -> dict:
     n_probes = len(cfg.probes())
-    calls = len(cfg.conversations) * n_probes
+    calls = sum(len(c.select(cfg.probes())) for c in cfg.conversations)
     worst = calls * cfg.model.max_retries
     caps = [c for c in (cfg.max_calls, cfg.authorized_max_attempts) if c]
     cap = min(caps) if caps else None
@@ -224,7 +229,8 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             item = resolve_item(conv.item, conv.layout, conv.source, conv.para)
             sys, i = build_system(item)
             rows = []
-            for p in probes:
+            selected = conv.select(probes)
+            for p in selected:
                 local = sys.runs[i].local(p.agent)
                 prompt = render_prompt(item, local, p)
                 try:
@@ -260,7 +266,7 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                                      "item_id": item.item_id, "probe_set": cfg.probe_set,
                                      "wrong": item_wrong(item), "truth": sys.runs[i].fact(sys.var),
                                      "distractor": item_distractor(item), "probes": rows,
-                                     "complete": len(rows) == len(probes)},
+                                     "complete": len(rows) == len(selected)},
                                     ensure_ascii=False) + "\n")
             if stopped:
                 break
@@ -314,7 +320,7 @@ def preflight(cfg: RichConfig) -> dict:
                           {p.key: (certificate(item, p) if p.depth >= 2 else None) for p in probes})
         sem, acc, certs = cache[key]
         rows = []
-        for p in probes:
+        for p in conv.select(probes):
             me = p.agent
             other = "B" if me == "A" else "A"
             local = sys.runs[i].local(me)

@@ -1,5 +1,20 @@
 # Implementation Status and Next Steps
 
+**H1/H2 correction-timing experiment (prepared and frozen; NOT executed, 2026-11-03):**
+- items: 91 formally eligible (>= 2 certified tie-UNKNOWN belief probes;
+  a == b == r globally); design uses the first 32 of a seeded
+  stratum-interleaved order (t0/t2 balanced);
+- arms: A early, B delayed, C contemporaneous same-history repeat, D recency;
+  R = 3; fully randomized schedule;
+- noise calibration from 608 existing responses (p0 0.337, tie disagreement
+  15/32, i.i.d.-Bernoulli fit, sigma_item 0.26);
+- power: N = 32, R = 3 gives 0.86 (central) / 0.81 (pessimistic) at
+  delta 0.15; the test's type-I error is calibrated;
+- budget: 1448 planned, cap 1593; feasibility option 728 / 801;
+- 800 unique prompts verified; H1/H2 decision rules pre-registered.
+
+Docs: `docs/h1_h2_experiment_protocol.md`, `docs/h1_h2_preregistration.md`.
+
 **Exact-repeat stability evaluation (EXECUTED, authorized, 2026-11-03):**
 - 160 byte-identical repeat prompts; 160 invocations, 161 attempts (1
   retry); ledger 161/176;

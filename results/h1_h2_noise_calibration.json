@@ -1,0 +1,64 @@
+{
+ "n_responses": 608,
+ "sources": {
+  "pilot": [
+   "results/f2r_pilot160_smoke_sessions.jsonl",
+   "results/f2r_pilot160_main_sessions.jsonl"
+  ],
+  "repeat": [
+   "results/f2r_stability_smoke_GUARDCHECK_sessions.jsonl",
+   "results/f2r_stability_main_sessions.jsonl"
+  ],
+  "heldout": [
+   "results/f2r_heldout_smoke_sessions.jsonl",
+   "results/f2r_heldout_main_sessions.jsonl"
+  ]
+ },
+ "error_rate_by_class": {
+  "first_order": {
+   "errors": 0,
+   "n": 160,
+   "rate": 0.0
+  },
+  "nontie_belief": {
+   "errors": 5,
+   "n": 132,
+   "rate": 0.03787878787878788
+  },
+  "nontie_knowledge": {
+   "errors": 1,
+   "n": 94,
+   "rate": 0.010638297872340425
+  },
+  "tie_belief": {
+   "errors": 31,
+   "n": 92,
+   "rate": 0.33695652173913043
+  },
+  "tie_knowledge": {
+   "errors": 2,
+   "n": 130,
+   "rate": 0.015384615384615385
+  }
+ },
+ "p0_tie_belief_error": 0.33695652173913043,
+ "same_history_tie_belief": {
+  "pairs": 32,
+  "disagreements": 15,
+  "rate": 0.46875,
+  "error_rate_in_pairs": 0.359375,
+  "expected_rate_if_iid_bernoulli": 0.46044921875,
+  "both_correct": 13,
+  "both_wrong": 4,
+  "expected_both_correct_iid": 13.1328125,
+  "expected_both_wrong_iid": 4.1328125
+ },
+ "sigma_position_prob_scale": 0.0,
+ "sigma_item_prob_scale": 0.25756868969205643,
+ "items_in_tie_estimate": 15,
+ "same_history_all_questions": {
+  "pairs": 160,
+  "disagreements": 19
+ },
+ "note": "Method-of-moments on 8-20 items: rough. Power analysis brackets sigma_item and sigma_position and treats paraphrase and role as additional (prior) variance."
+}

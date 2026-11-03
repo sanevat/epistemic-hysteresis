@@ -1,0 +1,6348 @@
+{
+ "_README": "FROZEN H1/H2 item allocation. All 91 formally eligible items (>= 2 certified tie-UNKNOWN belief probes over both roles; early/delayed/recency globally depth-3 bisimilar), in a seeded stratum-interleaved order (seed 20261104). The design uses the first N. No model data consulted.",
+ "seed": 20261104,
+ "items": [
+  {
+   "rank": 0,
+   "item_id": "C_retract_flag_d10e11d21e20cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 1,
+   "item_id": "C_retract_norep_d11e10d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "item_id": "C_retract_rep_d10e11d21e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "item_id": "C_value_flag_d11e10d21e20cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "item_id": "C_value_norep_d10e11d21e20cr0d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "item_id": "C_value_rep_d10e11d21e20cr0d31e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "item_id": "C_retract_flag_d11e11d20e21cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "item_id": "C_retract_norep_d11e11d21e20cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 8,
+   "item_id": "C_retract_rep_d10e11d21e20cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 9,
+   "item_id": "C_value_flag_d11e11d21e20cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 10,
+   "item_id": "C_value_norep_d11e10d21e20cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 11,
+   "item_id": "C_value_rep_d11e10d20e21cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 12,
+   "item_id": "C_retract_flag_d10e11d20e21cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 13,
+   "item_id": "C_retract_norep_d11e11d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 14,
+   "item_id": "C_retract_rep_d10e11d20e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 15,
+   "item_id": "C_value_flag_d10e11d20e21cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 16,
+   "item_id": "C_value_norep_d11e11d20e21cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 17,
+   "item_id": "C_value_rep_d11e11d20e21cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 18,
+   "item_id": "C_retract_flag_d10e11d21e20cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 19,
+   "item_id": "C_retract_norep_d10e11d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 20,
+   "item_id": "C_retract_rep_d11e10d21e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 21,
+   "item_id": "C_value_flag_d11e11d21e20cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 22,
+   "item_id": "C_value_norep_d10e11d20e21cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 23,
+   "item_id": "C_value_rep_d11e11d21e20cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 24,
+   "item_id": "C_retract_flag_d11e10d21e20cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 25,
+   "item_id": "C_retract_norep_d11e11d21e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 26,
+   "item_id": "C_retract_rep_d10e11d21e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 27,
+   "item_id": "C_value_flag_d10e11d21e20cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 28,
+   "item_id": "C_value_norep_d11e11d21e20cr0d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 29,
+   "item_id": "C_value_rep_d11e10d20e21cr1d31e30",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 30,
+   "item_id": "C_retract_flag_d10e11d21e20cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 31,
+   "item_id": "C_retract_norep_d10e11d21e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 32,
+   "item_id": "C_retract_rep_d11e10d21e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 33,
+   "item_id": "C_value_flag_d11e10d21e20cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 34,
+   "item_id": "C_value_norep_d10e11d21e20cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 35,
+   "item_id": "C_value_rep_d11e11d20e21cr1d31e30",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 36,
+   "item_id": "C_retract_flag_d11e10d21e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 37,
+   "item_id": "C_retract_norep_d11e10d21e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 38,
+   "item_id": "C_retract_rep_d10e11d21e20cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 39,
+   "item_id": "C_value_flag_d11e10d20e21cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 40,
+   "item_id": "C_value_norep_d11e10d21e20cr0d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 41,
+   "item_id": "C_value_rep_d11e11d21e20cr0d31e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 42,
+   "item_id": "C_retract_flag_d11e11d21e20cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 43,
+   "item_id": "C_retract_norep_d11e10d21e20cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 44,
+   "item_id": "C_retract_rep_d11e10d20e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 45,
+   "item_id": "C_value_flag_d11e11d20e21cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 46,
+   "item_id": "C_value_norep_d11e10d20e21cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 47,
+   "item_id": "C_value_rep_d10e11d20e21cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 48,
+   "item_id": "C_retract_flag_d11e11d20e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 49,
+   "item_id": "C_retract_norep_d10e11d21e20cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 50,
+   "item_id": "C_retract_rep_d11e11d20e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "KAB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 51,
+   "item_id": "C_value_flag_d10e11d21e20cr0d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 52,
+   "item_id": "C_value_norep_d11e11d21e20cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": false,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 53,
+   "item_id": "C_value_rep_d10e11d21e20cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 54,
+   "item_id": "C_retract_flag_d10e11d20e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 55,
+   "item_id": "C_retract_rep_d11e11d21e20cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 56,
+   "item_id": "C_value_flag_d11e11d21e20cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 57,
+   "item_id": "C_value_rep_d11e10d21e20cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 58,
+   "item_id": "C_retract_flag_d11e11d21e20cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 59,
+   "item_id": "C_retract_rep_d11e10d20e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 60,
+   "item_id": "C_value_flag_d10e11d21e20cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 61,
+   "item_id": "C_value_rep_d11e10d21e20cr0d31e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 62,
+   "item_id": "C_retract_flag_d11e10d20e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 63,
+   "item_id": "C_retract_rep_d11e10d21e20cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 64,
+   "item_id": "C_value_flag_d11e10d20e21cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 65,
+   "item_id": "C_retract_flag_d11e10d20e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 66,
+   "item_id": "C_retract_rep_d11e11d20e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "heldout12",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 67,
+   "item_id": "C_value_flag_d10e11d21e20cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 68,
+   "item_id": "C_retract_flag_d11e11d21e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 69,
+   "item_id": "C_retract_rep_d11e10d21e20cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 70,
+   "item_id": "C_value_flag_d11e10d20e21cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 71,
+   "item_id": "C_retract_flag_d11e11d20e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 72,
+   "item_id": "C_retract_rep_d11e11d21e20cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 73,
+   "item_id": "C_value_flag_d11e10d21e20cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 74,
+   "item_id": "C_retract_flag_d11e10d21e20cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 75,
+   "item_id": "C_retract_rep_d11e11d21e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 76,
+   "item_id": "C_value_flag_d10e11d20e21cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t0",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 77,
+   "item_id": "C_retract_flag_d10e11d21e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 78,
+   "item_id": "C_retract_rep_d11e11d21e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "value",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 79,
+   "item_id": "C_value_flag_d11e11d20e21cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 80,
+   "item_id": "C_retract_flag_d10e11d20e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 81,
+   "item_id": "C_value_flag_d11e11d20e21cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 82,
+   "item_id": "C_retract_flag_d11e10d21e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 83,
+   "item_id": "C_value_flag_d11e10d21e20cr0d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 84,
+   "item_id": "C_retract_flag_d11e10d21e20cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KABA",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 85,
+   "item_id": "C_value_flag_d11e11d21e20cr0d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "AB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "BA",
+      "KAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "KBA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 86,
+   "item_id": "C_retract_flag_d11e10d20e21cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    },
+    "B": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 87,
+   "item_id": "C_value_flag_d10e11d20e21cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "correction": "value",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     0
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 88,
+   "item_id": "C_retract_flag_d10e11d21e21cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 89,
+   "item_id": "C_retract_flag_d11e11d21e20cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t2",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "none",
+   "allocation": {
+    "A": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA",
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "KABA",
+      "KBAB"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 90,
+   "item_id": "C_retract_flag_d11e11d21e21cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "correction": "retract",
+   "reports": true,
+   "report_kind": "flag",
+   "actual": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cs",
+     1
+    ],
+    [
+     "d2",
+     1
+    ],
+    [
+     "e2",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "prior_exposure": "frozen8",
+   "allocation": {
+    "A": {
+     "primary": [
+      "BAB"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "ABA",
+      "BA",
+      "KBAB"
+     ]
+    },
+    "B": {
+     "primary": [
+      "ABA"
+     ],
+     "secondary": [
+      "A",
+      "B",
+      "AB",
+      "BA",
+      "BAB",
+      "KABA"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -699,6 +699,109 @@ def f2r_stability_report(repeat_prefix: str = typer.Option("results/f2r_stabilit
     typer.echo(f"wrote {out}")
 
 
+@app.command("h1-prepare")
+def h1_prepare(n_items: int = typer.Option(32), reps: int = typer.Option(3),
+               feas_items: int = typer.Option(16), feas_reps: int = typer.Option(3),
+               power_file: Optional[str] = typer.Option(None, help="precomputed power grid JSON"),
+               out_dir: str = typer.Option("results")) -> None:
+    """Freeze the H1/H2 timing experiment: item allocation, schedules, configs,
+    noise calibration, power, manifest with every unique prompt hash (no calls)."""
+    import hashlib
+    from collections import Counter
+
+    from .eval.manifest import _git_commit
+    from .rich import runner
+    from .rich.h1_calibration import calibrate
+    from .rich.h1_design import SEED, budget, ordered_items, schedule
+    from .rich.h1_power import P0, SCENARIOS, type1
+
+    rows = ordered_items()
+    FsPath("configs/h1_h2_items.json").write_text(json.dumps(
+        {"_README": ("FROZEN H1/H2 item allocation. All 91 formally eligible items (>= 2 certified "
+                     "tie-UNKNOWN belief probes over both roles; early/delayed/recency globally "
+                     "depth-3 bisimilar), in a seeded stratum-interleaved order (seed "
+                     f"{SEED}). The design uses the first N. No model data consulted."),
+         "seed": SEED, "items": rows}, indent=1), encoding="utf-8")
+    base = runner.load("configs/f2r_heldout_claude_headless.json")
+    designs = {"h1_h2": (n_items, reps, "configs/h1_h2_claude_headless.json", "h1-h2-main"),
+               "h1_h2_feasibility": (feas_items, feas_reps, "configs/h1_h2_feasibility_claude_headless.json",
+                                     "h1-h2-feasibility")}
+    budgets = {}
+    for name, (n, r, path, auth) in designs.items():
+        convs = schedule(rows, n, r)
+        b = budget(convs)
+        cap = int(round(b["invocations"] * 1.10))
+        cfg = {"name": f"{name}-sonnet-headless",
+               "_README": (f"H1/H2 correction-timing experiment ({name}). First {n} frozen items "
+                           f"(configs/h1_h2_items.json) x 2 roles; arms A early, B delayed, C exact "
+                           f"same-history repeat, D recency control; R={r} replicates of each primary "
+                           "probe per arm; secondary probes once in A and B; fully randomized "
+                           f"contemporaneous order. {b['invocations']} planned invocations; global cap "
+                           f"{cap} (ledger). NOT to be executed without explicit authorization."),
+               "model": json.loads(base.model.model_dump_json()), "conversations": convs,
+               "probe_set": "extended", "max_calls": cap, "cost_limit_usd": round(b["invocations"] * 0.1, 0),
+               "expected_model": base.expected_model, "expected_cli_version": base.expected_cli_version,
+               "authorization_id": auth, "authorized_max_attempts": cap}
+        FsPath(path).write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+        budgets[name] = {**b, "hard_cap_attempts": cap, "n_items": n, "reps": r,
+                         "worst_case_attempts_uncapped": b["invocations"] * 2,
+                         "duration_h_at_6_5s": round(b["invocations"] * 6.5 / 3600, 2)}
+    cal = calibrate()
+    FsPath(out_dir, "h1_h2_noise_calibration.json").write_text(json.dumps(cal, indent=1), encoding="utf-8")
+    pw = json.loads(FsPath(power_file).read_text(encoding="utf-8")) if power_file else {}
+    pw.update({"scenarios": SCENARIOS, "p0": P0, "test": "two-sided item-level sign-flip, alpha 0.05",
+               "n_sims": 1000, "n_perm": 499, "seed": 0})
+    FsPath(out_dir, "h1_h2_power.json").write_text(json.dumps(pw, indent=1), encoding="utf-8")
+    # manifest: verify every unique prompt of the main design
+    cfg = runner.load("configs/h1_h2_claude_headless.json")
+    seen = {}
+    for c in cfg.conversations:
+        seen.setdefault((c.item, c.layout, c.source, c.para), set()).update(c.probes or [])
+    uniq = []
+    for (it, lay, src, para), keys in sorted(seen.items()):
+        uniq.append(runner.Conversation(item=it, layout=lay, source=src, para=para, probes=sorted(keys)))
+    pf = runner.preflight(cfg.model_copy(update={"conversations": uniq}))
+    sel = rows[:n_items]
+    man = {"git_commit_at_preparation": _git_commit(),
+           "config_sha256": {p: hashlib.sha256(FsPath(p).read_bytes()).hexdigest()
+                             for p in ("configs/h1_h2_items.json", "configs/h1_h2_claude_headless.json",
+                                       "configs/h1_h2_feasibility_claude_headless.json")},
+           "items": [{k: r[k] for k in ("rank", "item_id", "stratum", "paraphrase", "prior_exposure")}
+                     | {"primary": r["allocation"]} for r in sel],
+           "strata": dict(Counter(r["stratum"] for r in sel)),
+           "prior_exposure": dict(Counter(r["prior_exposure"] for r in sel)),
+           "budgets": budgets, "unique_prompts": pf["n_prompts"], "preflight_all_ok": pf["all_ok"],
+           "isolation_leaks": sum(len(x["isolation_leaks"]) for cv in pf["conversations"] for x in cv["probes"]),
+           "certificates": dict(Counter(x["certificate"] for cv in pf["conversations"] for x in cv["probes"])),
+           "prompts": [{"conversation": cv["conversation"], "probe": x["probe"], "target": x["target"],
+                        "certificate": x["certificate"], "sha256": x["prompt_sha256"]}
+                       for cv in pf["conversations"] for x in cv["probes"]],
+           "type1_check": type1(rows, n_items, reps, "central", n_sims=400)}
+    FsPath(out_dir, "h1_h2_manifest.json").write_text(json.dumps(man, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"items eligible {len(rows)}; design N={n_items} R={reps}: {budgets['h1_h2']}")
+    typer.echo(f"feasibility N={feas_items} R={feas_reps}: {budgets['h1_h2_feasibility']}")
+    typer.echo(f"unique prompts {pf['n_prompts']}; preflight ok={pf['all_ok']}; leaks={man['isolation_leaks']}; "
+               f"certificates={man['certificates']}; exposure={man['prior_exposure']}")
+    typer.echo(f"type-I (central): {man['type1_check']}; git {man['git_commit_at_preparation']}")
+
+
+@app.command("h1-analyze")
+def h1_analyze(sessions: str = typer.Option(..., help="comma-separated session JSONL files"),
+               out: str = typer.Option("results/h1_h2_analysis.json")) -> None:
+    """Pre-registered H1/H2 analysis (offline)."""
+    from .rich.h1_analysis import analyze, analyze_alternatives, load_allocation
+
+    ss = [json.loads(l) for f in sessions.split(",") for l in FsPath(f).read_text(encoding="utf-8").splitlines() if l]
+    al = load_allocation()
+    r = analyze(ss, al)
+    r["alternative_normative_assumptions"] = analyze_alternatives(ss, al)
+    FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"H1: {r['H1_decision']} | {r['H1_primary_B_minus_A']}")
+    typer.echo(f"placebo C-A: {r['placebo_C_minus_A']}")
+    typer.echo(f"H2: {r['H2_decision']} | {r['H2_persistence_stale_HO_minus_FO']}")
+    typer.echo(f"wrote {out}")
+
+
 @app.command("f2r-pilot")
 def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
               prefix: str = typer.Option("results/f2r_pilot"),
