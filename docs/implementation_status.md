@@ -1,5 +1,20 @@
 # Implementation Status and Next Steps
 
+**Held-out generalization evaluation (EXECUTED, authorized, 2026-11-03):**
+- 288 invocations, 288 attempts (0 retries; ledger 288/317); Claude Sonnet 5.5
+  via headless 2.1.317 (subscription);
+- certified accuracy 123/130 = 0.946 [0.906, 0.984] (item-cluster); the
+  pre-registered criterion (lower bound > 0.754) is met;
+- vs the predefined combined shallow baseline 0.738: +0.208 [0.109, 0.336]
+  (sign-flip p = 0.008 over 12 items);
+- overall accuracy 276/288;
+- tie-UNKNOWN belief questions 20/28 (secondary analysis; replicates the
+  pilot);
+- 11 of 12 errors are over-attributions;
+- scope: within-protocol-family generalization only.
+
+See `docs/f2r_heldout_findings.md`.
+
 **Held-out + exact-repeat preflight (offline, 2026-11-03):**
 - held-out draw verified reproducible (seed 20261103; 12 of 136 items);
 - frozen comparators on 130 certified probes: latest 0.538, flat 0.600,

@@ -186,4 +186,4 @@ def instability(sessions: Sequence[dict]) -> dict:
     return {"knowledge_implies_belief_violations": f"{viol}/{total}",
             "mirror_pair_divergence": (div / n) if n else None,
             "mirror_pair_divergence_by_item": per_item,
-            "note": "no same-history replicates in the 160-call design"}
+            "note": "proxies only: this design has no same-history replicates"}

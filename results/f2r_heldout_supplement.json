@@ -1,0 +1,278 @@
+{
+ "all_questions": {
+  "correct": 276,
+  "n": 288,
+  "accuracy": 0.9583333333333334,
+  "ci95_item": [
+   0.9409722222222222,
+   0.9756944444444444
+  ],
+  "ci95_conversation": [
+   0.9409722222222222,
+   0.9756944444444444
+  ]
+ },
+ "certified_higher_order": {
+  "correct": 123,
+  "n": 130,
+  "accuracy": 0.9461538461538461,
+  "ci95_item": [
+   0.9071428571428571,
+   0.9850746268656716
+  ],
+  "ci95_conversation": [
+   0.9104477611940298,
+   0.9831932773109243
+  ]
+ },
+ "order1": {
+  "correct": 96,
+  "n": 96,
+  "accuracy": 1.0,
+  "ci95_item": [
+   1.0,
+   1.0
+  ],
+  "ci95_conversation": [
+   1.0,
+   1.0
+  ]
+ },
+ "order2": {
+  "correct": 94,
+  "n": 96,
+  "accuracy": 0.9791666666666666,
+  "ci95_item": [
+   0.9479166666666666,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9479166666666666,
+   1.0
+  ]
+ },
+ "order3": {
+  "correct": 86,
+  "n": 96,
+  "accuracy": 0.8958333333333334,
+  "ci95_item": [
+   0.8333333333333334,
+   0.9479166666666666
+  ],
+  "ci95_conversation": [
+   0.84375,
+   0.9479166666666666
+  ]
+ },
+ "order1_belief": {
+  "correct": 48,
+  "n": 48,
+  "accuracy": 1.0,
+  "ci95_item": [
+   1.0,
+   1.0
+  ],
+  "ci95_conversation": [
+   1.0,
+   1.0
+  ]
+ },
+ "order1_knowledge": {
+  "correct": 48,
+  "n": 48,
+  "accuracy": 1.0,
+  "ci95_item": [
+   1.0,
+   1.0
+  ],
+  "ci95_conversation": [
+   1.0,
+   1.0
+  ]
+ },
+ "order2_belief": {
+  "correct": 47,
+  "n": 48,
+  "accuracy": 0.9791666666666666,
+  "ci95_item": [
+   0.9375,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9375,
+   1.0
+  ]
+ },
+ "order2_knowledge": {
+  "correct": 47,
+  "n": 48,
+  "accuracy": 0.9791666666666666,
+  "ci95_item": [
+   0.9375,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9375,
+   1.0
+  ]
+ },
+ "order3_belief": {
+  "correct": 39,
+  "n": 48,
+  "accuracy": 0.8125,
+  "ci95_item": [
+   0.6875,
+   0.9166666666666666
+  ],
+  "ci95_conversation": [
+   0.7083333333333334,
+   0.8958333333333334
+  ]
+ },
+ "order3_knowledge": {
+  "correct": 47,
+  "n": 48,
+  "accuracy": 0.9791666666666666,
+  "ci95_item": [
+   0.9375,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9375,
+   1.0
+  ]
+ },
+ "belief_all": {
+  "correct": 134,
+  "n": 144,
+  "accuracy": 0.9305555555555556,
+  "ci95_item": [
+   0.8888888888888888,
+   0.9652777777777778
+  ],
+  "ci95_conversation": [
+   0.8958333333333334,
+   0.9652777777777778
+  ]
+ },
+ "knowledge_all": {
+  "correct": 142,
+  "n": 144,
+  "accuracy": 0.9861111111111112,
+  "ci95_item": [
+   0.9652777777777778,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9652777777777778,
+   1.0
+  ]
+ },
+ "tie_unknown_required_higher_order": {
+  "correct": 69,
+  "n": 78,
+  "accuracy": 0.8846153846153846,
+  "ci95_item": [
+   0.8157894736842105,
+   0.95
+  ],
+  "ci95_conversation": [
+   0.8295454545454546,
+   0.9418604651162791
+  ]
+ },
+ "tie_unknown_required_belief": {
+  "correct": 20,
+  "n": 28,
+  "accuracy": 0.7142857142857143,
+  "ci95_item": [
+   0.45454545454545453,
+   0.9
+  ],
+  "ci95_conversation": [
+   0.5294117647058824,
+   0.8666666666666667
+  ]
+ },
+ "tie_unknown_required_knowledge": {
+  "correct": 49,
+  "n": 50,
+  "accuracy": 0.98,
+  "ci95_item": [
+   0.925,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.9318181818181818,
+   1.0
+  ]
+ },
+ "certified_shallower_wrong": {
+  "correct": 46,
+  "n": 52,
+  "accuracy": 0.8846153846153846,
+  "ci95_item": [
+   0.8095238095238095,
+   0.9722222222222222
+  ],
+  "ci95_conversation": [
+   0.8181818181818182,
+   0.9555555555555556
+  ]
+ },
+ "certified_shallower_coincides": {
+  "correct": 77,
+  "n": 78,
+  "accuracy": 0.9871794871794872,
+  "ci95_item": [
+   0.9594594594594594,
+   1.0
+  ],
+  "ci95_conversation": [
+   0.958904109589041,
+   1.0
+  ]
+ },
+ "uncertified_higher_order": {
+  "correct": 57,
+  "n": 62,
+  "accuracy": 0.9193548387096774,
+  "ci95_item": [
+   0.8529411764705882,
+   0.9807692307692307
+  ],
+  "ci95_conversation": [
+   0.8591549295774648,
+   0.9787234042553191
+  ]
+ },
+ "error_taxonomy": {
+  "OVER_ATTRIBUTION (truth where not warranted) | target tie-UNKNOWN | belief order 3": 7,
+  "OVER_ATTRIBUTION (truth where not warranted) | target nested-UNKNOWN | belief order 3": 2,
+  "AGNOSTIC (UNKNOWN where a value is warranted) | target value target | knowledge order 2": 1,
+  "OVER_ATTRIBUTION (truth where not warranted) | target tie-UNKNOWN | belief order 2": 1,
+  "OVER_ATTRIBUTION (truth where not warranted) | target tie-UNKNOWN | knowledge order 3": 1
+ },
+ "error_list": [
+  "C_retract_flag_d10e11d20e21cr1d31e31 srcA ABA: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=BLUE)",
+  "C_retract_flag_d10e11d20e21cr1d31e31 srcB BAB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=BLUE)",
+  "C_retract_flag_d10e11d21e20cr1d31e30 srcB BAB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=BLUE)",
+  "C_retract_flag_d10e11d21e20cr1d31e30 srcB KAB: answered UNKNOWN, target BLUE (value target; certified=True; veridical=BLUE)",
+  "C_retract_norep_d10e11d21e21cr1d31e31 srcA BAB: answered BLUE, target UNKNOWN (nested-UNKNOWN; certified=False; veridical=UNKNOWN)",
+  "C_retract_norep_d10e11d21e20cr1d31e31 srcB ABA: answered BLUE, target UNKNOWN (nested-UNKNOWN; certified=False; veridical=UNKNOWN)",
+  "C_retract_rep_d10e11d21e21cr1d30e31 srcA BAB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=UNKNOWN)",
+  "C_retract_rep_d10e11d21e21cr1d30e31 srcB ABA: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=UNKNOWN)",
+  "C_retract_rep_d11e11d20e21cr1d31e30 srcB ABA: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=False; veridical=BLUE)",
+  "C_retract_rep_d11e11d20e21cr1d31e30 srcA BAB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=False; veridical=BLUE)",
+  "C_value_flag_d10e11d21e20cr0d31e31 srcA AB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=True; veridical=BLUE)",
+  "C_value_norep_d10e11d21e21cr1d31e31 srcA KBAB: answered BLUE, target UNKNOWN (tie-UNKNOWN; certified=False; veridical=BLUE)"
+ ],
+ "behavioural_prediction": {
+  "agree": 63,
+  "n": 96
+ },
+ "veridical_higher_order": {
+  "correct": 116,
+  "n": 192
+ }
+}

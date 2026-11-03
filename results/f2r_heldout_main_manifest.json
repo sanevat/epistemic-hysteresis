@@ -1,0 +1,24 @@
+{
+  "config_name": "f2r-heldout-t0-sonnet-headless",
+  "created_at": 1793720600.2200468,
+  "git_commit": "24d95b416e771ba1e3e10e665390821b20fd47bc",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/f2r_heldout_claude_headless.json",
+  "config_sha256": "a63c70778f3368b14fe6d2f348507f70c75b02cd01c801522a178d35c6403ee1",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 276,
+      "input_tokens": 552,
+      "output_tokens": 89573,
+      "cost_usd": 16.28052399999999,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 276, 'subprocess_attempts': 276, 'budget_charged': 276, 'cost_usd': 16.28052399999999, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 1784.6, 'stopped': '', 'sessions.jsonl': 'results/f2r_heldout_main_sessions.jsonl', 'raw.jsonl': 'results/f2r_heldout_main_raw.jsonl'}. Replicates are UNSEEDED labels."
+}
