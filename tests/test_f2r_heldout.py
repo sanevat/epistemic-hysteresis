@@ -233,3 +233,39 @@ def test_restart_cannot_duplicate_or_reset_budget(tmp_path):
     assert r["budget_charged"] == 12 and runner.ledger_used(cfg.ledger_path, "auth-x") == 24
     entries = [json.loads(l) for l in open(cfg.ledger_path, encoding="utf-8")]
     assert [e["event"] for e in entries] == ["start", "finish", "start", "finish"]
+
+
+def test_stability_full_report_on_mock(tmp_path):
+    from epistemic_hysteresis.rich.stability_full import full_report
+    cfg = runner.load("configs/f2r_stability_mock.json")
+    sub = cfg.model_copy(update={"conversations": cfg.conversations[:4]})
+    a = runner.run(sub.model_copy(update={"conversations": [c.model_copy(update={"replicate": 0})
+                                                            for c in sub.conversations]}),
+                   str(tmp_path / "a"))
+    b = runner.run(sub, str(tmp_path / "b"))
+    r = full_report([a["raw.jsonl"]], [b["raw.jsonl"]], [a["sessions.jsonl"]], [b["sessions.jsonl"]],
+                    heldout_mirror_rate=0.042)
+    assert r["n_valid_pairs"] == 40 and r["disagreement"]["overall"]["changed"] == 0
+    assert r["transitions"]["correct_to_incorrect"] == 0
+    assert set(r["role_mirror_vs_exact_repeat"]["per_item_mirror_minus_repeat"]) == {
+        "S1_value_flag_corrloss", "S2_value_norep_corrreplyloss"}
+    assert r["disagreement"]["certified_depth"]["n"] > 0
+
+
+def test_stability_full_report_detects_changes(tmp_path):
+    from epistemic_hysteresis.rich.stability_full import full_report
+    cfg = runner.load("configs/f2r_stability_mock.json")
+    sub = cfg.model_copy(update={"conversations": cfg.conversations[:2]})
+    a = runner.run(sub.model_copy(update={"conversations": [c.model_copy(update={"replicate": 0})
+                                                            for c in sub.conversations]}),
+                   str(tmp_path / "a"))
+    b = runner.run(sub, str(tmp_path / "b"))
+    ses = [json.loads(l) for l in open(b["sessions.jsonl"], encoding="utf-8")]
+    ses[0]["probes"][1]["answer"] = "UNKNOWN" if ses[0]["probes"][1]["answer"] != "UNKNOWN" else "RED"
+    with open(b["sessions.jsonl"], "w", encoding="utf-8") as fh:
+        for s in ses:
+            fh.write(json.dumps(s) + "\n")
+    r = full_report([a["raw.jsonl"]], [b["raw.jsonl"]], [a["sessions.jsonl"]], [b["sessions.jsonl"]])
+    assert r["disagreement"]["overall"]["changed"] == 1
+    t = r["transitions"]
+    assert t["unknown_to_definite"] + t["definite_to_unknown"] + t["definite_to_other_definite"] == 1

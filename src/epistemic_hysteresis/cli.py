@@ -673,17 +673,29 @@ def f2r_heldout_report(sessions: str = typer.Option(..., help="comma-separated h
 @app.command("f2r-stability-report")
 def f2r_stability_report(repeat_prefix: str = typer.Option("results/f2r_stability"),
                          out: str = typer.Option("results/f2r_stability_report.json")) -> None:
-    """Exact-repeat analysis: pair repeat responses with the pilot by prompt hash."""
-    from .rich.stability import report
+    """Exact-repeat analysis (pre-specified full report): pair repeat responses
+    with the pilot by prompt hash."""
+    from .rich.stability_full import full_report
 
     orig = ["results/f2r_pilot160_smoke", "results/f2r_pilot160_main"]
-    reps = sorted(str(p)[: -len("_raw.jsonl")] for p in FsPath(repeat_prefix).parent.glob(
+    reps = sorted(str(p)[: -len("_raw.jsonl")].replace("\\", "/") for p in FsPath(repeat_prefix).parent.glob(
         FsPath(repeat_prefix).name + "*_raw.jsonl"))
-    r = report([f"{o}_raw.jsonl" for o in orig], [f"{x}_raw.jsonl" for x in reps],
-               [f"{o}_sessions.jsonl" for o in orig], [f"{x}_sessions.jsonl" for x in reps])
+    held = FsPath("results/f2r_heldout_report.json")
+    hm = (json.loads(held.read_text(encoding="utf-8"))["mirror_and_coherence"]["mirror_pair_divergence"]
+          if held.exists() else None)
+    r = full_report([f"{o}_raw.jsonl" for o in orig], [f"{x}_raw.jsonl" for x in reps],
+                    [f"{o}_sessions.jsonl" for o in orig], [f"{x}_sessions.jsonl" for x in reps],
+                    heldout_mirror_rate=hm)
     FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
-    typer.echo(f"pairs={r['n_pairs']} exact-repeat disagreement={r['exact_repeat_disagreement']} "
-               f"by order={r['by_order']}")
+    d = r["disagreement"]
+    typer.echo(f"repeat runs: {reps}; valid pairs={r['n_valid_pairs']} (hash-verified {r['n_pairs_hash_verified']})")
+    for k in ("overall", "first_order", "second_order", "third_order", "certified_depth", "belief",
+              "knowledge", "tie_unknown", "non_tie"):
+        typer.echo(f"  {k:18s} changed {d[k]['changed']}/{d[k]['n']} item-CI {d[k]['ci95_item']}")
+    typer.echo(f"  transitions {r['transitions']}")
+    m = r["role_mirror_vs_exact_repeat"]
+    typer.echo(f"  mirror vs repeat (paired per item): mean diff {m['mean_item_difference']} "
+               f"p={m['exact_sign_flip_p_items']}")
     typer.echo(f"wrote {out}")
 
 
