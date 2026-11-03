@@ -65,10 +65,11 @@ class Conversation:
     probes: List[ProbeGrade]
     prediction: List[bool]               # cross-agent prediction outcomes (valid only)
     family: str = "F2"
+    profile: str = ""
 
     @property
-    def block(self) -> Tuple[str, str, int]:
-        return (self.source, self.paraphrase, self.replicate)
+    def block(self) -> Tuple[str, str, str, int]:
+        return (self.source, self.profile, self.paraphrase, self.replicate)
 
     def answers(self) -> Dict[str, Optional[str]]:
         return {p.path: (p.answer if p.valid else None) for p in self.probes}
@@ -100,12 +101,16 @@ _TARGET_CACHE: Dict[Tuple[str, str], Dict[str, str]] = {}
 
 def design_cells() -> Dict[str, F2Cell]:
     """All matched timing cells: public-correction F2 and private-correction F2-HO."""
-    return {**f2_cells(), **ho_cells()}
+    from ..scenarios.f2_ho_ternary import t_cells
+    return {**f2_cells(), **ho_cells(), **t_cells()}
 
 
 def build_cell(cell: F2Cell):
     if cell.family == "F2HO":
         return build_ho_scenario(ho_condition(cell.condition), cell.source, cell.paraphrase)
+    if cell.family == "F2HOT":
+        from ..scenarios.f2_ho_ternary import build_t_cell
+        return build_t_cell(cell)
     return build_scenario(cell.condition, cell.source, cell.paraphrase)
 
 
@@ -120,6 +125,8 @@ def error_type(answer: str, cell: F2Cell) -> str:
     """Target-relative error type (called only for a wrong, valid answer)."""
     if answer == "UNKNOWN":
         return "AGNOSTIC"          # no belief expressed where a value is warranted
+    if cell.distractor is not None and answer == cell.distractor:
+        return "DISTRACTOR"        # the third value (never in evidence in profile U)
     if answer == cell.wrong:
         return "STALE"             # misinformation value where it is not warranted
     if answer == cell.truth:
@@ -151,7 +158,7 @@ def grade_session(session: dict) -> Conversation:
                     for g in probes if g.valid]
     preds = [o.correct for o in prediction_outcomes(valid_probes)]
     return Conversation(session["scenario_id"], cell.condition, cell.source, cell.paraphrase,
-                        int(session.get("seed", 0)), probes, preds, cell.family)
+                        int(session.get("seed", 0)), probes, preds, cell.family, cell.profile)
 
 
 # --------------------------------------------------------------------------- #
@@ -349,7 +356,8 @@ def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
     # F2c is oracle-equivalent to F2a/F2b only in the public family; in F2HO the
     # clean control is a NON-equivalent positive control (see justified shift).
     contrasts = [("F2b", "F2a")]  # primary
-    for t, r in [("F2a", "F2c"), ("F2b", "F2c"), ("F2b", "F2r"), ("F2r", "F2a")]:
+    for t, r in [("F2a", "F2c"), ("F2b", "F2c"), ("F2b", "F2r"), ("F2r", "F2a"),
+                 ("F2a", "F2n"), ("F2b", "F2n"), ("F2a", "F2w")]:
         if t in conds and r in conds:
             contrasts.append((t, r))
     retest = retest_baseline(convs)
@@ -358,7 +366,9 @@ def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
         between = res["between_history_divergence"]["rate"]
         res["excess_divergence_over_retest"] = (
             between - retest["rate"] if between is not None and retest["estimable"] else None)
-        res["oracle_equivalent"] = not (family == "F2HO" and "F2c" in res["contrast"])
+        res["oracle_equivalent"] = not (
+            (family != "F2" and "F2c" in res["contrast"])
+            or any(x in res["contrast"] for x in ("F2n", "F2w")))
     out = {
         "family": family,
         "n_conversations": len(convs),
@@ -371,10 +381,17 @@ def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
     }
     if family == "F2HO" and {"F2a", "F2c"} <= conds:
         out["positive_control_justified_shift"] = positive_control(convs)
+    if family == "F2HOT":
+        out["positive_controls"] = {c: positive_control(convs, clean=c)
+                                    for c in ("F2w", "F2n", "F2c") if {"F2a", c} <= conds}
+        out["primary_by_profile"] = {
+            prof: contrast([c for c in convs if c.profile == prof], "F2b", "F2a",
+                           min_blocks_for_inference)["error_diff_higher_order"]
+            for prof in sorted({c.profile for c in convs})}
     return out
 
 
-def positive_control(convs: Sequence[Conversation]) -> dict:
+def positive_control(convs: Sequence[Conversation], clean: str = "F2c") -> dict:
     """F2-HO clean control vs early correction: the oracle predicts differences at
     the lagged probes only. Does the model's modal answer shift exactly there?"""
     from .causal import justified_shift
@@ -385,7 +402,7 @@ def positive_control(convs: Sequence[Conversation]) -> dict:
             if c.condition == cond:
                 for k, v in c.answers().items():
                     if v is not None:
-                        d[(c.source, k)].append(v)
+                        d[(c.source, c.profile, k)].append(v)
         return d
 
     def oracle(cond):
@@ -393,11 +410,12 @@ def positive_control(convs: Sequence[Conversation]) -> dict:
         for c in convs:
             if c.condition == cond:
                 for k, v in _targets(design_cells()[c.scenario_id], POLICIES[0]).items():
-                    out[(c.source, k)] = v
+                    out[(c.source, c.profile, k)] = v
         return out
 
-    rows = justified_shift(answers("F2c"), answers("F2a"), oracle("F2c"), oracle("F2a"))
-    return {"per_probe": {f"src{k[0]}:{k[1]}": v for k, v in rows.items()},
+    rows = justified_shift(answers(clean), answers("F2a"), oracle(clean), oracle("F2a"))
+    return {"per_probe": {"src" + k[0] + (":" + k[1] if k[1] else "") + ":" + k[2]: v
+                          for k, v in rows.items()},
             "aligned_rate": _mean([v["aligned"] for v in rows.values()])}
 
 

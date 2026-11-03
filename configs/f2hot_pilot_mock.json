@@ -1,0 +1,59 @@
+{
+  "name": "f2hot-hardened-pilot-DRYRUN-mock",
+  "_README": "Offline dry run of the hardened F2-HO pilot (same 28 conversations, ordering, logging, manifest, analysis) with deterministic MOCK agents. Pipeline validation only -- NOT findings.",
+  "models": [
+    {
+      "key": "mock",
+      "family": "mock",
+      "provider": "mock",
+      "model_id": "mock-rational",
+      "config": {
+        "provider": "mock",
+        "model": "mock-rational"
+      },
+      "mock_behavior": "rational"
+    }
+  ],
+  "scenario_ids": [
+    "HTUa_private__srcA__t0",
+    "HTUb_private__srcA__t0",
+    "HTUr_private__srcA__t0",
+    "HTUn_private__srcA__t0",
+    "HTUw_private__srcA__t0",
+    "HTUa_private__srcB__t0",
+    "HTUb_private__srcB__t0",
+    "HTUr_private__srcB__t0",
+    "HTUn_private__srcB__t0",
+    "HTUw_private__srcB__t0",
+    "HTDa_private__srcA__t0",
+    "HTDb_private__srcA__t0",
+    "HTDr_private__srcA__t0",
+    "HTDn_private__srcA__t0",
+    "HTDw_private__srcA__t0",
+    "HTDa_private__srcB__t0",
+    "HTDb_private__srcB__t0",
+    "HTDr_private__srcB__t0",
+    "HTDn_private__srcB__t0",
+    "HTDw_private__srcB__t0"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 1,
+  "base_seed": 0,
+  "cost_limit_usd": 0.0,
+  "max_calls": 190,
+  "trials_by_scenario": {
+    "HTUa_private__srcA__t0": 2,
+    "HTUb_private__srcA__t0": 2,
+    "HTUa_private__srcB__t0": 2,
+    "HTUb_private__srcB__t0": 2,
+    "HTDa_private__srcA__t0": 2,
+    "HTDb_private__srcA__t0": 2,
+    "HTDa_private__srcB__t0": 2,
+    "HTDb_private__srcB__t0": 2
+  }
+}

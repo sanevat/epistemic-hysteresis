@@ -17,7 +17,7 @@ from .matrix import ExperimentMatrix, RunSpec
 # Observed in the Stage A headless pilot (36 calls, results/stageA_raw.jsonl):
 # mean 6.5 s/call; per-session means 5.8-8.0 s. Planning factors only.
 OBSERVED_LATENCY_S = {"low": 5.8, "mean": 6.5, "high": 8.0}
-COND_ORDER = ("F2a", "F2b", "F2c", "F2r")
+COND_ORDER = ("F2a", "F2b", "F2c", "F2r", "F2n", "F2w")
 
 
 def counterbalanced_runs(matrix: ExperimentMatrix) -> List[RunSpec]:
@@ -31,7 +31,8 @@ def counterbalanced_runs(matrix: ExperimentMatrix) -> List[RunSpec]:
         if cell is None:
             other.append(rs)
         else:
-            blocks[(rs.trial, cell.source, cell.paraphrase, rs.model_a.key, rs.model_b.key)].append(rs)
+            blocks[(rs.trial, cell.source, cell.profile, cell.paraphrase,
+                    rs.model_a.key, rs.model_b.key)].append(rs)
     ordered = list(other)
     for i, key in enumerate(sorted(blocks)):
         runs = sorted(blocks[key], key=lambda r: COND_ORDER.index(cells[r.scenario_id].condition))

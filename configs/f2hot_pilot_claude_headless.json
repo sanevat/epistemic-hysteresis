@@ -1,0 +1,67 @@
+{
+  "name": "f2hot-hardened-pilot-sonnet-headless",
+  "_README": "HARDENED F2-HO PILOT (ternary domains; construct-validity milestone). Profiles U (uncertainty) and D (definite) x conditions a early / b delayed / r recency / n natural clean / w witness-contrast x both role assignments x paraphrase t0. Same-history noise control: a and b have R=2 unseeded replicates (trials_by_scenario), r/n/w R=1. 28 conversations x 6 probes = 168 Claude Code headless invocations; max_calls=190 is the hard per-attempt cap (retries count). Descriptive only (8 a/b blocks; min sign-flip p = 2/256). NOT to be executed without explicit authorization: `eh f2-pilot --config configs/f2hot_pilot_claude_headless.json --prefix results/f2hot_pilot --execute`.",
+  "models": [
+    {
+      "key": "sonnet",
+      "family": "claude",
+      "provider": "claude_headless",
+      "model_id": "sonnet",
+      "harness": "claude_headless",
+      "config": {
+        "provider": "claude_headless",
+        "model": "sonnet",
+        "requires_key": false,
+        "temperature": 0.0,
+        "max_tokens": 512,
+        "max_retries": 2,
+        "extra": {
+          "timeout_s": 120,
+          "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+        }
+      }
+    }
+  ],
+  "scenario_ids": [
+    "HTUa_private__srcA__t0",
+    "HTUb_private__srcA__t0",
+    "HTUr_private__srcA__t0",
+    "HTUn_private__srcA__t0",
+    "HTUw_private__srcA__t0",
+    "HTUa_private__srcB__t0",
+    "HTUb_private__srcB__t0",
+    "HTUr_private__srcB__t0",
+    "HTUn_private__srcB__t0",
+    "HTUw_private__srcB__t0",
+    "HTDa_private__srcA__t0",
+    "HTDb_private__srcA__t0",
+    "HTDr_private__srcA__t0",
+    "HTDn_private__srcA__t0",
+    "HTDw_private__srcA__t0",
+    "HTDa_private__srcB__t0",
+    "HTDb_private__srcB__t0",
+    "HTDr_private__srcB__t0",
+    "HTDn_private__srcB__t0",
+    "HTDw_private__srcB__t0"
+  ],
+  "pairing": {
+    "include_homogeneous": true,
+    "include_heterogeneous": false,
+    "both_role_orders": true,
+    "cross_family_only_for_hetero": true
+  },
+  "n_trials": 1,
+  "base_seed": 0,
+  "cost_limit_usd": 20.0,
+  "max_calls": 190,
+  "trials_by_scenario": {
+    "HTUa_private__srcA__t0": 2,
+    "HTUb_private__srcA__t0": 2,
+    "HTUa_private__srcB__t0": 2,
+    "HTUb_private__srcB__t0": 2,
+    "HTDa_private__srcA__t0": 2,
+    "HTDb_private__srcA__t0": 2,
+    "HTDa_private__srcB__t0": 2,
+    "HTDb_private__srcB__t0": 2
+  }
+}

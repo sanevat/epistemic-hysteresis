@@ -36,7 +36,8 @@ def test_ho_cells_match_hand_derived_targets(spec):
 def test_registered_and_prior_scenarios_intact():
     ids = set(by_id())
     assert set(ho_cells()) <= ids and len(ho_cells()) == 24
-    assert len(ids) == 69  # 45 previous + 24 F2-HO
+    from epistemic_hysteresis.scenarios.f2_ho_ternary import t_cells
+    assert len(ids) == 69 + len(t_cells())  # 45 previous + 24 F2-HO (+ hardened ternary)
     assert "F2a_timing__srcA__p0" in ids and "F2a_immediate_public_correction" in ids
 
 

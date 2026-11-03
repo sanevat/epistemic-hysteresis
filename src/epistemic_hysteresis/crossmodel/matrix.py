@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -34,13 +34,16 @@ class ExperimentMatrix(BaseModel):
     # provider unless this is set to a positive, explicit USD budget.
     cost_limit_usd: float = 0.0
     max_calls: Optional[int] = None
+    # optional per-scenario override of n_trials (e.g. extra same-history
+    # replicates for the primary cells only)
+    trials_by_scenario: Dict[str, int] = Field(default_factory=dict)
 
     def expand(self) -> List[RunSpec]:
         runs: List[RunSpec] = []
         pairs = make_pairs(self.models, self.pairing)
         for (ma, mb, ptype) in pairs:
             for sid in self.scenario_ids:
-                for trial in range(self.n_trials):
+                for trial in range(self.trials_by_scenario.get(sid, self.n_trials)):
                     seed = self.base_seed + trial
                     run_id = f"{ma.key}__{mb.key}__{sid}__t{trial}"
                     runs.append(RunSpec(run_id, ma, mb, ptype, sid, trial, seed))

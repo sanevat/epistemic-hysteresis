@@ -421,6 +421,91 @@ def f2ho_audit(out: str = typer.Option("results/f2ho_validation.json",
     typer.echo(f"wrote {out}")
 
 
+@app.command("f2ho-harden")
+def f2ho_harden(out: str = typer.Option("results/f2ho_hardening.json",
+                                        help="hardening report (JSON, incl. all certificates)")) -> None:
+    """Construct-validity report: original vs hardened shortcut scores, bounded-
+    bisimulation depth certificates for every cell, commitment-solver analysis."""
+    from .eval.hardening import hardening_report
+
+    rep = hardening_report()
+    FsPath(out).parent.mkdir(parents=True, exist_ok=True)
+    FsPath(out).write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
+    comp = rep["shortcut_comparison"]
+    cols = ["binary_HO", "hardened_U", "hardened_D", "hardened_wU", "hardened_wD"]
+    typer.echo("Shortcut score on the 4 higher-order probes (1.00 = solves every probe):")
+    typer.echo(f"  {'heuristic':32s}" + "".join(f"{c:>13s}" for c in cols) + f"{'hardened pool':>15s}")
+    for h, pooled in comp["hardened_pooled_score"].items():
+        typer.echo(f"  {h:32s}" + "".join(f"{comp[c]['score'][h]:13.2f}" for c in cols)
+                   + f"{pooled:15.2f}")
+    typer.echo(f"\nHeuristics perfect on the pooled hardened set: "
+               f"{rep['heuristics_perfect_on_hardened'] or 'none'}")
+    t = rep["certificates"]["totals"]
+    typer.echo(f"Depth certificates: {t.get('verified', 0)} verified "
+               f"({t.get('surface_matched', 0)} surface-matched), {t.get('failed', 0)} failed, "
+               f"{t.get('none', 0)} without certificate, "
+               f"{t.get('not_depth_bearing', 0)} probes not depth-bearing")
+    lem = rep["commitment_solver_agreement_all_scenarios"]
+    typer.echo(f"Commitment-store solver reproduces {lem['agree']}/{lem['n']} nested oracle targets "
+               "(conservative) -- see docs/f2ho_hardening.md section 5.")
+    for item, row in rep["solver_decomposition"].items():
+        typer.echo(f"  {item:12s} {row}")
+    typer.echo(f"wrote {out}")
+
+
+@app.command("f2ho-preflight")
+def f2ho_preflight(config: str = typer.Option("configs/f2hot_pilot_claude_headless.json"),
+                   out: str = typer.Option("results/f2hot_preflight_manifest.json")) -> None:
+    """Write the pre-run manifest: config hash, git commit, exact invocation
+    accounting, and the validation status of every scenario in the config."""
+    from .crossmodel import ExperimentMatrix
+    from .crossmodel.f2_plan import f2_plan
+    from .eval.f2_analysis import build_cell, design_cells
+    from .eval.f2_equivalence import effective_depth, probe_targets, POLICIES
+    from .eval.manifest import build_manifest
+    from .scenarios.f2_timing import probe_paths
+
+    matrix = ExperimentMatrix.model_validate_json(FsPath(config).read_text(encoding="utf-8"))
+    plan = f2_plan(matrix)
+    cells = design_cells()
+    validation = {}
+    for sid in matrix.scenario_ids:
+        cell = cells[sid]
+        spec = build_cell(cell)
+        ans = spec.queries().answers(spec.oracle())
+        validation[sid] = {
+            "hand_verified": all(str(ans[k]) == v for k, v in spec.expected.items()),
+            "targets_by_policy": {p.value: probe_targets(spec, p) for p in POLICIES},
+            "effective_depth": {"".join(p): effective_depth(spec, p) for p in probe_paths()},
+            "replicates": matrix.trials_by_scenario.get(sid, matrix.n_trials),
+        }
+    man = build_manifest(matrix.name, config_path=config, include_cli_version=False,
+                         notes="PREFLIGHT ONLY -- no model call made.")
+    doc = {"manifest": man.to_json_dict(), "plan": plan,
+           "invocations": {
+               "planned_logical_probes": plan["planned_cli_invocations"],
+               "max_attempts_per_probe": plan["max_retries_per_probe"],
+               "worst_case_attempts_uncapped": plan["worst_case_attempts_without_cap"],
+               "hard_cap_attempts": plan["hard_attempt_cap_max_calls"],
+               "maximum_real_invocations": min(plan["worst_case_attempts_without_cap"],
+                                               plan["hard_attempt_cap_max_calls"] or 10**9),
+               "note": "Every subprocess attempt (including retries) is charged to the cap."},
+           "scenario_validation": validation,
+           "all_hand_verified": all(v["hand_verified"] for v in validation.values())}
+    FsPath(out).parent.mkdir(parents=True, exist_ok=True)
+    FsPath(out).write_text(json.dumps(doc, indent=1, default=str), encoding="utf-8")
+    inv = doc["invocations"]
+    typer.echo(f"# preflight '{matrix.name}' (git {man.git_commit}, config sha256 "
+               f"{(man.config_sha256 or '')[:12]})")
+    typer.echo(f"  conversations {plan['n_conversations']} {plan['conversations_by_condition']}")
+    typer.echo(f"  planned invocations {inv['planned_logical_probes']}; worst case uncapped "
+               f"{inv['worst_case_attempts_uncapped']}; hard cap {inv['hard_cap_attempts']} "
+               f"-> at most {inv['maximum_real_invocations']} real invocations")
+    typer.echo(f"  expected duration {plan['duration_s_expected']} s")
+    typer.echo(f"  all scenarios hand-verified: {doc['all_hand_verified']}")
+    typer.echo(f"wrote {out}")
+
+
 @app.command("f2-pilot")
 def f2_pilot(config: str = typer.Option("configs/f2_pilot_mock.json", help="matrix JSON"),
              execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),
@@ -513,6 +598,11 @@ def _print_f2_analysis(result: dict, real: bool) -> None:
     pc = result.get("positive_control_justified_shift")
     if pc:
         typer.echo(f"  positive control (clean vs early, justified shift aligned): {pc['aligned_rate']}")
+    for name, pcs in (result.get("positive_controls") or {}).items():
+        typer.echo(f"  positive control {name} vs F2a (justified shift aligned): {pcs['aligned_rate']}")
+    for prof, row in (result.get("primary_by_profile") or {}).items():
+        typer.echo(f"  primary F2b - F2a, profile {prof}: HO error diff={row['mean_diff']} "
+                   f"(blocks={row['n_blocks']})")
 
 
 @app.command("f2-analyze")

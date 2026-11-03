@@ -1,5 +1,22 @@
 # Implementation Status and Next Steps
 
+**Construct-validity hardening (offline, 2026-11-03):** ternary F2-HO
+`scenarios/f2_ho_ternary.py` (profiles U and D x conditions a/b/r/n/w (+c) x 2
+roles x 3 paraphrases = 66 cells):
+- the natural clean control n retracts nothing; the witness-contrast control w
+  is a minimal pair;
+- bounded-bisimulation depth certificates (`eval/depth_certificates.py`):
+  252/252 verified, 180 surface-matched;
+- original-vs-hardened shortcut comparison (`eval/hardening.py`,
+  `eh f2ho-harden`): no single heuristic > 0.50 on the hardened pool (binary
+  had two perfect heuristics);
+- construct finding (`eval/commitment_solver.py`): a non-recursive commitment
+  store reproduces 540/540 nested oracle targets;
+- hardened pilot: 168 calls, cap 190 (`eh f2ho-preflight`); locked replication.
+
+Doc: `docs/f2ho_hardening.md`. **489 tests pass; 135 scenarios validated. No live
+calls.**
+
 **F2-HO higher-order recovery milestone (offline, 2026-11-03):** a private-correction
 family `scenarios/f2_ho.py`:
 - HOa early / HOb delayed / HOr recency / HOc clean structural control, 11 events
