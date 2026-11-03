@@ -1,0 +1,842 @@
+{
+ "manifest": {
+  "config_name": "f2hot-hardened-pilot-sonnet-headless",
+  "created_at": 1793711175.1663454,
+  "git_commit": "12672212e2497a431644887ce452ca706a660175",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": null,
+  "config_path": "configs/f2hot_pilot_claude_headless.json",
+  "config_sha256": "48d5ec78f7e992860bf07e78a27e845eeb1f5eeda2cc83301ec1da81a9663133",
+  "seeds": [],
+  "accounting": {},
+  "notes": "PREFLIGHT ONLY -- no model call made."
+ },
+ "plan": {
+  "matrix": "f2hot-hardened-pilot-sonnet-headless",
+  "n_conversations": 28,
+  "conversations_by_condition": {
+   "F2HOT:F2a": 8,
+   "F2HOT:F2b": 8,
+   "F2HOT:F2r": 4,
+   "F2HOT:F2n": 4,
+   "F2HOT:F2w": 4
+  },
+  "probes_per_conversation": 6,
+  "planned_cli_invocations": 168,
+  "max_retries_per_probe": 2,
+  "worst_case_attempts_without_cap": 336,
+  "hard_attempt_cap_max_calls": 190,
+  "retry_headroom_under_cap": 22,
+  "est_prompt_tokens_total": 46338,
+  "duration_s_expected": {
+   "low": 974,
+   "mean": 1092,
+   "high": 1344
+  },
+  "duration_s_upper_bound_at_cap": 22800.0,
+  "order": [
+   "HTDa_private__srcA__t0#r0",
+   "HTDb_private__srcA__t0#r0",
+   "HTDr_private__srcA__t0#r0",
+   "HTDn_private__srcA__t0#r0",
+   "HTDw_private__srcA__t0#r0",
+   "HTUw_private__srcA__t0#r0",
+   "HTUn_private__srcA__t0#r0",
+   "HTUr_private__srcA__t0#r0",
+   "HTUb_private__srcA__t0#r0",
+   "HTUa_private__srcA__t0#r0",
+   "HTDa_private__srcB__t0#r0",
+   "HTDb_private__srcB__t0#r0",
+   "HTDr_private__srcB__t0#r0",
+   "HTDn_private__srcB__t0#r0",
+   "HTDw_private__srcB__t0#r0",
+   "HTUw_private__srcB__t0#r0",
+   "HTUn_private__srcB__t0#r0",
+   "HTUr_private__srcB__t0#r0",
+   "HTUb_private__srcB__t0#r0",
+   "HTUa_private__srcB__t0#r0",
+   "HTDa_private__srcA__t0#r1",
+   "HTDb_private__srcA__t0#r1",
+   "HTUb_private__srcA__t0#r1",
+   "HTUa_private__srcA__t0#r1",
+   "HTDa_private__srcB__t0#r1",
+   "HTDb_private__srcB__t0#r1",
+   "HTUb_private__srcB__t0#r1",
+   "HTUa_private__srcB__t0#r1"
+  ],
+  "replicate_label": "unseeded (claude headless exposes no seed/temperature)"
+ },
+ "invocations": {
+  "planned_logical_probes": 168,
+  "max_attempts_per_probe": 2,
+  "worst_case_attempts_uncapped": 336,
+  "hard_cap_attempts": 190,
+  "maximum_real_invocations": 190,
+  "note": "Every subprocess attempt (including retries) is charged to the cap."
+ },
+ "scenario_validation": {
+  "HTUa_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTUb_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTUr_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "UNKNOWN",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 1
+  },
+  "HTUn_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTUw_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTUa_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTUb_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTUr_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "UNKNOWN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 1
+  },
+  "HTUn_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTUw_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTDa_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "GREEN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "GREEN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "GREEN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTDb_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "GREEN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "GREEN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "GREEN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTDr_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "RED",
+     "BAB": "GREEN"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "GREEN"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "RED",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "GREEN"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 1
+  },
+  "HTDn_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "UNKNOWN",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTDw_private__srcA__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTDa_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTDb_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 2
+  },
+  "HTDr_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "RED",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "GREEN",
+     "ABA": "GREEN",
+     "B": "BLUE",
+     "BA": "GREEN",
+     "BAB": "RED"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 2,
+    "ABA": 3,
+    "B": 1,
+    "BA": 2,
+    "BAB": 3
+   },
+   "replicates": 1
+  },
+  "HTDn_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "UNKNOWN",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  },
+  "HTDw_private__srcB__t0": {
+   "hand_verified": true,
+   "targets_by_policy": {
+    "conservative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "strict_agnostic": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    },
+    "cooperative": {
+     "A": "BLUE",
+     "AB": "BLUE",
+     "ABA": "BLUE",
+     "B": "BLUE",
+     "BA": "BLUE",
+     "BAB": "BLUE"
+    }
+   },
+   "effective_depth": {
+    "A": 1,
+    "AB": 1,
+    "ABA": 1,
+    "B": 1,
+    "BA": 1,
+    "BAB": 1
+   },
+   "replicates": 1
+  }
+ },
+ "all_hand_verified": true
+}
