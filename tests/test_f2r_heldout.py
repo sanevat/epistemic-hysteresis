@@ -135,15 +135,17 @@ def test_cli_version_drift_refuses(tmp_path):
 
 
 def test_ledger_enforces_one_global_cap_across_runs(tmp_path):
-    cfg = _cfg(tmp_path)
+    cfg = _cfg(tmp_path, n_conv=4)
     smoke = cfg.model_copy(update={"conversations": cfg.conversations[:1]})
     r1 = _run(smoke, str(tmp_path / "s"), _Charging())
     assert r1["budget_charged"] == 12 and runner.ledger_used(cfg.ledger_path, "auth-x") == 12
-    r2 = _run(cfg, str(tmp_path / "m"), _Charging())    # 24 planned, 18 remaining
+    rest = cfg.model_copy(update={"conversations": cfg.conversations[1:3]})   # 24 planned, 18 left
+    r2 = _run(rest, str(tmp_path / "m"), _Charging())
     assert r2["budget_charged"] == 18 and "cap" in r2["stopped"]
     assert runner.ledger_used(cfg.ledger_path, "auth-x") == 30
+    last = cfg.model_copy(update={"conversations": cfg.conversations[3:]})
     with pytest.raises(RuntimeError, match="exhausted"):
-        _run(cfg, str(tmp_path / "z"), _Charging())
+        _run(last, str(tmp_path / "z"), _Charging())
 
 
 def test_failed_attempts_and_retries_are_charged():
@@ -202,3 +204,32 @@ def test_stability_pairing_by_hash(tmp_path):
     rb[0]["prompt_sha256"] = hashlib.sha256(b"different").hexdigest()
     with pytest.raises(ValueError, match="not an exact repeat"):
         pair_runs(ra, rb)
+
+
+# --------------------------------------------------------------------------- #
+# Restart safety
+# --------------------------------------------------------------------------- #
+def test_killed_run_is_charged_from_raw_log_plus_allowance(tmp_path):
+    ledger = tmp_path / "ledger.jsonl"
+    prefix = str(tmp_path / "killed")
+    # simulate a run that wrote its start entry and 5 logged invocations, then died
+    ledger.write_text(json.dumps({"event": "start", "authorization_id": "auth-k", "prefix": prefix}) + "\n")
+    with open(prefix + "_raw.jsonl", "w", encoding="utf-8") as fh:
+        for k in range(5):
+            fh.write(json.dumps({"conversation": "c0", "probe": f"p{k}", "attempts": 1 if k else 2}) + "\n")
+    assert runner.ledger_used(str(ledger), "auth-k", max_retries=2) == 6 + 2
+
+
+def test_restart_cannot_duplicate_or_reset_budget(tmp_path):
+    cfg = _cfg(tmp_path, ledger_path=str(tmp_path / "l.jsonl"))
+    smoke = cfg.model_copy(update={"conversations": cfg.conversations[:1]})
+    _run(smoke, str(tmp_path / "s1"), _Charging())
+    # restart with a NEW prefix but the same conversation: refused
+    with pytest.raises(RuntimeError, match="re-execute"):
+        _run(smoke, str(tmp_path / "s2"), _Charging())
+    # the remaining slice still runs, and the budget continues from the ledger
+    rest = cfg.model_copy(update={"conversations": cfg.conversations[1:]})
+    r = _run(rest, str(tmp_path / "m"), _Charging())
+    assert r["budget_charged"] == 12 and runner.ledger_used(cfg.ledger_path, "auth-x") == 24
+    entries = [json.loads(l) for l in open(cfg.ledger_path, encoding="utf-8")]
+    assert [e["event"] for e in entries] == ["start", "finish", "start", "finish"]

@@ -26,7 +26,7 @@ import hashlib
 import json
 import time
 from pathlib import Path as FsPath
-from typing import Callable, List, Optional
+from typing import Callable, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -101,12 +101,57 @@ def plan(cfg: RichConfig) -> dict:
 # --------------------------------------------------------------------------- #
 # Global attempt ledger (one hard cap per authorization, across runs)
 # --------------------------------------------------------------------------- #
-def ledger_used(path: str, authorization_id: str) -> int:
+def _ledger_entries(path: str, authorization_id: str) -> List[dict]:
     p = FsPath(path)
     if not p.exists():
-        return 0
-    return sum(json.loads(l).get("attempts_charged", 0) for l in p.read_text(encoding="utf-8").splitlines()
-               if l.strip() and json.loads(l).get("authorization_id") == authorization_id)
+        return []
+    return [e for e in (json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip())
+            if e.get("authorization_id") == authorization_id]
+
+
+def ledger_used(path: str, authorization_id: str, max_retries: int = 2) -> int:
+    """Attempts charged to an authorization, crash-safe.
+
+    Every run writes a ``start`` entry BEFORE its first call and a ``finish``
+    entry (with the exact attempt count) at the end. A run with a start but no
+    finish (process killed) is charged from its raw log -- the sum of
+    ``attempts`` over logged invocations -- PLUS ``max_retries`` for a call that
+    may have been in flight when the process died. Over-counting is the safe
+    direction: a restart can never exceed the authorized ceiling."""
+    entries = _ledger_entries(path, authorization_id)
+    finished = {e["prefix"]: e["attempts_charged"] for e in entries if e.get("event") == "finish"}
+    used = sum(finished.values())
+    for e in entries:
+        if e.get("event") == "start" and e["prefix"] not in finished:
+            raw = FsPath(f"{e['prefix']}_raw.jsonl")
+            logged = 0
+            if raw.exists():
+                logged = sum(int(json.loads(l).get("attempts", 1) or 1)
+                             for l in raw.read_text(encoding="utf-8").splitlines() if l.strip())
+            used += logged + max_retries
+    return used
+
+
+def ledger_conversations(path: str, authorization_id: str) -> Dict[str, bool]:
+    """conv_id -> complete? for every conversation any earlier run of this
+    authorization LOGGED (complete or partial), read from its session and raw
+    files. Used to refuse duplicate execution after a restart."""
+    out: Dict[str, bool] = {}
+    for e in _ledger_entries(path, authorization_id):
+        if e.get("event") != "start":
+            continue
+        ses = FsPath(f"{e['prefix']}_sessions.jsonl")
+        raw = FsPath(f"{e['prefix']}_raw.jsonl")
+        if raw.exists():
+            for l in raw.read_text(encoding="utf-8").splitlines():
+                if l.strip():
+                    out.setdefault(json.loads(l)["conversation"], False)
+        if ses.exists():
+            for l in ses.read_text(encoding="utf-8").splitlines():
+                if l.strip():
+                    s = json.loads(l)
+                    out[s["conversation"]] = bool(s.get("complete"))
+    return out
 
 
 def _ledger_append(path: str, entry: dict) -> None:
@@ -145,12 +190,24 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             raise RuntimeError(f"CLI version drift: expected {cfg.expected_cli_version}, found "
                                f"{cli_version}. Refusing to run (comparability).")
         if cfg.authorization_id and cfg.authorized_max_attempts:
-            remaining = cfg.authorized_max_attempts - ledger_used(cfg.ledger_path, cfg.authorization_id)
+            done = ledger_conversations(cfg.ledger_path, cfg.authorization_id)
+            dup = [c.conv_id for c in cfg.conversations if c.conv_id in done]
+            if dup:
+                raise RuntimeError(f"refusing to re-execute conversations already logged under "
+                                   f"{cfg.authorization_id} (complete or partial): {dup}. "
+                                   "Use --slice to run only the remaining ones.")
+            remaining = cfg.authorized_max_attempts - ledger_used(cfg.ledger_path, cfg.authorization_id,
+                                                                  cfg.model.max_retries)
             if remaining <= 0:
                 raise RuntimeError(f"authorization {cfg.authorization_id} exhausted "
                                    f"({cfg.authorized_max_attempts} attempts used).")
             cap = remaining if cap is None else min(cap, remaining)
         GLOBAL_BUDGET.reset(cap)
+        if cfg.authorization_id:
+            _ledger_append(cfg.ledger_path, {"event": "start", "authorization_id": cfg.authorization_id,
+                                             "config": cfg.name, "prefix": prefix, "cap": cap,
+                                             "conversations": [c.conv_id for c in cfg.conversations],
+                                             "started": time.time(), "cli_version": cli_version})
         adapter = (adapter_factory or make_adapter)(cfg.model)
     for p in paths.values():
         FsPath(p).parent.mkdir(parents=True, exist_ok=True)
@@ -214,6 +271,7 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             budget_used = GLOBAL_BUDGET.used
             if cfg.authorization_id:
                 _ledger_append(cfg.ledger_path, {
+                    "event": "finish",
                     "authorization_id": cfg.authorization_id, "config": cfg.name, "prefix": prefix,
                     "attempts_charged": budget_used, "invocations": calls,
                     "started": t0, "finished": time.time(), "cli_version": cli_version,
