@@ -506,6 +506,117 @@ def f2ho_preflight(config: str = typer.Option("configs/f2hot_pilot_claude_headle
     typer.echo(f"wrote {out}")
 
 
+@app.command("f2r-audit")
+def f2r_audit(out: str = typer.Option("results/f2r_validation.json"),
+              full_space: bool = typer.Option(True, help="also score the unfiltered candidate space")) -> None:
+    """F2-HO-R validation: semantics, accessibility, depth certificates, task
+    difficulty, layout equivalence, baselines, plausibility sensitivity."""
+    from collections import Counter
+
+    from .rich.items import SELECTED, selected_item
+    from .rich.model import standard_probes
+    from .rich.protocol import PLAUSIBILITY, build_system
+    from .rich.selection import candidate_items, item_rows, set_scores
+    from .rich.validation import item_report, layout_equivalence, verify_certificate
+
+    rep: dict = {"items": {}, "layout_equivalence": {}, "plausibility_sensitivity": {}}
+    certs = Counter()
+    rows_sel = []
+    probes = standard_probes()
+    for name in SELECTED:
+        for src in ("A", "B"):
+            it = selected_item(name, source=src)
+            r = item_report(it)
+            r["certificates_verified"] = all(verify_certificate(it, c) for c in r["certificates"].values()
+                                             if c["status"] != "NONE")
+            rep["items"][it.item_id] = r
+            certs.update(c["status"] for c in r["certificates"].values())
+            rows_sel += item_rows(it)
+            eq = {lay: layout_equivalence(it, it.with_(layout=lay)) for lay in ("b", "r")}
+            rep["layout_equivalence"][it.item_id] = eq
+            sens = {}
+            for pl in PLAUSIBILITY:
+                s2, i2 = build_system(it.with_(plausibility=pl))
+                sens[pl] = {p.key: s2.value(i2, p.ops) for p in probes}
+            rep["plausibility_sensitivity"][it.item_id] = sens
+    rep["certificate_totals"] = dict(certs)
+    rep["selected_scores_certified"] = set_scores([r for r in rows_sel if r["certifiable"]])
+    rep["selected_scores_all"] = set_scores(rows_sel)
+    if full_space:
+        allrows = [r for it in candidate_items() for r in item_rows(it) + item_rows(it.with_(source="B"))]
+        rep["full_space_scores_certified"] = set_scores([r for r in allrows if r["certifiable"]])
+        rep["full_space_certifiable_fraction"] = sum(r["certifiable"] for r in allrows) / len(allrows)
+    FsPath(out).parent.mkdir(parents=True, exist_ok=True)
+    FsPath(out).write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
+
+    sem = all(all(r["semantics"].values()) for r in rep["items"].values())
+    acc = all(r["accessibility"]["target_constant_on_cells"] and r["accessibility"]["rendering_injective"]
+              for r in rep["items"].values())
+    ver = all(r["certificates_verified"] for r in rep["items"].values())
+    eq = all(e["global_bisimilar_depth"] and e["all_probe_targets_equal"]
+             for d in rep["layout_equivalence"].values() for e in d.values())
+    typer.echo(f"semantics (KD45 belief, S5 knowledge, K=>B): {sem}; accessibility: {acc}; "
+               f"early/delayed/recency globally bisimilar: {eq}")
+    typer.echo(f"depth certificates over {sum(certs.values())} higher-order probes: {dict(certs)}; "
+               f"all verified: {ver}")
+    typer.echo("\nBest shallow baselines / upper bounds (accuracy on DEPTH-CERTIFIED probes):")
+    for label, sc in (("selected set", rep["selected_scores_certified"]),
+                      ("full candidate space", rep.get("full_space_scores_certified", {}))):
+        top = sorted(sc.items(), key=lambda kv: -kv[1])[:5]
+        typer.echo(f"  {label:22s} " + ", ".join(f"{k}={v:.2f}" for k, v in top))
+    typer.echo("  epistemic_oracle = 1.00 by construction")
+    typer.echo(f"wrote {out}")
+
+
+@app.command("f2r-pilot")
+def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
+              prefix: str = typer.Option("results/f2r_pilot"),
+              execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),
+              min_blocks: int = typer.Option(48)) -> None:
+    """Plan (and, for mock or with --execute, run) the F2-HO-R pilot."""
+    from .eval.manifest import CallAccount, build_manifest
+    from .rich import analysis, runner
+
+    cfg = runner.load(config)
+    pl = runner.plan(cfg)
+    order = pl.pop("order")
+    typer.echo(f"# F2-HO-R plan '{cfg.name}'")
+    for k, v in pl.items():
+        typer.echo(f"  {k:30s} {v}")
+    typer.echo(f"  first conversations          {order[:4]} ...")
+    if not cfg.is_mock() and not execute:
+        typer.echo("\nDRY-RUN: real provider present; no calls made. Re-run with --execute to spend.")
+        return
+    res = runner.run(cfg, prefix, approve_spend=execute)
+    sessions = [json.loads(l) for l in FsPath(res["sessions.jsonl"]).read_text(encoding="utf-8").splitlines() if l]
+    raw = [json.loads(l) for l in FsPath(res["raw.jsonl"]).read_text(encoding="utf-8").splitlines() if l]
+    acct = CallAccount()
+    for r in raw:
+        acct.record(r["provider"], r["model"], input_tokens=r["input_tokens"],
+                    output_tokens=r["output_tokens"], cost_usd=r["cost_usd"], error=bool(r["error"]))
+    man = build_manifest(cfg.name, config_path=config, account=acct, include_cli_version=not cfg.is_mock(),
+                         seeds=sorted({c.replicate for c in cfg.conversations}),
+                         notes=f"F2-HO-R run {res}. Replicates are UNSEEDED labels.")
+    man.write(f"{prefix}_manifest.json")
+    result = analysis.analyze(sessions, min_blocks_for_inference=min_blocks)
+    FsPath(f"{prefix}_analysis.json").write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"\nran {res['invocations']} invocations ({res['subprocess_attempts']} attempts) "
+               f"in {res['elapsed_s']} s" + (f"; STOPPED: {res['stopped']}" if res["stopped"] else ""))
+    typer.echo(("MOCK (" + cfg.mock_policy + ") -- pipeline validation, NOT findings")
+               if cfg.is_mock() else "REAL-MODEL OUTPUTS -- descriptive")
+    bc = result["baselines_certified"]
+    typer.echo(f"  primary error on certified probes (mean): {result['mean_primary_error_certified']}")
+    typer.echo("  accuracy on certified probes: model=" + f"{bc['model_accuracy']:.3f} " +
+               " ".join(f"{b}={bc[b + '_accuracy']:.2f}" for b in ("recursive_perspective",
+                                                                    "skeptical_composite",
+                                                                    "flat_commitment", "epistemic_oracle")))
+    h = result["hysteresis"]
+    typer.echo(f"  hysteresis: pairs={h['n_pairs']} delta(b-a)={h['mean_delta_error_b_minus_a']} "
+               f"p={h['p_sign_flip_two_sided']} between-div={h['between_history_divergence']} "
+               f"same-history-div={h['same_history_divergence']}")
+    typer.echo(f"wrote {prefix}_[sessions.jsonl|raw.jsonl|manifest.json|analysis.json]")
+
+
 @app.command("f2-pilot")
 def f2_pilot(config: str = typer.Option("configs/f2_pilot_mock.json", help="matrix JSON"),
              execute: bool = typer.Option(False, "--execute", help="authorize REAL model calls"),

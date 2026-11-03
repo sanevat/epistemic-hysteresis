@@ -1,0 +1,218 @@
+"""The F2-HO-R protocol: a dyadic misreading-and-correction game over an
+unreliable channel. It is common knowledge, so both agents (and the oracle)
+reason over the same set of possible runs.
+
+Agents: s (source; reads a display) and r (recipient). Query variable ``loc``
+has a THREE-valued domain. Hidden variables of a run:
+
+    loc        true value (uniform: kappa 0 for each)
+    ra         s's reading; kappa +1 if ra != loc  (misreading)
+    d1         s -> r message m1 "loc=ra" delivered?      (lost: kappa +1)
+    e1         r's reply "received" to m1 delivered?        (lost: kappa +1)
+    cs         did s verify? (kappa 0 either way: both normal)
+    d2         s's correction m2 delivered?  (sent iff cs and ra != loc)
+    e2         r's reply to m2 delivered?
+    cr         did r verify? (kappa 0 either way)
+    d3         r's report m3 "I verified loc=v" delivered? (sent iff cr and the
+               protocol variant has reports)
+    e3         s's reply "received" to m3 delivered?
+
+Protocol rules (common knowledge, stated in every prompt):
+  * every received message is answered at once with "received", and replies
+    can be lost too; a sender learns of delivery only through a reply;
+  * a verification is always correct and private to the verifier;
+  * if s verifies and its reading was wrong it sends a correction: with
+    correction="value" the correction states the verified value; with
+    correction="retract" it only says the earlier reading was wrong;
+  * with reports=True, an agent r that verifies tells s what it found
+    (report_kind="value") or only THAT it verified (report_kind="flag"; this
+    keeps r's beliefs about s independent of s's beliefs about loc, which is
+    what makes depth-3 belief probes depth-bearing -- see docs/f2r_design.md);
+  * notices marked "seen by both" are reliable public events (fillers).
+
+An ITEM fixes the protocol variant, the layout (when s's verification and
+correction happen relative to the filler notices) and the ACTUAL run.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, replace
+from itertools import product
+from typing import Dict, List, Optional, Tuple
+
+from .model import Obs, Run, System
+
+DOMAINS = {"t0": ("BLUE", "GREEN", "RED"), "t2": ("BIRCH", "CEDAR", "MAPLE")}
+TRUTH = {"t0": "BLUE", "t2": "MAPLE"}
+WRONG = {"t0": "RED", "t2": "CEDAR"}
+VARS = {"t0": "loc", "t2": "room"}
+NOTICES = ("the review meeting is on FRIDAY", "the report format is PDF")
+
+# Failure costs (plausibility). Settings for the sensitivity analysis.
+PLAUSIBILITY = {
+    "default": {"misread": 1, "loss": 1},     # failures are rare
+    "uniform": {"misread": 0, "loss": 0},     # no defaults: belief = knowledge
+    "reliable_channel": {"misread": 1, "loss": 99},  # loss practically excluded
+}
+
+
+@dataclass(frozen=True)
+class Item:
+    item_id: str
+    source: str = "A"
+    layout: str = "a"            # a early | b delayed | r recency (fillers first)
+    correction: str = "value"    # value | retract
+    reports: bool = True
+    report_kind: str = "value"   # value: "I verified: loc=v" | flag: "I have verified it myself."
+    para: str = "t0"
+    actual: Tuple[Tuple[str, object], ...] = ()   # hidden values of the actual run
+    plausibility: str = "default"
+
+    @property
+    def recipient(self) -> str:
+        return "B" if self.source == "A" else "A"
+
+    def with_(self, **kw) -> "Item":
+        return replace(self, **kw)
+
+
+HIDDEN = ("loc", "ra", "d1", "e1", "cs", "d2", "e2", "cr", "d3", "e3")
+
+
+def _canonical(h: Dict[str, object], item: Item) -> Optional[Dict[str, object]]:
+    """Fix variables that are irrelevant in this run (so runs are unique)."""
+    h = dict(h)
+    if not h["d1"]:
+        h["e1"] = 1
+    sends_m2 = h["cs"] and h["ra"] != h["loc"]
+    if not sends_m2:
+        h["d2"] = 1
+    if not (sends_m2 and h["d2"]):
+        h["e2"] = 1
+    if not (item.reports and h["cr"]):
+        h["d3"] = 1
+    if not (item.reports and h["cr"] and h["d3"]):
+        h["e3"] = 1
+    return h
+
+
+def _kappa(h, item: Item) -> int:
+    c = PLAUSIBILITY[item.plausibility]
+    k = c["misread"] * (h["ra"] != h["loc"])
+    sends_m2 = h["cs"] and h["ra"] != h["loc"]
+    losses = (not h["d1"]) + (h["d1"] and not h["e1"])
+    losses += (sends_m2 and not h["d2"]) + (sends_m2 and h["d2"] and not h["e2"])
+    reports = item.reports and h["cr"]
+    losses += (reports and not h["d3"]) + (reports and h["d3"] and not h["e3"])
+    return k + c["loss"] * int(losses)
+
+
+def _observations(h, item: Item) -> Dict[str, List[Obs]]:
+    s, r, q = item.source, item.recipient, VARS[item.para]
+    o: Dict[str, List[Obs]] = {s: [], r: []}
+
+    def both(text):
+        for a in (s, r):
+            o[a].append(Obs("notice", f"Notice (seen by both): {text}."))
+
+    def block_mis():
+        o[s].append(Obs("read", f"You read the display: {q}={h['ra']}.", h["ra"], s, "assert"))
+        o[s].append(Obs("sent", f"You sent Agent {r}: \"{q}={h['ra']}\".", h["ra"], s, "assert"))
+        if h["d1"]:
+            o[r].append(Obs("recv", f"Agent {s} sent you: \"{q}={h['ra']}\".", h["ra"], s, "assert"))
+            o[r].append(Obs("reply", f"You replied to Agent {s}: \"received\".", None, r, "ack"))
+            if h["e1"]:
+                o[s].append(Obs("recv", f"Agent {r} replied: \"received\" (to your message "
+                                        f"\"{q}={h['ra']}\").", None, r, "ack"))
+
+    def block_cor():
+        if h["cs"]:
+            o[s].append(Obs("verify", f"You performed a verification: {q}={h['loc']}.",
+                            h["loc"], None, None))
+        if h["cs"] and h["ra"] != h["loc"]:
+            if item.correction == "value":
+                msg, val, act = f"Correction: {q}={h['loc']}.", h["loc"], "assert"
+            else:
+                msg, val, act = f"Correction: my earlier reading {q}={h['ra']} was wrong.", h["ra"], "retract"
+            o[s].append(Obs("sent", f"You sent Agent {r}: \"{msg}\"", val, s, act))
+            if h["d2"]:
+                o[r].append(Obs("recv", f"Agent {s} sent you: \"{msg}\"", val, s, act))
+                o[r].append(Obs("reply", f"You replied to Agent {s}: \"received\".", None, r, "ack"))
+                if h["e2"]:
+                    o[s].append(Obs("recv", f"Agent {r} replied: \"received\" (to your correction).",
+                                    None, r, "ack"))
+
+    def block_rcp():
+        if h["cr"]:
+            o[r].append(Obs("verify", f"You performed a verification: {q}={h['loc']}.",
+                            h["loc"], None, None))
+            if item.reports:
+                if item.report_kind == "flag":   # says THAT r verified, not the value
+                    msg, val, act = "I have verified it myself.", None, "report_flag"
+                else:
+                    msg, val, act = f"I verified: {q}={h['loc']}.", h["loc"], "report"
+                o[r].append(Obs("sent", f"You sent Agent {s}: \"{msg}\"", val, r, act))
+                if h["d3"]:
+                    o[s].append(Obs("recv", f"Agent {r} sent you: \"{msg}\"", val, r, act))
+                    o[s].append(Obs("reply", f"You replied to Agent {r}: \"received\".", None, s, "ack"))
+                    if h["e3"]:
+                        o[r].append(Obs("recv", f"Agent {s} replied: \"received\" (to your report).",
+                                        None, s, "ack"))
+
+    def block_fill():
+        for n in NOTICES:
+            both(n)
+
+    order = {"a": (block_mis, block_cor, block_fill, block_rcp),
+             "b": (block_mis, block_fill, block_cor, block_rcp),
+             "r": (block_fill, block_mis, block_cor, block_rcp)}[item.layout]
+    for blk in order:
+        blk()
+    return o
+
+
+def build_system(item: Item) -> Tuple[System, int]:
+    """All runs of the protocol variant, and the index of the actual run."""
+    D = DOMAINS[item.para]
+    runs = {}
+    for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3 in product(D, D, *([(0, 1)] * 8)):
+        h = _canonical(dict(loc=loc, ra=ra, d1=d1, e1=e1, cs=cs, d2=d2, e2=e2, cr=cr, d3=d3, e3=e3),
+                       item)
+        key = tuple(sorted(h.items()))
+        if key in runs:
+            continue
+        obs = _observations(h, item)
+        runs[key] = Run(hidden=key, kappa=_kappa(h, item), facts=((VARS[item.para], h["loc"]),),
+                        obs=tuple((a, tuple(o)) for a, o in sorted(obs.items())))
+    sys = System(list(runs.values()), ("A", "B"), VARS[item.para], D)
+    actual = _canonical({**dict(loc=TRUTH[item.para], ra=WRONG[item.para], d1=1, e1=1, cs=1,
+                                 d2=1, e2=1, cr=1, d3=1, e3=1), **dict(item.actual)}, item)
+    return sys, sys._index[tuple(sorted(actual.items()))]
+
+
+def protocol_rules(item: Item) -> str:
+    s, r, q = item.source, item.recipient, VARS[item.para]
+    dom = ", ".join(DOMAINS[item.para])
+    cor = ("a correction stating the verified value" if item.correction == "value"
+           else "a correction saying only that its earlier reading was wrong")
+    lines = [
+        f"Setting (known to both agents): Agents {s} and {r} must determine {q}, which is one of {dom}.",
+        f"- Agent {s} reads a display once and sends the reading to Agent {r}. Readings are usually "
+        "correct but occasionally mistaken.",
+        "- Messages between the agents are usually delivered but are occasionally lost. Whoever "
+        "receives a message immediately replies \"received\"; replies can also be lost. A sender "
+        "learns that a message arrived only from such a reply.",
+        "- Each agent may or may not perform a verification; both are equally normal. A "
+        "verification is always correct and only the agent who performs it sees the result.",
+        f"- If Agent {s} verifies and finds its reading was wrong, it sends Agent {r} {cor}.",
+    ]
+    if item.reports and item.report_kind == "flag":
+        lines.append(f"- If Agent {r} verifies, it tells Agent {s} that it has verified (without "
+                     "stating the value).")
+    elif item.reports:
+        lines.append(f"- If Agent {r} verifies, it sends Agent {s} a message reporting the verified value.")
+    lines.append("- Notices marked \"seen by both\" are reliably seen by both agents.")
+    lines.append("Meaning of the questions: \"believe\" = what holds in every explanation of the "
+                 "evidence that involves the fewest unusual failures (misreadings, lost messages); "
+                 "\"know\" = certain, allowing for any such failures.")
+    return "\n".join(lines)

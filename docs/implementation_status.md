@@ -1,5 +1,26 @@
 # Implementation Status and Next Steps
 
+**F2-HO-R: recursive epistemic uncertainty (offline, 2026-11-03):** an
+independent module `rich/` (the legacy oracle is untouched):
+- interpreted-system semantics with Spohn plausibility (S5 knowledge, KD45
+  belief);
+- delivery and acceptance uncertainty, private verification, correction vs
+  retraction;
+- 10 probes (6 belief, 4 knowledge);
+- partition-refinement bounded bisimulation; lower-depth certificates (84/128
+  certified, 44 honestly uncertified);
+- strong baselines, including the legacy bookkeeping solver and post-hoc
+  mixtures: max 0.50 on certified probes of the frozen set, 0.70 on the
+  unfiltered space;
+- early/delayed/recency globally bisimilar;
+- found and fixed: value reports collapse depth 3;
+- pilot prepared: 320 calls, cap 352;
+- the earlier F2 benchmarks are reclassified as Witness-Aware Commitment
+  Attribution.
+
+Doc: `docs/f2r_design.md`. **515 tests pass; 135 legacy scenarios validated. No
+live calls.**
+
 **Construct-validity hardening (offline, 2026-11-03):** ternary F2-HO
 `scenarios/f2_ho_ternary.py` (profiles U and D x conditions a/b/r/n/w (+c) x 2
 roles x 3 paraphrases = 66 cells):

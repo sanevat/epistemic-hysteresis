@@ -1,0 +1,205 @@
+{
+  "name": "f2r-pilot-DRYRUN-mock",
+  "_README": "Offline dry run of the F2-HO-R pilot: same 32 conversations, logging and analysis; mock agents answer with the recursive_perspective baseline. NOT findings.",
+  "model": {
+    "provider": "mock",
+    "model": "mock"
+  },
+  "conversations": [
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S1_value_flag_corrloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S2_value_norep_corrreplyloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S3_value_rep_corrloss_ackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S4_retract_norep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S5_retract_rep_full",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S6_value_rep_corrloss_reploss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S7_value_rep_three_losses",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 1
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "B",
+      "replicate": 0
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "b",
+      "source": "A",
+      "replicate": 0
+    },
+    {
+      "item": "S8_retract_flag_reportackloss",
+      "layout": "a",
+      "source": "A",
+      "replicate": 0
+    }
+  ],
+  "max_calls": 352,
+  "cost_limit_usd": 0.0,
+  "mock_policy": "recursive_perspective"
+}

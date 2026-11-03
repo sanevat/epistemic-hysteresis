@@ -1,5 +1,11 @@
 # F2-HO Construct-Validity Hardening
 
+> **Classification (2026-11-03).** F2, F2-HO and hardened F2-HO measure
+> **Witness-Aware Commitment Attribution**. They are not evidence of recursive
+> Theory of Mind: §5 shows a non-recursive commitment store reproduces every
+> nested target. The successor benchmark with recursive epistemic uncertainty is
+> F2-HO-R (`docs/f2r_design.md`).
+
 Reproduce:
 - `eh f2ho-harden` writes `results/f2ho_hardening.json`, including every
   certificate.

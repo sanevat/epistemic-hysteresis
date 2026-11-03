@@ -1,0 +1,6950 @@
+{
+ "items": {
+  "S1_value_flag_corrloss__a__srcA__t0": {
+   "item": "S1_value_flag_corrloss__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "RED",
+    "BAB": "RED",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 635
+   },
+   "certificates": {
+    "AB": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "ABA": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "BA": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "RED",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KABA": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "KBA": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S1_value_flag_corrloss__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "RED"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "RED"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 11,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 17,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 14,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 28,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "RED",
+     "epistemic_oracle": "RED",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "RED",
+     "epistemic_oracle": "RED",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S1_value_flag_corrloss__a__srcB__t0": {
+   "item": "S1_value_flag_corrloss__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "RED",
+    "ABA": "RED",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 635
+   },
+   "certificates": {
+    "AB": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "RED",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "BAB": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "KAB": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KBAB": {
+     "item": "S1_value_flag_corrloss__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "RED"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "RED"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 14,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 28,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 11,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 17,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "RED",
+     "epistemic_oracle": "RED",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "RED",
+     "epistemic_oracle": "RED",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "RED",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S2_value_norep_corrreplyloss__a__srcA__t0": {
+   "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 350
+   },
+   "certificates": {
+    "AB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 10,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 20,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 10,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 20,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 23,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 53,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S2_value_norep_corrreplyloss__a__srcB__t0": {
+   "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 350
+   },
+   "certificates": {
+    "AB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S2_value_norep_corrreplyloss__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 10,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 20,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 23,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 53,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 10,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 20,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcA__t0": {
+   "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KBA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "BA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 11,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 17,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    },
+    "KBA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0": {
+   "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S3_value_rep_corrloss_ackloss__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": true
+    },
+    "KAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 11,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 17,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": true
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S4_retract_norep_full__a__srcA__t0": {
+   "item": "S4_retract_norep_full__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 350
+   },
+   "certificates": {
+    "AB": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KBAB": {
+     "item": "S4_retract_norep_full__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "UNKNOWN"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 23,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "UNKNOWN"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 55,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S4_retract_norep_full__a__srcB__t0": {
+   "item": "S4_retract_norep_full__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 350
+   },
+   "certificates": {
+    "AB": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KABA": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 1,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S4_retract_norep_full__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "UNKNOWN"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 7,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 23,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "UNKNOWN"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 55,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 2,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S5_retract_rep_full__a__srcA__t0": {
+   "item": "S5_retract_rep_full__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 710
+   },
+   "certificates": {
+    "AB": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 0,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "KAB": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KBA": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S5_retract_rep_full__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 14,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 24,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S5_retract_rep_full__a__srcB__t0": {
+   "item": "S5_retract_rep_full__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 710
+   },
+   "certificates": {
+    "AB": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 0,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "BA": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": false
+    },
+    "KBA": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S5_retract_rep_full__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 14,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 1,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 24,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "BLUE",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S6_value_rep_corrloss_reploss__a__srcA__t0": {
+   "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 19,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S6_value_rep_corrloss_reploss__a__srcB__t0": {
+   "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S6_value_rep_corrloss_reploss__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 12,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 4,
+     "belief_set_size": 2,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 19,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S7_value_rep_three_losses__a__srcA__t0": {
+   "item": "S7_value_rep_three_losses__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S7_value_rep_three_losses__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 16,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 35,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 32,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 71,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S7_value_rep_three_losses__a__srcB__t0": {
+   "item": "S7_value_rep_three_losses__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 695
+   },
+   "certificates": {
+    "AB": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "BA": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KAB": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KABA": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "NONE"
+    },
+    "KBA": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "KBAB": {
+     "item": "S7_value_rep_three_losses__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "NONE"
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 16,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 4,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 35,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 63,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 32,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 8,
+     "belief_set_size": 4,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "RED",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 71,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "BLUE",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "RED",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "RED",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "BLUE",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "BLUE",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "RED",
+     "legacy_bookkeeping": "RED"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S8_retract_flag_reportackloss__a__srcA__t0": {
+   "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 650
+   },
+   "certificates": {
+    "AB": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "ABA": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "BA": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 0,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "BAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KABA": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KBA": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KBAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcA__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 59,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    }
+   },
+   "certificates_verified": true
+  },
+  "S8_retract_flag_reportackloss__a__srcB__t0": {
+   "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+   "targets": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "semantics": {
+    "belief_consistent_D": true,
+    "positive_introspection_B": true,
+    "negative_introspection_B": true,
+    "knowledge_factive_T": true,
+    "knowledge_implies_belief": true,
+    "cells_partition": true
+   },
+   "accessibility": {
+    "target_constant_on_cells": true,
+    "rendering_injective": true,
+    "local_states_checked": 650
+   },
+   "certificates": {
+    "AB": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "AB",
+     "depth": 2,
+     "status": "CERTIFIED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 1,
+      "d2": 1,
+      "d3": 0,
+      "e1": 0,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "GREEN",
+     "lower_formulas_checked": 18,
+     "surface_matched": false
+    },
+    "ABA": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "ABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "BA": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "BA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "BAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "BAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "KAB",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 0,
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "BLUE"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KABA": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "KABA",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 1,
+      "d3": 1,
+      "e1": 1,
+      "e2": 0,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "GREEN"
+     },
+     "target_actual": "UNKNOWN",
+     "target_r_prime": "BLUE",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    },
+    "KBA": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "KBA",
+     "depth": 2,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 0,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 1,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 18,
+     "surface_matched": true
+    },
+    "KBAB": {
+     "item": "S8_retract_flag_reportackloss__a__srcB__t0",
+     "probe": "KBAB",
+     "depth": 3,
+     "status": "CERTIFIED_SURFACE_MATCHED",
+     "r_prime": {
+      "cr": 1,
+      "cs": 1,
+      "d1": 0,
+      "d2": 0,
+      "d3": 1,
+      "e1": 1,
+      "e2": 1,
+      "e3": 0,
+      "loc": "BLUE",
+      "ra": "RED"
+     },
+     "target_actual": "BLUE",
+     "target_r_prime": "UNKNOWN",
+     "lower_formulas_checked": 162,
+     "surface_matched": true
+    }
+   },
+   "difficulty": {
+    "AB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 5,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "ABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 8,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "BA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 3,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "BAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 1,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 4,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KAB": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 27,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KABA": {
+     "cell_size": 8,
+     "belief_set_size": 2,
+     "successors": 8,
+     "inner_values_over_successors": [
+      "BLUE",
+      "UNKNOWN"
+     ],
+     "explanation_tie": true,
+     "evaluation_tree_nodes": 59,
+     "truncated_chain_gives_target": false,
+     "knowledge_differs_from_belief": false
+    },
+    "KBA": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 6,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    },
+    "KBAB": {
+     "cell_size": 2,
+     "belief_set_size": 1,
+     "successors": 2,
+     "inner_values_over_successors": [
+      "BLUE"
+     ],
+     "explanation_tie": false,
+     "evaluation_tree_nodes": 9,
+     "truncated_chain_gives_target": true,
+     "knowledge_differs_from_belief": false
+    }
+   },
+   "baselines": {
+    "AB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "ABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "BAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    },
+    "KABA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "BLUE",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "UNKNOWN",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBA": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "BLUE",
+     "legacy_bookkeeping": "BLUE"
+    },
+    "KBAB": {
+     "always_unknown": "UNKNOWN",
+     "world_truth": "BLUE",
+     "latest_message": "RED",
+     "flat_commitment": "UNKNOWN",
+     "first_order_tracking": "BLUE",
+     "recursive_perspective": "UNKNOWN",
+     "recursive_pessimistic": "UNKNOWN",
+     "skeptical_composite": "UNKNOWN",
+     "epistemic_oracle": "BLUE",
+     "legacy_oracle": "UNKNOWN",
+     "legacy_bookkeeping": "UNKNOWN"
+    }
+   },
+   "certificates_verified": true
+  }
+ },
+ "layout_equivalence": {
+  "S1_value_flag_corrloss__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S1_value_flag_corrloss__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S2_value_norep_corrreplyloss__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   }
+  },
+  "S2_value_norep_corrreplyloss__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   }
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S4_retract_norep_full__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   }
+  },
+  "S4_retract_norep_full__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     180,
+     180
+    ]
+   }
+  },
+  "S5_retract_rep_full__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S5_retract_rep_full__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S6_value_rep_corrloss_reploss__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S6_value_rep_corrloss_reploss__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S7_value_rep_three_losses__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S7_value_rep_three_losses__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S8_retract_flag_reportackloss__a__srcA__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  },
+  "S8_retract_flag_reportackloss__a__srcB__t0": {
+   "b": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   },
+   "r": {
+    "pointed_bisimilar_depth": true,
+    "global_bisimilar_depth": true,
+    "all_probe_targets_equal": true,
+    "n_runs": [
+     360,
+     360
+    ]
+   }
+  }
+ },
+ "plausibility_sensitivity": {
+  "S1_value_flag_corrloss__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "RED",
+    "BAB": "RED",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "RED",
+    "BAB": "RED",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S1_value_flag_corrloss__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "RED",
+    "ABA": "RED",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "RED",
+    "ABA": "RED",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S2_value_norep_corrreplyloss__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S2_value_norep_corrreplyloss__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S3_value_rep_corrloss_ackloss__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S4_retract_norep_full__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S4_retract_norep_full__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S5_retract_rep_full__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   }
+  },
+  "S5_retract_rep_full__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   }
+  },
+  "S6_value_rep_corrloss_reploss__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S6_value_rep_corrloss_reploss__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S7_value_rep_three_losses__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S7_value_rep_three_losses__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "UNKNOWN",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "UNKNOWN",
+    "BAB": "UNKNOWN",
+    "KAB": "UNKNOWN",
+    "KABA": "UNKNOWN",
+    "KBA": "UNKNOWN",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S8_retract_flag_reportackloss__a__srcA__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "BLUE",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "UNKNOWN",
+    "KAB": "BLUE",
+    "KABA": "BLUE",
+    "KBA": "BLUE",
+    "KBAB": "UNKNOWN"
+   }
+  },
+  "S8_retract_flag_reportackloss__a__srcB__t0": {
+   "default": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "uniform": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   },
+   "reliable_channel": {
+    "A": "BLUE",
+    "AB": "BLUE",
+    "ABA": "UNKNOWN",
+    "B": "BLUE",
+    "BA": "BLUE",
+    "BAB": "BLUE",
+    "KAB": "BLUE",
+    "KABA": "UNKNOWN",
+    "KBA": "BLUE",
+    "KBAB": "BLUE"
+   }
+  }
+ },
+ "certificate_totals": {
+  "CERTIFIED_SURFACE_MATCHED": 24,
+  "CERTIFIED": 60,
+  "NONE": 44
+ },
+ "selected_scores_certified": {
+  "always_unknown": 0.47619047619047616,
+  "world_truth": 0.5,
+  "latest_message": 0.40476190476190477,
+  "flat_commitment": 0.4523809523809524,
+  "legacy_bookkeeping": 0.40476190476190477,
+  "legacy_oracle": 0.40476190476190477,
+  "first_order_tracking": 0.5,
+  "recursive_perspective": 0.42857142857142855,
+  "recursive_pessimistic": 0.42857142857142855,
+  "skeptical_composite": 0.47619047619047616,
+  "probe_position_majority": 0.5,
+  "role_position_majority": 0.5,
+  "best_mixture_by_kind": 0.5,
+  "best_mixture_by_kind_depth": 0.5
+ },
+ "selected_scores_all": {
+  "always_unknown": 0.59375,
+  "world_truth": 0.375,
+  "latest_message": 0.3125,
+  "flat_commitment": 0.40625,
+  "legacy_bookkeeping": 0.359375,
+  "legacy_oracle": 0.359375,
+  "first_order_tracking": 0.375,
+  "recursive_perspective": 0.40625,
+  "recursive_pessimistic": 0.4375,
+  "skeptical_composite": 0.5625,
+  "probe_position_majority": 0.609375,
+  "role_position_majority": 0.609375,
+  "best_mixture_by_kind": 0.59375,
+  "best_mixture_by_kind_depth": 0.609375
+ },
+ "full_space_scores_certified": {
+  "always_unknown": 0.3727598566308244,
+  "world_truth": 0.6081242532855436,
+  "latest_message": 0.5507765830346476,
+  "flat_commitment": 0.5722819593787336,
+  "legacy_bookkeeping": 0.6344086021505376,
+  "legacy_oracle": 0.6559139784946236,
+  "first_order_tracking": 0.6081242532855436,
+  "recursive_perspective": 0.6224611708482676,
+  "recursive_pessimistic": 0.6320191158900836,
+  "skeptical_composite": 0.5376344086021505,
+  "probe_position_majority": 0.6786140979689367,
+  "role_position_majority": 0.6786140979689367,
+  "best_mixture_by_kind": 0.6583034647550776,
+  "best_mixture_by_kind_depth": 0.6965352449223416
+ },
+ "full_space_certifiable_fraction": 0.7265625
+}
