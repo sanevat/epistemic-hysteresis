@@ -88,7 +88,7 @@ especially at depth 3.
 | recursive_pessimistic (acknowledgment-aware heuristic) | 1/257 | 775/1340 |
 | epistemic_oracle | 0/257 | 1340/1340 |
 
-## Formal category (used by H3/H4)
+## Formal category (used by the H4 / Protocol-Invariance design)
 **Over-attribution is an unjustified content-delivery presumption under
 acknowledgment silence.**
 - **What happens:** when an expected acknowledgment is missing, two

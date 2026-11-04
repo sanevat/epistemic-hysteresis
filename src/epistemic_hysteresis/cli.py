@@ -1089,7 +1089,8 @@ def h34_analyze(sessions: str = typer.Option(..., help="comma-separated session 
     FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
     for k in ("H4a_J_D", "H4b_J_M", "H4c_J_K"):
         typer.echo(f"{k}: {r[k + '_decision']} | {r[k]}")
-    typer.echo(f"H3: {r['H3_decision']} | {r['H3_Mp_minus_N']} | placebo {r['H3_placebo_replicate_split']}")
+    typer.echo(f"Protocol Invariance: {r['PI_decision']} | {r['PI_Mp_minus_N']} | placebo "
+               f"{r['PI_placebo_replicate_split']}")
 
 
 def main() -> None:

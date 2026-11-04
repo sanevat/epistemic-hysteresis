@@ -13,7 +13,8 @@
 - **Design:** 18 formally eligible families × 2 roles × 8 cells (value/retract ×
   N/Dp/Dm/Mp/Mm). Slot classes licD/licM/invR are depth-certified.
   - Primary H4a/b/c: discrimination J (evidence use).
-  - Primary H3: invariance on oracle-equivalent protocols, with a placebo gate.
+  - Primary Protocol Invariance (PI; NOT the original H3): invariance on
+    oracle-equivalent protocols, with a placebo gate.
 - **Budget:** 1224 planned, cap 1346; feasibility option 720 / 792.
 - **Prompts:** 288 unique, all certified, 0 leaks.
 - Docs: `docs/h3_h4_experiment_protocol.md`, `docs/h3_h4_preregistration.md`.

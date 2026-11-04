@@ -183,7 +183,9 @@ def test_analysis_oracle_supports_J_and_contradicts_H3(tmp_path):
     r = analyze(_mock(tmp_path, "epistemic_oracle", n=8, R=1, R3=2), load_families(), R3=2)
     for k in ("H4a_J_D", "H4b_J_M", "H4c_J_K"):
         assert r[k]["mean"] == 1.0 and r[k + "_decision"].startswith("SUPPORTED")
-    assert r["H3_Mp_minus_N"]["mean"] == 0 and r["H3_decision"].startswith("CONTRADICTED")
+    assert r["PI_Mp_minus_N"]["mean"] == 0 and r["PI_decision"].startswith("CONTRADICTED")
+    c = r["H4a_J_D"]["components"]
+    assert c["misses_1_minus_attrib_licensed"] == 0 and c["over_attribution_attrib_unlicensed"] == 0
 
 
 def test_analysis_fixed_presumption_contradicts_J(tmp_path):
@@ -197,10 +199,19 @@ def test_analysis_fixed_presumption_contradicts_J(tmp_path):
 def test_analysis_ack_heuristic_signature(tmp_path):
     r = analyze(_mock(tmp_path, "recursive_pessimistic"), load_families(), R3=2)
     assert r["H4a_J_D"]["mean"] == 1.0 and r["H4b_J_M"]["mean"] == 0.0
-    assert r["H3_Mp_minus_N"]["mean"] != 0          # protocol-sensitive where the oracle is not
+    assert r["PI_Mp_minus_N"]["mean"] != 0          # protocol-sensitive where the oracle is not
     ag = r["secondary"]["baseline_agreement_by_class_cell"]
     assert all(v["recursive_pessimistic"] == 1.0 for v in ag.values())
 
 
 def test_holm():
     assert holm({"a": 0.01, "b": 0.04, "c": 0.03}) == {"a": 0.03, "b": 0.06, "c": 0.06}
+
+
+def test_j_decision_reversed_and_components():
+    from epistemic_hysteresis.rich.h34_analysis import _j_decision
+    neg = {"ci95_item_bootstrap": [-0.6, -0.3]}
+    assert _j_decision(neg, 0.01).startswith("REVERSED")
+    assert _j_decision({"ci95_item_bootstrap": [0.3, 0.6]}, 0.01).startswith("SUPPORTED")
+    assert _j_decision({"ci95_item_bootstrap": [-0.1, 0.15]}, 0.5).startswith("CONTRADICTED")
+    assert _j_decision({"ci95_item_bootstrap": [-0.1, 0.5]}, 0.5).startswith("INCONCLUSIVE")

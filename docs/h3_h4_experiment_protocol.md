@@ -1,4 +1,9 @@
-# H3/H4 Repair-Protocol Experiment — Protocol
+# H4 / Protocol-Invariance Repair-Protocol Experiment — Protocol
+
+**Naming:** "Protocol Invariance" (PI) is the epistemically-equivalent protocol
+comparison. It is **not** the programme's original H3 (update-order
+noncommutativity), which this experiment does not test. File names keep the
+historical `h3_h4` prefix.
 
 **Status: prepared and frozen; NOT executed.** No model call is made by this
 milestone.
@@ -23,7 +28,7 @@ raises three questions:
    (genuine reasoning)?
 2. **Composition (descriptive).** Or do protocol differences in error merely
    reflect changes in what can be known (target composition)?
-3. **Invariance (H3).** Where a protocol change leaves the epistemic state
+3. **Invariance (Protocol Invariance, PI).** Where a protocol change leaves the epistemic state
    unchanged, do answers stay the same?
 
 ## 2. Oracle extension (frozen semantics preserved)
@@ -92,7 +97,7 @@ used:
   1. **Discrimination J:** the same slot is paired across a complete vs a broken
      chain. A fixed delivery presumption scores J = 0, the oracle J = 1, and a
      responder with constant bias scores J = 0 whatever the target mix.
-  2. **Invariance:** H3 is measured on slots whose target and explanation
+  2. **Invariance:** PI is measured on slots whose target and explanation
      structure are identical across protocols.
   3. **Composition/within-class decomposition:** each raw protocol difference is
      split into the two parts, reported descriptively.
@@ -118,18 +123,18 @@ sensitivity analysis excludes the exposed families.
 | value:N | licD, invR | R = 3 |
 | value:Dp, value:Dm | licD | R = 3 |
 | value:Mp, value:Mm | licM | R = 3 |
-| retract:N, retract:Mp | invR | **R3 = 8** (decisive H3 cells) |
+| retract:N, retract:Mp | invR | **R3 = 8** (decisive PI cells) |
 | retract:Dp | invR | R = 3 |
 
 **Order.** All 1,224 conversations are in one randomized, contemporaneous order
 (seed 20261107). Every quarter of the order contains all 8 cells.
 
 **Noise control.** Same-history variability comes from the within-cell
-replicates. The H3 validity gate is a replicate-split placebo inside retract:N.
+replicates. The PI validity gate is a replicate-split placebo inside retract:N.
 
 ## 4. Baselines (computed on the frozen slots; `results/h3_h4_manifest.json`)
 
-| baseline | type | J_D | J_M | J_K | H3 Δ |
+| baseline | type | J_D | J_M | J_K | PI Δ |
 |---|---|---|---|---|---|
 | epistemic_oracle | reference | 1 | 1 | 1 | 0 |
 | recursive_pessimistic | shallow, acknowledgment-aware | 1 | 0 | 0 | −0.33 |
@@ -164,10 +169,10 @@ for central · optimistic · pessimistic:
 | H4b J_M (true 0.25) | 0.75 | 0.97 | 0.51 |
 | H4b null: confirmation ignored, P(CONTRADICTED) | 0.74 | 0.70 | 0.72 |
 | H4c J_K (true ≈ 0.91) | 1.00 | 1.00 | 1.00 |
-| H3 at Δ = 0.15 (base 0.03) | 0.78 | 0.99 | 0.47 |
-| H3 at Δ = 0.20 | 0.95 | 1.00 | 0.74 |
-| H3 at Δ = 0, P(CONTRADICTED) | 0.89 | 0.99 | 0.56 |
-| H3 at Δ = 0.15, base 0.30 | 0.86 | 0.92 | 0.62 |
+| PI at Δ = 0.15 (base 0.03) | 0.78 | 0.99 | 0.47 |
+| PI at Δ = 0.20 | 0.95 | 1.00 | 0.74 |
+| PI at Δ = 0, P(CONTRADICTED) | 0.89 | 0.99 | 0.56 |
+| PI at Δ = 0.15, base 0.30 | 0.86 | 0.92 | 0.62 |
 | H4d at J_D − J_M = 0.40 | 0.94 | 1.00 | 0.68 |
 
 **Error rates under the null.** Type-I ≤ 0.04 throughout. The placebo gate fires

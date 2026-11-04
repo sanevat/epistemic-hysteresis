@@ -29,7 +29,8 @@ Contrasts (see docs/h3_h4_preregistration.md):
   H4a  J_D = attrib(Dp) - attrib(Dm) on licD          (value)
   H4b  J_M = attrib(Mp) - attrib(Mm) on licM          (value)
   H4c  J_K = attrib(value, N) - attrib(retract, N) on invR
-  H3   error(retract, Mp) - error(retract, N) on invR  (oracle-equivalent protocols)
+  PI   error(retract, Mp) - error(retract, N) on invR  (Protocol Invariance: epistemically
+       equivalent protocols; NOT the original H3 noncommutativity hypothesis)
 where attrib = answering the TRUE value.
 
 Eligibility: a family needs >= 1 slot of EACH class over its two role
@@ -63,12 +64,12 @@ CELL_CLASSES = {("value", "N"): ("licD", "invR"),   # licM is not depth-certifia
                 ("value", "Mp"): ("licM",), ("value", "Mm"): ("licM",),
                 ("retract", "N"): ("invR",), ("retract", "Dp"): ("invR",), ("retract", "Mp"): ("invR",)}
 _P = {p.key: p for p in extended_probes()}
-H3_CELLS = (("retract", "N"), ("retract", "Mp"))   # the decisive H3 cells get R3 replicates
+PI_CELLS = (("retract", "N"), ("retract", "Mp"))   # the decisive PI cells get R3 replicates
 ITEMS_FILE = "configs/h3_h4_items.json"
 
 
 def reps_by_cell(R: int, R3: int) -> Dict[Tuple[str, str], int]:
-    return {cell: (R3 if cell in H3_CELLS else R) for cell in CELL_CLASSES}
+    return {cell: (R3 if cell in PI_CELLS else R) for cell in CELL_CLASSES}
 
 
 def cell_item(fam: dict, k: str, cond: str, role: str = "A", para: str = "t0") -> Item:

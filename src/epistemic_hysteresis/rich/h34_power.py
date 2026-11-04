@@ -18,7 +18,7 @@ Quantities (all in "attribution of the TRUE value" or "error" units):
   H4a J_D  = attrib(Dp) - attrib(Dm)  mu = (1 - miss, FA_D)
   H4b J_M  = attrib(Mp) - attrib(Mm)  mu = (1 - miss, FA_M)
   H4c J_K  = attrib(value N) - attrib(retract N)  mu = (1 - miss, FA_R)
-  H3       error(retract Mp) - error(retract N)    mu = (FA_R + Delta, FA_R)
+  PI       error(retract Mp) - error(retract N)    mu = (FA_R + Delta, FA_R)
   H4d      J_D - J_M (both from the same family)
 """
 
@@ -107,7 +107,7 @@ def operating(F, reps, kind, mu_x=None, mu_y=None, sesoi=0.10, scenario="central
 
 def evaluate(F: int, R: int, R3: int, scenario: str = "central", n_sims: int = 1000, seed: int = 0) -> dict:
     """Operating characteristics of one design: R replicates in the value cells
-    and retract:Dp, R3 replicates in the H3 cells retract:N and retract:Mp."""
+    and retract:Dp, R3 replicates in the PI cells retract:N and retract:Mp."""
     r = RATES
     J = lambda mx, my, s, **kw: operating(F, R, "J", mx, my, sesoi=0.20, scenario=scenario, n_sims=n_sims,
                                           seed=s, **kw)
@@ -121,9 +121,9 @@ def evaluate(F: int, R: int, R3: int, scenario: str = "central", n_sims: int = 1
     }
     for base in (r["FA_R"], 0.30):
         for dl in (0.0, 0.10, 0.15, 0.20):
-            out[f"H3 base {base} delta {dl}"] = operating(F, R3, "paired", base + dl, base, scenario=scenario,
+            out[f"PI base {base} delta {dl}"] = operating(F, R3, "paired", base + dl, base, scenario=scenario,
                                                           n_sims=n_sims, seed=seed + 5 + int(100 * (dl + base)))
-    out["H3 placebo (replicate split)"] = operating(F, R3 // 2, "paired", r["FA_R"], r["FA_R"], scenario=scenario,
+    out["PI placebo (replicate split)"] = operating(F, R3 // 2, "paired", r["FA_R"], r["FA_R"], scenario=scenario,
                                                     n_sims=n_sims, seed=seed + 99)
     for g in (0.0, 0.15, 0.25, 0.40):
         out[f"H4d J_D - J_M = {g}"] = operating(F, R, "dd", sesoi=0.15, scenario=scenario, n_sims=n_sims,
