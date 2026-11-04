@@ -1,14 +1,40 @@
 {
- "status": "INCOMPLETE - interrupted; NOT analyzed. Do not treat as the pre-registered study.",
+ "status": "INCOMPLETE - second interruption (failed calls from 23:56:53; see docs/h1_h2_deviation_log.md D5); resuming at schedule index 503 with prefix results/h1_h2_main3. NOT analyzed.",
  "authorization_id": "h1-h2-main",
  "interruption": "The main runner (background shell of the controlling Claude Code session) was killed at about 22:15 CEST on 2026-11-03 by the host's memory-pressure reaper (system critically low on memory while the session was idle). It was not an experiment integrity failure; no model drift was observed (all 528 successful calls: claude-sonnet-5-5, CLI 2.1.317).",
  "pre_execution_verification": "results/h1_h2_preexecution_verification.json (all checks passed; 549/549 offline tests passed)",
- "smoke": {"conversations": 1, "invocations": 1, "attempts": 1, "integrity": "passed (model claude-sonnet-5-5, firstParty, authMethod claude.ai, CLI 2.1.317, prompt hash matches manifest, session complete, ledger start+finish)"},
+ "smoke": {
+  "conversations": 1,
+  "invocations": 1,
+  "attempts": 1,
+  "integrity": "passed (model claude-sonnet-5-5, firstParty, authMethod claude.ai, CLI 2.1.317, prompt hash matches manifest, session complete, ledger start+finish)"
+ },
  "main_partial": {
   "schedule_prefix_completed": "conversations 1..274 of the frozen schedule (sessions file equals schedule[1:275] in order)",
   "complete_conversations_incl_smoke": 275,
-  "complete_by_arm_main_only": {"A": 70, "B": 72, "C": 65, "D": 67},
-  "partial_conversation": {"index": 275, "conversation": "C_value_flag_d10e11d20e21cr1d31e31__a__srcA__t2__r0", "arm": "A", "probes_done": ["A", "AB", "ABA", "B", "BA", "BAB"], "probes_missing": ["KABA"], "note": "no session row (raw rows only)"},
+  "complete_by_arm_main_only": {
+   "A": 70,
+   "B": 72,
+   "C": 65,
+   "D": 67
+  },
+  "partial_conversation": {
+   "index": 275,
+   "conversation": "C_value_flag_d10e11d20e21cr1d31e31__a__srcA__t2__r0",
+   "arm": "A",
+   "probes_done": [
+    "A",
+    "AB",
+    "ABA",
+    "B",
+    "BA",
+    "BAB"
+   ],
+   "probes_missing": [
+    "KABA"
+   ],
+   "note": "no session row (raw rows only)"
+  },
   "raw_rows": 529,
   "attempts_actual": 530,
   "errors": 1,
@@ -16,11 +42,27 @@
   "remaining_planned_invocations": 917
  },
  "errors": [
-  {"conversation": "C_retract_flag_d11e11d20e21cr1d31e31__a__srcB__t0__r0", "probe": "KBAB", "class": "secondary (knowledge counterpart)", "attempts": 2, "cause": "claude.exe briefly 'not recognized' while the npm claude-code package (still 2.1.317) was re-laid in place at 21:41:34, apparently by the host session's own updater; treated as missing (invalid) by the frozen analysis"}
+  {
+   "conversation": "C_retract_flag_d11e11d20e21cr1d31e31__a__srcB__t0__r0",
+   "probe": "KBAB",
+   "class": "secondary (knowledge counterpart)",
+   "attempts": 2,
+   "cause": "claude.exe briefly 'not recognized' while the npm claude-code package (still 2.1.317) was re-laid in place at 21:41:34, apparently by the host session's own updater; treated as missing (invalid) by the frozen analysis"
+  }
  ],
  "cli_binary_sha256_after_reinstall": "26b01ec22df2c17ac7f5703aa547d36706e8d58412136ced0344a8ced4d86038",
  "ledger_charged_attempts": 533,
  "ledger_note": "533 = 531 actual attempts (1 smoke + 530 main) + 2 conservative max_retries charge for the killed run with no finish entry.",
  "cap": 1593,
- "cap_remaining": 1060
+ "cap_remaining": 1060,
+ "main2_partial": {
+  "schedule_conversations_with_sessions": "276-502",
+  "failed_responses": 22,
+  "failed_conversations": "493-502",
+  "attempts_actual": 427,
+  "ledger_charged_total": 962,
+  "cap_remaining": 631,
+  "next_index": 503,
+  "remaining_planned_invocations": 512
+ }
 }

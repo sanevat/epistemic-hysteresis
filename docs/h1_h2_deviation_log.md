@@ -48,3 +48,32 @@ and the analysis code are unchanged.
   the controlling session, so the session's memory reaper cannot kill it.
 - **Drift:** a monitor checks the CLI version and the `claude.exe` SHA-256
   (`26b01ec2…`). If either changes, the run is stopped.
+
+## D5. Second interruption (2026-11-03, 23:56:53 CEST): failed calls
+- **What happened:** in the resumed segment (`results/h1_h2_main2`), every call
+  from 23:56:53 onward failed with `exit 1` and empty output. The timing matches
+  the subscription usage limit being reached; the CLI gave no message, so the
+  cause is inferred.
+- **Action:** the runner was stopped manually (PID killed) after 21 consecutive
+  failures. Data preserved in commit `6eaa9db`.
+- **Completed:** schedule conversations 276–502 have session rows.
+- **Affected conversations:** 22 failed probe responses (all `parse_status`
+  error, 2 attempts each) in schedule conversations 493–502:
+  - 493 (B): 3 of 5 failed;
+  - 494 (B): 6 of 6;
+  - 495 (B): 5 of 5;
+  - 496 (A), 497 (D), 498 (C), 499 (D), 500 (C), 501 (A): 1 of 1 each;
+  - 502 (D): 2 of 2.
+- **Rule** (as D3; the frozen analysis already does this): failed responses are
+  **missing**. They are excluded and **not re-run**, because the ledger's
+  duplicate guard covers these conversations and no code is changed.
+- **Ledger:** 962 attempts charged, which is 958 actual plus 2 conservatively
+  charged for each killed run.
+- **Continuation:** schedule conversations 503–767 (265 conversations, 512
+  planned invocations) run under the same frozen config, ledger and cap, with
+  prefix `results/h1_h2_main3` (`--slice 503:`). 631 attempts remain under the
+  cap.
+- **Added safeguard:** the watcher stops the runner after 3 consecutive failed
+  calls, so failures cannot drain the cap.
+- **Analysis inputs:** the sessions of `h1_h2_smoke`, `h1_h2_main`,
+  `h1_h2_main2` and `h1_h2_main3`.
