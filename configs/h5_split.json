@@ -1,0 +1,61 @@
+{
+ "_README": "FROZEN H5 family-level split of the 18 H4 families: 2 dev / 4 test per report variant (seed 20261108). PAER may be developed on dev families only.",
+ "seed": 20261108,
+ "paer_version": "1.0",
+ "dev": [
+  "H34_flag_d10e11cr0d31e31",
+  "H34_flag_d11e11cr1d30e31",
+  "H34_none_d10e11cr1d31e31",
+  "H34_none_d11e10cr0d31e31",
+  "H34_value_d11e10cr0d31e31",
+  "H34_value_d11e10cr1d30e31"
+ ],
+ "test": [
+  "H34_flag_d10e11cr1d30e31",
+  "H34_flag_d11e10cr0d31e31",
+  "H34_flag_d11e10cr1d30e31",
+  "H34_flag_d11e11cr0d31e31",
+  "H34_none_d10e11cr0d31e31",
+  "H34_none_d11e10cr1d31e31",
+  "H34_none_d11e11cr0d31e31",
+  "H34_none_d11e11cr1d31e31",
+  "H34_value_d10e11cr0d31e31",
+  "H34_value_d10e11cr1d30e31",
+  "H34_value_d11e11cr0d31e31",
+  "H34_value_d11e11cr1d30e31"
+ ],
+ "test_prior_exposure": {
+  "H34_flag_d10e11cr1d30e31": [
+   "value:Dm:h1h2",
+   "value:Dp:heldout12"
+  ],
+  "H34_flag_d11e10cr0d31e31": [],
+  "H34_flag_d11e10cr1d30e31": [
+   "value:Dm:h1h2"
+  ],
+  "H34_flag_d11e11cr0d31e31": [],
+  "H34_none_d10e11cr0d31e31": [
+   "value:Dm:h1h2"
+  ],
+  "H34_none_d11e10cr1d31e31": [
+   "value:Dm:h1h2"
+  ],
+  "H34_none_d11e11cr0d31e31": [
+   "value:Dm:h1h2"
+  ],
+  "H34_none_d11e11cr1d31e31": [
+   "retract:Dp:frozen8",
+   "value:Dm:frozen8"
+  ],
+  "H34_value_d10e11cr0d31e31": [
+   "value:Dm:h1h2"
+  ],
+  "H34_value_d10e11cr1d30e31": [
+   "retract:Dp:heldout12"
+  ],
+  "H34_value_d11e11cr0d31e31": [],
+  "H34_value_d11e11cr1d30e31": [
+   "value:Dm:heldout12"
+  ]
+ }
+}

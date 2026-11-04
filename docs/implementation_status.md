@@ -1,5 +1,28 @@
 # Implementation Status and Next Steps
 
+**H5 PAER evaluation (prepared and frozen; NOT executed, 2026-11-04):**
+- **Method:** PAER v1.0 (`rich/paer.py`), a prompting method built only from the
+  rules and the agent's own observations. Components:
+  - L: provenance ledger;
+  - F: expected-but-unobserved acknowledgment flags;
+  - H: fewest-failure alternative histories;
+  - N: nested attribution with the UNKNOWN rule.
+- **Comparisons:** S0 standard, U uncertainty reminder, C structured checklist,
+  ablations A1–A4; symbolic oracle and shallow heuristics as references.
+- **Families:** a family-level split of the 18 H4 families, 6 dev / 12 test.
+- **Stages:** Stage A dev, 288 calls (cap 317); Stage B confirmatory, 2304 calls
+  (cap 2534); feasibility 1536 (cap 1690).
+- **Prompts:** 984 unique, all certified, 0 leaks; PAER prompts are provably a
+  function of the agent's information state.
+- **Hypotheses:** primary H5a J_M(PAER − S0); H5b PAER beyond simple prompting
+  (with a MATCHED outcome); Holm ablations; harm-detection guardrails; cost.
+- Docs: `docs/h5_paer_method.md`, `docs/h5_experiment_protocol.md`,
+  `docs/h5_preregistration.md`.
+
+**H4 / Protocol-Invariance experiment: EXECUTED 2026-11-04.**
+- H4a, H4b (weak) and H4c are SUPPORTED; PI holds (floor).
+- See `docs/h3_h4_results.md`. The entry below records the preparation.
+
 **H3/H4 repair-protocol experiment (prepared and frozen; NOT executed, 2026-11-04):**
 - **Taxonomy of existing errors (offline):** 257 of 277 higher-order errors are
   over-attribution.

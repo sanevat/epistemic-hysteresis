@@ -1093,6 +1093,123 @@ def h34_analyze(sessions: str = typer.Option(..., help="comma-separated session 
                f"{r['PI_placebo_replicate_split']}")
 
 
+@app.command("h5-prepare")
+def h5_prepare(R_M: int = typer.Option(4, "--r-m"), R_o: int = typer.Option(2, "--r-o"),
+               feas_R_M: int = typer.Option(3, "--feas-r-m"), feas_R_o: int = typer.Option(1, "--feas-r-o"),
+               dev_R_M: int = typer.Option(2, "--dev-r-m"), dev_R_o: int = typer.Option(1, "--dev-r-o"),
+               power_file: Optional[str] = typer.Option(None, help="precomputed power JSON"),
+               out_dir: str = typer.Option("results")) -> None:
+    """Freeze the H5 (PAER) evaluation: dev/test split, configs, manifest (no model calls)."""
+    import hashlib
+    import statistics
+    from collections import defaultdict
+
+    from .eval.manifest import _git_commit
+    from .rich import runner
+    from .rich.h34_analysis import baseline_table
+    from .rich.h5_analysis import SPLIT_FILE
+    from .rich.h5_design import SEED, budget, schedule, split
+    from .rich.paer import METHODS, PAER_VERSION
+
+    fams = json.loads(FsPath("configs/h3_h4_items.json").read_text(encoding="utf-8"))["families"]
+    sp = split(fams)
+    by = {f["family_id"]: f for f in fams}
+    FsPath(SPLIT_FILE).write_text(json.dumps(
+        {"_README": ("FROZEN H5 family-level split of the 18 H4 families: 2 dev / 4 test per report variant "
+                     f"(seed {SEED}). PAER may be developed on dev families only."),
+         "seed": SEED, "paer_version": PAER_VERSION, **sp,
+         "test_prior_exposure": {f: by[f]["prior_exposure"] for f in sp["test"]}}, indent=1), encoding="utf-8")
+    base = runner.load("configs/h3_h4_claude_headless.json")
+    designs = {"h5_dev": ("dev", sp["dev"], dev_R_M, dev_R_o, "configs/h5_dev_claude_headless.json", "h5-dev"),
+               "h5_test": ("test", sp["test"], R_M, R_o, "configs/h5_test_claude_headless.json", "h5-test"),
+               "h5_test_feasibility": ("test", sp["test"], feas_R_M, feas_R_o,
+                                       "configs/h5_test_feasibility_claude_headless.json", "h5-test-feasibility")}
+    budgets = {}
+    for name, (stage, ids, rm, ro, path, auth) in designs.items():
+        convs = schedule(fams, ids, stage, rm, ro)
+        b = budget(convs)
+        cap = int(round(b["invocations"] * 1.10))
+        cfg = {"name": f"{name}-sonnet-headless",
+               "_README": (f"H5 PAER evaluation ({name}, {stage} families {len(ids)}). R_M={rm} on licM cells, "
+                           f"R_o={ro} on licD/invR cells; randomized order. {b['invocations']} planned invocations; "
+                           f"global cap {cap} (ledger). NOT to be executed without explicit authorization."),
+               "model": json.loads(base.model.model_dump_json()), "conversations": convs,
+               "probe_set": "extended", "max_calls": cap, "cost_limit_usd": round(b["invocations"] * 0.2, 0),
+               "expected_model": base.expected_model, "expected_cli_version": base.expected_cli_version,
+               "authorization_id": auth, "authorized_max_attempts": cap}
+        FsPath(path).write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+        budgets[name] = {**b, "stage": stage, "families": len(ids), "R_M": rm, "R_o": ro, "hard_cap_attempts": cap,
+                         "worst_case_attempts_uncapped": b["invocations"] * 2}
+    if power_file:
+        FsPath(out_dir, "h5_power.json").write_text(FsPath(power_file).read_text(encoding="utf-8"), encoding="utf-8")
+    # manifest: every unique prompt of dev + main test configs
+    prompts, lengths, n_ok = [], defaultdict(list), True
+    leaks = 0
+    for path in ("configs/h5_dev_claude_headless.json", "configs/h5_test_claude_headless.json"):
+        cfg = runner.load(path)
+        seen = {}
+        for c in cfg.conversations:
+            seen.setdefault((c.item, c.layout, c.source, c.para, c.method), set()).update(c.probes or [])
+        uniq = [runner.Conversation(item=it, layout=lay, source=src, para=para, method=m, probes=sorted(k))
+                for (it, lay, src, para, m), k in sorted(seen.items())]
+        pf = runner.preflight(cfg.model_copy(update={"conversations": uniq}))
+        n_ok &= pf["all_ok"]
+        for conv, cv in zip(uniq, pf["conversations"]):
+            for x in cv["probes"]:
+                leaks += len(x["isolation_leaks"])
+                prompts.append({"config": path, "conversation": cv["conversation"], "method": conv.method,
+                                "probe": x["probe"], "target": x["target"], "certificate": x["certificate"],
+                                "sha256": x["prompt_sha256"]})
+        from .rich.heldout import resolve_item
+        from .rich.model import extended_probes
+        from .rich.protocol import build_system
+        P = {p.key: p for p in extended_probes()}
+        for conv in uniq:
+            item = resolve_item(conv.item, conv.layout, conv.source, conv.para)
+            s, i = build_system(item)
+            for k in conv.probes:
+                lengths[conv.method].append(len(conv.render(item, s.runs[i].local(P[k].agent), P[k])))
+    h4_out = [json.loads(l).get("output_tokens") or 0 for l in
+              FsPath("results/h3_h4_main_raw.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    h4_cost = [float(json.loads(l).get("cost_usd") or 0) for l in
+               FsPath("results/h3_h4_main_raw.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    s0 = statistics.fmean(lengths["S0"]) if lengths.get("S0") else statistics.fmean(lengths["U"])
+    man = {"git_commit_at_preparation": _git_commit(), "paer_version": PAER_VERSION, "methods": list(METHODS),
+           "split": sp,
+           "config_sha256": {p: hashlib.sha256(FsPath(p).read_bytes()).hexdigest() for p in
+                             (SPLIT_FILE, "configs/h5_dev_claude_headless.json", "configs/h5_test_claude_headless.json",
+                              "configs/h5_test_feasibility_claude_headless.json")},
+           "budgets": budgets, "unique_prompts": len(prompts), "preflight_all_ok": n_ok, "isolation_leaks": leaks,
+           "certificates": dict(__import__("collections").Counter(x["certificate"] for x in prompts)),
+           "prompt_length_chars_by_method": {m: {"mean": statistics.fmean(v), "extra_vs_S0": statistics.fmean(v) - s0,
+                                                 "est_extra_tokens_vs_S0": round((statistics.fmean(v) - s0) / 4)}
+                                             for m, v in sorted(lengths.items())},
+           "cost_reference_h4": {"mean_output_tokens": statistics.fmean(h4_out), "mean_cost_usd": statistics.fmean(h4_cost)},
+           "baselines_on_test_families": baseline_table({f: by[f] for f in sp["test"]}),
+           "baselines_on_dev_families": baseline_table({f: by[f] for f in sp["dev"]}),
+           "prompts": prompts}
+    FsPath(out_dir, "h5_manifest.json").write_text(json.dumps(man, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"split dev={sp['dev']} test={len(sp['test'])}")
+    for k, v in budgets.items():
+        typer.echo(f"{k}: {v['invocations']} planned, cap {v['hard_cap_attempts']} | {v['invocations_by_method']}")
+    typer.echo(f"unique prompts {len(prompts)}; preflight ok={n_ok}; leaks={leaks}; certificates={man['certificates']}")
+    typer.echo(f"prompt length: { {m: round(v['extra_vs_S0']) for m, v in man['prompt_length_chars_by_method'].items()} }")
+
+
+@app.command("h5-analyze")
+def h5_analyze(sessions: str = typer.Option(...), raw: str = typer.Option(""), stage: str = typer.Option("test"),
+               out: str = typer.Option("results/h5_analysis.json")) -> None:
+    """Pre-registered H5 analysis (offline)."""
+    from .rich.h34_analysis import load_families
+    from .rich.h5_analysis import analyze, load_split
+
+    rd = lambda fs: [json.loads(l) for f in fs.split(",") if f for l in FsPath(f).read_text(encoding="utf-8").splitlines() if l]
+    r = analyze(rd(sessions), load_families(), load_split()[stage], rd(raw))
+    FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"H5a: {r['H5a_decision']} | {r['H5a_PAER_minus_S0_J_M']}")
+    typer.echo(f"H5b: {r['H5b_decision']}")
+
+
 def main() -> None:
     app()
 

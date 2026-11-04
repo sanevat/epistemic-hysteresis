@@ -53,13 +53,21 @@ class Conversation(BaseModel):
     replicate: int = 0
     arm: Optional[str] = None            # experimental arm label (e.g. H1/H2: A/B/C/D)
     probes: Optional[List[str]] = None   # subset of the probe set (stateless probes)
+    method: Optional[str] = None         # H5 prompting method (rich/paer.METHODS); None = frozen prompt
 
     def select(self, all_probes):
         return [p for p in all_probes if self.probes is None or p.key in self.probes]
 
     @property
     def conv_id(self) -> str:
-        return f"{self.item}__{self.layout}__src{self.source}__{self.para}__r{self.replicate}"
+        base = f"{self.item}__{self.layout}__src{self.source}__{self.para}__r{self.replicate}"
+        return base if self.method is None else f"{base}__m{self.method}"
+
+    def render(self, item, local, probe) -> str:
+        if self.method is None:
+            return render_prompt(item, local, probe)
+        from .paer import render_method
+        return render_method(self.method, item, local, probe)
 
 
 class RichConfig(BaseModel):
@@ -232,7 +240,7 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
             selected = conv.select(probes)
             for p in selected:
                 local = sys.runs[i].local(p.agent)
-                prompt = render_prompt(item, local, p)
+                prompt = conv.render(item, local, p)
                 try:
                     rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
                            else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
@@ -324,7 +332,7 @@ def preflight(cfg: RichConfig) -> dict:
             me = p.agent
             other = "B" if me == "A" else "A"
             local = sys.runs[i].local(me)
-            prompt = render_prompt(item, local, p)
+            prompt = conv.render(item, local, p)
             mine = {o.text for o in local}
             leaked = [o.text for o in sys.runs[i].local(other)
                       if o.text not in mine and o.text in prompt]
