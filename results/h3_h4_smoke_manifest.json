@@ -1,0 +1,24 @@
+{
+  "config_name": "h3_h4-sonnet-headless",
+  "created_at": 1793787614.178852,
+  "git_commit": "481ec0e056b3f4eac59a6827ad4150d1c3edcd0a",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h3_h4_claude_headless.json",
+  "config_sha256": "ea628f5e917de15e90b4dd005da5e0caa8f18e704998100e4de81e57f2f4d045",
+  "seeds": [
+    6
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 1,
+      "input_tokens": 2,
+      "output_tokens": 827,
+      "cost_usd": 0.0640165,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 1, 'subprocess_attempts': 1, 'budget_charged': 1, 'cost_usd': 0.0640165, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 9.5, 'stopped': '', 'sessions.jsonl': 'results/h3_h4_smoke_sessions.jsonl', 'raw.jsonl': 'results/h3_h4_smoke_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

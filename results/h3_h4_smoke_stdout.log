@@ -1,0 +1,22 @@
+﻿# F2-HO-R plan 'h3_h4-sonnet-headless'
+  name                           h3_h4-sonnet-headless
+  conversations                  1
+  probe_set                      extended
+  probes_per_conversation        12
+  planned_invocations            1
+  max_attempts_per_probe         2
+  worst_case_attempts_uncapped   2
+  hard_cap_attempts              1346
+  authorization_id               h3-h4-main
+  maximum_real_invocations       2
+  duration_s_expected            {'low': 6, 'mean': 6, 'high': 8}
+  duration_s_upper_bound         161520.0
+  replicate_label                unseeded (claude headless exposes no seed/temperature)
+  first conversations          ['H34_none_d10e11cr1d31e31__retract__N__a__srcB__t2__r6'] ...
+
+ran 1 invocations (1 attempts) in 9.5 s
+REAL-MODEL OUTPUTS -- descriptive
+  primary error on certified probes (mean): 0.0
+  accuracy on certified probes: model=1.000 recursive_perspective=1.00 skeptical_composite=1.00 flat_commitment=1.00 epistemic_oracle=1.00
+  hysteresis: pairs=0 delta(b-a)=None p=None between-div=None same-history-div=None
+wrote results/h3_h4_smoke_[sessions.jsonl|raw.jsonl|manifest.json|analysis.json]

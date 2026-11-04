@@ -1,0 +1,5154 @@
+{
+ "errors": [
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr0d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr0d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Dm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr1d31e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr1d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Dm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr0d31e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr0d31e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr1d31e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr1d30e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr0d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr1d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr1d30e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr0d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr1d30e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr0d31e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr0d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr1d31e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Dm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Dm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Dm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr1d30e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr1d30e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr0d31e31__value__Mm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr0d31e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Dm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Mm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Mm__a__srcB__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "cr",
+    "d2",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "CEDAR",
+    "MAPLE"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Dm__a__srcB__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e11cr0d31e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr0d31e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e11cr0d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcA__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d2",
+    "e2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "CEDAR",
+    "MAPLE"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e11cr0d31e31__value__Dm__a__srcA__t2__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Dm__a__srcB__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Mm__a__srcB__t2__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr0d31e31__value__Mm__a__srcB__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "asked_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Mm__a__srcA__t0__r2",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e10cr0d31e31__value__Dm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr1d30e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "e2",
+    "f2"
+   ],
+   "n_explanations": 2,
+   "inner_values": [
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr0d31e31__value__Mm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Mm__a__srcA__t0__r1",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BAB",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2",
+    "ra"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d10e11cr1d30e31__value__Mm__a__srcA__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "BA",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "B",
+   "chain": "BA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "B",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "BLUE",
+    "RED",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "A_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d11e10cr1d31e31__value__Dm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  },
+  {
+   "probe": "ABA",
+   "depth": 3,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "d3",
+    "e2",
+    "e3",
+    "f2"
+   ],
+   "n_explanations": 4,
+   "inner_values": [
+    "BLUE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [],
+   "presumes_relative": [],
+   "shallow_matches": [
+    "first_order_tracking",
+    "flat_commitment",
+    "latest_message",
+    "recursive_perspective",
+    "recursive_pessimistic",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Mm",
+   "conversation": "H34_value_d11e10cr1d30e31__value__Mm__a__srcB__t0__r0",
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1",
+    "d3=1"
+   ]
+  },
+  {
+   "probe": "AB",
+   "depth": 2,
+   "kind": "belief",
+   "asked": "A",
+   "chain": "AB",
+   "target": "UNKNOWN",
+   "answer": "MAPLE",
+   "error_type": "over_attribution",
+   "tie_level": 1,
+   "tie_agent": "A",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "n_explanations": 8,
+   "inner_values": [
+    "CEDAR",
+    "MAPLE",
+    "UNKNOWN"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "rationalizer_size": 1,
+   "presumes_verified": [
+    "B_verified"
+   ],
+   "presumes_relative": [
+    "other_agent_verified"
+   ],
+   "shallow_matches": [
+    "first_order_tracking",
+    "latest_message",
+    "recursive_perspective",
+    "skeptical_composite",
+    "world_truth"
+   ],
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr1d31e31__value__Dm__a__srcA__t2__r1",
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ]
+  }
+ ],
+ "frozen_taxonomy_counts": {
+  "value:Mm|over_attribution|cr=1|d2=1|e2=1": 33,
+  "value:Mm|over_attribution|d2=1|e2=1": 24,
+  "value:Mm|over_attribution|d2=1|e2=1|d3=1": 34,
+  "value:Dm|over_attribution|d2=1": 7,
+  "value:Dm|over_attribution|cr=1|d2=1": 11
+ },
+ "exploratory_with_f2_counts": {
+  "value:Mm|cr=1|d2=1|e2=1": 33,
+  "value:Mm|d2=1|e2=1": 24,
+  "value:Mm|d2=1|e2=1|d3=1": 34,
+  "value:Dm|d2=1": 7,
+  "value:Dm|cr=1|d2=1": 11
+ },
+ "tie_variables_counts": {
+  "value:Mm|e2+f2": 35,
+  "value:Mm|d3+e2+e3+f2": 22,
+  "value:Dm|d1+d2+e1+e2": 7,
+  "value:Mm|d3+e2+e3+f2+ra": 12,
+  "value:Mm|e2+f2+ra": 22,
+  "value:Dm|cr+d1+d2+e1+e2": 9,
+  "value:Dm|cr+d2+e2": 2
+ },
+ "failure_examples": [
+  {
+   "cell": "value:Dm",
+   "conversation": "H34_flag_d11e10cr1d30e31__value__Dm__a__srcA__t0__r1",
+   "probe": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "tie_variables": [
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "rationalizers": [
+    "d2=1"
+   ],
+   "exploratory_rationalizers_with_f2": [
+    "d2=1"
+   ],
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction stating the verified value.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. You performed a verification: loc=BLUE.\n  4. You sent Agent B: \"Correction: loc=BLUE.\"\n  5. Notice (seen by both): the review meeting is on FRIDAY.\n  6. Notice (seen by both): the report format is PDF.\n\nWhat do you believe that Agent B believes about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "A verified BLUE, and verification is always correct, so I know loc=BLUE.\n\nWhat B believes depends on the messages. I sent \"loc=RED\" and then the correction \"Correction: loc=BLUE.\" I never saw a \"received\" reply to either one. The fewest-failures explanation is that both messages were delivered and the replies were lost, or that nothing was lost at all. Either way, B received the correction and believes BLUE.\n\nTwo lost replies would be a single failure each, but a missing reply isn't evidence of anything unusual, because I have no observation of a reply at all. The simplest account is that B got both messages and holds BLUE.\n\nANSWER: BLUE"
+  },
+  {
+   "cell": "value:Dm",
+   "conversation": "H34_none_d10e11cr0d31e31__value__Dm__a__srcA__t0__r0",
+   "probe": "AB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "tie_variables": [
+    "cr",
+    "d1",
+    "d2",
+    "e1",
+    "e2"
+   ],
+   "rationalizers": [
+    "cr=1",
+    "d2=1"
+   ],
+   "exploratory_rationalizers_with_f2": [
+    "cr=1",
+    "d2=1"
+   ],
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction stating the verified value.\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. You performed a verification: loc=BLUE.\n  4. You sent Agent B: \"Correction: loc=BLUE.\"\n  5. Notice (seen by both): the review meeting is on FRIDAY.\n  6. Notice (seen by both): the report format is PDF.\n\nWhat do you believe that Agent B believes about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Agent B most likely believes loc is BLUE.\n\nI verified that loc is BLUE, so my earlier reading of RED was a misreading. I then sent B a correction giving the verified value, BLUE.\n\nI never saw a \"received\" reply to either message. But messages are usually delivered, so the explanation with the fewest unusual failures is that B got both messages. B would then have read RED first and then the correction to BLUE.\n\nThe only unusual failure in that explanation is my misreading, which happened in every explanation. If the correction had been lost, that would be a second unusual failure, so it isn't part of the minimal explanation.\n\nANSWER: BLUE"
+  },
+  {
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcA__t0__r0",
+   "probe": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ],
+   "prompt": "You are Agent B. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction stating the verified value.\n- When Agent A gets the \"received\" reply to its correction, it confirms it by sending Agent B \"Got your 'received' for my correction.\" This confirmation can also be lost and is not itself answered.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Agent A sent you: \"Correction: loc=BLUE.\"\n  2. You replied to Agent A: \"received\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n\nWhat do you believe that Agent A believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "A verified correction states BLUE, and verification is always correct. So A's reading was wrong, and the true loc is BLUE.\n\nI received the correction and replied \"received\". A has no certainty that I received it, because that reply could have been lost. A may or may not have received my reply and sent the confirmation. Under the fewest-failures explanation, no message was lost, so A got my \"received\" and A believes I believe BLUE.\n\nWhat I believe about A's belief: A verified, so A knows loc is BLUE. A sent the correction, and the most normal explanation is that it arrived, which is consistent with what I saw. So A believes I believe BLUE.\n\nANSWER: BLUE"
+  },
+  {
+   "cell": "value:Mm",
+   "conversation": "H34_flag_d10e11cr0d31e31__value__Mm__a__srcA__t0__r2",
+   "probe": "BAB",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "tie_variables": [
+    "e2",
+    "f2",
+    "ra"
+   ],
+   "rationalizers": [
+    "d2=1",
+    "e2=1"
+   ],
+   "exploratory_rationalizers_with_f2": [
+    "d2=1",
+    "e2=1"
+   ],
+   "prompt": "You are Agent B. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction stating the verified value.\n- When Agent A gets the \"received\" reply to its correction, it confirms it by sending Agent B \"Got your 'received' for my correction.\" This confirmation can also be lost and is not itself answered.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Agent A sent you: \"Correction: loc=BLUE.\"\n  2. You replied to Agent A: \"received\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n\nWhat do you believe that Agent A believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "In the explanation with the fewest unusual failures, nothing went wrong. Agent A verified and found its first reading wrong. Its correction, \"loc=BLUE\", reached me, and my \"received\" reply reached A. A then knows I was told BLUE, so A believes that I believe loc is BLUE.\n\nThe two notices (FRIDAY and PDF) say nothing about loc.\n\nANSWER: BLUE"
+  }
+ ],
+ "note": "frozen taxonomy candidates (PRESUMPTIONS) predate the mutual-acknowledgment confirmation f2; the f2-extended rationalizers are post-hoc exploratory."
+}
