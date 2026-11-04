@@ -1,0 +1,987 @@
+{
+ "_README": "FROZEN H3/H4 families. All formally eligible families (>= 1 depth-certified slot of every class licD/licM/invR over both role assignments, identical in both paraphrases), in a seeded report-variant-stratified order (seed 20261106). No model data consulted.",
+ "seed": 20261106,
+ "families": [
+  {
+   "rank": 0,
+   "family_id": "H34_flag_d10e11cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:h1h2",
+    "value:Dp:heldout12"
+   ]
+  },
+  {
+   "rank": 1,
+   "family_id": "H34_none_d11e11cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": [
+    "retract:Dp:frozen8",
+    "value:Dm:frozen8"
+   ]
+  },
+  {
+   "rank": 2,
+   "family_id": "H34_value_d10e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "retract:Dp:heldout12"
+   ]
+  },
+  {
+   "rank": 3,
+   "family_id": "H34_flag_d11e10cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": []
+  },
+  {
+   "rank": 4,
+   "family_id": "H34_none_d11e10cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:h1h2"
+   ]
+  },
+  {
+   "rank": 5,
+   "family_id": "H34_value_d11e10cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": []
+  },
+  {
+   "rank": 6,
+   "family_id": "H34_flag_d11e10cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:h1h2"
+   ]
+  },
+  {
+   "rank": 7,
+   "family_id": "H34_none_d10e11cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": [
+    "retract:Dp:heldout12",
+    "value:Dp:heldout12"
+   ]
+  },
+  {
+   "rank": 8,
+   "family_id": "H34_value_d11e10cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": []
+  },
+  {
+   "rank": 9,
+   "family_id": "H34_flag_d11e11cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": []
+  },
+  {
+   "rank": 10,
+   "family_id": "H34_none_d11e10cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dp:heldout12"
+   ]
+  },
+  {
+   "rank": 11,
+   "family_id": "H34_value_d11e11cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": []
+  },
+  {
+   "rank": 12,
+   "family_id": "H34_flag_d10e11cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:heldout12"
+   ]
+  },
+  {
+   "rank": 13,
+   "family_id": "H34_none_d11e11cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": [
+    "value:Dm:h1h2"
+   ]
+  },
+  {
+   "rank": 14,
+   "family_id": "H34_value_d10e11cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:h1h2"
+   ]
+  },
+  {
+   "rank": 15,
+   "family_id": "H34_flag_d11e11cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": []
+  },
+  {
+   "rank": 16,
+   "family_id": "H34_none_d10e11cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t0",
+   "prior_exposure": [
+    "value:Dm:h1h2"
+   ]
+  },
+  {
+   "rank": 17,
+   "family_id": "H34_value_d11e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   },
+   "paraphrase": "t2",
+   "prior_exposure": [
+    "value:Dm:heldout12"
+   ]
+  }
+ ]
+}

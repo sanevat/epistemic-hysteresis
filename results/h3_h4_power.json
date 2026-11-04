@@ -1,0 +1,1155 @@
+{
+ "model": "see rich/h34_power.py",
+ "rates": {
+  "miss": 0.06,
+  "FA_D": 0.09,
+  "FA_M": 0.45,
+  "FA_R": 0.03
+ },
+ "scenarios": {
+  "central": {
+   "sigma_fam": 0.2,
+   "sigma_cell": 0.05,
+   "sigma_slot": 0.05
+  },
+  "optimistic": {
+   "sigma_fam": 0.1,
+   "sigma_cell": 0.0,
+   "sigma_slot": 0.0
+  },
+  "pessimistic": {
+   "sigma_fam": 0.3,
+   "sigma_cell": 0.1,
+   "sigma_slot": 0.1
+  }
+ },
+ "test": "two-sided family-level sign-flip (199 perms) + normal-approx 95% CI; J equivalence +-0.20, H3 +-0.10",
+ "n_sims": 1000,
+ "designs": {
+  "central|F=18|R=3|R3=8": {
+   "invocations": 1224,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.754,
+    "p_equivalence": 0.043
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.744
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.025,
+    "p_equivalence": 0.893
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.45,
+    "p_equivalence": 0.27
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.778,
+    "p_equivalence": 0.042
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.955,
+    "p_equivalence": 0.007
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.031,
+    "p_equivalence": 0.5
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.502,
+    "p_equivalence": 0.041
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.865,
+    "p_equivalence": 0.002
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.974,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.017,
+    "p_equivalence": 0.628
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.026,
+    "p_equivalence": 0.105
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.194,
+    "p_equivalence": 0.02
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.489,
+    "p_equivalence": 0.002
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.938,
+    "p_equivalence": 0.0
+   }
+  },
+  "optimistic|F=18|R=3|R3=8": {
+   "invocations": 1224,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.973,
+    "p_equivalence": 0.009
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.036,
+    "p_equivalence": 0.705
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.021,
+    "p_equivalence": 0.994
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.787,
+    "p_equivalence": 0.206
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.987,
+    "p_equivalence": 0.005
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.999,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.568
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.618,
+    "p_equivalence": 0.038
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.922,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.998,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.016,
+    "p_equivalence": 0.902
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.031,
+    "p_equivalence": 0.458
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.426,
+    "p_equivalence": 0.057
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.829,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.998,
+    "p_equivalence": 0.0
+   }
+  },
+  "pessimistic|F=18|R=3|R3=8": {
+   "invocations": 1224,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.972,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.505,
+    "p_equivalence": 0.071
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.026,
+    "p_equivalence": 0.717
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.037,
+    "p_equivalence": 0.56
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.253,
+    "p_equivalence": 0.235
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.469,
+    "p_equivalence": 0.081
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.745,
+    "p_equivalence": 0.019
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.238
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.298,
+    "p_equivalence": 0.051
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.617,
+    "p_equivalence": 0.014
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.848,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.339
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.037,
+    "p_equivalence": 0.014
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.137,
+    "p_equivalence": 0.005
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.273,
+    "p_equivalence": 0.0
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.676,
+    "p_equivalence": 0.0
+   }
+  },
+  "central|F=18|R=2|R3=4": {
+   "invocations": 720,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.996,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.609,
+    "p_equivalence": 0.04
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.039,
+    "p_equivalence": 0.472
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.02,
+    "p_equivalence": 0.647
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.223,
+    "p_equivalence": 0.209
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.511,
+    "p_equivalence": 0.051
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.792,
+    "p_equivalence": 0.009
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.027,
+    "p_equivalence": 0.127
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.293,
+    "p_equivalence": 0.023
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.607,
+    "p_equivalence": 0.012
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.845,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.007,
+    "p_equivalence": 0.305
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.061
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.131,
+    "p_equivalence": 0.009
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.411,
+    "p_equivalence": 0.004
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.844,
+    "p_equivalence": 0.001
+   }
+  },
+  "optimistic|F=18|R=2|R3=4": {
+   "invocations": 720,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.858,
+    "p_equivalence": 0.009
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.038,
+    "p_equivalence": 0.372
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.015,
+    "p_equivalence": 0.9
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.462,
+    "p_equivalence": 0.152
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.818,
+    "p_equivalence": 0.017
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.964,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.024,
+    "p_equivalence": 0.102
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.345,
+    "p_equivalence": 0.019
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.671,
+    "p_equivalence": 0.003
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.886,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.01,
+    "p_equivalence": 0.584
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.032,
+    "p_equivalence": 0.243
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.262,
+    "p_equivalence": 0.028
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.663,
+    "p_equivalence": 0.0
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.976,
+    "p_equivalence": 0.0
+   }
+  },
+  "pessimistic|F=18|R=2|R3=4": {
+   "invocations": 720,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.954,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.362,
+    "p_equivalence": 0.062
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.03,
+    "p_equivalence": 0.515
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.36
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.158,
+    "p_equivalence": 0.146
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.301,
+    "p_equivalence": 0.053
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.559,
+    "p_equivalence": 0.011
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.026,
+    "p_equivalence": 0.089
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.207,
+    "p_equivalence": 0.025
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.444,
+    "p_equivalence": 0.007
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.672,
+    "p_equivalence": 0.002
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.018,
+    "p_equivalence": 0.133
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.004
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.084,
+    "p_equivalence": 0.003
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.269,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.609,
+    "p_equivalence": 0.0
+   }
+  },
+  "central|F=18|R=3|R3=6": {
+   "invocations": 1080,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.754,
+    "p_equivalence": 0.043
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.744
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.802
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.335,
+    "p_equivalence": 0.263
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.725,
+    "p_equivalence": 0.043
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.928,
+    "p_equivalence": 0.004
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.032,
+    "p_equivalence": 0.325
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.424,
+    "p_equivalence": 0.034
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.792,
+    "p_equivalence": 0.001
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.948,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.018,
+    "p_equivalence": 0.525
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.026,
+    "p_equivalence": 0.105
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.194,
+    "p_equivalence": 0.02
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.489,
+    "p_equivalence": 0.002
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.938,
+    "p_equivalence": 0.0
+   }
+  },
+  "optimistic|F=18|R=3|R3=6": {
+   "invocations": 1080,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.973,
+    "p_equivalence": 0.009
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.036,
+    "p_equivalence": 0.705
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.016,
+    "p_equivalence": 0.981
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.664,
+    "p_equivalence": 0.205
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.965,
+    "p_equivalence": 0.008
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.995,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.33
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.489,
+    "p_equivalence": 0.031
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.834,
+    "p_equivalence": 0.003
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.983,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.019,
+    "p_equivalence": 0.787
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.031,
+    "p_equivalence": 0.458
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.426,
+    "p_equivalence": 0.057
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.829,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.998,
+    "p_equivalence": 0.0
+   }
+  },
+  "pessimistic|F=18|R=3|R3=6": {
+   "invocations": 1080,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.972,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.505,
+    "p_equivalence": 0.071
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.026,
+    "p_equivalence": 0.717
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.49
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.189,
+    "p_equivalence": 0.212
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.43,
+    "p_equivalence": 0.06
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.725,
+    "p_equivalence": 0.017
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.035,
+    "p_equivalence": 0.18
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.257,
+    "p_equivalence": 0.05
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.573,
+    "p_equivalence": 0.004
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.788,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.021,
+    "p_equivalence": 0.277
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.037,
+    "p_equivalence": 0.014
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.137,
+    "p_equivalence": 0.005
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.273,
+    "p_equivalence": 0.0
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.676,
+    "p_equivalence": 0.0
+   }
+  },
+  "central|F=18|R=4|R3=8": {
+   "invocations": 1440,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.827,
+    "p_equivalence": 0.044
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.888
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.025,
+    "p_equivalence": 0.893
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.45,
+    "p_equivalence": 0.27
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.778,
+    "p_equivalence": 0.042
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.955,
+    "p_equivalence": 0.007
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.031,
+    "p_equivalence": 0.5
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.502,
+    "p_equivalence": 0.041
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.865,
+    "p_equivalence": 0.002
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.974,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.017,
+    "p_equivalence": 0.628
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.033,
+    "p_equivalence": 0.164
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.243,
+    "p_equivalence": 0.031
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.583,
+    "p_equivalence": 0.002
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.964,
+    "p_equivalence": 0.0
+   }
+  },
+  "optimistic|F=18|R=4|R3=8": {
+   "invocations": 1440,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.987,
+    "p_equivalence": 0.007
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.884
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.021,
+    "p_equivalence": 0.994
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.787,
+    "p_equivalence": 0.206
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.987,
+    "p_equivalence": 0.005
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.999,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.568
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.618,
+    "p_equivalence": 0.038
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.922,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.998,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.016,
+    "p_equivalence": 0.902
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.034,
+    "p_equivalence": 0.603
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.534,
+    "p_equivalence": 0.052
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.915,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.999,
+    "p_equivalence": 0.0
+   }
+  },
+  "pessimistic|F=18|R=4|R3=8": {
+   "invocations": 1440,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.991,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.527,
+    "p_equivalence": 0.071
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.041,
+    "p_equivalence": 0.822
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.037,
+    "p_equivalence": 0.56
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.253,
+    "p_equivalence": 0.235
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.469,
+    "p_equivalence": 0.081
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.745,
+    "p_equivalence": 0.019
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.238
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.298,
+    "p_equivalence": 0.051
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.617,
+    "p_equivalence": 0.014
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.848,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.339
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.037,
+    "p_equivalence": 0.023
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.14,
+    "p_equivalence": 0.008
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.315,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.752,
+    "p_equivalence": 0.0
+   }
+  },
+  "central|F=12|R=3|R3=8": {
+   "invocations": 816,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.986,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.492,
+    "p_equivalence": 0.058
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.025,
+    "p_equivalence": 0.466
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.013,
+    "p_equivalence": 0.715
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.246,
+    "p_equivalence": 0.238
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.523,
+    "p_equivalence": 0.068
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.826,
+    "p_equivalence": 0.009
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.251
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.334,
+    "p_equivalence": 0.041
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.665,
+    "p_equivalence": 0.003
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.891,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.013,
+    "p_equivalence": 0.469
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.028,
+    "p_equivalence": 0.046
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.121,
+    "p_equivalence": 0.019
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.304,
+    "p_equivalence": 0.005
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.757,
+    "p_equivalence": 0.0
+   }
+  },
+  "optimistic|F=12|R=3|R3=8": {
+   "invocations": 816,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.801,
+    "p_equivalence": 0.014
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.024,
+    "p_equivalence": 0.455
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.012,
+    "p_equivalence": 0.943
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.543,
+    "p_equivalence": 0.212
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.89,
+    "p_equivalence": 0.021
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.989,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.03,
+    "p_equivalence": 0.306
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.383,
+    "p_equivalence": 0.036
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.723,
+    "p_equivalence": 0.003
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.946,
+    "p_equivalence": 0.0
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.01,
+    "p_equivalence": 0.746
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.245
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.208,
+    "p_equivalence": 0.043
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.584,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.954,
+    "p_equivalence": 0.0
+   }
+  },
+  "pessimistic|F=12|R=3|R3=8": {
+   "invocations": 816,
+   "H4a J_D (true ~0.85)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H4b J_M (true ~0.49)": {
+    "p_supported": 0.875,
+    "p_equivalence": 0.002
+   },
+   "H4b J_M (true 0.25)": {
+    "p_supported": 0.294,
+    "p_equivalence": 0.072
+   },
+   "H4b J_M null: confirmation ignored": {
+    "p_supported": 0.018,
+    "p_equivalence": 0.462
+   },
+   "H4c J_K (true ~0.91)": {
+    "p_supported": 1.0,
+    "p_equivalence": 0.0
+   },
+   "H3 base 0.03 delta 0.0": {
+    "p_supported": 0.029,
+    "p_equivalence": 0.387
+   },
+   "H3 base 0.03 delta 0.1": {
+    "p_supported": 0.129,
+    "p_equivalence": 0.198
+   },
+   "H3 base 0.03 delta 0.15": {
+    "p_supported": 0.304,
+    "p_equivalence": 0.084
+   },
+   "H3 base 0.03 delta 0.2": {
+    "p_supported": 0.514,
+    "p_equivalence": 0.017
+   },
+   "H3 base 0.3 delta 0.0": {
+    "p_supported": 0.03,
+    "p_equivalence": 0.121
+   },
+   "H3 base 0.3 delta 0.1": {
+    "p_supported": 0.181,
+    "p_equivalence": 0.038
+   },
+   "H3 base 0.3 delta 0.15": {
+    "p_supported": 0.406,
+    "p_equivalence": 0.01
+   },
+   "H3 base 0.3 delta 0.2": {
+    "p_supported": 0.647,
+    "p_equivalence": 0.003
+   },
+   "H3 placebo (replicate split)": {
+    "p_supported": 0.018,
+    "p_equivalence": 0.229
+   },
+   "H4d J_D - J_M = 0.0": {
+    "p_supported": 0.031,
+    "p_equivalence": 0.008
+   },
+   "H4d J_D - J_M = 0.15": {
+    "p_supported": 0.076,
+    "p_equivalence": 0.003
+   },
+   "H4d J_D - J_M = 0.25": {
+    "p_supported": 0.177,
+    "p_equivalence": 0.001
+   },
+   "H4d J_D - J_M = 0.4": {
+    "p_supported": 0.471,
+    "p_equivalence": 0.0
+   }
+  }
+ }
+}

@@ -40,7 +40,7 @@ def certifiable(item: Item, sys, i: int, probe) -> bool:
     (Same existence condition that ``validation.certificate`` searches for.)"""
     from .model import bisim_classes
     key = (item.correction, item.reports, item.report_kind, item.layout, item.para,
-           item.source, item.plausibility, probe.key)
+           item.source, item.plausibility, item.ack, item.presume, probe.key)
     if key not in _GROUPS:
         cls = bisim_classes([sys], max(0, probe.depth - 2))
         lv = cls[max(0, probe.depth - 2)][0]

@@ -32,6 +32,17 @@ Protocol rules (common knowledge, stated in every prompt):
 
 An ITEM fixes the protocol variant, the layout (when s's verification and
 correction happen relative to the filler notices) and the ACTUAL run.
+
+H3/H4 extension (defaults reproduce the frozen protocol exactly):
+  * ``ack`` -- acknowledgment regime of the CORRECTION m2 only:
+      "delivery" (default, frozen): r answers the correction with "received" (e2);
+      "none":   corrections are not answered (no e2; r's other replies unchanged);
+      "mutual": as delivery, and s, on getting that reply, confirms it with
+                "Got your 'received' for my correction." (f2, can be lost; the
+                confirmation itself is not answered).
+  * ``presume`` -- extra plausibility penalties (+1 per violated (var, value)),
+    used ONLY offline to re-grade answers under an unjustified default
+    presumption (error taxonomy / presumptive baselines). Never in prompts.
 """
 
 from __future__ import annotations
@@ -68,6 +79,8 @@ class Item:
     para: str = "t0"
     actual: Tuple[Tuple[str, object], ...] = ()   # hidden values of the actual run
     plausibility: str = "default"
+    ack: str = "delivery"        # delivery | none | mutual (acknowledgment of the correction)
+    presume: Tuple[Tuple[str, object], ...] = ()   # offline re-grading only
 
     @property
     def recipient(self) -> str:
@@ -88,8 +101,10 @@ def _canonical(h: Dict[str, object], item: Item) -> Optional[Dict[str, object]]:
     sends_m2 = h["cs"] and h["ra"] != h["loc"]
     if not sends_m2:
         h["d2"] = 1
-    if not (sends_m2 and h["d2"]):
+    if not (sends_m2 and h["d2"]) or item.ack == "none":
         h["e2"] = 1
+    if "f2" in h and not (sends_m2 and h["d2"] and h["e2"]):
+        h["f2"] = 1
     if not (item.reports and h["cr"]):
         h["d3"] = 1
     if not (item.reports and h["cr"] and h["d3"]):
@@ -102,9 +117,14 @@ def _kappa(h, item: Item) -> int:
     k = c["misread"] * (h["ra"] != h["loc"])
     sends_m2 = h["cs"] and h["ra"] != h["loc"]
     losses = (not h["d1"]) + (h["d1"] and not h["e1"])
-    losses += (sends_m2 and not h["d2"]) + (sends_m2 and h["d2"] and not h["e2"])
+    losses += (sends_m2 and not h["d2"])
+    if item.ack != "none":
+        losses += (sends_m2 and h["d2"] and not h["e2"])
+    if item.ack == "mutual":
+        losses += (sends_m2 and h["d2"] and h["e2"] and not h["f2"])
     reports = item.reports and h["cr"]
     losses += (reports and not h["d3"]) + (reports and h["d3"] and not h["e3"])
+    k += sum(1 for var, val in item.presume if h.get(var, val) != val)
     return k + c["loss"] * int(losses)
 
 
@@ -138,10 +158,17 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
             o[s].append(Obs("sent", f"You sent Agent {r}: \"{msg}\"", val, s, act))
             if h["d2"]:
                 o[r].append(Obs("recv", f"Agent {s} sent you: \"{msg}\"", val, s, act))
+                if item.ack == "none":
+                    return
                 o[r].append(Obs("reply", f"You replied to Agent {s}: \"received\".", None, r, "ack"))
                 if h["e2"]:
                     o[s].append(Obs("recv", f"Agent {r} replied: \"received\" (to your correction).",
                                     None, r, "ack"))
+                    if item.ack == "mutual":
+                        conf = "Got your 'received' for my correction."
+                        o[s].append(Obs("sent", f"You sent Agent {r}: \"{conf}\"", None, s, "ack2"))
+                        if h["f2"]:
+                            o[r].append(Obs("recv", f"Agent {s} sent you: \"{conf}\"", None, s, "ack2"))
 
     def block_rcp():
         if h["cr"]:
@@ -179,9 +206,12 @@ def build_system(item: Item) -> Tuple[System, int]:
     (only their internal query caches fill)."""
     D = DOMAINS[item.para]
     runs = {}
-    for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3 in product(D, D, *([(0, 1)] * 8)):
-        h = _canonical(dict(loc=loc, ra=ra, d1=d1, e1=e1, cs=cs, d2=d2, e2=e2, cr=cr, d3=d3, e3=e3),
-                       item)
+    f2s = (0, 1) if item.ack == "mutual" else (None,)
+    for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3, f2 in product(D, D, *([(0, 1)] * 8), f2s):
+        h = dict(loc=loc, ra=ra, d1=d1, e1=e1, cs=cs, d2=d2, e2=e2, cr=cr, d3=d3, e3=e3)
+        if f2 is not None:
+            h["f2"] = f2
+        h = _canonical(h, item)
         key = tuple(sorted(h.items()))
         if key in runs:
             continue
@@ -189,8 +219,11 @@ def build_system(item: Item) -> Tuple[System, int]:
         runs[key] = Run(hidden=key, kappa=_kappa(h, item), facts=((VARS[item.para], h["loc"]),),
                         obs=tuple((a, tuple(o)) for a, o in sorted(obs.items())))
     sys = System(list(runs.values()), ("A", "B"), VARS[item.para], D)
-    actual = _canonical({**dict(loc=TRUTH[item.para], ra=WRONG[item.para], d1=1, e1=1, cs=1,
-                                 d2=1, e2=1, cr=1, d3=1, e3=1), **dict(item.actual)}, item)
+    base = dict(loc=TRUTH[item.para], ra=WRONG[item.para], d1=1, e1=1, cs=1,
+                d2=1, e2=1, cr=1, d3=1, e3=1)
+    if item.ack == "mutual":
+        base["f2"] = 1
+    actual = _canonical({**base, **dict(item.actual)}, item)
     return sys, sys._index[tuple(sorted(actual.items()))]
 
 
@@ -210,6 +243,13 @@ def protocol_rules(item: Item) -> str:
         "verification is always correct and only the agent who performs it sees the result.",
         f"- If Agent {s} verifies and finds its reading was wrong, it sends Agent {r} {cor}.",
     ]
+    if item.ack == "none":
+        lines.append("- Exception: a correction is NOT answered with \"received\", so its sender never "
+                     "learns whether it arrived.")
+    elif item.ack == "mutual":
+        lines.append(f"- When Agent {s} gets the \"received\" reply to its correction, it confirms it by "
+                     f"sending Agent {r} \"Got your 'received' for my correction.\" This confirmation "
+                     "can also be lost and is not itself answered.")
     if item.reports and item.report_kind == "flag":
         lines.append(f"- If Agent {r} verifies, it tells Agent {s} that it has verified (without "
                      "stating the value).")

@@ -78,6 +78,11 @@ def resolve_item(name: str, layout: str = "a", source: str = "A", para: str = "t
                 base = item_from_row(rows[name])
                 return base.with_(item_id=f"{name}__{layout}__src{source}__{para}", layout=layout,
                                   source=source, para=para)
+        h34 = FsPath("configs/h3_h4_items.json")   # frozen H3/H4 families (cell names)
+        if name.startswith("H34_") and h34.exists():
+            from .h34_design import item_for_cell
+            return item_for_cell(name, json.loads(h34.read_text(encoding="utf-8"))["families"],
+                                 layout, source, para)
         raise KeyError(f"unknown F2-HO-R item {name!r}")
     base = ho[name]
     return base.with_(item_id=f"{name}__{layout}__src{source}__{para}", layout=layout,

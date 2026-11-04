@@ -1,5 +1,27 @@
 # Implementation Status and Next Steps
 
+**H3/H4 repair-protocol experiment (prepared and frozen; NOT executed, 2026-11-04):**
+- **Taxonomy of existing errors (offline):** 257 of 277 higher-order errors are
+  over-attribution.
+  - All 257 are rationalized by a single delivery or verification presumption
+    (d2 = 1: 138, d3 = 1: 117, e1 = 1: 75, cr = 1: 25).
+  - The structured baseline `presumptive_content_delivery` reproduces 255/257.
+  - See `docs/h3_h4_overattribution_taxonomy.md`.
+- **Oracle extension:** `Item.ack` (none / delivery / mutual acknowledgment of
+  the correction) and `Item.presume` (offline only).
+  - Defaults are byte-identical to `925761c` (digest test).
+- **Design:** 18 formally eligible families × 2 roles × 8 cells (value/retract ×
+  N/Dp/Dm/Mp/Mm). Slot classes licD/licM/invR are depth-certified.
+  - Primary H4a/b/c: discrimination J (evidence use).
+  - Primary H3: invariance on oracle-equivalent protocols, with a placebo gate.
+- **Budget:** 1224 planned, cap 1346; feasibility option 720 / 792.
+- **Prompts:** 288 unique, all certified, 0 leaks.
+- Docs: `docs/h3_h4_experiment_protocol.md`, `docs/h3_h4_preregistration.md`.
+
+**H1/H2 correction-timing experiment: EXECUTED 2026-11-03/04.** Both H1 and H2
+were CONTRADICTED; see `docs/h1_h2_results.md`. The entry below records the
+preparation.
+
 **H1/H2 correction-timing experiment (prepared and frozen; NOT executed, 2026-11-03):**
 - items: 91 formally eligible (>= 2 certified tie-UNKNOWN belief probes;
   a == b == r globally); design uses the first 32 of a seeded

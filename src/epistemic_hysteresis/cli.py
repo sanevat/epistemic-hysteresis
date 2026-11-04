@@ -972,6 +972,126 @@ def f2_analyze(sessions: str = typer.Option("results/f2_pilot_sessions.jsonl",
     _print_f2_analysis(result, real=True)
 
 
+@app.command("h34-taxonomy")
+def h34_taxonomy(out: str = typer.Option("results/h3_h4_overattribution_taxonomy.json")) -> None:
+    """Formal taxonomy of all existing higher-order errors (offline; no calls)."""
+    from collections import Counter
+
+    from .rich.h3_taxonomy import _PROBES, annotate_ties, collect, summarize
+    from .rich.h34_baselines import ALL, answers
+    from .rich.heldout import resolve_item
+
+    rows = collect()
+    annotate_ties(rows)
+    fit, cache = Counter(), {}
+    for r in rows:
+        key = (r["item"], r["layout"], r["role"], r["para"], r["probe"])
+        if key not in cache:
+            cache[key] = answers(resolve_item(r["item"], r["layout"], r["role"], r["para"]), _PROBES[r["probe"]])
+        for b in ALL:
+            fit[(b, r["error_type"] if r["error_type"] in ("correct", "over_attribution") else "other_error",
+                 cache[key][b] == r["answer"])] += 1
+    agree = {b: {cat: {"matches": fit[(b, cat, True)], "n": fit[(b, cat, True)] + fit[(b, cat, False)]}
+                 for cat in ("correct", "over_attribution", "other_error")} for b in ALL}
+    FsPath(out).write_text(json.dumps({"summary": summarize(rows), "baseline_reproduction": agree,
+                                       "rows": rows}, indent=1, default=str), encoding="utf-8")
+    s = summarize(rows)
+    typer.echo(f"higher-order valid responses {s['higher_order_valid_responses']}; errors {s['errors']} "
+               f"{s['error_types']}")
+    typer.echo(f"over-attribution rationalizers: {s['over_attribution']['rationalizers']}")
+    for b in ALL:
+        typer.echo(f"  {b:30} reproduces over-attribution {agree[b]['over_attribution']}, correct {agree[b]['correct']}")
+
+
+@app.command("h34-prepare")
+def h34_prepare(n_families: int = typer.Option(18), reps: int = typer.Option(3), reps_h3: int = typer.Option(8),
+                feas_reps: int = typer.Option(2), feas_reps_h3: int = typer.Option(4),
+                power_file: Optional[str] = typer.Option(None, help="precomputed power JSON"),
+                out_dir: str = typer.Option("results")) -> None:
+    """Freeze the H3/H4 repair-protocol experiment (no model calls)."""
+    import hashlib
+    from collections import Counter
+
+    from .eval.manifest import _git_commit
+    from .rich import runner
+    from .rich.h34_analysis import baseline_table
+    from .rich.h34_design import ITEMS_FILE, SEED, budget, ordered_families, schedule
+
+    rows = ordered_families()
+    FsPath(ITEMS_FILE).write_text(json.dumps(
+        {"_README": ("FROZEN H3/H4 families. All formally eligible families (>= 1 depth-certified slot of every "
+                     "class licD/licM/invR over both role assignments, identical in both paraphrases), in a "
+                     f"seeded report-variant-stratified order (seed {SEED}). No model data consulted."),
+         "seed": SEED, "families": rows}, indent=1), encoding="utf-8")
+    base = runner.load("configs/h1_h2_claude_headless.json")
+    designs = {"h3_h4": (n_families, reps, reps_h3, "configs/h3_h4_claude_headless.json", "h3-h4-main"),
+               "h3_h4_feasibility": (n_families, feas_reps, feas_reps_h3,
+                                     "configs/h3_h4_feasibility_claude_headless.json", "h3-h4-feasibility")}
+    budgets = {}
+    for name, (n, r, r3, path, auth) in designs.items():
+        convs = schedule(rows, n, r, r3)
+        b = budget(convs)
+        cap = int(round(b["invocations"] * 1.10))
+        cfg = {"name": f"{name}-sonnet-headless",
+               "_README": (f"H3/H4 repair-protocol experiment ({name}). First {n} frozen families "
+                           f"({ITEMS_FILE}) x 2 roles x 8 cells (value/retract x N/Dp/Dm/Mp/Mm); R={r} replicates, "
+                           f"R3={r3} in retract:N and retract:Mp; fully randomized order. {b['invocations']} planned "
+                           f"invocations; global cap {cap} (ledger). NOT to be executed without explicit authorization."),
+               "model": json.loads(base.model.model_dump_json()), "conversations": convs,
+               "probe_set": "extended", "max_calls": cap, "cost_limit_usd": round(b["invocations"] * 0.1, 0),
+               "expected_model": base.expected_model, "expected_cli_version": base.expected_cli_version,
+               "authorization_id": auth, "authorized_max_attempts": cap}
+        FsPath(path).write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+        budgets[name] = {**b, "hard_cap_attempts": cap, "n_families": n, "reps": r, "reps_h3": r3,
+                         "worst_case_attempts_uncapped": b["invocations"] * 2,
+                         "duration_h_at_8s": round(b["invocations"] * 8 / 3600, 2)}
+    if power_file:
+        FsPath(out_dir, "h3_h4_power.json").write_text(FsPath(power_file).read_text(encoding="utf-8"),
+                                                        encoding="utf-8")
+    cfg = runner.load("configs/h3_h4_claude_headless.json")
+    seen = {}
+    for c in cfg.conversations:
+        seen.setdefault((c.item, c.layout, c.source, c.para), set()).update(c.probes or [])
+    uniq = [runner.Conversation(item=it, layout=lay, source=src, para=para, probes=sorted(keys))
+            for (it, lay, src, para), keys in sorted(seen.items())]
+    pf = runner.preflight(cfg.model_copy(update={"conversations": uniq}))
+    sel = rows[:n_families]
+    man = {"git_commit_at_preparation": _git_commit(),
+           "config_sha256": {p: hashlib.sha256(FsPath(p).read_bytes()).hexdigest()
+                             for p in (ITEMS_FILE, "configs/h3_h4_claude_headless.json",
+                                       "configs/h3_h4_feasibility_claude_headless.json")},
+           "families": [{k: f[k] for k in ("rank", "family_id", "reports", "background", "paraphrase",
+                                            "prior_exposure", "allocation")} for f in sel],
+           "strata": dict(Counter(f["reports"] for f in sel)),
+           "families_with_prior_exposure": sum(bool(f["prior_exposure"]) for f in sel),
+           "budgets": budgets, "unique_prompts": pf["n_prompts"], "preflight_all_ok": pf["all_ok"],
+           "isolation_leaks": sum(len(x["isolation_leaks"]) for cv in pf["conversations"] for x in cv["probes"]),
+           "certificates": dict(Counter(x["certificate"] for cv in pf["conversations"] for x in cv["probes"])),
+           "prompts": [{"conversation": cv["conversation"], "probe": x["probe"], "target": x["target"],
+                        "certificate": x["certificate"], "sha256": x["prompt_sha256"]}
+                       for cv in pf["conversations"] for x in cv["probes"]],
+           "baselines_on_frozen_slots": baseline_table({f["family_id"]: f for f in sel})}
+    FsPath(out_dir, "h3_h4_manifest.json").write_text(json.dumps(man, indent=1, default=str), encoding="utf-8")
+    typer.echo(f"families eligible {len(rows)}; design F={n_families} R={reps} R3={reps_h3}: {budgets['h3_h4']}")
+    typer.echo(f"feasibility R={feas_reps} R3={feas_reps_h3}: {budgets['h3_h4_feasibility']}")
+    typer.echo(f"unique prompts {pf['n_prompts']}; preflight ok={pf['all_ok']}; leaks={man['isolation_leaks']}; "
+               f"certificates={man['certificates']}; exposed families={man['families_with_prior_exposure']}")
+
+
+@app.command("h34-analyze")
+def h34_analyze(sessions: str = typer.Option(..., help="comma-separated session JSONL files"),
+                reps_h3: int = typer.Option(8), out: str = typer.Option("results/h3_h4_analysis.json")) -> None:
+    """Pre-registered H3/H4 analysis (offline)."""
+    from .rich.h34_analysis import analyze, load_families
+
+    ss = [json.loads(l) for f in sessions.split(",") for l in FsPath(f).read_text(encoding="utf-8").splitlines() if l]
+    r = analyze(ss, load_families(), R3=reps_h3)
+    FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
+    for k in ("H4a_J_D", "H4b_J_M", "H4c_J_K"):
+        typer.echo(f"{k}: {r[k + '_decision']} | {r[k]}")
+    typer.echo(f"H3: {r['H3_decision']} | {r['H3_Mp_minus_N']} | placebo {r['H3_placebo_replicate_split']}")
+
+
 def main() -> None:
     app()
 
