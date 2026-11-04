@@ -1,0 +1,28 @@
+{
+ "git_head": "76275e1d06837923047015553ba392f725172996",
+ "config_hashes_match_manifest": {
+  "configs/h3_h4_items.json": true,
+  "configs/h3_h4_claude_headless.json": true,
+  "configs/h3_h4_feasibility_claude_headless.json": true
+ },
+ "families_reproduced_from_formal_procedure": true,
+ "n_families": 18,
+ "schedule_reproduces_config": true,
+ "planned": 1224,
+ "cap": 1346,
+ "authorization_id": "h3-h4-main",
+ "unique_prompts": 288,
+ "prompt_hashes_targets_certificates_identical": true,
+ "all_prompts_certified": true,
+ "preflight_all_ok": true,
+ "isolation_leaks": 0,
+ "baselines_identical_to_manifest": true,
+ "separation_check_failures": [],
+ "ledger_entries_for_h3_h4_main_before_run": 0,
+ "baselines_note": "manifest stores the pre-relabel key H3_Mp_minus_N; values identical after mapping it to PI_Mp_minus_N",
+ "cli": {
+  "version": "2.1.317",
+  "claude_exe_sha256": "26b01ec22df2c17ac7f5703aa547d36706e8d58412136ced0344a8ced4d86038"
+ },
+ "offline_tests": "567 passed at 76275e1"
+}
