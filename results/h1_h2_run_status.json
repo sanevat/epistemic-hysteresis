@@ -1,5 +1,5 @@
 {
- "status": "INCOMPLETE - second interruption (failed calls from 23:56:53; see docs/h1_h2_deviation_log.md D5); resuming at schedule index 503 with prefix results/h1_h2_main3. NOT analyzed.",
+ "status": "COMPLETE - all 768 scheduled conversations executed (767 analyzed; index 275 missing per D2); analyzed with the frozen code. See docs/h1_h2_results.md.",
  "authorization_id": "h1-h2-main",
  "interruption": "The main runner (background shell of the controlling Claude Code session) was killed at about 22:15 CEST on 2026-11-03 by the host's memory-pressure reaper (system critically low on memory while the session was idle). It was not an experiment integrity failure; no model drift was observed (all 528 successful calls: claude-sonnet-5-5, CLI 2.1.317).",
  "pre_execution_verification": "results/h1_h2_preexecution_verification.json (all checks passed; 549/549 offline tests passed)",
@@ -64,5 +64,20 @@
   "cap_remaining": 631,
   "next_index": 503,
   "remaining_planned_invocations": 512
+ },
+ "main3": {
+  "schedule_conversations": "503-767",
+  "conversations": 265,
+  "invocations": 512,
+  "attempts": 512,
+  "errors": 0
+ },
+ "final": {
+  "attempts_actual": 1470,
+  "ledger_charged": 1474,
+  "cap": 1593,
+  "failed_responses": 23,
+  "analysis": "results/h1_h2_analysis.json",
+  "supplementary": "results/h1_h2_supplementary.json"
  }
 }

@@ -1,0 +1,22 @@
+# F2-HO-R plan 'h1_h2-sonnet-headless'
+  name                           h1_h2-sonnet-headless
+  conversations                  265
+  probe_set                      extended
+  probes_per_conversation        12
+  planned_invocations            512
+  max_attempts_per_probe         2
+  worst_case_attempts_uncapped   1024
+  hard_cap_attempts              1593
+  authorization_id               h1-h2-main
+  maximum_real_invocations       1024
+  duration_s_expected            {'low': 2970, 'mean': 3328, 'high': 4096}
+  duration_s_upper_bound         191160.0
+  replicate_label                unseeded (claude headless exposes no seed/temperature)
+  first conversations          ['C_value_norep_d10e11d20e21cr1d31e31__a__srcA__t0__r101', 'C_value_norep_d10e11d21e20cr0d31e31__a__srcB__t0__r1', 'C_value_flag_d11e11d21e20cr1d31e31__b__srcA__t2__r1', 'C_value_flag_d11e11d21e20cr1d31e31__a__srcA__t2__r102'] ...
+
+ran 512 invocations (512 attempts) in 3275.9 s
+REAL-MODEL OUTPUTS -- descriptive
+  primary error on certified probes (mean): 0.2180503144654088
+  accuracy on certified probes: model=0.820 recursive_perspective=0.45 skeptical_composite=0.52 flat_commitment=0.67 epistemic_oracle=1.00
+  hysteresis: pairs=17 delta(b-a)=0.12941176470588237 p=0.2532873356332183 between-div=0.0625 same-history-div=0.21052631578947367
+wrote results/h1_h2_main3_[sessions.jsonl|raw.jsonl|manifest.json|analysis.json]

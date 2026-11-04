@@ -1,0 +1,29 @@
+{
+  "config_name": "h1_h2-sonnet-headless",
+  "created_at": 1793758006.9772704,
+  "git_commit": "47b0b2aa67ad4e651ffd71831b77753227bfc2fc",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h1_h2_claude_headless.json",
+  "config_sha256": "84e2e63863d2089905817af86d40bc921b09d48dbbdeb8c40cbfa511cff653f4",
+  "seeds": [
+    0,
+    1,
+    2,
+    100,
+    101,
+    102
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 512,
+      "input_tokens": 1024,
+      "output_tokens": 234200,
+      "cost_usd": 30.8738,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 512, 'subprocess_attempts': 512, 'budget_charged': 512, 'cost_usd': 30.8738, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 3275.9, 'stopped': '', 'sessions.jsonl': 'results/h1_h2_main3_sessions.jsonl', 'raw.jsonl': 'results/h1_h2_main3_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

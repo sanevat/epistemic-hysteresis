@@ -1,0 +1,197 @@
+{
+ "n_items": 32,
+ "n_responses": 1441,
+ "n_invalid": 23,
+ "arm_error_rates_primary": {
+  "A": 0.28169014084507044,
+  "B": 0.28169014084507044,
+  "C": 0.24766355140186916,
+  "D": 0.24056603773584906
+ },
+ "H1_primary_B_minus_A": {
+  "n_items": 32,
+  "mean": -0.004166666666666673,
+  "ci95_item_bootstrap": [
+   -0.06666666666666668,
+   0.057291666666666664
+  ],
+  "p_signflip_two_sided": 0.9219039048047598
+ },
+ "placebo_C_minus_A": {
+  "n_items": 32,
+  "mean": -0.028645833333333343,
+  "ci95_item_bootstrap": [
+   -0.08854166666666669,
+   0.031249999999999997
+  ],
+  "p_signflip_two_sided": 0.3832308384580771
+ },
+ "recency_decomposition": {
+  "timing_at_matched_recency_B_minus_D": {
+   "n_items": 32,
+   "mean": 0.02708333333333334,
+   "ci95_item_bootstrap": [
+    -0.05052083333333333,
+    0.10260416666666668
+   ],
+   "p_signflip_two_sided": 0.5266236688165592
+  },
+  "recency_at_matched_lag_D_minus_A": {
+   "n_items": 32,
+   "mean": -0.03125000000000001,
+   "ci95_item_bootstrap": [
+    -0.1203125,
+    0.05781249999999999
+   ],
+   "p_signflip_two_sided": 0.5105744712764362
+  }
+ },
+ "excess_disagreement_AB_minus_AC": {
+  "n_items": 32,
+  "mean": -0.019965277777777773,
+  "ci95_item_bootstrap": [
+   -0.06510416666666666,
+   0.022569444444444458
+  ],
+  "p_signflip_two_sided": 0.4169291535423229
+ },
+ "mean_disagreement": {
+  "A_vs_B": 0.2109375,
+  "A_vs_C_same_history": 0.23090277777777776
+ },
+ "distributional_distance_TV": {
+  "A_vs_B": 0.16666666666666669,
+  "A_vs_C_same_history": 0.18229166666666669,
+  "note": "positive distance is NOT evidence of hysteresis; compare with the same-history value"
+ },
+ "definite_when_UNKNOWN_required": {
+  "A": 0.28169014084507044,
+  "B": 0.28169014084507044,
+  "C": 0.24766355140186916,
+  "D": 0.24056603773584906
+ },
+ "error_types_primary": {
+  "A": {
+   "stale": 0.004694835680751174,
+   "over_attribution": 0.27699530516431925
+  },
+  "B": {
+   "stale": 0.0,
+   "over_attribution": 0.28169014084507044
+  },
+  "C": {
+   "stale": 0.0,
+   "over_attribution": 0.24766355140186916
+  },
+  "D": {
+   "stale": 0.0,
+   "over_attribution": 0.24056603773584906
+  }
+ },
+ "secondary_B_minus_A": {
+  "nontie_belief": {
+   "n_items": 30,
+   "mean": -0.002777777777777777,
+   "ci95_item_bootstrap": [
+    -0.05277777777777778,
+    0.05
+   ],
+   "p_signflip_two_sided": 1.0
+  },
+  "knowledge_counterpart": {
+   "n_items": 32,
+   "mean": 0.0,
+   "ci95_item_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "p_signflip_two_sided": 1.0
+  },
+  "first_order": {
+   "n_items": 32,
+   "mean": 0.0,
+   "ci95_item_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "p_signflip_two_sided": 1.0
+  }
+ },
+ "secondary_error_rates": {
+  "nontie_belief": {
+   "A": 0.0898876404494382,
+   "B": 0.06741573033707865
+  },
+  "knowledge_counterpart": {
+   "A": 0.0,
+   "B": 0.0
+  },
+  "first_order": {
+   "A": 0.0,
+   "B": 0.0
+  }
+ },
+ "H1_decision": "CONTRADICTED (no timing effect of the smallest size of interest, 0.10)",
+ "H2_persistence_stale_HO_minus_FO": {
+  "n_items": 32,
+  "mean": 0.0013020833333333333,
+  "ci95_item_bootstrap": [
+   0.0,
+   0.00390625
+  ],
+  "p_signflip_two_sided": 1.0
+ },
+ "H2_context_any_error_HO_minus_FO": {
+  "n_items": 32,
+  "mean": 0.19396251778743534,
+  "ci95_item_bootstrap": [
+   0.1264988943947144,
+   0.2662508903733118
+  ],
+  "p_signflip_two_sided": 4.999750012499375e-05
+ },
+ "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)",
+ "H1_H2_note": "H1 and H2 are decided separately; H1 support (a timing effect) is not evidence that higher-order errors are more persistent (H2).",
+ "alternative_normative_assumptions": {
+  "uniform": {
+   "B_minus_A_primary": {
+    "n_items": 32,
+    "mean": -0.004166666666666673,
+    "ci95_item_bootstrap": [
+     -0.06666666666666668,
+     0.057291666666666664
+    ],
+    "p_signflip_two_sided": 0.9219039048047598
+   },
+   "C_minus_A_primary": {
+    "n_items": 32,
+    "mean": -0.028645833333333343,
+    "ci95_item_bootstrap": [
+     -0.08854166666666669,
+     0.031249999999999997
+    ],
+    "p_signflip_two_sided": 0.3832308384580771
+   }
+  },
+  "reliable_channel": {
+   "B_minus_A_primary": {
+    "n_items": 32,
+    "mean": -0.004166666666666673,
+    "ci95_item_bootstrap": [
+     -0.06666666666666668,
+     0.057291666666666664
+    ],
+    "p_signflip_two_sided": 0.9219039048047598
+   },
+   "C_minus_A_primary": {
+    "n_items": 32,
+    "mean": -0.028645833333333343,
+    "ci95_item_bootstrap": [
+     -0.08854166666666669,
+     0.031249999999999997
+    ],
+    "p_signflip_two_sided": 0.3832308384580771
+   }
+  }
+ }
+}

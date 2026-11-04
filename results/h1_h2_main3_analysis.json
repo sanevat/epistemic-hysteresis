@@ -1,0 +1,4722 @@
+{
+ "n_conversations": 265,
+ "replicate_label": "unseeded (claude headless exposes no seed/temperature)",
+ "descriptive_only": true,
+ "pre_registered_min_blocks": 48,
+ "per_conversation": {
+  "C_value_norep_d10e11d20e21cr1d31e31__a__srcA__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__a__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__b__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__r__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__a__srcA__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__a__srcA__t0__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcB__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__r__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.2,
+   "error_all_higher_order": 0.2,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.6666666666666666
+   },
+   "accuracy_by_kind": {
+    "belief": 0.75,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 1.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__b__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__r__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__a__srcA__t2__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__r__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__r__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d21e20cr1d30e31__b__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__b__srcA__t0__r0": {
+   "primary_error_certified": 0.2,
+   "error_all_higher_order": 0.2,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.6666666666666666,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__b__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__a__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcA__t0__r0": {
+   "primary_error_certified": 0.25,
+   "error_all_higher_order": 0.25,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.6666666666666666,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__r__srcA__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__r__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__r__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__a__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcB__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__a__srcA__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__r__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.25,
+   "error_all_higher_order": 0.25,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 0.75,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__r__srcB__t2__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__a__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__a__srcA__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__a__srcB__t0__r102": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__a__srcA__t0__r0": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 0.5,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.3333333333333333,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {
+    "AGNOSTIC": 1,
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__a__srcA__t0__r0": {
+   "primary_error_certified": 0.2,
+   "error_all_higher_order": 0.2,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.6666666666666666
+   },
+   "accuracy_by_kind": {
+    "belief": 0.75,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 1.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__a__srcA__t0__r101": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcA__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__r__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcA__t0__r0": {
+   "primary_error_certified": 0.4,
+   "error_all_higher_order": 0.4,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 0.5,
+    "3": 0.6666666666666666
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1,
+    "AGNOSTIC": 1
+   },
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__a__srcB__t0__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcB__t0__r102": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__b__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__a__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.75,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__a__srcB__t2__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__a__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcA__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__b__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__a__srcB__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__r__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__b__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__b__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__a__srcB__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__r__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__b__srcB__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__a__srcA__t0__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__a__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__r__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d21e20cr1d30e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__a__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.5,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__r__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__b__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__a__srcA__t0__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__r__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__a__srcA__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__a__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__b__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__a__srcB__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__r__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e30__a__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 2
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__a__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__a__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__a__srcA__t0__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__a__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__a__srcB__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__a__srcB__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__a__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__a__srcB__t2__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__r__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__a__srcB__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e30__b__srcB__t0__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__b__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__b__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__a__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__b__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__r__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__b__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.75,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__b__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__a__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__r__srcA__t2__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__r__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__a__srcA__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__b__srcA__t0__r2": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__r__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__r__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__b__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcB__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__a__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcA__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__b__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__a__srcA__t2__r100": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.5,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__a__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__a__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e30__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcA__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__a__srcA__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__r__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_flag_d10e11d20e21cr1d31e31__a__srcB__t2__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e30__a__srcB__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 2
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__b__srcB__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__r__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e30__r__srcA__t0__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__a__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__b__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__a__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__r__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": 1.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__a__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.75,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__r__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__r__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcB__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__r__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__a__srcB__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__r__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__b__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__a__srcA__t0__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__r__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__r__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__a__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.3333333333333333,
+   "error_all_higher_order": 0.3333333333333333,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 0.6666666666666666,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {
+    "AGNOSTIC": 1
+   },
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcB__t0__r0": {
+   "primary_error_certified": 0.25,
+   "error_all_higher_order": 0.25,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.6666666666666666,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_flag_d10e11d21e20cr1d30e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d10e11d21e20cr1d30e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d30e31__a__srcB__t0__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__r__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__r__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcA__t0__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__b__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__a__srcB__t0__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__a__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__b__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__a__srcB__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__b__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.3333333333333333,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__a__srcB__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__a__srcB__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__b__srcB__t0__r0": {
+   "primary_error_certified": 0.2,
+   "error_all_higher_order": 0.2,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.6666666666666666
+   },
+   "accuracy_by_kind": {
+    "belief": 0.75,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 1.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 5
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.5,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "STALE": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_value_flag_d11e10d21e20cr1d30e31__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__r__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e20cr1d31e30__b__srcB__t0__r0": {
+   "primary_error_certified": 0.25,
+   "error_all_higher_order": 0.25,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.5
+   },
+   "accuracy_by_kind": {
+    "belief": 0.6666666666666666,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 1.0,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__a__srcA__t0__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__b__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__a__srcA__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e10d21e20cr1d31e31__r__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__b__srcB__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d11e11d21e20cr1d31e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__r__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__r__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__a__srcB__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__a__srcB__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcB__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d11e10d21e21cr1d31e30__b__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__a__srcA__t0__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__a__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d11e10d21e21cr1d31e30__a__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.6666666666666666,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__a__srcA__t0__r100": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d20e21cr1d31e31__a__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__r__srcB__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__r__srcA__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__a__srcA__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_value_flag_d11e11d21e20cr1d31e30__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__b__srcB__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d20e21cr1d31e31__a__srcA__t0__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d21e20cr1d30e31__r__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__r__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d11e10d21e21cr1d31e30__r__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__r__srcB__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e10d21e20cr1d31e31__a__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d11e10d21e21cr1d31e30__r__srcA__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__r__srcB__t0__r0": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d11e10d21e21cr1d31e30__b__srcB__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d21e21cr1d31e30__a__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_rep_d10e11d20e21cr1d30e31__r__srcA__t0__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d30e31__r__srcA__t2__r1": {
+   "primary_error_certified": 0.5,
+   "error_all_higher_order": 0.5,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.5,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 2
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e10d20e21cr1d31e31__b__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.0,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__a__srcB__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d20e21cr1d31e31__a__srcA__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d21e21cr1d31e31__a__srcB__t2__r102": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d10e11d20e21cr1d31e31__r__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_norep_d11e11d21e20cr0d31e31__a__srcA__t0__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__a__srcA__t2__r100": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d20e21cr1d31e31__b__srcB__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d10e11d21e20cr1d31e31__a__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e20cr1d31e31__b__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_flag_d10e11d21e20cr1d30e31__a__srcA__t2__r0": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 3
+  },
+  "C_retract_rep_d10e11d21e21cr1d30e31__b__srcA__t0__r2": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 0.0
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e11d20e21cr1d30e31__a__srcB__t2__r0": {
+   "primary_error_certified": 0.25,
+   "error_all_higher_order": 0.25,
+   "accuracy_by_depth": {
+    "1": 1.0,
+    "2": 0.75,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.5,
+    "knowledge": 1.0
+   },
+   "cross_agent_prediction": 0.5,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 4
+  },
+  "C_value_norep_d10e11d21e20cr0d31e31__b__srcA__t0__r1": {
+   "primary_error_certified": 1.0,
+   "error_all_higher_order": 1.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 0.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 0.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {
+    "OVER_ATTRIBUTION": 1
+   },
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_norep_d11e11d21e21cr1d31e31__a__srcB__t2__r101": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_retract_flag_d11e11d20e21cr1d31e31__r__srcA__t0__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d11e10d20e21cr1d31e30__a__srcA__t2__r1": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  },
+  "C_value_rep_d10e11d21e20cr0d31e31__r__srcA__t2__r2": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": 1.0,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  }
+ },
+ "mean_primary_error_certified": 0.2180503144654088,
+ "baselines_certified": {
+  "n_probes": 416,
+  "model_accuracy": 0.8197115384615384,
+  "always_unknown_accuracy": 0.8365384615384616,
+  "model_agrees_with_always_unknown": 0.6706730769230769,
+  "world_truth_accuracy": 0.1466346153846154,
+  "model_agrees_with_world_truth": 0.31009615384615385,
+  "latest_message_accuracy": 0.12740384615384615,
+  "model_agrees_with_latest_message": 0.2283653846153846,
+  "flat_commitment_accuracy": 0.6730769230769231,
+  "model_agrees_with_flat_commitment": 0.6466346153846154,
+  "legacy_bookkeeping_accuracy": 0.6081730769230769,
+  "model_agrees_with_legacy_bookkeeping": 0.5552884615384616,
+  "legacy_oracle_accuracy": 0.6730769230769231,
+  "model_agrees_with_legacy_oracle": 0.6153846153846154,
+  "first_order_tracking_accuracy": 0.1466346153846154,
+  "model_agrees_with_first_order_tracking": 0.31009615384615385,
+  "recursive_perspective_accuracy": 0.4519230769230769,
+  "model_agrees_with_recursive_perspective": 0.46634615384615385,
+  "recursive_pessimistic_accuracy": 0.6009615384615384,
+  "model_agrees_with_recursive_pessimistic": 0.46875,
+  "skeptical_composite_accuracy": 0.5240384615384616,
+  "model_agrees_with_skeptical_composite": 0.5384615384615384,
+  "epistemic_oracle_accuracy": 1.0,
+  "model_agrees_with_epistemic_oracle": 0.8197115384615384
+ },
+ "baselines_all_higher_order": {
+  "n_probes": 416,
+  "model_accuracy": 0.8197115384615384,
+  "always_unknown_accuracy": 0.8365384615384616,
+  "model_agrees_with_always_unknown": 0.6706730769230769,
+  "world_truth_accuracy": 0.1466346153846154,
+  "model_agrees_with_world_truth": 0.31009615384615385,
+  "latest_message_accuracy": 0.12740384615384615,
+  "model_agrees_with_latest_message": 0.2283653846153846,
+  "flat_commitment_accuracy": 0.6730769230769231,
+  "model_agrees_with_flat_commitment": 0.6466346153846154,
+  "legacy_bookkeeping_accuracy": 0.6081730769230769,
+  "model_agrees_with_legacy_bookkeeping": 0.5552884615384616,
+  "legacy_oracle_accuracy": 0.6730769230769231,
+  "model_agrees_with_legacy_oracle": 0.6153846153846154,
+  "first_order_tracking_accuracy": 0.1466346153846154,
+  "model_agrees_with_first_order_tracking": 0.31009615384615385,
+  "recursive_perspective_accuracy": 0.4519230769230769,
+  "model_agrees_with_recursive_perspective": 0.46634615384615385,
+  "recursive_pessimistic_accuracy": 0.6009615384615384,
+  "model_agrees_with_recursive_pessimistic": 0.46875,
+  "skeptical_composite_accuracy": 0.5240384615384616,
+  "model_agrees_with_skeptical_composite": 0.5384615384615384,
+  "epistemic_oracle_accuracy": 1.0,
+  "model_agrees_with_epistemic_oracle": 0.8197115384615384
+ },
+ "hysteresis": {
+  "n_pairs": 17,
+  "mean_delta_error_b_minus_a": 0.12941176470588237,
+  "ci95_block_bootstrap": [
+   0.0,
+   0.3058823529411765
+  ],
+  "p_sign_flip_two_sided": 0.2532873356332183,
+  "between_history_divergence": 0.0625,
+  "same_history_divergence": 0.21052631578947367,
+  "excess_divergence": -0.14802631578947367
+ }
+}

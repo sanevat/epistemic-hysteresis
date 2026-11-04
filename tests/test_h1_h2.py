@@ -161,3 +161,20 @@ def test_resolve_h1_item():
     from epistemic_hysteresis.rich.heldout import resolve_item
     it = resolve_item(ROWS[40]["item_id"], "b", "B", "t2")
     assert it.layout == "b" and it.source == "B" and it.para == "t2"
+
+
+def test_supplementary_report_on_mock(tmp_path):
+    from epistemic_hysteresis.rich.h1_report import report
+    convs = [runner.Conversation(**c) for c in schedule(ROWS, 6, 2)]
+    segs = {}
+    for k, part in enumerate((convs[:40], convs[40:])):
+        cfg = runner.RichConfig(name=f"m{k}", conversations=part, probe_set="extended",
+                                mock_policy="epistemic_oracle")
+        runner.run(cfg, str(tmp_path / f"s{k}"))
+        segs[f"s{k}"] = str(tmp_path / f"s{k}")
+    r = report(segs)
+    assert r["accounting"]["conversations_with_session"] == len(convs)
+    assert r["distributions"]["primary"]["A"].get("correct") == r["distributions"]["primary"]["A"]["n"]
+    assert r["failure_examples"] == []
+    assert "exclude_previously_exposed" in r["sensitivity"] and "role=A" in r["sensitivity"]
+    assert len(r["per_item_primary_error"]) == 6

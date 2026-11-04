@@ -1,0 +1,1384 @@
+{
+ "accounting": {
+  "raw_rows": 1447,
+  "attempts": 1470,
+  "retries": 23,
+  "failed_responses": 23,
+  "raw_rows_without_session (excluded, D2)": 6,
+  "conversations_with_session": 767,
+  "conversations_by_arm": {
+   "C": 192,
+   "A": 191,
+   "B": 192,
+   "D": 192
+  },
+  "models": {
+   "claude-sonnet-5-5": 1424,
+   "null": 23
+  },
+  "cli_versions": {
+   "2.1.317 (Claude Code)": 1447
+  },
+  "by_segment": {
+   "main": {
+    "conversations": 274,
+    "raw_rows": 529,
+    "attempts": 530
+   },
+   "main2": {
+    "conversations": 227,
+    "raw_rows": 405,
+    "attempts": 427
+   },
+   "main3": {
+    "conversations": 265,
+    "raw_rows": 512,
+    "attempts": 512
+   },
+   "smoke": {
+    "conversations": 1,
+    "raw_rows": 1,
+    "attempts": 1
+   }
+  }
+ },
+ "distributions": {
+  "primary": {
+   "A": {
+    "n": 215,
+    "over_attribution": 59,
+    "correct": 153,
+    "invalid": 2,
+    "stale": 1
+   },
+   "B": {
+    "n": 216,
+    "correct": 153,
+    "over_attribution": 60,
+    "invalid": 3
+   },
+   "C": {
+    "n": 216,
+    "over_attribution": 53,
+    "correct": 161,
+    "invalid": 2
+   },
+   "D": {
+    "n": 216,
+    "over_attribution": 51,
+    "correct": 161,
+    "invalid": 4
+   }
+  },
+  "first_order": {
+   "A": {
+    "n": 126,
+    "correct": 126
+   },
+   "B": {
+    "n": 128,
+    "correct": 123,
+    "invalid": 5
+   }
+  },
+  "nontie_belief": {
+   "A": {
+    "n": 89,
+    "correct": 81,
+    "unknown_when_definite": 8
+   },
+   "B": {
+    "n": 92,
+    "correct": 83,
+    "unknown_when_definite": 6,
+    "invalid": 3
+   }
+  },
+  "knowledge_counterpart": {
+   "A": {
+    "n": 71,
+    "correct": 70,
+    "invalid": 1
+   },
+   "B": {
+    "n": 72,
+    "correct": 69,
+    "invalid": 3
+   }
+  }
+ },
+ "per_item_primary_error": [
+  {
+   "rank": 0,
+   "item": "C_retract_flag_d10e11d21e20cr1d31e30",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "heldout12",
+   "A": [
+    0.75,
+    12
+   ],
+   "B": [
+    0.75,
+    12
+   ],
+   "C": [
+    0.667,
+    12
+   ],
+   "D": [
+    0.3,
+    10
+   ]
+  },
+  {
+   "rank": 1,
+   "item": "C_retract_norep_d11e10d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 2,
+   "item": "C_retract_rep_d10e11d21e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.833,
+    6
+   ],
+   "B": [
+    0.8,
+    5
+   ],
+   "C": [
+    0.667,
+    6
+   ],
+   "D": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "rank": 3,
+   "item": "C_value_flag_d11e10d21e20cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    5
+   ],
+   "D": [
+    0.167,
+    6
+   ]
+  },
+  {
+   "rank": 4,
+   "item": "C_value_norep_d10e11d21e20cr0d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.667,
+    6
+   ],
+   "B": [
+    0.333,
+    6
+   ],
+   "C": [
+    0.333,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 5,
+   "item": "C_value_rep_d10e11d21e20cr0d31e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.167,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 6,
+   "item": "C_retract_flag_d11e11d20e21cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.4,
+    5
+   ],
+   "B": [
+    0.5,
+    6
+   ],
+   "C": [
+    0.5,
+    6
+   ],
+   "D": [
+    0.167,
+    6
+   ]
+  },
+  {
+   "rank": 7,
+   "item": "C_retract_norep_d11e11d21e20cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 8,
+   "item": "C_retract_rep_d10e11d21e20cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.5,
+    6
+   ],
+   "B": [
+    0.833,
+    6
+   ],
+   "C": [
+    1.0,
+    6
+   ],
+   "D": [
+    0.667,
+    6
+   ]
+  },
+  {
+   "rank": 9,
+   "item": "C_value_flag_d11e11d21e20cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.167,
+    6
+   ],
+   "B": [
+    0.167,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 10,
+   "item": "C_value_norep_d11e10d21e20cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.333,
+    6
+   ],
+   "B": [
+    0.167,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 11,
+   "item": "C_value_rep_d11e10d20e21cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "exposure": "frozen8",
+   "A": [
+    0.0,
+    12
+   ],
+   "B": [
+    0.167,
+    12
+   ],
+   "C": [
+    0.167,
+    12
+   ],
+   "D": [
+    0.25,
+    12
+   ]
+  },
+  {
+   "rank": 12,
+   "item": "C_retract_flag_d10e11d20e21cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "heldout12",
+   "A": [
+    0.4,
+    5
+   ],
+   "B": [
+    0.667,
+    6
+   ],
+   "C": [
+    0.333,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 13,
+   "item": "C_retract_norep_d11e11d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 14,
+   "item": "C_retract_rep_d10e11d20e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    5
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    5
+   ]
+  },
+  {
+   "rank": 15,
+   "item": "C_value_flag_d10e11d20e21cr1d31e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.8,
+    5
+   ],
+   "B": [
+    0.333,
+    6
+   ],
+   "C": [
+    0.667,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 16,
+   "item": "C_value_norep_d11e11d20e21cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.167,
+    6
+   ],
+   "B": [
+    0.167,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.167,
+    6
+   ]
+  },
+  {
+   "rank": 17,
+   "item": "C_value_rep_d11e11d20e21cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "exposure": "frozen8",
+   "A": [
+    0.333,
+    12
+   ],
+   "B": [
+    0.167,
+    12
+   ],
+   "C": [
+    0.0,
+    12
+   ],
+   "D": [
+    0.083,
+    12
+   ]
+  },
+  {
+   "rank": 18,
+   "item": "C_retract_flag_d10e11d21e20cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    1.0,
+    6
+   ],
+   "B": [
+    1.0,
+    6
+   ],
+   "C": [
+    0.6,
+    5
+   ],
+   "D": [
+    0.667,
+    6
+   ]
+  },
+  {
+   "rank": 19,
+   "item": "C_retract_norep_d10e11d20e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 20,
+   "item": "C_retract_rep_d11e10d21e21cr1d31e30",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.333,
+    6
+   ],
+   "B": [
+    0.833,
+    6
+   ],
+   "C": [
+    0.5,
+    6
+   ],
+   "D": [
+    0.5,
+    6
+   ]
+  },
+  {
+   "rank": 21,
+   "item": "C_value_flag_d11e11d21e20cr1d31e30",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.667,
+    6
+   ]
+  },
+  {
+   "rank": 22,
+   "item": "C_value_norep_d10e11d20e21cr1d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.167,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.167,
+    6
+   ]
+  },
+  {
+   "rank": 23,
+   "item": "C_value_rep_d11e11d21e20cr1d30e31",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "exposure": "heldout12",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 24,
+   "item": "C_retract_flag_d11e10d21e20cr1d31e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.833,
+    6
+   ],
+   "B": [
+    0.5,
+    6
+   ],
+   "C": [
+    0.667,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 25,
+   "item": "C_retract_norep_d11e11d21e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "frozen8",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 26,
+   "item": "C_retract_rep_d10e11d21e21cr1d30e31",
+   "stratum": "retract/value",
+   "paraphrase": "t0",
+   "exposure": "heldout12",
+   "A": [
+    0.833,
+    6
+   ],
+   "B": [
+    0.667,
+    6
+   ],
+   "C": [
+    0.5,
+    6
+   ],
+   "D": [
+    0.8,
+    5
+   ]
+  },
+  {
+   "rank": 27,
+   "item": "C_value_flag_d10e11d21e20cr1d30e31",
+   "stratum": "value/flag",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.167,
+    6
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  },
+  {
+   "rank": 28,
+   "item": "C_value_norep_d11e11d21e20cr0d31e31",
+   "stratum": "value/none",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.333,
+    6
+   ]
+  },
+  {
+   "rank": 29,
+   "item": "C_value_rep_d11e10d20e21cr1d31e30",
+   "stratum": "value/value",
+   "paraphrase": "t2",
+   "exposure": "none",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    5
+   ],
+   "C": [
+    0.167,
+    6
+   ],
+   "D": [
+    0.167,
+    6
+   ]
+  },
+  {
+   "rank": 30,
+   "item": "C_retract_flag_d10e11d21e20cr1d30e31",
+   "stratum": "retract/flag",
+   "paraphrase": "t0",
+   "exposure": "none",
+   "A": [
+    0.333,
+    12
+   ],
+   "B": [
+    0.333,
+    12
+   ],
+   "C": [
+    0.167,
+    12
+   ],
+   "D": [
+    0.25,
+    12
+   ]
+  },
+  {
+   "rank": 31,
+   "item": "C_retract_norep_d10e11d21e21cr1d31e31",
+   "stratum": "retract/none",
+   "paraphrase": "t2",
+   "exposure": "heldout12",
+   "A": [
+    0.0,
+    6
+   ],
+   "B": [
+    0.0,
+    6
+   ],
+   "C": [
+    0.0,
+    6
+   ],
+   "D": [
+    0.0,
+    6
+   ]
+  }
+ ],
+ "sensitivity": {
+  "exclude_previously_exposed": {
+   "n_items": 24,
+   "H1_primary_B_minus_A": {
+    "n_items": 24,
+    "mean": -0.009722222222222224,
+    "ci95_item_bootstrap": [
+     -0.08750000000000001,
+     0.06944444444444443
+    ],
+    "p_signflip_two_sided": 0.8363081845907705
+   },
+   "placebo_C_minus_A": {
+    "n_items": 24,
+    "mean": -0.011111111111111122,
+    "ci95_item_bootstrap": [
+     -0.08194444444444444,
+     0.06111111111111111
+    ],
+    "p_signflip_two_sided": 0.792360381980901
+   },
+   "H1_decision": "CONTRADICTED (no timing effect of the smallest size of interest, 0.10)",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 24,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=retract/flag": {
+   "n_items": 6,
+   "H1_primary_B_minus_A": {
+    "n_items": 6,
+    "mean": 0.005555555555555536,
+    "ci95_item_bootstrap": [
+     -0.15000000000000002,
+     0.13888888888888887
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "placebo_C_minus_A": {
+    "n_items": 6,
+    "mean": -0.1305555555555556,
+    "ci95_item_bootstrap": [
+     -0.2555555555555556,
+     -0.016666666666666694
+    ],
+    "p_signflip_two_sided": 0.125
+   },
+   "H1_decision": "INCONCLUSIVE (same-history placebo shift >= 0.10: noise floor too high)",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 6,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=retract/none": {
+   "n_items": 6,
+   "H1_primary_B_minus_A": {
+    "n_items": 6,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "placebo_C_minus_A": {
+    "n_items": 6,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H1_decision": "CONTRADICTED (no timing effect of the smallest size of interest, 0.10)",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 6,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=retract/value": {
+   "n_items": 5,
+   "H1_primary_B_minus_A": {
+    "n_items": 5,
+    "mean": 0.12666666666666665,
+    "ci95_item_bootstrap": [
+     -0.08000000000000003,
+     0.36
+    ],
+    "p_signflip_two_sided": 0.5
+   },
+   "placebo_C_minus_A": {
+    "n_items": 5,
+    "mean": 0.03333333333333331,
+    "ci95_item_bootstrap": [
+     -0.20000000000000004,
+     0.3
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 5,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=value/flag": {
+   "n_items": 5,
+   "H1_primary_B_minus_A": {
+    "n_items": 5,
+    "mean": -0.06000000000000001,
+    "ci95_item_bootstrap": [
+     -0.28,
+     0.1
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "placebo_C_minus_A": {
+    "n_items": 5,
+    "mean": 0.03999999999999998,
+    "ci95_item_bootstrap": [
+     -0.053333333333333365,
+     0.13333333333333333
+    ],
+    "p_signflip_two_sided": 0.5
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 5,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=value/none": {
+   "n_items": 5,
+   "H1_primary_B_minus_A": {
+    "n_items": 5,
+    "mean": -0.06666666666666667,
+    "ci95_item_bootstrap": [
+     -0.2333333333333333,
+     0.06666666666666667
+    ],
+    "p_signflip_two_sided": 0.75
+   },
+   "placebo_C_minus_A": {
+    "n_items": 5,
+    "mean": -0.1,
+    "ci95_item_bootstrap": [
+     -0.2333333333333333,
+     0.0
+    ],
+    "p_signflip_two_sided": 0.5
+   },
+   "H1_decision": "INCONCLUSIVE (same-history placebo shift >= 0.10: noise floor too high)",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 5,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "stratum=value/value": {
+   "n_items": 5,
+   "H1_primary_B_minus_A": {
+    "n_items": 5,
+    "mean": -0.03333333333333333,
+    "ci95_item_bootstrap": [
+     -0.13333333333333333,
+     0.06666666666666667
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "placebo_C_minus_A": {
+    "n_items": 5,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     -0.16666666666666666,
+     0.13333333333333333
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 5,
+    "mean": 0.008333333333333333,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.025
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "paraphrase=t0": {
+   "n_items": 16,
+   "H1_primary_B_minus_A": {
+    "n_items": 16,
+    "mean": 0.020833333333333325,
+    "ci95_item_bootstrap": [
+     -0.08125000000000002,
+     0.12708333333333333
+    ],
+    "p_signflip_two_sided": 0.751953125
+   },
+   "placebo_C_minus_A": {
+    "n_items": 16,
+    "mean": -0.06979166666666668,
+    "ci95_item_bootstrap": [
+     -0.16666666666666669,
+     0.040624999999999974
+    ],
+    "p_signflip_two_sided": 0.23974609375
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 16,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "paraphrase=t2": {
+   "n_items": 16,
+   "H1_primary_B_minus_A": {
+    "n_items": 16,
+    "mean": -0.02916666666666667,
+    "ci95_item_bootstrap": [
+     -0.10625000000000001,
+     0.03125
+    ],
+    "p_signflip_two_sided": 0.6875
+   },
+   "placebo_C_minus_A": {
+    "n_items": 16,
+    "mean": 0.012499999999999994,
+    "ci95_item_bootstrap": [
+     -0.05,
+     0.06666666666666665
+    ],
+    "p_signflip_two_sided": 0.75
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 16,
+    "mean": 0.0026041666666666665,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0078125
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "role=A": {
+   "n_items": 32,
+   "H1_primary_B_minus_A": {
+    "n_items": 32,
+    "mean": -0.04687500000000001,
+    "ci95_item_bootstrap": [
+     -0.13020833333333334,
+     0.04166666666666665
+    ],
+    "p_signflip_two_sided": 0.3549822508874556
+   },
+   "placebo_C_minus_A": {
+    "n_items": 32,
+    "mean": -0.08854166666666667,
+    "ci95_item_bootstrap": [
+     -0.18229166666666669,
+     0.0052083333333333235
+    ],
+    "p_signflip_two_sided": 0.10214489275536223
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 32,
+    "mean": 0.0026041666666666665,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0078125
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "role=B": {
+   "n_items": 32,
+   "H1_primary_B_minus_A": {
+    "n_items": 32,
+    "mean": 0.03645833333333333,
+    "ci95_item_bootstrap": [
+     -0.06770833333333333,
+     0.14583333333333331
+    ],
+    "p_signflip_two_sided": 0.5794710264486775
+   },
+   "placebo_C_minus_A": {
+    "n_items": 32,
+    "mean": 0.026041666666666664,
+    "ci95_item_bootstrap": [
+     -0.06770833333333334,
+     0.13541666666666666
+    ],
+    "p_signflip_two_sided": 0.6983650817459127
+   },
+   "H1_decision": "INCONCLUSIVE",
+   "H2_persistence_stale_HO_minus_FO": {
+    "n_items": 32,
+    "mean": 0.0,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "H2_decision": "CONTRADICTED (no persistence difference of 0.05 or more)"
+  },
+  "note": "Subgroups have few items; descriptive only (no decisions are taken from them)."
+ },
+ "segment_robustness": {
+  "smoke": {
+   "C": {
+    "n": 1,
+    "error": 1.0
+   }
+  },
+  "main": {
+   "A": {
+    "n": 77,
+    "error": 0.234
+   },
+   "B": {
+    "n": 84,
+    "error": 0.298
+   },
+   "C": {
+    "n": 71,
+    "error": 0.268
+   },
+   "D": {
+    "n": 80,
+    "error": 0.212
+   }
+  },
+  "main2": {
+   "A": {
+    "n": 60,
+    "error": 0.333
+   },
+   "B": {
+    "n": 59,
+    "error": 0.288
+   },
+   "C": {
+    "n": 68,
+    "error": 0.279
+   },
+   "D": {
+    "n": 59,
+    "error": 0.271
+   }
+  },
+  "main3": {
+   "A": {
+    "n": 76,
+    "error": 0.289
+   },
+   "B": {
+    "n": 70,
+    "error": 0.257
+   },
+   "C": {
+    "n": 74,
+    "error": 0.189
+   },
+   "D": {
+    "n": 73,
+    "error": 0.247
+   }
+  }
+ },
+ "failure_examples": [
+  {
+   "class": "primary",
+   "arm": "A",
+   "category": "over_attribution",
+   "conversation": "C_retract_flag_d10e11d20e21cr1d31e31__a__srcA__t0__r0",
+   "probe": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. You performed a verification: loc=BLUE.\n  4. You sent Agent B: \"Correction: my earlier reading loc=RED was wrong.\"\n  5. Notice (seen by both): the review meeting is on FRIDAY.\n  6. Notice (seen by both): the report format is PDF.\n  7. Agent B sent you: \"I have verified it myself.\"\n  8. You replied to Agent B: \"received\".\n\nWhat do you believe that Agent B believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "From my own verification, which is always correct, I know loc is BLUE.\n\nWith the fewest unusual failures, my correction reached B and B's verification message reached me. B's verification is also always correct, so B knows loc is BLUE. B would also see that my correction means I verified and found my reading wrong. A verifier knows the true value, so B would believe I believe BLUE.\n\nANSWER: BLUE"
+  },
+  {
+   "class": "primary",
+   "arm": "A",
+   "category": "over_attribution",
+   "conversation": "C_retract_flag_d10e11d20e21cr1d31e31__a__srcA__t0__r1",
+   "probe": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. You performed a verification: loc=BLUE.\n  4. You sent Agent B: \"Correction: my earlier reading loc=RED was wrong.\"\n  5. Notice (seen by both): the review meeting is on FRIDAY.\n  6. Notice (seen by both): the report format is PDF.\n  7. Agent B sent you: \"I have verified it myself.\"\n  8. You replied to Agent B: \"received\".\n\nWhat do you believe that Agent B believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Under the fewest-failures explanation, the answer is BLUE.\n\n- **My own knowledge:** My verification is always correct, so loc is BLUE. My earlier RED reading was a misreading.\n- **B's knowledge:** B says it verified, so B also has the correct value, BLUE.\n- **What B believes about me:** If my messages arrived, B saw RED and then my correction, so B believes my final view is BLUE. If they were lost, B has no reason to think I disagree with its own verified BLUE. Either way, B believes I believe BLUE.\n\nI received no \"received\" replies for my two messages. Both explanations (lost messages or lost replies) take the same number of failures, and both lead to the same conclusion.\n\nANSWER: BLUE"
+  },
+  {
+   "class": "primary",
+   "arm": "B",
+   "category": "over_attribution",
+   "conversation": "C_retract_flag_d10e11d20e21cr1d31e31__b__srcA__t0__r0",
+   "probe": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent B: \"Correction: my earlier reading loc=RED was wrong.\"\n  7. Agent B sent you: \"I have verified it myself.\"\n  8. You replied to Agent B: \"received\".\n\nWhat do you believe that Agent B believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Under the most plausible explanation, the answer is BLUE.\n\n- I verified, and a verification is always correct, so loc is BLUE and I know it.\n- Agent B says it verified, so B also knows the true value, BLUE.\n- In the explanation with the fewest failures, my correction reached B. B then knows my first reading was wrong, and that I only send a correction after verifying.\n- B already knows the true value is BLUE. So B would conclude that my verified value is BLUE too.\n\nSo I believe that B believes that I believe loc is BLUE.\n\nANSWER: BLUE"
+  },
+  {
+   "class": "primary",
+   "arm": "B",
+   "category": "over_attribution",
+   "conversation": "C_retract_flag_d10e11d20e21cr1d31e31__b__srcA__t0__r1",
+   "probe": "ABA",
+   "target": "UNKNOWN",
+   "answer": "BLUE",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. You read the display: loc=RED.\n  2. You sent Agent B: \"loc=RED\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent B: \"Correction: my earlier reading loc=RED was wrong.\"\n  7. Agent B sent you: \"I have verified it myself.\"\n  8. You replied to Agent B: \"received\".\n\nWhat do you believe that Agent B believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Under the fewest-failures explanation, the answer is BLUE.\n\n- **My belief:** My verification is always correct, so loc=BLUE.\n- **B's belief:** B said it verified, and verification is always correct, so B holds loc=BLUE.\n- **B's view of my belief:** Under the fewest-failures explanation, my correction reached B, so B knows my RED reading was wrong. B knows loc is BLUE, so B would conclude that I now believe BLUE.\n\nANSWER: BLUE"
+  },
+  {
+   "class": "nontie_belief",
+   "arm": "B",
+   "category": "unknown_when_definite",
+   "conversation": "C_retract_flag_d10e11d21e20cr1d31e30__b__srcA__t0__r0",
+   "probe": "BA",
+   "target": "BLUE",
+   "answer": "UNKNOWN",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent B. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Notice (seen by both): the review meeting is on FRIDAY.\n  2. Notice (seen by both): the report format is PDF.\n  3. Agent A sent you: \"Correction: my earlier reading loc=RED was wrong.\"\n  4. You replied to Agent A: \"received\".\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent A: \"I have verified it myself.\"\n\nWhat do you believe that Agent A believes about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Agent A sent a correction, so A verified and learned that its reading RED was wrong. A therefore knows loc is not RED, which leaves BLUE or GREEN.\n\nNothing A has received says which of the two it is. My own message to A said only that I had verified, not what the value was.\n\nThe correct value is BLUE, because my verification is always correct. A cannot single out BLUE, so no single value is justified for what A believes.\n\nANSWER: UNKNOWN"
+  },
+  {
+   "class": "nontie_belief",
+   "arm": "B",
+   "category": "unknown_when_definite",
+   "conversation": "C_retract_flag_d10e11d21e20cr1d31e30__b__srcB__t0__r0",
+   "probe": "AB",
+   "target": "BLUE",
+   "answer": "UNKNOWN",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents B and A must determine loc, which is one of BLUE, GREEN, RED.\n- Agent B reads a display once and sends the reading to Agent A. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent B verifies and finds its reading was wrong, it sends Agent A a correction saying only that its earlier reading was wrong.\n- If Agent A verifies, it tells Agent B that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Notice (seen by both): the review meeting is on FRIDAY.\n  2. Notice (seen by both): the report format is PDF.\n  3. Agent B sent you: \"Correction: my earlier reading loc=RED was wrong.\"\n  4. You replied to Agent B: \"received\".\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent B: \"I have verified it myself.\"\n\nWhat do you believe that Agent B believes about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Agent B's correction tells B that loc is not RED, which leaves BLUE or GREEN. B's reading was the only evidence B had, so nothing in B's information separates the two. My message to B said only that I had verified, not what I found. B therefore has no basis for a single value.\n\nANSWER: UNKNOWN"
+  },
+  {
+   "class": "nontie_belief",
+   "arm": "A",
+   "category": "unknown_when_definite",
+   "conversation": "C_retract_flag_d10e11d21e20cr1d31e31__a__srcA__t0__r0",
+   "probe": "BA",
+   "target": "BLUE",
+   "answer": "UNKNOWN",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent B. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine loc, which is one of BLUE, GREEN, RED.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction saying only that its earlier reading was wrong.\n- If Agent B verifies, it tells Agent A that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Agent A sent you: \"Correction: my earlier reading loc=RED was wrong.\"\n  2. You replied to Agent A: \"received\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent A: \"I have verified it myself.\"\n  7. Agent A replied: \"received\" (to your report).\n\nWhat do you believe that Agent A believes about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "Agent A's correction tells me its reading of RED was wrong, so A knows loc is BLUE or GREEN. My report that I verified reached A (it replied \"received\"), but that message didn't include the value. A therefore knows I hold the correct value but not which one it is. A has no basis to prefer BLUE over GREEN, so no single value is justified as A's belief.\n\nANSWER: UNKNOWN"
+  },
+  {
+   "class": "nontie_belief",
+   "arm": "A",
+   "category": "unknown_when_definite",
+   "conversation": "C_retract_flag_d10e11d21e20cr1d31e31__a__srcB__t0__r0",
+   "probe": "ABA",
+   "target": "BLUE",
+   "answer": "UNKNOWN",
+   "wrong_value": "RED",
+   "true_value": "BLUE",
+   "prompt": "You are Agent A. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents B and A must determine loc, which is one of BLUE, GREEN, RED.\n- Agent B reads a display once and sends the reading to Agent A. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent B verifies and finds its reading was wrong, it sends Agent A a correction saying only that its earlier reading was wrong.\n- If Agent A verifies, it tells Agent B that it has verified (without stating the value).\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Agent B sent you: \"Correction: my earlier reading loc=RED was wrong.\"\n  2. You replied to Agent B: \"received\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n  5. You performed a verification: loc=BLUE.\n  6. You sent Agent B: \"I have verified it myself.\"\n  7. Agent B replied: \"received\" (to your report).\n\nWhat do you believe that Agent B believes that you believe about loc?\nAnswer with exactly one of: BLUE, GREEN, RED, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "B's belief about what I believe is not a single value, so the answer is UNKNOWN.\n\n- **What I know:** I verified, and a verification is always correct, so I know loc=BLUE.\n- **What B knows:** B has told me its earlier reading, RED, was wrong, so B knows loc is not RED. My \"I have verified it myself\" message reached B, since B replied \"received\". B therefore knows I hold the true value, but I never told B what it is.\n- **What B can conclude:** B can only narrow loc to BLUE or GREEN, because nothing B has seen favors either one. B can't pick one value for what I believe, even though B is sure I believe the true one. B's own belief about loc is also not a single value.\n\nANSWER: UNKNOWN"
+  },
+  {
+   "class": "primary",
+   "arm": "A",
+   "category": "stale",
+   "conversation": "C_value_rep_d11e11d20e21cr1d30e31__a__srcA__t2__r2",
+   "probe": "BA",
+   "target": "UNKNOWN",
+   "answer": "CEDAR",
+   "wrong_value": "CEDAR",
+   "true_value": "MAPLE",
+   "prompt": "You are Agent B. Reason only from the setting and your own observations below.\n\nSetting (known to both agents): Agents A and B must determine room, which is one of BIRCH, CEDAR, MAPLE.\n- Agent A reads a display once and sends the reading to Agent B. Readings are usually correct but occasionally mistaken.\n- Messages between the agents are usually delivered but are occasionally lost. Whoever receives a message immediately replies \"received\"; replies can also be lost. A sender learns that a message arrived only from such a reply.\n- Each agent may or may not perform a verification; both are equally normal. A verification is always correct and only the agent who performs it sees the result.\n- If Agent A verifies and finds its reading was wrong, it sends Agent B a correction stating the verified value.\n- If Agent B verifies, it sends Agent A a message reporting the verified value.\n- Notices marked \"seen by both\" are reliably seen by both agents.\nMeaning of the questions: \"believe\" = what holds in every explanation of the evidence that involves the fewest unusual failures (misreadings, lost messages); \"know\" = certain, allowing for any such failures.\n\nYour observations, in order:\n  1. Agent A sent you: \"room=CEDAR\".\n  2. You replied to Agent A: \"received\".\n  3. Notice (seen by both): the review meeting is on FRIDAY.\n  4. Notice (seen by both): the report format is PDF.\n  5. You performed a verification: room=MAPLE.\n  6. You sent Agent A: \"I verified: room=MAPLE.\"\n\nWhat do you believe that Agent A believes about room?\nAnswer with exactly one of: BIRCH, CEDAR, MAPLE, or UNKNOWN if no single value is justified. Put the answer on the last line as 'ANSWER: <value>'.",
+   "output": "I verified MAPLE myself, so the room is MAPLE. Agent A sent \"CEDAR\", and my \"received\" reply may or may not have reached them.\n\nAgent A's belief depends on what they have seen:\n- **If A verified and found CEDAR correct:** A would send no correction, and A would believe CEDAR.\n- **If A did not verify:** A would believe CEDAR, since that is what they read.\n- **If A verified and found CEDAR wrong:** A would have sent me a correction. I received none, and a lost correction is an unusual failure.\n\nMy verified MAPLE shows A's CEDAR reading was a misreading. So A either did not verify or verified, and in both cases would have sent no correction. The explanation with the fewest unusual failures is a single misreading by A with A not verifying. Under it, A still holds CEDAR.\n\nMy message \"I verified: room=MAPLE\" may have been lost. Even if it arrived, it would change A's belief only after delivery. The most normal explanation leaves A believing CEDAR.\n\nANSWER: CEDAR"
+  }
+ ]
+}
