@@ -25,4 +25,20 @@ authorized.
   ledger `h5-dev` clean). No model calls made by verification.
 
 ### Execution events
-(to be appended as they occur)
+- **2026-11-05 — Stage A executed, no deviations.** Smoke (`results/h5_dev_smoke`,
+  slice `0:1`, 1 call) then main (`results/h5_dev`, slice `1:`, 287 calls) under
+  ledger `h5-dev` with `DISABLE_AUTOUPDATER=1`. Totals: **288 invocations, 288
+  attempts charged** (≤ 317 cap), **0 errors, 0 retries, 0 invalid parses**; all
+  calls `claude-sonnet-5-5` / CLI `2.1.317` / `claude_headless` (subscription);
+  288/288 sessions complete; **288/288 executed-prompt SHA-256 match the frozen
+  manifest**. List-equivalent cost $18.13 (subscription, not metered API). The
+  frozen order was followed exactly; no interruption, no resumption, no missing
+  data.
+- **2026-11-05 — Analysis, no deviations.** Ran `eh h5-analyze --stage dev` with
+  the H4 S0 reference sessions + the dev sessions, and `--raw` for the token/cost
+  secondary outcome (`results/h5_dev_analysis.json`).
+- **2026-11-05 — Revision rule evaluated: NO REVISION.** No pre-registered
+  condition fired (invalid 0% < 5%; 0 ledger-wording misreadings in 96 PAER
+  outputs; PAER J_M 0.958 ≫ max(U,C) 0.208). PAER v1.0 remains frozen and carries
+  into Stage B unchanged. Decision record: `results/h5_dev_stageA_decision.json`.
+  No second version exists to preserve.

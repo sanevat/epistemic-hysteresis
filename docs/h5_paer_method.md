@@ -101,3 +101,17 @@ record under the public rules.
   H4 mechanism, with no model calls.
 - **At most one revision (v1.1)** is allowed, using **development-family data
   only**, under the pre-registered rule.
+
+### Stage A outcome (2026-11-05): v1.0 is FINAL — no revision
+Stage A (development, 6 families, 288 subscription calls) was run and analysed
+(`docs/h5_stageA_findings.md`, `results/h5_dev_analysis.json`,
+`results/h5_dev_stageA_decision.json`). **No pre-registered revision condition
+fired:** 0% invalid responses; 0 ledger-wording misreadings in 96 PAER outputs;
+PAER J_M 0.958 ≫ max(U, C) 0.208. Under the fixed rule a revision is permitted
+only if a condition holds, so **PAER v1.0 is the final, frozen specification and
+carries into Stage B unchanged.** On dev it repaired the H4 depth-3
+over-attribution (J_M 0.167 → 0.958; missing-confirmation over-attribution
+83% → 4%) with no guardrail regression; the two simple baselines did not (U +0.04
+n.s., C −0.08 n.s.). One residual failure remains (≈ 4% depth-3 over-attribution
+on Mm: the ledger is read correctly but the final nested-UNKNOWN step is
+under-applied) — a known residual, not a wording defect, carried into Stage B.

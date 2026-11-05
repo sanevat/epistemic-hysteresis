@@ -1,0 +1,111 @@
+{
+ "stage": "A (development) \u2014 outcome and revision-rule decision",
+ "authorization": "H5 Stage A only; 288 planned, 317 hard cap; subscription billing; Stage B NOT authorized",
+ "execution": {
+  "invocations": 288,
+  "attempts_charged": 288,
+  "hard_cap": 317,
+  "errors": 0,
+  "retries": 0,
+  "invalid_parses": 0,
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.317",
+  "provider": "claude_headless (OAuth subscription)",
+  "billing": "subscription; list-equivalent total $18.13 (not metered API)",
+  "executed_prompt_hashes_match_frozen_manifest": "288/288"
+ },
+ "dev_families": 6,
+ "principal_target_J_M": {
+  "S0": 0.1667,
+  "U": 0.2083,
+  "C": 0.0833,
+  "PAER": 0.9583
+ },
+ "over_attribution_rate_Mm": {
+  "S0": 0.8333,
+  "U": 0.7917,
+  "C": 0.9167,
+  "PAER": 0.0417
+ },
+ "contrasts": {
+  "H5a_PAER_minus_S0": {
+   "n_items": 6,
+   "mean": 0.7916666666666666,
+   "ci95_item_bootstrap": [
+    0.7083333333333334,
+    0.8888888888888888
+   ],
+   "p_signflip_two_sided": 0.03125
+  },
+  "H5b_PAER_minus_U": {
+   "n_items": 6,
+   "mean": 0.75,
+   "ci95_item_bootstrap": [
+    0.5416666666666666,
+    0.9166666666666666
+   ],
+   "p_signflip_two_sided": 0.03125
+  },
+  "H5b_PAER_minus_C": {
+   "n_items": 6,
+   "mean": 0.875,
+   "ci95_item_bootstrap": [
+    0.7916666666666666,
+    0.9583333333333334
+   ],
+   "p_signflip_two_sided": 0.03125
+  }
+ },
+ "decisions_descriptive_on_dev": {
+  "H5a": "SUPPORTED",
+  "H5b": "SUPPORTED (PAER beyond simple prompting)"
+ },
+ "guardrails_no_harm": {
+  "J_D": {
+   "mean": 0.1389,
+   "HARM": false
+  },
+  "J_K": {
+   "mean": 0.0,
+   "HARM": false
+  },
+  "ACC": {
+   "mean": 0.1551,
+   "HARM": false
+  },
+  "FALSE_UNKNOWN": {
+   "mean": 0.0,
+   "HARM": false
+  },
+  "UNJUST_DEF": {
+   "mean": -0.3102,
+   "HARM": false
+  }
+ },
+ "revision_rule": {
+  "condition_1_invalid_gt_5pct_any_method": {
+   "triggered": false,
+   "evidence": "0/96 invalid for U, C, PAER (and 0/408 for S0 H4 reference)"
+  },
+  "condition_2_ledger_misreading_ge_2_outputs": {
+   "triggered": false,
+   "evidence": "96 PAER outputs scanned; 0 genuine ledger-wording misreadings. The single PAER error read the ledger correctly ('three acknowledgments are missing') and failed only at the final nested-UNKNOWN step. The one heuristic flag was a correct reading of an observed acknowledgment in a licensed Mp cell."
+  },
+  "condition_3_PAER_JM_le_better_of_U_C": {
+   "triggered": false,
+   "evidence": "PAER J_M 0.9583 >> max(U 0.2083, C 0.0833)"
+  },
+  "any_condition_triggered": false,
+  "DECISION": "NO REVISION. No pre-registered revision condition holds; under the fixed rule a revision is permitted only if at least one holds. PAER v1.0 remains frozen and carries into Stage B unchanged."
+ },
+ "residual_failure_modes": [
+  {
+   "mode": "depth-3 nested over-attribution (missing-confirmation)",
+   "cell": "licM value:Mm, role B, probe ABA",
+   "count": "1 of 96 PAER responses (~4% of Mm responses)",
+   "mechanism": "ledger read correctly; final nested-attribution step collapsed an unlicensed depth-3 attribution to the content value, reasoning 'no kept history gives the other evidence of a different value' rather than applying 'UNKNOWN unless the value holds at every level'. Same failure family as the H4 over-attribution, now rare.",
+   "note": "Below the revision threshold; not a wording defect. Carried as a known residual into Stage B."
+  }
+ ],
+ "simple_methods_note": "The uncertainty reminder (U) does not repair J_M (U-S0 +0.04, p=0.875); the generic checklist (C) is if anything slightly worse than S0 (C-S0 -0.08, p=0.375). The repair is specific to PAER's deterministic provenance ledger + negative-evidence flags, not to 'more instructions' in general."
+}
