@@ -1,0 +1,58 @@
+{
+ "stage": "A (development) \u2014 pre-execution verification",
+ "config": "configs/h5_dev_claude_headless.json",
+ "no_model_calls": true,
+ "config_hashes_match_frozen_manifest": true,
+ "preflight": {
+  "n_prompts": 288,
+  "all_ok": true,
+  "isolation_leaks": 0
+ },
+ "prompt_hash_crosscheck_vs_frozen_manifest": {
+  "matched_direct": 216,
+  "matched_via_replicate0_normalization": 72,
+  "total_matched": 288,
+  "missing": 0,
+  "mismatch": 0,
+  "examples": [],
+  "note": "frozen manifest collapses replicates to __r0; replicate is an unseeded label the prompt renderer ignores, so replicate-1 prompts are byte-identical to replicate-0"
+ },
+ "model_identity_and_auth": {
+  "provider": "claude_headless",
+  "provider_is_subscription_headless": true,
+  "requires_key": false,
+  "requires_key_is_false": true,
+  "expected_model": "claude-sonnet-5-5",
+  "expected_model_is_sonnet55": true,
+  "expected_cli_version": "2.1.317",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "api_keys_stripped_from_child": true
+ },
+ "cli_version_probe": {
+  "found": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "expected": "2.1.317",
+  "matches": true,
+  "resolved_binary": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+  "note": "harness binds to shutil.which('claude'); machine also has a WinGet claude 2.1.29 on PATH that bare-name resolution may hit, but the harness does not use it"
+ },
+ "crash_safe_caps": {
+  "planned_invocations": 288,
+  "planned_is_288": true,
+  "max_calls": 317,
+  "authorized_max_attempts": 317,
+  "hard_cap_attempts": 317,
+  "hard_cap_is_317": true,
+  "maximum_real_invocations": 317,
+  "authorization_id": "h5-dev",
+  "cost_limit_usd": 58.0,
+  "max_retries": 2
+ },
+ "ledger_state": {
+  "ledger_path": "results/f2r_invocation_ledger.jsonl",
+  "authorization_id": "h5-dev",
+  "attempts_used": 0,
+  "conversations_already_logged": 0
+ },
+ "ALL_CHECKS_PASS": true
+}
