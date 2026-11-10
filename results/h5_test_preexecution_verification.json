@@ -1,0 +1,177 @@
+{
+ "stage": "B (confirmatory) - pre-execution verification",
+ "config": "configs/h5_test_claude_headless.json",
+ "no_model_calls": true,
+ "git": {
+  "head": "70cf82dec3d0bb0b095b09e27e37dfe25f32b90e",
+  "head_is_stageA_commit_70cf82d": true,
+  "manifest_preparation_commit": "2f7d0b670e8002793032023823a6bcebf2637d99",
+  "src_configs_tests_identical_to_preparation_commit": true,
+  "tracked_tree_clean_src_configs_tests_docs_results": true,
+  "dirty_detail": "",
+  "paer_py_sha256": "1650cbb3b01c693edb2f362ac3330f82944576c02a3dc725b29d523ec4edca48",
+  "paer_py_last_commit": "2f7d0b670e8002793032023823a6bcebf2637d99",
+  "h5_analysis_py_last_commit": "2f7d0b670e8002793032023823a6bcebf2637d99",
+  "h5_analysis_py_sha256": "cec3a04b6949e1c5a9695e29011eb88fa63156b62fe076aca0ea0732ca83c43a"
+ },
+ "paer": {
+  "PAER_VERSION": "1.0",
+  "manifest_paer_version": "1.0",
+  "split_paer_version": "1.0",
+  "is_v1_0": true,
+  "methods": [
+   "S0",
+   "U",
+   "C",
+   "PAER",
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ],
+  "methods_match_manifest": true,
+  "stageA_any_revision_condition_triggered": false
+ },
+ "config_sha256": {
+  "configs/h5_split.json": "6c7f000aae12c8c597b7b8f6e1f87e19821383292ccc55cd0fa8ed615064df1b",
+  "configs/h5_dev_claude_headless.json": "6648cb5149a2852ecd3449352ee46d71e9c7156d9e4fc1f380408a5d3a64e6b3",
+  "configs/h5_test_claude_headless.json": "c99887551f5e2c6948081e45ec3164d3ec5b17543f8b5d468a05d9a2a2fe76bc",
+  "configs/h5_test_feasibility_claude_headless.json": "dc1b37a25f9609b85e288989bbcd0428c383ab81ce7d1905957f81bb0316fb60"
+ },
+ "config_hashes_match_frozen_manifest": true,
+ "test_family_allocation": {
+  "n_test": 12,
+  "n_dev": 6,
+  "disjoint": true,
+  "split_matches_manifest": true,
+  "config_families_equal_test_split": true,
+  "no_dev_family_in_config": true,
+  "per_variant": {
+   "flag": 4,
+   "none": 4,
+   "value": 4
+  },
+  "four_per_variant": true,
+  "seed": 20261108
+ },
+ "schedule": {
+  "n_conversations": 2304,
+  "unique_conversation_ids": true,
+  "regenerated_schedule_identical_to_frozen_order": true,
+  "order_sha256": "e9a915493a21f44f9e4fd90db2a81fa83f564b533a913aa70b70dc7311970862",
+  "by_method": {
+   "C": 384,
+   "A3": 192,
+   "PAER": 384,
+   "U": 384,
+   "A1": 192,
+   "A4": 192,
+   "S0": 384,
+   "A2": 192
+  },
+  "by_cell": {
+   "licD|value:Dp": 192,
+   "licM|value:Mp": 768,
+   "licM|value:Mm": 768,
+   "invR|retract:N": 192,
+   "licD|value:Dm": 192,
+   "invR|value:N": 192
+  },
+  "every_quarter_has_every_method": true,
+  "one_probe_per_conversation": true,
+  "budget_matches_manifest": true
+ },
+ "preflight": {
+  "n_prompts": 2304,
+  "all_ok": true,
+  "isolation_leaks": 0
+ },
+ "prompt_hash_crosscheck_vs_frozen_manifest": {
+  "matched_direct": 768,
+  "matched_via_replicate0_normalization": 1536,
+  "total_matched": 2304,
+  "missing": 0,
+  "mismatch": 0,
+  "examples": [],
+  "manifest_unique_test_prompts": 768
+ },
+ "oracle_targets": {
+  "target_mismatch_vs_manifest": 0,
+  "certificate_mismatch_vs_manifest": 0,
+  "target_distribution_over_planned_invocations": {
+   "BLUE": 576,
+   "MAPLE": 576,
+   "UNKNOWN": 1152
+  }
+ },
+ "stage_B_untouched": {
+  "ledger_path": "results/f2r_invocation_ledger.jsonl",
+  "h5_test_ledger_entries": 0,
+  "attempts_used": 0,
+  "conversations_already_logged": 0,
+  "existing_h5_test_result_files": [],
+  "no_stage_B_data_exists": true,
+  "h5_dev_ledger_attempts": 288
+ },
+ "model_identity_and_auth": {
+  "provider": "claude_headless",
+  "provider_is_subscription_headless": true,
+  "requires_key_is_false": true,
+  "model_alias": "sonnet",
+  "expected_model": "claude-sonnet-5-5",
+  "expected_model_is_sonnet55": true,
+  "expected_cli_version": "2.1.317",
+  "api_key_vars_present_in_parent_env": [],
+  "api_keys_stripped_from_child": true,
+  "adapter_cli_path": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+  "which_claude": "C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD",
+  "argv_flags": [
+   "-p",
+   "--model",
+   "--output-format",
+   "--strict-mcp-config",
+   "--no-session-persistence",
+   "--disallowedTools",
+   "--setting-sources",
+   "--append-system-prompt"
+  ]
+ },
+ "cli_version_probe": {
+  "found": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "expected": "2.1.317",
+  "matches": true
+ },
+ "crash_safe_caps": {
+  "planned_invocations": 2304,
+  "planned_is_2304": true,
+  "max_calls": 2534,
+  "authorized_max_attempts": 2534,
+  "hard_cap_attempts": 2534,
+  "hard_cap_is_2534": true,
+  "authorization_id": "h5-test",
+  "authorization_is_h5_test": true,
+  "cost_limit_usd": 461.0,
+  "max_retries": 2
+ },
+ "n_checks": 36,
+ "n_checks_failed": 0,
+ "offline_tests": {
+  "command": "pytest",
+  "passed": 579,
+  "failed": 0,
+  "errors": 0,
+  "all_pass": true,
+  "includes": "tests/test_h5.py, tests/test_isolation.py (information isolation), S0 byte-identity to H4"
+ },
+ "auth_status_probe": {
+  "command": "claude auth status (no model call)",
+  "loggedIn": true,
+  "authMethod": "claude.ai",
+  "apiProvider": "firstParty",
+  "subscriptionType": "max",
+  "note": "live model identity (canonicalModel) is checked on every call by the runner's drift guard; first confirmed on the smoke call (slice 0:1), which is conversation 1 of the frozen order"
+ },
+ "stage_B_results_inspected": false,
+ "verified_utc_date": "2026-11-10",
+ "ALL_CHECKS_PASS": true
+}

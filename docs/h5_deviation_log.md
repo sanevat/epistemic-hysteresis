@@ -42,3 +42,24 @@ authorized.
   outputs; PAER J_M 0.958 ≫ max(U,C) 0.208). PAER v1.0 remains frozen and carries
   into Stage B unchanged. Decision record: `results/h5_dev_stageA_decision.json`.
   No second version exists to preserve.
+
+## Stage B (confirmatory) — authorized 2026-11-10
+
+**Authorization.** Full H5 Stage B: 2,304 planned Claude Sonnet 5.5 invocations,
+strict global ceiling of 2,534 subprocess attempts (ledger `h5-test`),
+subscription billing only, no metered API. All eight methods (S0, U, C, PAER,
+A1–A4). Not authorized: H6, the original H3, free-form agent experiments, domain
+generalization.
+
+### Pre-execution verification (not a deviation)
+- `results/h5_test_preexecution_verification.json` — all checks pass, no model
+  call made: HEAD `70cf82d`; `src/`, `configs/`, `tests/` byte-identical to the
+  preparation commit `2f7d0b6` (PAER v1.0, analysis code and thresholds
+  unchanged); config hashes match the frozen manifest; 12 test families, 4 per
+  report variant, disjoint from dev; the regenerated schedule is identical to the
+  frozen randomized order; 2,304/2,304 planned prompts match the frozen manifest
+  SHA-256 (after replicate-label normalization) with identical oracle targets and
+  certificates; 0 isolation leaks; 579/579 offline tests pass; ledger `h5-test`
+  empty and no `results/h5_test*` data file exists (no Stage B result inspected);
+  CLI 2.1.317, subscription login (`claude.ai`, first party), API-key variables
+  stripped from the child; caps 2,304 planned / 2,534 hard.
