@@ -47,3 +47,16 @@ Sonnet pilot shows mostly the latter; H2 is currently unsupported.
 Higher-order scores are credited only where the probe is a **depth foil** (the
 correct higher-order answer differs from the agent's own first-order answer;
 `robustness.depth_discrimination`), so a first-order-echo shortcut cannot score.
+
+## Status of the hypotheses (2026-11-11)
+
+The text above is the original statement and is kept unchanged. Current status:
+
+| hypothesis | status | source |
+|---|---|---|
+| H1 path dependence | CONTRADICTED | `docs/h1_h2_results.md` |
+| H2 higher-order persistence | CONTRADICTED | `docs/h1_h2_results.md` |
+| H3 update-order sensitivity (original) | UNTESTED | — (Protocol Invariance, which holds, is not H3) |
+| H4 explicit acknowledgment (H4a, H4b, H4c) | SUPPORTED | `docs/h3_h4_results.md` |
+| H5 provenance-aware repair (H5a, H5b) | SUPPORTED, Claude Sonnet 5.5 only | `docs/h5_results.md` |
+| H6 cross-model generalization and model-pair heterogeneity | PREPARED, not executed | `docs/h6_preregistration.md` |

@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path as FsPath
-from typing import Optional
+from typing import List, Optional
 
 import typer
 
@@ -1208,6 +1208,68 @@ def h5_analyze(sessions: str = typer.Option(...), raw: str = typer.Option(""), s
     FsPath(out).write_text(json.dumps(r, indent=1, default=str), encoding="utf-8")
     typer.echo(f"H5a: {r['H5a_decision']} | {r['H5a_PAER_minus_S0_J_M']}")
     typer.echo(f"H5b: {r['H5b_decision']}")
+
+
+@app.command("h6-prepare")
+def h6_prepare(R_M: int = typer.Option(4, "--r-m"), R_o: int = typer.Option(2, "--r-o"),
+               feas_R_M: int = typer.Option(2, "--feas-r-m"), feas_R_o: int = typer.Option(1, "--feas-r-o"),
+               n_sims: int = typer.Option(400, help="power simulations per cell (0 = skip power)"),
+               out_dir: str = typer.Option("results")) -> None:
+    """Freeze the H6 cross-model design: families, schedules, slots, manifest, power (no model calls)."""
+    from .rich import h6_power
+    from .rich.h6_prepare import prepare
+
+    power = None
+    if n_sims:
+        power = {"part1_F24_R%d_k3" % R_M: h6_power.part1(24, R_M, 3, n_sims),
+                 "part1_F24_R%d_k3_feasibility" % feas_R_M: h6_power.part1(24, feas_R_M, 3, n_sims),
+                 "part1_blocks_R%d" % R_M: h6_power.blocks(R_M, n_sims),
+                 "part2": {**h6_power.part2(3, 12, n_sims), **h6_power.part2(4, 12, n_sims)},
+                 "n_sims": n_sims}
+    man = prepare(R_M, R_o, feas_R_M, feas_R_o, out_dir, power)
+    typer.echo(f"families {man['families']}")
+    typer.echo(f"part I: { {k: (v['invocations'], v['hard_cap_attempts_per_model']) for k, v in man['part1_budgets'].items()} }")
+    typer.echo(f"part II: { {k: (v['sessions'], v['invocations_max']) for k, v in man['part2_budgets'].items() if k.startswith('k=')} }")
+    typer.echo(f"unique prompts {man['unique_prompts']}; preflight ok={man['preflight_all_ok']}; "
+               f"leaks={man['isolation_leaks']}; certificates={man['certificates']}; "
+               f"identical to H4/H5 prompts={man['prompts_identical_to_h4_h5']}")
+
+
+@app.command("h6-config")
+def h6_config(slot: str = typer.Option(...), out: str = typer.Option(...),
+              feasibility: bool = typer.Option(False), models: str = typer.Option("configs/h6_models.json")) -> None:
+    """Write the run config of a PINNED model slot (refuses unpinned slots; no model calls)."""
+    from .rich.h6_prepare import SCHEDULE, SCHEDULE_FEAS, model_config
+
+    sched = json.loads(FsPath(SCHEDULE_FEAS if feasibility else SCHEDULE).read_text(encoding="utf-8"))
+    cfg = model_config(slot, json.loads(FsPath(models).read_text(encoding="utf-8")), sched,
+                       "h6_single_feasibility" if feasibility else "h6_single")
+    FsPath(out).write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+    typer.echo(f"{out}: {len(cfg['conversations'])} conversations, cap {cfg['authorized_max_attempts']}, "
+               f"authorization {cfg['authorization_id']}")
+
+
+@app.command("h6-analyze")
+def h6_analyze(model: List[str] = typer.Option(..., help="slot=sessions.jsonl[,more][;raw.jsonl[,more]] (repeatable)"),
+               live: str = typer.Option("", help="comma-separated live session JSONL files (Part II)"),
+               out: str = typer.Option("results/h6_analysis.json")) -> None:
+    """Pre-registered H6 analysis (offline)."""
+    from .rich.h6_analysis import analyze_all, analyze_live, analyze_model, load_jsonl
+    from .rich.h6_design import load_families
+
+    fams = {f["family_id"]: f for f in load_families()}
+    per = {}
+    for spec in model:
+        slot, rest = spec.split("=", 1)
+        ses, _, raw = rest.partition(";")
+        per[slot] = analyze_model(load_jsonl(ses.split(",")), fams, load_jsonl(raw.split(",")) if raw else None)
+    result = {"part1": {"per_model": per, "across_models": analyze_all(per)}}
+    if live:
+        result["part2"] = analyze_live(load_jsonl(live.split(",")))
+    FsPath(out).write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
+    for m, r in result["part1"]["across_models"]["models"].items():
+        typer.echo(f"{m}: H6a {r['H6a_decision']} ({r['H6a_estimate']}, {r['H6a_ci95']}, p_adj {r['H6a_p_adjusted']})")
+    typer.echo(f"generalization: {result['part1']['across_models']['generalization']}")
 
 
 def main() -> None:

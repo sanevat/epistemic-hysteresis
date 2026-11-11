@@ -116,6 +116,10 @@ def adapter_for(config: LLMConfig) -> LLMAdapter:
         from .headless import ClaudeHeadlessAdapter
 
         return ClaudeHeadlessAdapter(config)
+    if config.provider in ("openai_http", "gemini_http"):   # stdlib adapters with budget/ledger accounting
+        from .http_api import HTTP_ADAPTERS
+
+        return HTTP_ADAPTERS[config.provider](config)
     cls = _ADAPTERS.get(config.provider)
     if cls is None:
         # Unknown provider: fall back to the base RemoteAdapter, whose _invoke

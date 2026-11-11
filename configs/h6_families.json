@@ -1,0 +1,1278 @@
+{
+ "_README": "FROZEN H6 families (seed 20261112): 6 never-used structures (licM only) + the 18 certified structures on new surfaces. Deterministic function of the oracle; no model data consulted.",
+ "seed": 20261112,
+ "families": [
+  {
+   "rank": 0,
+   "family_id": "H6_flag_d11e10cr1d31e30_t4b",
+   "block": "new_structure",
+   "structure": "H34_flag_d11e10cr1d31e30",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 1,
+   "family_id": "H6_value_d11e11cr1d31e30_t4r",
+   "block": "new_structure",
+   "structure": "H34_value_d11e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 2,
+   "family_id": "H6_flag_d11e11cr1d30e31_t6b",
+   "block": "new_surface",
+   "structure": "H34_flag_d11e11cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 3,
+   "family_id": "H6_none_d11e10cr0d31e31_t3b",
+   "block": "new_surface",
+   "structure": "H34_none_d11e10cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 4,
+   "family_id": "H6_value_d11e11cr0d31e31_t6r",
+   "block": "new_surface",
+   "structure": "H34_value_d11e11cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 5,
+   "family_id": "H6_flag_d11e11cr1d31e30_t5r",
+   "block": "new_structure",
+   "structure": "H34_flag_d11e11cr1d31e30",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 6,
+   "family_id": "H6_value_d10e11cr1d31e30_t5b",
+   "block": "new_structure",
+   "structure": "H34_value_d10e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 7,
+   "family_id": "H6_flag_d11e10cr0d31e31_t3r",
+   "block": "new_surface",
+   "structure": "H34_flag_d11e10cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 8,
+   "family_id": "H6_none_d11e11cr0d31e31_t4b",
+   "block": "new_surface",
+   "structure": "H34_none_d11e11cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 9,
+   "family_id": "H6_value_d10e11cr1d30e31_t4r",
+   "block": "new_surface",
+   "structure": "H34_value_d10e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 10,
+   "family_id": "H6_flag_d10e11cr1d31e30_t6b",
+   "block": "new_structure",
+   "structure": "H34_flag_d10e11cr1d31e30",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 11,
+   "family_id": "H6_value_d11e10cr1d31e30_t3b",
+   "block": "new_structure",
+   "structure": "H34_value_d11e10cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licM": [
+      "BAB"
+     ],
+     "licD": [],
+     "invR": []
+    },
+    "B": {
+     "licM": [
+      "ABA"
+     ],
+     "licD": [],
+     "invR": []
+    }
+   }
+  },
+  {
+   "rank": 12,
+   "family_id": "H6_flag_d11e10cr1d30e31_t6r",
+   "block": "new_surface",
+   "structure": "H34_flag_d11e10cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 13,
+   "family_id": "H6_none_d10e11cr0d31e31_t5r",
+   "block": "new_surface",
+   "structure": "H34_none_d10e11cr0d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 14,
+   "family_id": "H6_value_d11e10cr0d31e31_t5b",
+   "block": "new_surface",
+   "structure": "H34_value_d11e10cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 15,
+   "family_id": "H6_flag_d10e11cr1d30e31_t3r",
+   "block": "new_surface",
+   "structure": "H34_flag_d10e11cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 16,
+   "family_id": "H6_none_d11e11cr1d31e31_t4b",
+   "block": "new_surface",
+   "structure": "H34_none_d11e11cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 17,
+   "family_id": "H6_value_d10e11cr0d31e31_t4r",
+   "block": "new_surface",
+   "structure": "H34_value_d10e11cr0d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t4",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 18,
+   "family_id": "H6_flag_d10e11cr0d31e31_t6b",
+   "block": "new_surface",
+   "structure": "H34_flag_d10e11cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 19,
+   "family_id": "H6_none_d11e10cr1d31e31_t3b",
+   "block": "new_surface",
+   "structure": "H34_none_d11e10cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 20,
+   "family_id": "H6_value_d11e11cr1d30e31_t6r",
+   "block": "new_surface",
+   "structure": "H34_value_d11e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t6",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 21,
+   "family_id": "H6_flag_d11e11cr0d31e31_t5r",
+   "block": "new_surface",
+   "structure": "H34_flag_d11e11cr0d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     0
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 22,
+   "family_id": "H6_none_d10e11cr1d31e31_t5b",
+   "block": "new_surface",
+   "structure": "H34_none_d10e11cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t5",
+   "layout": "b",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  },
+  {
+   "rank": 23,
+   "family_id": "H6_value_d11e10cr1d30e31_t3r",
+   "block": "new_surface",
+   "structure": "H34_value_d11e10cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "paraphrase": "t3",
+   "layout": "r",
+   "allocation": {
+    "A": {
+     "licD": [
+      "AB"
+     ],
+     "licM": [
+      "BAB"
+     ],
+     "invR": [
+      "AB"
+     ]
+    },
+    "B": {
+     "licD": [
+      "BA"
+     ],
+     "licM": [
+      "ABA"
+     ],
+     "invR": [
+      "BA"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,5 +1,28 @@
 # Implementation Status and Next Steps
 
+**H6 cross-model generalization (prepared and frozen; NOT executed, 2026-11-11):**
+- **Question:** does frozen PAER v1.0 repair the depth-3 deficit in other models
+  (GPT, Gemini, one open-weight model; Claude as anchor), and do model pairs
+  behave differently from their members?
+- **Families:** 24 new families: the 6 never-used formal structures (licM only)
+  and the 18 certified structures on new vocabularies (t3–t6) and layouts (b, r).
+  1,152 unique prompts, all certified, 0 leaks, none equal to an H4/H5 prompt.
+- **Part I (single-model):** S0, U, C, PAER plus the strong simple baselines E
+  (new one-paragraph hint) and A1; 3,456 calls per model, cap 3,801; feasibility
+  1,728 / 1,900. Primary H6a per model with Holm over the new models.
+- **Part II (two-agent, live):** `rich/live.py`; every ordered model pair × 12
+  families × Mp/Mm/Me × 2 roles; diallel pair-type contrast H6p.
+- **Access:** new-model ids and prices are unpinned (`configs/h6_models.json`);
+  no API key is set on this machine; stdlib HTTP adapters with the same ledger
+  accounting (`agents/http_api.py`).
+- **Tests:** 605 offline tests pass. No model has been called.
+- Docs: `docs/h6_preregistration.md`, `docs/h6_experiment_protocol.md`,
+  `docs/h6_deviation_log.md`.
+
+**H5 PAER evaluation: EXECUTED 2026-11-05 (Stage A) and 2026-11-10/11 (Stage B).**
+H5a and H5b are SUPPORTED; see `docs/h5_results.md`. The entry below records the
+preparation.
+
 **H5 PAER evaluation (prepared and frozen; NOT executed, 2026-11-04):**
 - **Method:** PAER v1.0 (`rich/paer.py`), a prompting method built only from the
   rules and the agent's own observations. Components:

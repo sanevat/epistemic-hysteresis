@@ -1,0 +1,86 @@
+{
+ "_README": "FROZEN H6 Part II design. Sessions = every ordered model pair x family x live cell x source role, in the seeded order of h6_design.schedule_live over the models that pass the Part I gates. Counts are maxima (a deviation ends a session early).",
+ "seed": 20261112,
+ "families": [
+  "H6_flag_d10e11cr1d31e30_t6b",
+  "H6_flag_d11e10cr0d31e31_t3r",
+  "H6_flag_d11e10cr1d31e30_t4b",
+  "H6_flag_d11e11cr1d30e31_t6b",
+  "H6_flag_d11e11cr1d31e30_t5r",
+  "H6_none_d11e10cr0d31e31_t3b",
+  "H6_none_d11e11cr0d31e31_t4b",
+  "H6_value_d10e11cr0d31e31_t4r",
+  "H6_value_d10e11cr1d31e30_t5b",
+  "H6_value_d11e10cr0d31e31_t5b",
+  "H6_value_d11e10cr1d31e30_t3b",
+  "H6_value_d11e11cr1d31e30_t4r"
+ ],
+ "pilot_families": [
+  "H6_flag_d10e11cr1d30e31_t3r",
+  "H6_flag_d11e10cr1d30e31_t6r",
+  "H6_none_d11e11cr1d31e31_t4b",
+  "H6_value_d11e11cr0d31e31_t6r"
+ ],
+ "cells": [
+  "value:Mp",
+  "value:Mm",
+  "value:Me"
+ ],
+ "probe_methods": [
+  "S0",
+  "PAER"
+ ],
+ "act_system_text": "You are a participant in a controlled two-agent study. Use no tools. Act only on the rules of the setting and on what you yourself observed. Choose your single move, then end with a line 'ACTION: <choice>'.",
+ "budget": {
+  "k=3": {
+   "models": [
+    "claude",
+    "gemini",
+    "gpt"
+   ],
+   "sessions": 648,
+   "action_calls_max": 3996,
+   "probe_calls_max": 2592,
+   "invocations_max": 6588,
+   "hard_cap_attempts": 7246,
+   "invocations_max_by_model": {
+    "claude": 2196,
+    "gemini": 2196,
+    "gpt": 2196
+   }
+  },
+  "k=4": {
+   "models": [
+    "claude",
+    "gemini",
+    "gpt",
+    "open"
+   ],
+   "sessions": 1152,
+   "action_calls_max": 7104,
+   "probe_calls_max": 4608,
+   "invocations_max": 11712,
+   "hard_cap_attempts": 12883,
+   "invocations_max_by_model": {
+    "claude": 2928,
+    "gemini": 2928,
+    "gpt": 2928,
+    "open": 2928
+   }
+  },
+  "compliance_pilot": {
+   "k=3": {
+    "sessions": 72,
+    "invocations_max": 720,
+    "hard_cap_attempts": 792,
+    "invocations_max_per_model": 240
+   },
+   "k=4": {
+    "sessions": 96,
+    "invocations_max": 960,
+    "hard_cap_attempts": 1056,
+    "invocations_max_per_model": 240
+   }
+  }
+ }
+}

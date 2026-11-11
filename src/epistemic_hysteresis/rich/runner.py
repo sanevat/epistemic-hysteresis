@@ -53,7 +53,7 @@ class Conversation(BaseModel):
     replicate: int = 0
     arm: Optional[str] = None            # experimental arm label (e.g. H1/H2: A/B/C/D)
     probes: Optional[List[str]] = None   # subset of the probe set (stateless probes)
-    method: Optional[str] = None         # H5 prompting method (rich/paer.METHODS); None = frozen prompt
+    method: Optional[str] = None         # prompting method (rich/h6_methods.METHODS); None = frozen prompt
 
     def select(self, all_probes):
         return [p for p in all_probes if self.probes is None or p.key in self.probes]
@@ -66,7 +66,7 @@ class Conversation(BaseModel):
     def render(self, item, local, probe) -> str:
         if self.method is None:
             return render_prompt(item, local, probe)
-        from .paer import render_method
+        from .h6_methods import render_method   # delegates to the frozen rich/paer.py for H5 methods
         return render_method(self.method, item, local, probe)
 
 

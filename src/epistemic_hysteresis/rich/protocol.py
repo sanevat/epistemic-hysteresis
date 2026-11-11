@@ -60,6 +60,14 @@ WRONG = {"t0": "RED", "t2": "CEDAR"}
 VARS = {"t0": "loc", "t2": "room"}
 NOTICES = ("the review meeting is on FRIDAY", "the report format is PDF")
 
+# H6 surface vocabularies (additive; t0/t2 above are frozen and unchanged). Never
+# shown to any model before H6. Truth / misreading positions differ from t0/t2.
+DOMAINS.update({"t3": ("COPPER", "NICKEL", "ZINC"), "t4": ("GARNET", "ONYX", "TOPAZ"),
+                "t5": ("DELTA", "KAPPA", "SIGMA"), "t6": ("HARBOR", "MEADOW", "SUMMIT")})
+TRUTH.update({"t3": "NICKEL", "t4": "TOPAZ", "t5": "DELTA", "t6": "MEADOW"})
+WRONG.update({"t3": "COPPER", "t4": "GARNET", "t5": "KAPPA", "t6": "SUMMIT"})
+VARS.update({"t3": "shelf", "t4": "vault", "t5": "batch", "t6": "route"})
+
 # Failure costs (plausibility). Settings for the sensitivity analysis.
 PLAUSIBILITY = {
     "default": {"misread": 1, "loss": 1},     # failures are rare
