@@ -107,3 +107,16 @@ generalization.
   (`H34_flag_d11e10cr0d31e31`) and A1 licM value:Mp
   (`H34_none_d11e11cr1d31e31`). Each affected family × method × cell keeps 7 of 8
   responses; family rates are means over valid responses, as pre-registered.
+- **2026-11-11 — Analysis, no deviations.** Raw data were committed first
+  (`181c895`). Ran `eh h5-analyze --stage test` with the three session files
+  and `--raw` for the cost outcome (`results/h5_test_analysis.json`), using the
+  analysis code unchanged since `2f7d0b6`. PAER, prompts, items and thresholds
+  were not modified after any Stage B response was observed.
+- **2026-11-11 — Supplementary report (post-run addition, not a deviation).**
+  `rich/h5_supplement.py` was written after the confirmatory analysis and
+  produces `results/h5_test_supplement.json`: per-family tables, effect sizes, a
+  global Holm adjustment, and robustness checks (leave-one-family-out,
+  worst-case imputation of the D1 calls, split-half, segments, bootstrap seeds,
+  S0 replication vs H4). Blocks not named in the pre-registration are labelled
+  `post_hoc`; no pre-registered decision depends on this file. Results:
+  `docs/h5_results.md`.

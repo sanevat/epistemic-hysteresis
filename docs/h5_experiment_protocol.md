@@ -1,6 +1,7 @@
 # H5 — PAER Evaluation — Protocol
 
-**Status: prepared and frozen; NOT executed.** No model call is made by this
+**Status: executed.** Stage A: `docs/h5_stageA_findings.md`. Stage B (confirmatory):
+`docs/h5_results.md`. This document is the frozen protocol; no model call is made by this
 milestone.
 - Method: `docs/h5_paer_method.md`.
 - Pre-registration: `docs/h5_preregistration.md`.
