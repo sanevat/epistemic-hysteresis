@@ -1,0 +1,15 @@
+# F2-HO-R plan 'h5_test-sonnet-headless'
+  name                           h5_test-sonnet-headless
+  conversations                  2303
+  probe_set                      extended
+  probes_per_conversation        12
+  planned_invocations            2303
+  max_attempts_per_probe         2
+  worst_case_attempts_uncapped   4606
+  hard_cap_attempts              2534
+  authorization_id               h5-test
+  maximum_real_invocations       2534
+  duration_s_expected            {'low': 13357, 'mean': 14970, 'high': 18424}
+  duration_s_upper_bound         304080.0
+  replicate_label                unseeded (claude headless exposes no seed/temperature)
+  first conversations          ['H34_value_d10e11cr0d31e31__value__Mp__a__srcB__t0__r3__mA3', 'H34_value_d11e11cr1d30e31__value__Dp__a__srcA__t2__r1__mPAER', 'H34_none_d11e11cr0d31e31__value__Mm__a__srcB__t2__r2__mU', 'H34_flag_d11e11cr0d31e31__value__Mp__a__srcA__t2__r0__mA1'] ...

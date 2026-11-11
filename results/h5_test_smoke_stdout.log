@@ -1,0 +1,22 @@
+# F2-HO-R plan 'h5_test-sonnet-headless'
+  name                           h5_test-sonnet-headless
+  conversations                  1
+  probe_set                      extended
+  probes_per_conversation        12
+  planned_invocations            1
+  max_attempts_per_probe         2
+  worst_case_attempts_uncapped   2
+  hard_cap_attempts              2534
+  authorization_id               h5-test
+  maximum_real_invocations       2
+  duration_s_expected            {'low': 6, 'mean': 6, 'high': 8}
+  duration_s_upper_bound         304080.0
+  replicate_label                unseeded (claude headless exposes no seed/temperature)
+  first conversations          ['H34_flag_d10e11cr1d30e31__value__Dp__a__srcB__t0__r1__mC'] ...
+
+ran 1 invocations (1 attempts) in 6.1 s
+REAL-MODEL OUTPUTS -- descriptive
+  primary error on certified probes (mean): 0.0
+  accuracy on certified probes: model=1.000 recursive_perspective=1.00 skeptical_composite=1.00 flat_commitment=0.00 epistemic_oracle=1.00
+  hysteresis: pairs=0 delta(b-a)=None p=None between-div=None same-history-div=None
+wrote results/h5_test_smoke_[sessions.jsonl|raw.jsonl|manifest.json|analysis.json]

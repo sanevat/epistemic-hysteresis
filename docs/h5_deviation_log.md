@@ -63,3 +63,47 @@ generalization.
   empty and no `results/h5_test*` data file exists (no Stage B result inspected);
   CLI 2.1.317, subscription login (`claude.ai`, first party), API-key variables
   stripped from the child; caps 2,304 planned / 2,534 hard.
+
+### Execution events
+- **2026-11-10 20:58 CEST — smoke** (`results/h5_test_smoke`, frozen index 0):
+  1 invocation, 1 attempt, `claude-sonnet-5-5`, CLI 2.1.317, prompt hash matches
+  the manifest, session complete.
+- **2026-11-10 20:58 → 2026-11-11 00:55 CEST — main segment 1**
+  (`results/h5_test`, frozen indices 1–1665, detached runner,
+  `DISABLE_AUTOUPDATER=1`). 1,665 conversations logged: 1,662 successful (all
+  `claude-sonnet-5-5`; 2 succeeded on a second attempt, indices 476 and 1568 of
+  the segment) and 3 failed.
+- **D1 (interruption, usage limit) — 2026-11-11 00:55 CEST.** The subscription
+  usage limit was reached. Three consecutive calls failed (`exit 1`, empty
+  stderr, 2 attempts each) and the watcher stopped the runner as specified.
+  Recorded before any analysis; no Stage B answer has been inspected (only
+  error / model / attempt fields).
+  - **Failed conversations (frozen indices 1663–1665; session rows with
+    `parse_status = error`):**
+    `H34_none_d11e11cr0d31e31__value__Mm__a__srcB__t2__r2__mPAER`,
+    `H34_flag_d11e10cr0d31e31__value__Mp__a__srcB__t2__r1__mA4`,
+    `H34_none_d11e11cr1d31e31__value__Mp__a__srcA__t2__r3__mA1`.
+    Per the fixed missing-data rule they are excluded and **not re-run** (the
+    runner refuses duplicates).
+  - **Ledger:** segment 1 has a `start` entry without `finish` (runner killed),
+    so it is charged crash-safely: 1,670 logged attempts + 2 in-flight allowance
+    + 1 smoke = **1,673 of 2,534** used; 861 remain for the 638 remaining
+    conversations.
+  - **Resumption:** frozen order from index **1666**, new prefix
+    `results/h5_test_r2`, same ledger and cap, after the usage limit reset.
+- **2026-11-11 03:21 → 04:48 CEST — main segment 2** (`results/h5_test_r2`,
+  frozen indices 1666–2303). 638 invocations, 638 attempts, 0 errors, 0 retries;
+  clean `finish` entry in the ledger.
+- **Run complete (recorded before analysis).** 2,304 of 2,304 scheduled
+  conversations logged exactly once, in the frozen order (session files
+  concatenated equal the frozen schedule). 2,301 valid responses
+  (`claude-sonnet-5-5`, CLI 2.1.317 throughout); 3 failed calls (D1) excluded and
+  not re-run; 0 unparseable responses. 2,304/2,304 executed-prompt SHA-256 match
+  the frozen manifest. Ledger `h5-test`: **2,311 of 2,534** attempts charged
+  (2,309 actual subprocess attempts + 2 crash-safe allowance for the killed
+  segment). List-equivalent cost $144.54 (subscription, not metered API).
+- **Missing data by cell (D1):** one response each from PAER licM value:Mm
+  (family `H34_none_d11e11cr0d31e31`), A4 licM value:Mp
+  (`H34_flag_d11e10cr0d31e31`) and A1 licM value:Mp
+  (`H34_none_d11e11cr1d31e31`). Each affected family × method × cell keeps 7 of 8
+  responses; family rates are means over valid responses, as pre-registered.
