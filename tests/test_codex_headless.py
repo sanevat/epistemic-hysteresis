@@ -5,7 +5,7 @@ import json
 import pytest
 
 from epistemic_hysteresis.agents.codex_headless import CodexHeadlessAdapter
-from epistemic_hysteresis.agents.headless import BudgetExceeded, InvocationBudget
+from epistemic_hysteresis.agents.headless import BudgetExceeded, InvocationBudget, QuotaExhausted
 from epistemic_hysteresis.agents.llm import LLMConfig
 from epistemic_hysteresis.agents.providers import adapter_for
 
@@ -78,10 +78,50 @@ def test_failures_retry_then_error_and_charge_budget():
     assert rec.error and len(calls) == 2 and budget.used == 2
 
 
-def test_usage_limit_is_not_retried():
-    a, calls = _adapter([(1, "", "You've hit your usage limit. Upgrade to Pro ... try again at Nov 18th")])
-    rec = a.complete("p", scenario_id="s", agent="A")
-    assert "usage limit" in rec.error and len(calls) == 1
+LIMIT = (1, "", "You've hit your usage limit. Upgrade to Pro ... try again at Nov 18th")
+
+
+def test_usage_limit_raises_and_is_not_retried():
+    a, calls = _adapter([LIMIT])
+    with pytest.raises(QuotaExhausted, match="usage limit"):
+        a.complete("p", scenario_id="s", agent="A")
+    assert len(calls) == 1
+
+
+def test_runner_stops_on_usage_limit_and_leaves_conversation_rerunnable(tmp_path):
+    from epistemic_hysteresis.agents.headless import GLOBAL_BUDGET
+    from epistemic_hysteresis.rich import h6_prepare as PREP, runner
+
+    sched = json.load(open(PREP.SCHEDULE, encoding="utf-8"))["conversations"]
+    convs = [runner.Conversation(**c) for c in sched[:5]]
+    model = LLMConfig(provider="codex_headless", model="gpt-pinned", requires_key=False, max_retries=2)
+    cfg = runner.RichConfig(name="h6-quota", conversations=convs, probe_set="extended", cost_limit_usd=5.0,
+                            model=model, expected_model="gpt-pinned", authorization_id="h6-q",
+                            authorized_max_attempts=20, ledger_path=str(tmp_path / "ledger.jsonl"))
+    outputs = [(0, OK, ""), (0, OK, ""), LIMIT, (0, OK, "")]          # limit hits on conversation 3
+
+    def factory(c, outs=outputs):
+        a = CodexHeadlessAdapter(c)
+        a._run = lambda argv, cwd, prompt: outs.pop(0)
+        return a
+    try:
+        res = runner.run(cfg, str(tmp_path / "a"), approve_spend=True, adapter_factory=factory,
+                         cli_version_probe=lambda: None)
+    finally:
+        GLOBAL_BUDGET.reset(None)
+    assert res["invocations"] == 2 and res["stopped"].startswith("usage limit")
+    ses = [json.loads(l)["conversation"] for l in open(res["sessions.jsonl"], encoding="utf-8")]
+    raw = [json.loads(l) for l in open(res["raw.jsonl"], encoding="utf-8")]
+    assert ses == [c.conv_id for c in convs[:2]] and len(raw) == 2 and not any(r["error"] for r in raw)
+    done = runner.ledger_conversations(cfg.ledger_path, "h6-q")
+    assert convs[2].conv_id not in done                               # NOT burned as a failed conversation
+    rest = cfg.model_copy(update={"conversations": convs[2:]})       # resume after the reset
+    try:
+        r2 = runner.run(rest, str(tmp_path / "b"), approve_spend=True,
+                        adapter_factory=lambda c: factory(c, [(0, OK, "")] * 3), cli_version_probe=lambda: None)
+    finally:
+        GLOBAL_BUDGET.reset(None)
+    assert r2["invocations"] == 3 and not r2["stopped"]
 
 
 def test_budget_cap_blocks_before_spending():

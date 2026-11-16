@@ -2,7 +2,7 @@
  "name": "h6_single-gpt_codex",
  "model": {
   "provider": "codex_headless",
-  "model": "gpt-6-astra",
+  "model": "gpt-6-luna",
   "requires_key": false,
   "max_retries": 2,
   "extra": {
@@ -41488,7 +41488,7 @@
  "probe_set": "extended",
  "max_calls": 3801,
  "cost_limit_usd": 691.0,
- "expected_model": "gpt-6-astra",
+ "expected_model": "gpt-6-luna",
  "expected_cli_version": "0.167.2",
  "authorization_id": "h6-single-gpt_codex",
  "authorized_max_attempts": 3801

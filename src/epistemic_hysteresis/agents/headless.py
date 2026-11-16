@@ -49,6 +49,15 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+class QuotaExhausted(RuntimeError):
+    """The provider's subscription usage limit is reached (not transient).
+
+    Raised by an adapter INSTEAD of returning an error record, so the runner
+    stops at once and the conversation is NOT logged as failed: under the
+    missing-data rule a failed conversation is never re-run, whereas an
+    unlogged one is simply executed after the limit resets."""
+
+
 @dataclass
 class InvocationBudget:
     """Process-wide hard cap on real Claude CLI model invocations."""

@@ -30,7 +30,7 @@ from typing import Callable, Dict, List, Optional
 
 from pydantic import BaseModel, Field
 
-from ..agents.headless import BudgetExceeded
+from ..agents.headless import BudgetExceeded, QuotaExhausted
 from ..agents.llm import LLMConfig, RunRecord
 from ..agents.prompting import parse_answer
 from .baselines import all_answers
@@ -249,6 +249,9 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                 except BudgetExceeded as exc:   # hard attempt cap: stop cleanly, keep logs
                     stopped = f"attempt cap reached: {exc}"
                     break
+                except QuotaExhausted as exc:   # usage limit: stop; resume this conversation after reset
+                    stopped = f"usage limit: {exc}"
+                    break
                 calls += 1
                 attempts += int(getattr(rec, "attempts", 1) or 1)
                 cost += float(rec.cost_usd or 0.0)
@@ -271,6 +274,8 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                         and rec.model_version != cfg.expected_model):
                     stopped = f"model drift: expected {cfg.expected_model}, got {rec.model_version}"
                     break
+            if stopped.startswith("usage limit") and not rows:
+                break                           # nothing was answered: leave it unlogged (re-runnable)
             with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"conversation": conv.conv_id, **conv.model_dump(),
                                      "item_id": item.item_id, "probe_set": cfg.probe_set,

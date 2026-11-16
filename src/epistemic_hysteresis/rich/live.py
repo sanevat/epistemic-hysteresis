@@ -344,7 +344,7 @@ def run_live(schedule: Sequence[dict], fams: Sequence[dict], prefix: str, act: C
     sessions are refused, a killed run is charged crash-safely, and the hard cap
     is shared by every adapter of the process through ``GLOBAL_BUDGET``."""
     from . import runner as R
-    from ..agents.headless import GLOBAL_BUDGET, BudgetExceeded
+    from ..agents.headless import GLOBAL_BUDGET, BudgetExceeded, QuotaExhausted
     if real and not approve_spend:
         raise RuntimeError("real providers; refusing to spend without explicit approval (--execute).")
     paths = {k: f"{prefix}_{k}" for k in ("sessions.jsonl", "raw.jsonl")}
@@ -394,6 +394,9 @@ def run_live(schedule: Sequence[dict], fams: Sequence[dict], prefix: str, act: C
                 row = run_session(spec, by, logged(act, "act"), logged(probe, "probe"))
             except BudgetExceeded as exc:
                 stopped = f"attempt cap reached: {exc}"
+                break
+            except QuotaExhausted as exc:   # usage limit: stop at once (calls already made stay in raw)
+                stopped = f"usage limit: {exc}"
                 break
             with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")

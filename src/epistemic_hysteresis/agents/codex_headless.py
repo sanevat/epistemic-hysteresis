@@ -35,7 +35,7 @@ import tempfile
 import time
 from typing import List, Optional, Tuple
 
-from .headless import GLOBAL_BUDGET, InvocationBudget, _is_rate_limited, _scrub
+from .headless import GLOBAL_BUDGET, InvocationBudget, QuotaExhausted, _is_rate_limited, _scrub
 from .llm import LLMConfig, RunRecord, estimate_tokens
 
 _DISABLED_FEATURES = (
@@ -131,7 +131,7 @@ class CodexHeadlessAdapter:
             if rc != 0 or failure:
                 last_err = f"exit {rc}: {_scrub(failure or err)[:300]}"
                 if _quota_exhausted((failure or "") + err):      # not transient: never retry
-                    return self._err(scenario_id, agent, prompt, last_err, attempt)
+                    raise QuotaExhausted(last_err)                # runner stops; conversation not logged
                 time.sleep(min(5 * attempt, 30) if _is_rate_limited((failure or "") + err)
                            else min(2 ** (attempt - 1), 8))
                 continue

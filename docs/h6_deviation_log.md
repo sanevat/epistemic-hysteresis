@@ -46,10 +46,56 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   9:36 AM"). The adapter now stops immediately on quota errors instead of
   retrying. **Smoke not passed; Stage I for GPT is blocked** until the limit
   resets (or the plan is upgraded) and a new smoke passes.
+- **Re-pin (user request, same day):** `gpt-6-astra` → `gpt-6-luna` ("Fast and
+  affordable model for easier tasks"), effort still `medium`, to fit the
+  ChatGPT Plus limit. No `gpt-6-astra` call had returned an answer. This departs
+  from the pre-registered "current OpenAI flagship reasoning model": a GPT
+  result from H6 is about a small current-generation GPT, not the flagship.
+- **Smoke attempt 3** (`h6-smoke-gpt_codex-r3`, `gpt-6-luna`): 3 launches,
+  1 attempt each, **0 answers**: the same usage-limit message. The limit is
+  account-wide, not per model. Smoke not passed.
+- **Runner change (usage-limit stop), before any H6 answer:** smoke attempt 3
+  showed that a quota error made the runner move on to the next conversations
+  (3 conversations failed in 7 s). Under the fixed missing-data rule a failed
+  conversation is never re-run, so in Stage I the limit would have burned
+  conversations faster than a watcher could react. Now the adapter raises
+  `QuotaExhausted` (`agents/headless.py`); `rich/runner.run` and
+  `rich/live.run_live` stop at once. In Part I the unanswered conversation is
+  **not logged** and runs after the reset (resume = frozen order from the first
+  conversation not in the ledger, as in H5 D1). In Part II a session cut
+  mid-way keeps its already-made calls and is treated as an interruption, as
+  before. This applies only to errors the adapter can identify as a usage limit
+  (Codex: "usage limit", "purchase more credits", "not logged in"); Claude's
+  usage limit still shows as a plain `exit 1` and is handled by the watcher.
+  Data, prompts, analysis and the missing-data rule are unchanged.
 - Smoke records (`results/h6_smoke_gpt_codex*`) are excluded from every analysis.
 - Quota note for planning: Stage I is 3,456 calls (cap 3,801) per model; a
   ChatGPT plan whose limit is reached at the first call cannot carry it.
 
 ## Stage I (Part I, single-model) — not authorized
 
-## Stage II (Part II, two-agent) — not authorized
+## Stage II (Part II, two-agent)
+
+### II-A compliance pilot, Claude–Claude — authorized by the user 2026-11-16
+
+- **Deviation (order):** run BEFORE Stage I, for the Claude anchor only (the
+  protocol puts Part II after the Part I gates). Requested by the user; the GPT
+  slot is blocked by its usage limit. II-A is non-confirmatory (4 pilot
+  families), so no confirmatory result depends on this order. The Claude Part I
+  gate (invalid-response rate ≤ 10%) is not yet checked; Claude's H5 Stage B
+  invalid rate was 3/2,304.
+- **Schedule:** the frozen k=3 pilot order (`schedule_live` over claude, gemini,
+  gpt, homogeneous only, seed 20261112) filtered to the 24 Claude–Claude
+  sessions; relative order unchanged. ≤ 240 calls, hard cap 264, authorization
+  `h6-live-pilot-claude`, prefix `results/h6_live_pilot_claude`.
+- **Execution:** `scripts/h6_live_pilot.py` (new; no CLI command existed for
+  live runs). Claude config = the Part I slot config (`claude_headless`,
+  `sonnet`, CLI 2.1.317, expected `claude-sonnet-5-5`); moves use the frozen
+  `ACT_SYSTEM`. Watcher: 3 consecutive technical failures stop the run.
+- **Executed 2026-11-16, complete:** 240/240 calls, 0 errors, 0 retries, all
+  `claude-sonnet-5-5`; clean `finish` in the ledger. **24/24 sessions
+  compliant** (every required act produced: CLAIM 24, RECEIVED 42, NOTHING 26,
+  CORRECTION 24, CONFIRMATION 16, VERIFIED 12). The 80% gate passes, so the
+  action prompt is **not revised**. Descriptive only (pilot families, n = 24):
+  recipient depth-3 probe correct S0 9/24 (Mp 8/8, Mm 1/8, Me 0/8), PAER 24/24;
+  source depth-2 probe S0 23/24, PAER 24/24.

@@ -847,9 +847,10 @@ def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
     typer.echo(("MOCK (" + cfg.mock_policy + ") -- pipeline validation, NOT findings")
                if cfg.is_mock() else "REAL-MODEL OUTPUTS -- descriptive")
     bc = result["baselines_certified"]
+    fmt = lambda x, n: "n/a" if x is None else f"{x:.{n}f}"   # no valid answers (e.g. usage limit at once)
     typer.echo(f"  primary error on certified probes (mean): {result['mean_primary_error_certified']}")
-    typer.echo("  accuracy on certified probes: model=" + f"{bc['model_accuracy']:.3f} " +
-               " ".join(f"{b}={bc[b + '_accuracy']:.2f}" for b in ("recursive_perspective",
+    typer.echo("  accuracy on certified probes: model=" + fmt(bc['model_accuracy'], 3) + " " +
+               " ".join(f"{b}={fmt(bc[b + '_accuracy'], 2)}" for b in ("recursive_perspective",
                                                                     "skeptical_composite",
                                                                     "flat_commitment", "epistemic_oracle")))
     h = result["hysteresis"]
