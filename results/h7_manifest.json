@@ -1,0 +1,68 @@
+{
+ "_README": "H7 frozen design. Written by scripts/h7_run.py prepare; no model call.",
+ "seed": 20261812,
+ "model_slot": "claude",
+ "stages": {
+  "dev": {
+   "schedule": "configs/h7_schedule_dev.json",
+   "schedule_sha256": "0f1fc5242c7f06b72670da084d35ed58be00940d4c80722195775070ab68dfdf",
+   "families": [
+    "H6_flag_d10e11cr1d30e31_t3r",
+    "H6_flag_d11e10cr1d30e31_t6r",
+    "H6_none_d11e11cr1d31e31_t4b",
+    "H6_value_d11e11cr0d31e31_t6r"
+   ],
+   "arms": [
+    "M"
+   ],
+   "replicates": 1,
+   "sessions": 24,
+   "planned_calls_max": 240,
+   "hard_cap_attempts": 264,
+   "authorization_id": "h7-dev"
+  },
+  "test": {
+   "schedule": "configs/h7_schedule_test.json",
+   "schedule_sha256": "ea67a645df10fea6fc13bb9fc28459af41b04853c6b60382d6d7877c8b16897f",
+   "families": [
+    "H6_flag_d10e11cr0d31e31_t6b",
+    "H6_flag_d11e11cr0d31e31_t5r",
+    "H6_none_d10e11cr0d31e31_t5r",
+    "H6_none_d10e11cr1d31e31_t5b",
+    "H6_none_d11e10cr1d31e31_t3b",
+    "H6_value_d10e11cr1d30e31_t4r",
+    "H6_value_d11e10cr1d30e31_t3r",
+    "H6_value_d11e11cr1d30e31_t6r"
+   ],
+   "arms": [
+    "S",
+    "M"
+   ],
+   "replicates": 2,
+   "sessions": 192,
+   "planned_calls_max": 1800,
+   "hard_cap_attempts": 1980,
+   "authorization_id": "h7-test"
+  }
+ },
+ "code_sha256": {
+  "src/epistemic_hysteresis/rich/h7.py": "1ef5e243eaacd689b3200b0c701d962b11310fbdc5efc0d86a86d5626f4ad224",
+  "src/epistemic_hysteresis/agents/threads.py": "b9b63f2138b0e8175cc9169eba8cb57d2b5c6b48b583ae3a3264e03dd85bedbe",
+  "src/epistemic_hysteresis/rich/live.py": "6c5ac0049fcde8eb688d721b023f6dd2d7e3fd1a0434bc8d768636818025066a",
+  "src/epistemic_hysteresis/rich/paer.py": "1650cbb3b01c693edb2f362ac3330f82944576c02a3dc725b29d523ec4edca48",
+  "src/epistemic_hysteresis/rich/h6_methods.py": "7d1221c8eb19d1d87805930e8809cb968f09c1dd11a4d76124f3bb91bd8f0c7b",
+  "scripts/h7_run.py": "517e82abe87e477004360d8fc478ffd035dab8f550077ccf2851fdc99322e9a8"
+ },
+ "power_unadjusted": {
+  "assumption": "stateless per-cell accuracy from the II-A Claude pilot; 8 families; 4 obs per cell/arm",
+  "S0_memory_helps": {
+   "0.25": 0.8433333333333334,
+   "0.5": 1.0
+  },
+  "PAER_memory_hurts": {
+   "-0.25": 0.9633333333333334,
+   "-0.5": 1.0
+  },
+  "false_positive_null_S0": 0.01
+ }
+}

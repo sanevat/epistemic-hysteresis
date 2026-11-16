@@ -30,6 +30,10 @@ prediction / consistency) are reported separately (see `oracle_sensitivity.md`).
   *Falsified if* C3 ≤ C1 in higher-order accuracy.
 - **H5 — Provenance-aware repair.** A provenance-aware repair improves higher-order
   recovery vs standard correction/baselines. (Interface only; untested.)
+- **H7 — Memory hysteresis.** Given identical evidence, an agent that keeps its
+  own earlier turns in context (persistent conversation) answers higher-order
+  probes differently from a stateless agent. *Falsified if* the memory − stateless
+  difference lies inside ±0.20 (`docs/h7_preregistration.md`).
 - **H6 — Model-pair heterogeneity.** Higher-order recovery differs between
   homogeneous and heterogeneous pairs, controlling for individual capability,
   role, and difficulty. *Falsified if* no difference after adjustment.
