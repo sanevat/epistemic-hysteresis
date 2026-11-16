@@ -1,0 +1,67 @@
+{
+ "_README": "H6 model slots + the GPT headless slot added 2026-11-16 (deviation log). configs/h6_models.json (frozen, hashed in the manifest) is unchanged.",
+ "system_text": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN.",
+ "api_max_output_tokens": 8192,
+ "slots": {
+  "claude": {
+   "role": "anchor",
+   "provider": "claude_headless",
+   "model": "sonnet",
+   "expected_model": "claude-sonnet-5-5",
+   "expected_cli_version": "2.1.317",
+   "api_key_env": null,
+   "base_url": null,
+   "price_per_mtok": null,
+   "billing": "subscription (Claude Code login)",
+   "note": "Same harness and model as H4/H5. Replication anchor on the new families; separates a family effect from a model effect."
+  },
+  "gpt": {
+   "role": "new",
+   "provider": "openai_http",
+   "model": null,
+   "expected_model": null,
+   "api_key_env": "OPENAI_API_KEY",
+   "base_url": "https://api.openai.com/v1",
+   "price_per_mtok": null,
+   "billing": "metered API",
+   "note": "Current OpenAI flagship reasoning model; exact id and dated snapshot to be pinned."
+  },
+  "gemini": {
+   "role": "new",
+   "provider": "gemini_http",
+   "model": null,
+   "expected_model": null,
+   "api_key_env": "GEMINI_API_KEY",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta",
+   "price_per_mtok": null,
+   "billing": "metered API",
+   "note": "Current Google Gemini Pro-tier model; exact id to be pinned."
+  },
+  "open": {
+   "role": "new",
+   "provider": "openai_http",
+   "model": null,
+   "expected_model": null,
+   "api_key_env": "OPENROUTER_API_KEY",
+   "base_url": null,
+   "price_per_mtok": null,
+   "billing": "metered API (hosted open weights)",
+   "note": "One open-weight model served through an OpenAI-compatible host, with the host and the weights revision / quantization pinned. Local inference is not feasible on this machine (4 GB GPU)."
+  },
+  "gpt_codex": {
+   "role": "new",
+   "provider": "codex_headless",
+   "model": "gpt-6-astra",
+   "expected_model": "gpt-6-astra",
+   "expected_cli_version": "0.167.2",
+   "api_key_env": null,
+   "base_url": null,
+   "price_per_mtok": null,
+   "billing": "subscription (Codex CLI ChatGPT login)",
+   "extra": {
+    "reasoning_effort": "medium"
+   },
+   "note": "GPT via Codex CLI headless instead of metered openai_http. Pinned 2026-11-16 from `codex debug models` ('Frontier intelligence for the most demanding work'). The CLI does not echo the serving model; model_version is the requested id."
+  }
+ }
+}

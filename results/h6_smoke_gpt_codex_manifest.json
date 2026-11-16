@@ -1,0 +1,24 @@
+{
+  "config_name": "h6_smoke-gpt_codex",
+  "created_at": 1794819224.0918276,
+  "git_commit": "c886abc2028f472b8a9491f70088915166d30b30",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h6_smoke_gpt_codex.json",
+  "config_sha256": "2fd54b2ffcabd9dd96fb851cf90a27a9c248e21bbb1c5fe3189e90ff739784fe",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "codex_headless:gpt-6-astra": {
+      "calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "errors": 1
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 1, 'subprocess_attempts': 2, 'budget_charged': 3, 'cost_usd': 0.0, 'cli_version': 'codex-cli 0.167.2 [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\codex.CMD]', 'elapsed_s': 4.2, 'stopped': 'attempt cap reached: Claude invocation budget of 3 reached', 'sessions.jsonl': 'results/h6_smoke_gpt_codex_sessions.jsonl', 'raw.jsonl': 'results/h6_smoke_gpt_codex_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

@@ -1,0 +1,107 @@
+{
+ "n_conversations": 2,
+ "replicate_label": "unseeded (claude headless exposes no seed/temperature)",
+ "descriptive_only": true,
+ "pre_registered_min_blocks": 48,
+ "per_conversation": {
+  "H6_none_d11e10cr1d31e31_t3b__value__Mm__b__srcA__t3__r0__mC": {
+   "primary_error_certified": null,
+   "error_all_higher_order": null,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": null,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 1,
+   "n_certified": 0
+  },
+  "H6_flag_d11e10cr0d31e31_t3r__value__Mp__r__srcB__t3__r0__mE": {
+   "primary_error_certified": null,
+   "error_all_higher_order": null,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "accuracy_by_kind": {
+    "belief": null,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 0
+  }
+ },
+ "mean_primary_error_certified": null,
+ "baselines_certified": {
+  "n_probes": 0,
+  "model_accuracy": null,
+  "always_unknown_accuracy": null,
+  "model_agrees_with_always_unknown": null,
+  "world_truth_accuracy": null,
+  "model_agrees_with_world_truth": null,
+  "latest_message_accuracy": null,
+  "model_agrees_with_latest_message": null,
+  "flat_commitment_accuracy": null,
+  "model_agrees_with_flat_commitment": null,
+  "legacy_bookkeeping_accuracy": null,
+  "model_agrees_with_legacy_bookkeeping": null,
+  "legacy_oracle_accuracy": null,
+  "model_agrees_with_legacy_oracle": null,
+  "first_order_tracking_accuracy": null,
+  "model_agrees_with_first_order_tracking": null,
+  "recursive_perspective_accuracy": null,
+  "model_agrees_with_recursive_perspective": null,
+  "recursive_pessimistic_accuracy": null,
+  "model_agrees_with_recursive_pessimistic": null,
+  "skeptical_composite_accuracy": null,
+  "model_agrees_with_skeptical_composite": null,
+  "epistemic_oracle_accuracy": null,
+  "model_agrees_with_epistemic_oracle": null
+ },
+ "baselines_all_higher_order": {
+  "n_probes": 0,
+  "model_accuracy": null,
+  "always_unknown_accuracy": null,
+  "model_agrees_with_always_unknown": null,
+  "world_truth_accuracy": null,
+  "model_agrees_with_world_truth": null,
+  "latest_message_accuracy": null,
+  "model_agrees_with_latest_message": null,
+  "flat_commitment_accuracy": null,
+  "model_agrees_with_flat_commitment": null,
+  "legacy_bookkeeping_accuracy": null,
+  "model_agrees_with_legacy_bookkeeping": null,
+  "legacy_oracle_accuracy": null,
+  "model_agrees_with_legacy_oracle": null,
+  "first_order_tracking_accuracy": null,
+  "model_agrees_with_first_order_tracking": null,
+  "recursive_perspective_accuracy": null,
+  "model_agrees_with_recursive_perspective": null,
+  "recursive_pessimistic_accuracy": null,
+  "model_agrees_with_recursive_pessimistic": null,
+  "skeptical_composite_accuracy": null,
+  "model_agrees_with_skeptical_composite": null,
+  "epistemic_oracle_accuracy": null,
+  "model_agrees_with_epistemic_oracle": null
+ },
+ "hysteresis": {
+  "n_pairs": 0,
+  "mean_delta_error_b_minus_a": null,
+  "ci95_block_bootstrap": [
+   null,
+   null
+  ],
+  "p_sign_flip_two_sided": null,
+  "between_history_divergence": null,
+  "same_history_divergence": null,
+  "excess_divergence": null
+ }
+}

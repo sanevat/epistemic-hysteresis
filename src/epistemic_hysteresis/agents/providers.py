@@ -116,6 +116,10 @@ def adapter_for(config: LLMConfig) -> LLMAdapter:
         from .headless import ClaudeHeadlessAdapter
 
         return ClaudeHeadlessAdapter(config)
+    if config.provider == "codex_headless":   # GPT via the Codex CLI (ChatGPT login, no API key)
+        from .codex_headless import CodexHeadlessAdapter
+
+        return CodexHeadlessAdapter(config)
     if config.provider in ("openai_http", "gemini_http"):   # stdlib adapters with budget/ledger accounting
         from .http_api import HTTP_ADAPTERS
 
@@ -129,4 +133,4 @@ def adapter_for(config: LLMConfig) -> LLMAdapter:
 
 
 def supported_providers() -> list[str]:
-    return sorted(set(_ADAPTERS) | {"claude_headless"})
+    return sorted(set(_ADAPTERS) | {"claude_headless", "codex_headless"})

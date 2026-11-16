@@ -82,6 +82,10 @@ def model_config(slot: str, models: dict, schedule: dict, name: str = "h6_single
         model = {"provider": "claude_headless", "model": s["model"], "requires_key": False, "max_retries": 2,
                  "extra": {"timeout_s": 120, "append_system_prompt": SYSTEM}}
         limit = round(n * 0.2, 0)
+    elif s["provider"] == "codex_headless":       # GPT via Codex CLI subscription login (deviation log)
+        model = {"provider": "codex_headless", "model": s["model"], "requires_key": False, "max_retries": 2,
+                 "extra": {"timeout_s": 300, "append_system_prompt": SYSTEM, **s.get("extra", {})}}
+        limit = round(n * 0.2, 0)
     else:
         if not s.get("price_per_mtok") or not s.get("base_url"):
             raise ValueError(f"slot {slot!r} needs a pinned price_per_mtok and base_url")

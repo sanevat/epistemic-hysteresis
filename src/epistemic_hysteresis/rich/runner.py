@@ -198,6 +198,8 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
         from ..agents.headless import GLOBAL_BUDGET
         from ..agents.llm import make_adapter
         from ..eval.manifest import _claude_cli_version
+        if cli_version_probe is None and cfg.model.provider == "codex_headless":
+            from ..agents.codex_headless import codex_cli_version as cli_version_probe
         cli_version = (cli_version_probe or _claude_cli_version)()
         if cfg.expected_cli_version and (not cli_version or cfg.expected_cli_version not in cli_version):
             raise RuntimeError(f"CLI version drift: expected {cfg.expected_cli_version}, found "
