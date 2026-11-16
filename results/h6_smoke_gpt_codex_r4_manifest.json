@@ -1,0 +1,24 @@
+{
+  "config_name": "h6_smoke-gpt_codex-r4",
+  "created_at": 1794834523.062699,
+  "git_commit": "bef4def78180d454b4531261a6082c08ae54f8e1",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h6_smoke_gpt_codex_r4.json",
+  "config_sha256": "f87e57de1a520791e86e0e2a334580006e699f98ec967458849f92e63c349e9f",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "codex_headless:gpt-6-luna": {
+      "calls": 3,
+      "input_tokens": 29153,
+      "output_tokens": 522,
+      "cost_usd": 0.0,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 3, 'subprocess_attempts': 3, 'budget_charged': 3, 'cost_usd': 0.0, 'cli_version': 'codex-cli 0.167.2 [C:\\\\Program Files\\\\nodejs\\\\node.EXE C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@openai\\\\codex\\\\bin\\\\codex.js]', 'elapsed_s': 18.2, 'stopped': '', 'sessions.jsonl': 'results/h6_smoke_gpt_codex_r4_sessions.jsonl', 'raw.jsonl': 'results/h6_smoke_gpt_codex_r4_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

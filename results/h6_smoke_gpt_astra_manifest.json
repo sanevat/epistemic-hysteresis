@@ -1,0 +1,24 @@
+{
+  "config_name": "h6_smoke-gpt_astra",
+  "created_at": 1794835543.5123544,
+  "git_commit": "bef4def78180d454b4531261a6082c08ae54f8e1",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h6_smoke_gpt_astra.json",
+  "config_sha256": "925db5e60bbb11cb76bee6bfb8308b7f76e1b414a03c9dae7834f99e9967be97",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "codex_headless:gpt-6-astra": {
+      "calls": 1,
+      "input_tokens": 10371,
+      "output_tokens": 206,
+      "cost_usd": 0.0,
+      "errors": 0
+    }
+  },
+  "notes": "F2-HO-R run {'invocations': 1, 'subprocess_attempts': 1, 'budget_charged': 1, 'cost_usd': 0.0, 'cli_version': 'codex-cli 0.167.2 [C:\\\\Program Files\\\\nodejs\\\\node.EXE C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@openai\\\\codex\\\\bin\\\\codex.js]', 'elapsed_s': 17.3, 'stopped': '', 'sessions.jsonl': 'results/h6_smoke_gpt_astra_sessions.jsonl', 'raw.jsonl': 'results/h6_smoke_gpt_astra_raw.jsonl'}. Replicates are UNSEEDED labels."
+}

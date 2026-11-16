@@ -1,0 +1,90 @@
+{
+ "n_conversations": 1,
+ "replicate_label": "unseeded (claude headless exposes no seed/temperature)",
+ "descriptive_only": true,
+ "pre_registered_min_blocks": 48,
+ "per_conversation": {
+  "H6_none_d11e10cr1d31e31_t3b__value__Mm__b__srcA__t3__r0__mC": {
+   "primary_error_certified": 0.0,
+   "error_all_higher_order": 0.0,
+   "accuracy_by_depth": {
+    "1": null,
+    "2": null,
+    "3": 1.0
+   },
+   "accuracy_by_kind": {
+    "belief": 1.0,
+    "knowledge": null
+   },
+   "cross_agent_prediction": null,
+   "error_types": {},
+   "invalid": 0,
+   "n_certified": 1
+  }
+ },
+ "mean_primary_error_certified": 0.0,
+ "baselines_certified": {
+  "n_probes": 1,
+  "model_accuracy": 1.0,
+  "always_unknown_accuracy": 1.0,
+  "model_agrees_with_always_unknown": 1.0,
+  "world_truth_accuracy": 0.0,
+  "model_agrees_with_world_truth": 0.0,
+  "latest_message_accuracy": 0.0,
+  "model_agrees_with_latest_message": 0.0,
+  "flat_commitment_accuracy": 1.0,
+  "model_agrees_with_flat_commitment": 1.0,
+  "legacy_bookkeeping_accuracy": 1.0,
+  "model_agrees_with_legacy_bookkeeping": 1.0,
+  "legacy_oracle_accuracy": 1.0,
+  "model_agrees_with_legacy_oracle": 1.0,
+  "first_order_tracking_accuracy": 0.0,
+  "model_agrees_with_first_order_tracking": 0.0,
+  "recursive_perspective_accuracy": 0.0,
+  "model_agrees_with_recursive_perspective": 0.0,
+  "recursive_pessimistic_accuracy": 0.0,
+  "model_agrees_with_recursive_pessimistic": 0.0,
+  "skeptical_composite_accuracy": 0.0,
+  "model_agrees_with_skeptical_composite": 0.0,
+  "epistemic_oracle_accuracy": 1.0,
+  "model_agrees_with_epistemic_oracle": 1.0
+ },
+ "baselines_all_higher_order": {
+  "n_probes": 1,
+  "model_accuracy": 1.0,
+  "always_unknown_accuracy": 1.0,
+  "model_agrees_with_always_unknown": 1.0,
+  "world_truth_accuracy": 0.0,
+  "model_agrees_with_world_truth": 0.0,
+  "latest_message_accuracy": 0.0,
+  "model_agrees_with_latest_message": 0.0,
+  "flat_commitment_accuracy": 1.0,
+  "model_agrees_with_flat_commitment": 1.0,
+  "legacy_bookkeeping_accuracy": 1.0,
+  "model_agrees_with_legacy_bookkeeping": 1.0,
+  "legacy_oracle_accuracy": 1.0,
+  "model_agrees_with_legacy_oracle": 1.0,
+  "first_order_tracking_accuracy": 0.0,
+  "model_agrees_with_first_order_tracking": 0.0,
+  "recursive_perspective_accuracy": 0.0,
+  "model_agrees_with_recursive_perspective": 0.0,
+  "recursive_pessimistic_accuracy": 0.0,
+  "model_agrees_with_recursive_pessimistic": 0.0,
+  "skeptical_composite_accuracy": 0.0,
+  "model_agrees_with_skeptical_composite": 0.0,
+  "epistemic_oracle_accuracy": 1.0,
+  "model_agrees_with_epistemic_oracle": 1.0
+ },
+ "hysteresis": {
+  "n_pairs": 0,
+  "mean_delta_error_b_minus_a": null,
+  "ci95_block_bootstrap": [
+   null,
+   null
+  ],
+  "p_sign_flip_two_sided": null,
+  "between_history_divergence": null,
+  "same_history_divergence": null,
+  "excess_divergence": null
+ }
+}

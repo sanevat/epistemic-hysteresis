@@ -68,6 +68,11 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   (Codex: "usage limit", "purchase more credits", "not logged in"); Claude's
   usage limit still shows as a plain `exit 1` and is handled by the watcher.
   Data, prompts, analysis and the missing-data rule are unchanged.
+- **Smoke attempt 4** (`h6-smoke-gpt_codex-r4`, `gpt-6-luna`, 2026-11-16, the
+  limit had reset earlier than the message said): 3 calls, 0 errors, all 3
+  answers parse, no tool item, `model_version` = requested `gpt-6-luna`,
+  ~9,700 input tokens per call (Codex harness), 3–11 s per call. **Smoke
+  passed.**
 - Smoke records (`results/h6_smoke_gpt_codex*`) are excluded from every analysis.
 - Quota note for planning: Stage I is 3,456 calls (cap 3,801) per model; a
   ChatGPT plan whose limit is reached at the first call cannot carry it.
@@ -75,6 +80,68 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 ## Stage I (Part I, single-model) — not authorized
 
 ## Stage II (Part II, two-agent)
+
+### Heterogeneous pilot Claude ↔ GPT (gpt-6-astra) — NOT pre-registered; authorized by the user 2026-11-16
+
+- The pre-registered II-A pilot is homogeneous only. At the user's request a
+  heterogeneous pilot is added, **descriptive only**: both ordered pairs
+  (A-claude/B-gpt and A-gpt/B-claude) on the same 4 compliance-pilot families,
+  in the seeded order of `schedule_live` over (claude, gpt), heterogeneous
+  sessions only: 48 sessions (24 per order, 24 per source role), ≤ 480 calls,
+  cap 528, authorization `h6-live-pilot-claude-gpt_astra`, prefix
+  `results/h6_live_pilot_claude_gpt_astra` (`scripts/h6_live_pilot.py --pair`).
+- The pilot families are not in the confirmatory live subset, so this does not
+  touch Stage II-B. Together with the two homogeneous pilots it allows a
+  descriptive pair contrast δ on 4 families; it is not the pre-registered H6p
+  test and will not be reported as one.
+- **Executed 2026-11-16, complete:** 476 calls (238 per model), 0 errors, model
+  strings as pinned. **47/48 sessions compliant**: the one deviation is
+  Claude's (source A, value:Mp, VERIFIED required → NOTHING produced); GPT
+  produced every required act. Claude never made this error in the 24 Claude–Claude
+  sessions.
+- Descriptive (4 pilot families, recipient depth-3, BA as pre-registered):
+  δ under S0 = −0.047 (per family 0, −0.125, −0.062, 0); under PAER = −0.031.
+  Mean BA under S0: Claude–Claude 0.531, GPT–GPT 0.750, Claude→GPT 0.625,
+  GPT→Claude 0.562; under PAER 1.000, 1.000, 1.000, 0.938. Both δ values come
+  only from the single noncompliant session. Each model answers as recipient
+  the same way whatever its partner: Claude S0 Mm+Me 0/16 (with Claude 1/16),
+  GPT 8/16 (with GPT 8/16); PAER 16/16 for both. Recipient depth-3 equals the
+  partner's actual depth-2 answer in 60/94 (Claude–Claude 32/48, GPT–GPT 31/48).
+
+### II-A compliance pilot, GPT flagship (gpt-6-astra) — authorized by the user 2026-11-16
+
+- After the `gpt-6-luna` pilot the user asked for a stronger GPT. New slot
+  `gpt_astra` (`gpt-6-astra`, medium, Codex headless) in
+  `configs/h6_models_codex.json`; this is the model class the pre-registration
+  names ("current OpenAI flagship"). The luna slot and data are kept separate.
+- Smoke (`h6-smoke-gpt_astra`, first Stage I conversation): 1 call, no error,
+  `gpt-6-astra`, parses (UNKNOWN), 17 s, ~10,400 input tokens. **Passed.**
+- Pilot: same procedure as the luna pilot, authorization
+  `h6-live-pilot-gpt_astra`, ≤ 240 calls, cap 264.
+- **Executed 2026-11-16, complete:** 240/240 calls, 0 errors, all
+  `gpt-6-astra`, no usage limit reached. **24/24 sessions compliant** (every
+  required act produced, including VERIFIED 12/12), so the action prompt is not
+  revised. Descriptive only: recipient depth-3 S0 Mp 8/8, Mm 4/8, Me 4/8; PAER
+  24/24; source depth-2 S0 23/24 (Me 7/8), PAER 24/24.
+
+### II-A compliance pilot, GPT–GPT (gpt-6-luna) — authorized by the user 2026-11-16
+
+- Same deviation as the Claude pilot (before Stage I). Slot `gpt_codex`
+  (`gpt-6-luna`, medium, Codex headless). The frozen k=3 pilot order is filtered
+  to the GPT sessions; the session ids say `gpt_codex` instead of `gpt`; the
+  relative order is unchanged. ≤ 240 calls, cap 264, authorization
+  `h6-live-pilot-gpt_codex`. A usage limit stops the run at once (`QuotaExhausted`).
+- **Executed 2026-11-16, complete:** 199 calls (noncompliant sessions end
+  early), 0 errors, all `gpt-6-luna`. **16/24 sessions compliant (67%)**, below
+  the 80% level. Every deviation is a parseable, legal move that the rules do
+  not allow; none is unparseable or mis-formatted: VERIFIED required → NOTHING
+  (5 of 12 VERIFIED decisions), CLAIM → NOTHING (1), RECEIVED → NOTHING (1),
+  NOTHING → REPORT (1). The pre-registered revision applies only to
+  unparseable or mis-formatted moves, so **the action prompt is not revised**.
+  GPT's noncompliance is a result, scored 0 in BA as pre-registered.
+- Descriptive only (compliant sessions; n is small): recipient depth-3 S0
+  Mp 4/6, Mm 5/6, Me 1/4; PAER 5/6, 5/6, 2/4. Source depth-2 S0 3/6, 3/6, 3/4;
+  PAER 1/6, 2/6, 4/4.
 
 ### II-A compliance pilot, Claude–Claude — authorized by the user 2026-11-16
 

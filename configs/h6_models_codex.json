@@ -62,6 +62,21 @@
     "reasoning_effort": "medium"
    },
    "note": "GPT via Codex CLI headless instead of metered openai_http. Re-pinned 2026-11-16 from gpt-6-astra to gpt-6-luna ('Fast and affordable model for easier tasks' in `codex debug models`) to fit the ChatGPT Plus usage limit; no gpt-6-astra call had returned an answer. The CLI does not echo the serving model; model_version is the requested id."
+  },
+  "gpt_astra": {
+   "role": "new",
+   "provider": "codex_headless",
+   "model": "gpt-6-astra",
+   "expected_model": "gpt-6-astra",
+   "expected_cli_version": "0.167.2",
+   "api_key_env": null,
+   "base_url": null,
+   "price_per_mtok": null,
+   "billing": "subscription (Codex CLI ChatGPT login)",
+   "extra": {
+    "reasoning_effort": "medium"
+   },
+   "note": "GPT flagship via Codex CLI headless: gpt-6-astra ('Frontier intelligence for the most demanding work' in `codex debug models`), effort medium. Added 2026-11-16 after the gpt-6-luna II-A pilot; the gpt_codex (luna) slot and its data are kept separate. model_version is the requested id."
   }
  }
 }

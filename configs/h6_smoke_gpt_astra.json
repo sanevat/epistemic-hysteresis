@@ -1,0 +1,35 @@
+{
+ "name": "h6_smoke-gpt_astra",
+ "model": {
+  "provider": "codex_headless",
+  "model": "gpt-6-astra",
+  "requires_key": false,
+  "max_retries": 2,
+  "extra": {
+   "timeout_s": 300,
+   "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN.",
+   "reasoning_effort": "medium"
+  }
+ },
+ "conversations": [
+  {
+   "item": "H6_none_d11e10cr1d31e31_t3b__value__Mm",
+   "layout": "b",
+   "source": "A",
+   "para": "t3",
+   "replicate": 0,
+   "arm": "C|licM|value:Mm",
+   "probes": [
+    "BAB"
+   ],
+   "method": "C"
+  }
+ ],
+ "probe_set": "extended",
+ "max_calls": 1,
+ "cost_limit_usd": 691.0,
+ "expected_model": "gpt-6-astra",
+ "expected_cli_version": "0.167.2",
+ "authorization_id": "h6-smoke-gpt_astra",
+ "authorized_max_attempts": 2
+}
