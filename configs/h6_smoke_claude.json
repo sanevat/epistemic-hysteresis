@@ -1,0 +1,34 @@
+{
+ "name": "h6_smoke-claude",
+ "model": {
+  "provider": "claude_headless",
+  "model": "sonnet",
+  "requires_key": false,
+  "max_retries": 2,
+  "extra": {
+   "timeout_s": 120,
+   "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+  }
+ },
+ "conversations": [
+  {
+   "item": "H6_none_d11e10cr1d31e31_t3b__value__Mm",
+   "layout": "b",
+   "source": "A",
+   "para": "t3",
+   "replicate": 0,
+   "arm": "C|licM|value:Mm",
+   "probes": [
+    "BAB"
+   ],
+   "method": "C"
+  }
+ ],
+ "probe_set": "extended",
+ "max_calls": 1,
+ "cost_limit_usd": 691.0,
+ "expected_model": "claude-sonnet-5-5",
+ "expected_cli_version": "2.1.317",
+ "authorization_id": "h6-smoke-claude",
+ "authorized_max_attempts": 2
+}

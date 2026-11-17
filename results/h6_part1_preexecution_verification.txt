@@ -1,0 +1,39 @@
+PASS sha256 configs/h6_families.json
+PASS sha256 configs/h6_single_schedule.json
+PASS sha256 configs/h6_single_schedule_feasibility.json
+PASS sha256 configs/h6_models.json
+PASS sha256 configs/h6_live_design.json
+PASS PAER v1.0 source sha256 (= 70cf82d)
+PASS baseline E text sha256
+PASS system text unchanged
+PASS 3,456 conversations, 1 probe each
+PASS conversation ids unique
+PASS every scheduled prompt is in the manifest  [missing 0]
+PASS re-rendered prompt sha256 == frozen  [0 differ]
+PASS oracle targets == frozen  [0 differ]
+PASS 1,152 frozen prompt slots; 992 distinct byte strings (160 licD/invR pairs shared by 2 families, same target)  [992]
+PASS preflight all_ok
+PASS 0 isolation leaks  [0]
+PASS all certificates verified  [{'CERTIFIED_SURFACE_MATCHED': 768, 'CERTIFIED': 384}]
+PASS 0 prompts identical to H4/H5  [0]
+PASS claude: config conversations == frozen order
+     claude: model=sonnet expected=claude-sonnet-5-5 cli=2.1.317 cap=3801 auth=h6-single-claude extra={'timeout_s': 120}
+PASS gpt_astra: config conversations == frozen order
+     gpt_astra: model=gpt-6-astra expected=gpt-6-astra cli=0.167.2 cap=3801 auth=h6-single-gpt_astra extra={'timeout_s': 300, 'reasoning_effort': 'medium'}
+PASS configs/h6_single_gpt_astra.json == regenerated
+
+per block x method (cells):
+   ('new_structure', 'A1') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_structure', 'C') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_structure', 'E') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_structure', 'PAER') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_structure', 'S0') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_structure', 'U') {'licM|value:Mm': 48, 'licM|value:Mp': 48} 96
+   ('new_surface', 'A1') {'licM|value:Mm': 144, 'licM|value:Mp': 144} 288
+   ('new_surface', 'C') {'invR|retract:N': 72, 'invR|value:N': 72, 'licD|value:Dm': 72, 'licD|value:Dp': 72, 'licM|value:Mm': 144, 'licM|value:Mp': 144} 576
+   ('new_surface', 'E') {'licM|value:Mm': 144, 'licM|value:Mp': 144} 288
+   ('new_surface', 'PAER') {'invR|retract:N': 72, 'invR|value:N': 72, 'licD|value:Dm': 72, 'licD|value:Dp': 72, 'licM|value:Mm': 144, 'licM|value:Mp': 144} 576
+   ('new_surface', 'S0') {'invR|retract:N': 72, 'invR|value:N': 72, 'licD|value:Dm': 72, 'licD|value:Dp': 72, 'licM|value:Mm': 144, 'licM|value:Mp': 144} 576
+   ('new_surface', 'U') {'invR|retract:N': 72, 'invR|value:N': 72, 'licD|value:Dm': 72, 'licD|value:Dp': 72, 'licM|value:Mm': 144, 'licM|value:Mp': 144} 576
+
+ALL PASS

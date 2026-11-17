@@ -77,7 +77,54 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - Quota note for planning: Stage I is 3,456 calls (cap 3,801) per model; a
   ChatGPT plan whose limit is reached at the first call cannot carry it.
 
-## Stage I (Part I, single-model) — not authorized
+## Stage I (Part I, single-model) — prepared 2026-11-16, NOT authorized, no call made
+
+- **Deviation (scope):** Part I is prepared for two models only, the Claude anchor
+  (`claude`, Claude Code, `sonnet` → `claude-sonnet-5-5`, CLI 2.1.317) and GPT
+  (`gpt_astra`, Codex CLI, `gpt-6-astra`, effort medium, codex-cli 0.167.2), on the
+  user's existing subscriptions. Gemini and the open-weight slot are not run (no
+  keys; user's choice). Consequences fixed now, before any Part I answer: Holm
+  "over the new models" is over one model (no adjustment); the generalization
+  statement (ALL / SOME / NONE) is about GPT only; heterogeneity of the effect is
+  the single pair claude–gpt_astra. Analysis code is unchanged (`analyze_all`
+  already treats every non-anchor slot as new).
+- **GPT pin re-checked:** `codex debug models` (no model call) still lists
+  `gpt-6-astra` as "Frontier intelligence for the most demanding work"; a newer
+  `gpt-6.1-sol` is listed as a "workhorse" model. The flagship pin stands; the
+  luna slot (`gpt_codex`) is not used in Part I. Codex harness caveats of Stage 0
+  apply (own harness prompt, no server-reported model string, Codex's own output
+  limit instead of the 8,192-token API limit).
+- **Claude Stage 0 smoke:** `configs/h6_smoke_claude.json` = conversation 0 of the
+  frozen order, authorization `h6-smoke-claude`, cap 2. Not yet run. The GPT
+  smoke (`h6-smoke-gpt_astra`) passed earlier today. Smoke records are excluded
+  from every analysis; the main run re-asks conversation 0.
+- **Run configs:** `configs/h6_single_claude.json` (written by `eh h6-config`) and
+  `configs/h6_single_gpt_astra.json`, both = the frozen 3,456-conversation order,
+  cap 3,801, authorizations `h6-single-claude`, `h6-single-gpt_astra`.
+- **Runner script (infrastructure, no change to prompts, schedule, PAER,
+  parser or scoring):** `scripts/h6_part1_run.py` drives `rich.runner.run` with
+  (1) automatic resume from the first conversation not in the ledger (refuses a
+  gap) and (2) a watcher that stops after 3 consecutive technical failures (the
+  Claude usage limit shows only as `exit 1`). The third failing conversation is
+  left unlogged and runs on resume; earlier failures stay logged and excluded.
+  Tests: `tests/test_h6_part1_run.py`.
+- **Offline verification** (`scripts/h6_part1_verify.py`, output
+  `results/h6_part1_preexecution_verification.txt`): 22/22 checks pass —
+  manifest hashes of the five frozen configs, PAER v1.0 source (= `70cf82d`),
+  baseline E text, system text; every scheduled prompt re-rendered matches its
+  frozen SHA-256 and oracle target; preflight all OK, 0 isolation leaks, all
+  certificates verified (768 surface-matched, 384 plain), 0 prompts equal to
+  H4/H5; both run configs carry the frozen order exactly. Full offline suite:
+  623 passed (+3 new). Mock end-to-end run of both slots through `eh h6-analyze`
+  works.
+- **Disclosure found during verification (not a deviation):** the manifest's
+  "1,152 unique prompts" are 1,152 prompt *slots* (family × cell × method ×
+  probe); they are 992 distinct byte strings. 160 pairs of slots in the licD and
+  invR guardrail cells (40 per cell, never in licM) belong to two families whose
+  structures differ only in what the asked agent cannot observe, so its prompt
+  is identical; the oracle target is the same in every pair. The primary J_M
+  (licM) is unaffected; guardrail answers in those pairs are not independent
+  across the two families. Analysis unchanged.
 
 ## Stage II (Part II, two-agent)
 
