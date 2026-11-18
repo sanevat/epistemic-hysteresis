@@ -1,0 +1,6 @@
+contrast,mean,lo,hi,n_units,p_signflip_two_sided,group,HARM
+J_D (harm = decrease),0.020833333333333332,0.0,0.0625,12,1.0,guardrail PAER - S0,False
+J_K (harm = decrease),0.0,0.0,0.0,12,1.0,guardrail PAER - S0,False
+ACC (harm = decrease),0.1440972222222222,0.12326388888888888,0.16493055555555555,12,0.00048828125,guardrail PAER - S0,False
+FALSE_UNKNOWN (harm = increase),0.0,0.0,0.0,12,1.0,guardrail PAER - S0,False
+UNJUST_DEF (harm = increase),-0.2881944444444445,-0.3298611111111111,-0.2465277777777778,12,0.00048828125,guardrail PAER - S0,False

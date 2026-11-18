@@ -1,0 +1,13 @@
+model,method,cell,n,mean,lo,hi
+gpt_astra,S0,value:Mp,24,1.0,1.0,1.0
+gpt_astra,S0,value:Mm,24,0.3541666666666667,0.203125,0.5052083333333334
+gpt_astra,U,value:Mp,24,1.0,1.0,1.0
+gpt_astra,U,value:Mm,24,0.15625,0.078125,0.25
+gpt_astra,C,value:Mp,24,1.0,1.0,1.0
+gpt_astra,C,value:Mm,24,0.34375,0.203125,0.4791666666666667
+gpt_astra,E,value:Mp,24,1.0,1.0,1.0
+gpt_astra,E,value:Mm,24,0.03125,0.0,0.078125
+gpt_astra,A1,value:Mp,24,1.0,1.0,1.0
+gpt_astra,A1,value:Mm,24,0.0,0.0,0.0
+gpt_astra,PAER,value:Mp,24,1.0,1.0,1.0
+gpt_astra,PAER,value:Mm,24,0.0,0.0,0.0
