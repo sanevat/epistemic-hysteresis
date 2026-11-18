@@ -1,0 +1,15 @@
+h6_single-gpt_astra: model gpt-6-astra (expected gpt-6-astra, CLI 0.167.2)
+authorization h6-single-gpt_astra: cap 3801, charged 1275, left 2526
+frozen order: 3456 conversations; resume at index 1263; 2193 to run
+first: H6_none_d10e11cr1d31e31_t5b__value__Mm__b__srcA__t5__r1__mU
+{
+ "invocations": 2193,
+ "subprocess_attempts": 2195,
+ "budget_charged": 2195,
+ "cost_usd": 0.0,
+ "cli_version": "codex-cli 0.167.2 [C:\\Program Files\\nodejs\\node.EXE C:\\Users\\User\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js]",
+ "elapsed_s": 26550.8,
+ "stopped": "",
+ "sessions.jsonl": "results/h6_single_gpt_astra_s4_sessions.jsonl",
+ "raw.jsonl": "results/h6_single_gpt_astra_s4_raw.jsonl"
+}

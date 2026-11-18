@@ -1,0 +1,15 @@
+PASS 3,456 raw records  [3456]
+PASS 3,456 session records  [3456]
+PASS no duplicate conversation
+PASS raw order == frozen order (prefix-resumed)
+PASS sessions match raw
+PASS all responses from gpt-6-astra  [Counter({'gpt-6-astra': 3456})]
+PASS one CLI version  [{'codex-cli 0.167.2'}]
+INFO technical failures logged: 2  H6_none_d11e10cr0d31e31_t3b__value__Mm__b__srcB__t3__r2__mA1: exit 1: Reconnecting... 2/5 (workspace routing discovery failed); H6_none_d11e11cr1d31e31_t4b__value__Mm__b__srcA__t4__r1__mPAER: exit 1: Reconnecting... 2/5 (workspace routing discovery failed)
+PASS executed prompt sha256 == frozen manifest (every call)  [0 differ]
+INFO ledger: 4 start / 2 finish events; attempts charged in finish events 2413; authorized cap 3801
+PASS attempts within authorized cap
+INFO parse_status: {'unknown': 1519, 'value': 1935, 'error': 2}
+INFO tokens in 35,915,628 out 347,060; cost_usd reported 0 (subscription)
+ALL PASS
+INFO ledger budget (runner accounting, incl. unfinished segments s1/s2): cap 3801, charged 3470, left 331

@@ -77,7 +77,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - Quota note for planning: Stage I is 3,456 calls (cap 3,801) per model; a
   ChatGPT plan whose limit is reached at the first call cannot carry it.
 
-## Stage I (Part I, single-model) — prepared 2026-11-16, NOT authorized, no call made
+## Stage I (Part I, single-model) — prepared 2026-11-16; GPT slot run 2026-11-17/18 (authorized); Claude slot NOT run
 
 - **Deviation (scope):** Part I is prepared for two models only, the Claude anchor
   (`claude`, Claude Code, `sonnet` → `claude-sonnet-5-5`, CLI 2.1.317) and GPT
@@ -125,6 +125,41 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   is identical; the oracle target is the same in every pair. The primary J_M
   (licM) is unaffected; guardrail answers in those pairs are not independent
   across the two families. Analysis unchanged.
+
+### GPT main run (`gpt_astra`) — authorized by the user 2026-11-17
+
+- **Authorization:** "Proceed with H6 Part I — GPT main evaluation, without an
+  additional smoke test" (3,456 planned invocations, cap 3,801; Claude main run
+  and Part II not authorized). Run from commit `21b0cb9`.
+- **Execution in four segments** (same config, same frozen order, automatic
+  resume; no conversation asked twice):
+
+  | segment | conversations | first – last call (local time) | how it ended |
+  |---|---|---|---|
+  | `s1` | 800 | 2026-11-17 09:10 – 12:43 | Claude Code killed its background shell (host low on memory) |
+  | `s2` | 249 | 2026-11-17 16:56 – 17:38 | same (memory); restarted on the user's instruction |
+  | `s3` | 214 | 2026-11-17 18:07 – 19:50 | watcher: 3 consecutive Codex failures `Reconnecting... 2/5 (workspace routing discovery failed)` (network/backend, not a quota message) |
+  | `s4` | 2,193 | 2026-11-17 19:58 – 2026-11-18 03:20 | completed |
+
+  From `s3` on the runner was started as a detached process so memory reaping of
+  Claude Code's shells could not stop it. A killed segment leaves its in-flight
+  conversation unlogged (re-asked on resume) and writes no manifest; `s1`/`s2`
+  therefore have no `_manifest.json`. Inside `s4` there was a ~2 h pause
+  (20:42–22:44, one call needed 2 attempts), probably host sleep or network;
+  no error resulted.
+- **Technical failures (excluded, per protocol):** 2 conversations, both from
+  the `s3` failure burst, are logged with `exit 1` and no answer:
+  `H6_none_d11e10cr0d31e31_t3b__value__Mm__b__srcB__t3__r2__mA1` (A1) and
+  `H6_none_d11e11cr1d31e31_t4b__value__Mm__b__srcA__t4__r1__mPAER` (PAER), both
+  licM cells of new-surface families. They are not re-asked (frozen rule: a
+  logged conversation is never repeated). The third failure of the burst was
+  unlogged and re-asked in `s4`.
+- **Integrity** (`scripts/h6_part1_integrity.py`, output
+  `results/h6_part1_gpt_astra_integrity.txt`): 3,456 raw and session records,
+  no duplicate, order equals the frozen order, every response from
+  `gpt-6-astra`, one CLI version (codex-cli 0.167.2), every executed prompt's
+  SHA-256 equals the frozen manifest. Budget: 3,470 attempts charged of 3,801.
+  Tokens 35.9 M in / 0.35 M out; cost reported 0 USD (ChatGPT subscription).
 
 ## Stage II (Part II, two-agent)
 

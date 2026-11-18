@@ -1,0 +1,15 @@
+h6_single-gpt_astra: model gpt-6-astra (expected gpt-6-astra, CLI 0.167.2)
+authorization h6-single-gpt_astra: cap 3801, charged 1057, left 2744
+frozen order: 3456 conversations; resume at index 1049; 2407 to run
+first: H6_value_d11e11cr1d30e31_t6r__value__Mm__r__srcA__t6__r3__mC
+{
+ "invocations": 214,
+ "subprocess_attempts": 216,
+ "budget_charged": 218,
+ "cost_usd": 0.0,
+ "cli_version": "codex-cli 0.167.2 [C:\\Program Files\\nodejs\\node.EXE C:\\Users\\User\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js]",
+ "elapsed_s": 6253.8,
+ "stopped": "usage limit: 3 consecutive technical failures (watcher): exit 1: Reconnecting... 2/5 (workspace routing discovery failed)",
+ "sessions.jsonl": "results/h6_single_gpt_astra_s3_sessions.jsonl",
+ "raw.jsonl": "results/h6_single_gpt_astra_s3_raw.jsonl"
+}
