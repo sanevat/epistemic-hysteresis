@@ -1,0 +1,9 @@
+method,model_A,model_B,n,mean,lo,hi
+S0,claude,claude,4,0.53125,0.5,0.59375
+S0,gpt_astra,gpt_astra,4,0.75,0.5,1.0
+S0,claude,gpt_astra,4,0.625,0.5,0.75
+S0,gpt_astra,claude,4,0.5625,0.375,0.75
+PAER,claude,claude,4,1.0,1.0,1.0
+PAER,gpt_astra,gpt_astra,4,1.0,1.0,1.0
+PAER,claude,gpt_astra,4,1.0,1.0,1.0
+PAER,gpt_astra,claude,4,0.9375,0.8125,1.0

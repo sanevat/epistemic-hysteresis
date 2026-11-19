@@ -1,0 +1,195 @@
+{
+ "_README": "H6 Part II execution plan (no model calls). See docs/h6_part2_execution_plan.md.",
+ "authorization_id": "h6-live-claude-gpt_astra",
+ "models": [
+  "claude",
+  "gpt_astra"
+ ],
+ "families": {
+  "live": [
+   "H6_flag_d10e11cr1d31e30_t6b",
+   "H6_flag_d11e10cr0d31e31_t3r",
+   "H6_flag_d11e10cr1d31e30_t4b",
+   "H6_flag_d11e11cr1d30e31_t6b",
+   "H6_flag_d11e11cr1d31e30_t5r",
+   "H6_none_d11e10cr0d31e31_t3b",
+   "H6_none_d11e11cr0d31e31_t4b",
+   "H6_value_d10e11cr0d31e31_t4r",
+   "H6_value_d10e11cr1d31e30_t5b",
+   "H6_value_d11e10cr0d31e31_t5b",
+   "H6_value_d11e10cr1d31e30_t3b",
+   "H6_value_d11e11cr1d31e30_t4r"
+  ],
+  "pilot_excluded": [
+   "H6_flag_d10e11cr1d30e31_t3r",
+   "H6_flag_d11e10cr1d30e31_t6r",
+   "H6_none_d11e11cr1d31e31_t4b",
+   "H6_value_d11e11cr0d31e31_t6r"
+  ],
+  "blocks": {
+   "new_structure": 6,
+   "new_surface": 6
+  }
+ },
+ "budget": {
+  "sessions": 288,
+  "action_calls_max": 1776,
+  "probe_calls_max": 1152,
+  "by_model": {
+   "claude": 1464,
+   "gpt_astra": 1464
+  },
+  "by_model_kind": {
+   "claude|act": 888,
+   "gpt_astra|act": 888,
+   "claude|probe": 576,
+   "gpt_astra|probe": 576
+  },
+  "by_ordered_pair": {
+   "A-claude|B-gpt_astra": {
+    "act": 444,
+    "probe": 288
+   },
+   "A-claude|B-claude": {
+    "act": 444,
+    "probe": 288
+   },
+   "A-gpt_astra|B-gpt_astra": {
+    "act": 444,
+    "probe": 288
+   },
+   "A-gpt_astra|B-claude": {
+    "act": 444,
+    "probe": 288
+   }
+  },
+  "sessions_by_cell": {
+   "value:Mp": 96,
+   "value:Mm": 96,
+   "value:Me": 96
+  },
+  "sessions_by_pair_type": {
+   "heterogeneous": 144,
+   "homogeneous": 144
+  },
+  "sessions_by_block": {
+   "new_structure": 144,
+   "new_surface": 144
+  },
+  "invocations_max": 2928,
+  "hard_cap_attempts": 3220
+ },
+ "budget_note": "Maxima: a session ends at its first deviation (no probes then), so the realised count is lower. Probes: recipient depth-3 licM probe and source depth-2 counterpart, each under S0 and PAER = 4 per compliant session. Hard cap = 1.10 x maximum, shared by both adapters.",
+ "timing_estimate_hours_sequential": {
+  "by_model": {
+   "claude": 3.2533333333333334,
+   "gpt_astra": 3.4566666666666666
+  },
+  "total": 6.71,
+  "assumed_median_latency_s": {
+   "claude": 8.0,
+   "gpt_astra": 8.5
+  }
+ },
+ "limits": {
+  "claude": "Claude Code subscription: in Part I the usage limit stopped runs after 932, 767 and 1,066 calls (windows partly shared with interactive use). Expected 1-2 stops for <= 1464 Claude calls.",
+  "gpt_astra": "Codex CLI subscription: no usage limit reached in 3,456 Part I calls + 480 pilot calls.",
+  "loss_per_stop": "With the 3-failure watcher a usage-limit stop leaves <= 2 sessions excluded (technical failure; not re-run) and re-runs the third, which made no logged call."
+ },
+ "power_frozen_function_k2": {
+  "k=2 G=12 | fully compliant | delta +0.00": {
+   "p_supported": 0.0225,
+   "p_contradicted_within_0.20": 0.9975
+  },
+  "k=2 G=12 | fully compliant | delta -0.10": {
+   "p_supported": 0.315,
+   "p_contradicted_within_0.20": 0.86
+  },
+  "k=2 G=12 | fully compliant | delta -0.20": {
+   "p_supported": 0.92,
+   "p_contradicted_within_0.20": 0.1575
+  },
+  "k=2 G=12 | fully compliant | delta -0.30": {
+   "p_supported": 0.9975,
+   "p_contradicted_within_0.20": 0.0025
+  },
+  "k=2 G=12 | compliance 0.95 | delta +0.00": {
+   "p_supported": 0.02,
+   "p_contradicted_within_0.20": 0.98
+  },
+  "k=2 G=12 | compliance 0.95 | delta -0.10": {
+   "p_supported": 0.24,
+   "p_contradicted_within_0.20": 0.785
+  },
+  "k=2 G=12 | compliance 0.95 | delta -0.20": {
+   "p_supported": 0.7225,
+   "p_contradicted_within_0.20": 0.24
+  },
+  "k=2 G=12 | compliance 0.95 | delta -0.30": {
+   "p_supported": 0.975,
+   "p_contradicted_within_0.20": 0.0075
+  },
+  "k=2 G=12 | one sloppy actor (0.70) | delta +0.00": {
+   "p_supported": 0.0325,
+   "p_contradicted_within_0.20": 0.925
+  },
+  "k=2 G=12 | one sloppy actor (0.70) | delta -0.10": {
+   "p_supported": 0.115,
+   "p_contradicted_within_0.20": 0.7875
+  },
+  "k=2 G=12 | one sloppy actor (0.70) | delta -0.20": {
+   "p_supported": 0.38,
+   "p_contradicted_within_0.20": 0.4575
+  },
+  "k=2 G=12 | one sloppy actor (0.70) | delta -0.30": {
+   "p_supported": 0.7225,
+   "p_contradicted_within_0.20": 0.13
+  }
+ },
+ "power_calibrated_k2": {
+  "types_success_Mp_unlicensed": [
+   [
+    1.0,
+    0.09899999999999998
+   ],
+   [
+    1.0,
+    0.646
+   ]
+  ],
+  "per_agent_compliance": [
+   0.9895285072531598,
+   1.0
+  ],
+  "sigma_family": 0.1,
+  "n_sims": 400,
+  "results": {
+   "delta +0.00": {
+    "p_supported": 0.0325,
+    "p_contradicted_within_0.20": 1.0
+   },
+   "delta -0.05": {
+    "p_supported": 0.1025,
+    "p_contradicted_within_0.20": 0.9825
+   },
+   "delta -0.10": {
+    "p_supported": 0.3425,
+    "p_contradicted_within_0.20": 0.89
+   },
+   "delta -0.15": {
+    "p_supported": 0.67,
+    "p_contradicted_within_0.20": 0.595
+   },
+   "delta -0.20": {
+    "p_supported": 0.8375,
+    "p_contradicted_within_0.20": 0.285
+   },
+   "delta -0.30": {
+    "p_supported": 0.9975,
+    "p_contradicted_within_0.20": 0.0125
+   }
+  }
+ },
+ "stat_unit": "Episodes (sessions) are the independent units of observation: each is a fresh pair of stateless agents, used once. The pre-registered unit of inference is the family (12): D_f aggregates the 24 episodes of family f; a session-level stratified permutation test is a pre-registered sensitivity analysis (docs/h6_part2_addendum_preregistration.md).",
+ "schedule_sha256": "82bb97683e702a45fe755dc4918ccf9c078a8d9ebaa2ca0e9f8499c4ff3bf9fe"
+}

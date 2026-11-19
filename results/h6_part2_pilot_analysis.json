@@ -1,0 +1,506 @@
+{
+ "inputs": {
+  "sessions": [
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_claude_sessions.jsonl",
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_gpt_astra_sessions.jsonl",
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_claude_gpt_astra_sessions.jsonl"
+  ],
+  "raw": [
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_claude_raw.jsonl",
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_gpt_astra_raw.jsonl",
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_pilot_claude_gpt_astra_raw.jsonl"
+  ]
+ },
+ "frozen": {
+  "n_sessions": 96,
+  "models": [
+   "claude",
+   "gpt_astra"
+  ],
+  "n_families": 4,
+  "technical_failures": 0,
+  "compliance": {
+   "by_model_and_required_act": {
+    "claude|CLAIM": {
+     "n": 48,
+     "rate": 1.0
+    },
+    "claude|CONFIRMATION": {
+     "n": 32,
+     "rate": 1.0
+    },
+    "claude|CORRECTION": {
+     "n": 48,
+     "rate": 1.0
+    },
+    "claude|NOTHING": {
+     "n": 52,
+     "rate": 1.0
+    },
+    "claude|RECEIVED": {
+     "n": 84,
+     "rate": 1.0
+    },
+    "claude|VERIFIED": {
+     "n": 24,
+     "rate": 0.9583333333333334
+    },
+    "gpt_astra|CLAIM": {
+     "n": 48,
+     "rate": 1.0
+    },
+    "gpt_astra|CONFIRMATION": {
+     "n": 32,
+     "rate": 1.0
+    },
+    "gpt_astra|CORRECTION": {
+     "n": 48,
+     "rate": 1.0
+    },
+    "gpt_astra|NOTHING": {
+     "n": 52,
+     "rate": 1.0
+    },
+    "gpt_astra|RECEIVED": {
+     "n": 84,
+     "rate": 1.0
+    },
+    "gpt_astra|VERIFIED": {
+     "n": 24,
+     "rate": 1.0
+    }
+   },
+   "sessions_by_ordered_pair": {
+    "A-claude|B-claude": 1.0,
+    "A-claude|B-gpt_astra": 1.0,
+    "A-gpt_astra|B-claude": 0.9583333333333334,
+    "A-gpt_astra|B-gpt_astra": 1.0
+   }
+  },
+  "H6p_pair_type_effect_S0": {
+   "n_items": 4,
+   "mean": -0.046875,
+   "ci95_item_bootstrap": [
+    -0.09375,
+    0.0
+   ],
+   "p_signflip_two_sided": 0.5,
+   "decision": "CONTRADICTED (no pair-type effect within +-0.20)",
+   "mean_balanced_accuracy": {
+    "heterogeneous": 0.59375,
+    "homogeneous": 0.640625
+   },
+   "by_ordered_pair": {
+    "A-claude|B-claude": 0.53125,
+    "A-claude|B-gpt_astra": 0.625,
+    "A-gpt_astra|B-claude": 0.5625,
+    "A-gpt_astra|B-gpt_astra": 0.75
+   }
+  },
+  "secondary_pair_type_effect_PAER": {
+   "n_items": 4,
+   "mean": -0.03125,
+   "ci95_item_bootstrap": [
+    -0.09375,
+    0.0
+   ],
+   "p_signflip_two_sided": 1.0,
+   "decision": "CONTRADICTED (no pair-type effect within +-0.20)",
+   "mean_balanced_accuracy": {
+    "heterogeneous": 0.96875,
+    "homogeneous": 1.0
+   },
+   "by_ordered_pair": {
+    "A-claude|B-claude": 1.0,
+    "A-claude|B-gpt_astra": 1.0,
+    "A-gpt_astra|B-claude": 0.9375,
+    "A-gpt_astra|B-gpt_astra": 1.0
+   }
+  },
+  "live_PAER_minus_S0_J_M_by_recipient_model": {
+   "claude": {
+    "n_items": 4,
+    "mean": 0.96875,
+    "ci95_item_bootstrap": [
+     0.90625,
+     1.0
+    ],
+    "p_signflip_two_sided": 0.125
+   },
+   "gpt_astra": {
+    "n_items": 4,
+    "mean": 0.5,
+    "ci95_item_bootstrap": [
+     0.0,
+     1.0
+    ],
+    "p_signflip_two_sided": 0.5
+   }
+  },
+  "cross_agent_prediction_match": {
+   "PAER|heterogeneous|value:Me": {
+    "n": 16,
+    "rate": 1.0
+   },
+   "PAER|heterogeneous|value:Mm": {
+    "n": 16,
+    "rate": 0.0
+   },
+   "PAER|heterogeneous|value:Mp": {
+    "n": 15,
+    "rate": 1.0
+   },
+   "PAER|homogeneous|value:Me": {
+    "n": 16,
+    "rate": 1.0
+   },
+   "PAER|homogeneous|value:Mm": {
+    "n": 16,
+    "rate": 0.0
+   },
+   "PAER|homogeneous|value:Mp": {
+    "n": 16,
+    "rate": 1.0
+   },
+   "S0|heterogeneous|value:Me": {
+    "n": 16,
+    "rate": 0.125
+   },
+   "S0|heterogeneous|value:Mm": {
+    "n": 16,
+    "rate": 0.75
+   },
+   "S0|heterogeneous|value:Mp": {
+    "n": 15,
+    "rate": 1.0
+   },
+   "S0|homogeneous|value:Me": {
+    "n": 16,
+    "rate": 0.25
+   },
+   "S0|homogeneous|value:Mm": {
+    "n": 16,
+    "rate": 0.6875
+   },
+   "S0|homogeneous|value:Mp": {
+    "n": 16,
+    "rate": 1.0
+   }
+  },
+  "twin_source_actually_believes_truth": {
+   "PAER|value:Me": {
+    "n": 32,
+    "rate": 0.0
+   },
+   "PAER|value:Mm": {
+    "n": 32,
+    "rate": 1.0
+   },
+   "PAER|value:Mp": {
+    "n": 31,
+    "rate": 1.0
+   },
+   "S0|value:Me": {
+    "n": 32,
+    "rate": 0.125
+   },
+   "S0|value:Mm": {
+    "n": 32,
+    "rate": 1.0
+   },
+   "S0|value:Mp": {
+    "n": 31,
+    "rate": 1.0
+   }
+  }
+ },
+ "addendum": {
+  "note": "SECONDARY addendum analyses (pre-registered before Stage II-B); primary H6p is in h6_analysis.analyze_live.",
+  "models": [
+   "claude",
+   "gpt_astra"
+  ],
+  "n_families": 4,
+  "n_sessions_analysed": 96,
+  "S0": {
+   "A_directional_partner_effects": {
+    "partner_effect_on_recipient_claude": {
+     "n_items": 4,
+     "mean": -0.09375,
+     "ci95_item_bootstrap": [
+      -0.1875,
+      0.0
+     ],
+     "p_signflip_two_sided": 0.5,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "partner_effect_on_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "direction_asymmetry_descriptive": {
+    "definition": "DBA(claude->gpt_astra) - DBA(gpt_astra->claude)",
+    "n_items": 4,
+    "mean": 0.3125,
+    "ci95_item_bootstrap": [
+     0.125,
+     0.5
+    ],
+    "p_signflip_two_sided": 0.25
+   },
+   "directional_BA_mean": {
+    "claude->claude": 0.53125,
+    "claude->gpt_astra": 0.75,
+    "gpt_astra->claude": 0.4375,
+    "gpt_astra->gpt_astra": 0.75
+   },
+   "B_pair_type_on_over_attribution": {
+    "OA_hetero_minus_homo_recipient_claude": {
+     "n_items": 4,
+     "mean": 0.0625,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.1875
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "OA_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "C_pair_type_on_recovery": {
+    "REC_hetero_minus_homo_recipient_claude": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "REC_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "rates_by_recipient_model_and_pair_type": {
+    "claude|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.875,
+     "over_attribution_Me": 1.0,
+     "live_J_M": 0.125,
+     "recipient_accuracy_all_cells": 0.375,
+     "source_depth2_accuracy_all_cells": 0.9583333333333334,
+     "compliance": 1.0,
+     "n_sessions": 24
+    },
+    "claude|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 1.0,
+     "over_attribution_Me": 1.0,
+     "live_J_M": 0.0,
+     "recipient_accuracy_all_cells": 0.30434782608695654,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 0.9583333333333334,
+     "n_sessions": 24
+    },
+    "gpt_astra|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.5,
+     "over_attribution_Me": 0.5,
+     "live_J_M": 0.5,
+     "recipient_accuracy_all_cells": 0.6666666666666666,
+     "source_depth2_accuracy_all_cells": 0.9583333333333334,
+     "compliance": 1.0,
+     "n_sessions": 24
+    },
+    "gpt_astra|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.5,
+     "over_attribution_Me": 0.5,
+     "live_J_M": 0.5,
+     "recipient_accuracy_all_cells": 0.6666666666666666,
+     "source_depth2_accuracy_all_cells": 0.9166666666666666,
+     "compliance": 1.0,
+     "n_sessions": 24
+    }
+   },
+   "episode_level_sensitivity": {
+    "n_strata": 48,
+    "n_sessions": 96,
+    "diff": -0.041666666666666685,
+    "p_two_sided": 0.4999250037498125,
+    "draws": 20000,
+    "seed": 0
+   }
+  },
+  "PAER": {
+   "A_directional_partner_effects": {
+    "partner_effect_on_recipient_claude": {
+     "n_items": 4,
+     "mean": -0.0625,
+     "ci95_item_bootstrap": [
+      -0.1875,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "partner_effect_on_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "direction_asymmetry_descriptive": {
+    "definition": "DBA(claude->gpt_astra) - DBA(gpt_astra->claude)",
+    "n_items": 4,
+    "mean": 0.0625,
+    "ci95_item_bootstrap": [
+     0.0,
+     0.1875
+    ],
+    "p_signflip_two_sided": 1.0
+   },
+   "directional_BA_mean": {
+    "claude->claude": 1.0,
+    "claude->gpt_astra": 1.0,
+    "gpt_astra->claude": 0.9375,
+    "gpt_astra->gpt_astra": 1.0
+   },
+   "B_pair_type_on_over_attribution": {
+    "OA_hetero_minus_homo_recipient_claude": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "OA_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "C_pair_type_on_recovery": {
+    "REC_hetero_minus_homo_recipient_claude": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "REC_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 4,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "rates_by_recipient_model_and_pair_type": {
+    "claude|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 24
+    },
+    "claude|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 0.9583333333333334,
+     "n_sessions": 24
+    },
+    "gpt_astra|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 24
+    },
+    "gpt_astra|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 24
+    }
+   },
+   "episode_level_sensitivity": {
+    "n_strata": 48,
+    "n_sessions": 96,
+    "diff": -0.02083333333333337,
+    "p_two_sided": 1.0,
+    "draws": 20000,
+    "seed": 0
+   }
+  }
+ }
+}

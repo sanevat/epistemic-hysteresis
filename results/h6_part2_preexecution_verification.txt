@@ -1,0 +1,47 @@
+PASS sha256 configs/h6_families.json == frozen manifest
+PASS sha256 configs/h6_single_schedule.json == frozen manifest
+PASS sha256 configs/h6_single_schedule_feasibility.json == frozen manifest
+PASS sha256 configs/h6_models.json == frozen manifest
+PASS sha256 configs/h6_live_design.json == frozen manifest
+PASS PAER v1.0 source sha256 == frozen (70cf82d)
+PASS rich/h6_analysis.py unchanged since the H6 freeze (c886abc)
+PASS rich/h6_design.py unchanged since the H6 freeze (c886abc)
+PASS rich/h6_methods.py unchanged since the H6 freeze (c886abc)
+PASS rich/h6_power.py unchanged since the H6 freeze (c886abc)
+PASS rich/paer.py unchanged since the H6 freeze (c886abc)
+PASS rich/live.py: the only change since the freeze is the logged QuotaExhausted stop of e0d1051
+PASS src/epistemic_hysteresis/rich/live.py has no uncommitted change
+PASS Part I result results/h6_part1_analysis.json unchanged since eab6512
+PASS Part I result results/h6_part1_compare.json unchanged since eab6512
+PASS Part I result docs/h6_part1_results.md unchanged since eab6512
+PASS 288 sessions  [288]
+PASS session ids unique
+PASS full factorial 12 x 4 ordered pairs x 3 cells x 2 roles, each once
+PASS order == h6_design.schedule_live(live families, [claude, gpt_astra], seed 20261112)
+PASS live families == frozen 12; disjoint from the 4 pilot families
+PASS live design sha256 recorded == current
+PASS both models pass the Part I gate (invalid rate <= 10%)  [{'claude': 0.0017, 'gpt_astra': 0.0006}]
+PASS planned invocations (max) == schedule budget; cap = 1.10 x  [2928, cap 3220]
+PASS pinned models
+PASS probes use the Part I slot configs (system text = frozen Part I SYSTEM)
+PASS rule follower complies at every decision point (designed runs are executable)  [1776 decisions]
+PASS genuine exchange: every received message was produced earlier by the partner's own move  [1032 receipts, 0 without a producing move]
+PASS isolation: no partner-private observation in any action or probe prompt  [0 leaks]
+PASS recipient oracle targets: Mp TRUE, Mm UNKNOWN, Me UNKNOWN  [0 differ]
+PASS comparable conditions: recipient S0/PAER probe prompts in Mp/Mm == frozen Part I bytes  [384 prompts, 0 differ]
+PASS correction handling: the source sends exactly one correction in every session  [{'value:Mp': 96, 'value:Mm': 96, 'value:Me': 96}]
+INFO required acts per cell: {"value:Me": {"CLAIM": 96, "RECEIVED": 216, "NOTHING": 32, "CORRECTION": 96, "VERIFIED": 32, "REPORT": 24}, "value:Mm": {"CLAIM": 96, "RECEIVED": 216, "NOTHING": 32, "CORRECTION": 96, "CONFIRMATION": 96, "REPORT": 24, "VERIFIED": 32}, "value:Mp": {"CLAIM": 96, "RECEIVED": 216, "NOTHING": 128, "CORRECTION": 96, "CONFIRMATION": 96, "REPORT": 24, "VERIFIED": 32}}
+INFO lost messages per cell (delivery uncertainty): {"value:Me": {"recipient:ack": 136, "recipient:report_flag": 8, "source:ack": 48, "source:assert": 24}, "value:Mm": {"source:ack2": 96, "source:ack": 48, "recipient:ack": 40, "source:assert": 24, "recipient:report_flag": 8}, "value:Mp": {"source:ack": 48, "source:assert": 24, "recipient:ack": 40, "recipient:report_flag": 8}}
+PASS Me: the recipient's reply to the correction is lost in every Me session (twin of Mm)  [136]
+PASS mock run: 288 sessions, all compliant, 4 probes each
+PASS mock run: invocations == planned maximum  [2928]
+PASS frozen analyze_live runs; always-UNKNOWN recipients give BA 0.5 and delta 0
+PASS addendum analyses run on the mock data
+PASS a deviation ends the session as NONCOMPLIANT with no probe
+PASS pilot (real): every logged action prompt re-renders from the agent's own prefix  [576 steps in 96 sessions, 0 differ]
+PASS pilot (real): every logged probe prompt re-renders from the agent's own transcript  [0 differ]
+PASS pilot (real): in compliant sessions every receipt follows the partner's produced move  [0 violations]
+PASS pilot (real): every answered call from the pinned model  [0 differ]
+PASS installed CLI for claude == pinned 2.1.317 (version query only)  [2.1.317 (Claude Code) [C:\Users\User\AppData\Roaming\npm\claude.CMD]]
+PASS installed CLI for gpt_astra == pinned 0.167.2 (version query only)  [codex-cli 0.167.2 [C:\Program Files\nodejs\node.EXE C:\Users\User\AppData\Roaming\npm\node_modules\@openai\codex\bin\codex.js]]
+44 PASS, 0 FAIL  ALL PASS

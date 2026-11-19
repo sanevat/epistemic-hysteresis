@@ -205,6 +205,54 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 
 ## Stage II (Part II, two-agent)
 
+### Stage II-B preparation (claude × gpt_astra) — 2026-11-19, NO model call
+
+- **Request:** the user asked to prepare H6 Part II (confirmatory live
+  two-agent interaction) without live calls and to stop for authorization.
+- **Models (pre-registered gate):** both Part I models pass the invalid-rate
+  gate (Claude 0.17%, GPT 0.06%), so k = 2. Gemini and the open-weight slot are
+  not run, as in Part I.
+- **Schedule:** `configs/h6_live_schedule_k2.json` is `schedule_live(12 live
+  families, [claude, gpt_astra])`, in the frozen seed order. It has 288
+  sessions over the four ordered pairs Claude–Claude, GPT–GPT, Claude–GPT and
+  GPT–Claude.
+- **Budget:** at most 2,928 calls (1,776 moves, 1,152 probes), 1,464 per model.
+  Hard cap 3,220, authorization `h6-live-claude-gpt_astra`. The frozen k = 3
+  and k = 4 budgets in `h6_live_design.json` do not apply and are unchanged.
+- **Consequence of k = 2, fixed now:**
+  - there is one model pair, so D_f = δ_f;
+  - the sign-flip test over 12 families is exact (smallest p = 2/4,096).
+- **Power:** the frozen `h6_power.part2` was run at k = 2, plus a calibrated
+  scenario (`results/h6_part2_plan.json`). The design detects δ ≈ 0.20 with
+  power ≈ 0.84–0.92.
+- **New infrastructure** (no change to prompts, ACT_SYSTEM, PAER, probes, stop
+  rule, parser or scoring):
+  - `scripts/h6_part2_run.py`: resume, a shared 3-failure watcher, CLI and
+    model drift guards;
+  - `scripts/h6_part2_verify.py`: offline verification, 44/44 PASS;
+  - `scripts/h6_part2_integrity.py`: post-run check;
+  - `scripts/h6_part2_analyze.py`: analysis, tables and CSV exports;
+  - `paper/figure_scripts/figs_h6_part2.py`: figures.
+- **Addendum pre-registration** (`docs/h6_part2_addendum_preregistration.md`,
+  code `rich/h6_part2_addendum.py`), registered before any Stage II-B data. It
+  adds secondary measures, all from the H4 definitions:
+  - directional partner effects;
+  - over-attribution and recovery by pair type;
+  - an episode-level stratified-permutation sensitivity analysis.
+
+  It also documents which H1–H5 estimands are evaluable on live transcripts:
+  H4b and H5a, descriptively.
+- **Separate experiment, not authorized:** the live probe extension (U, C, E
+  and A1 on the Stage II-B transcripts), in
+  `docs/h6_part2_live_probe_extension_preregistration.md`.
+- **Pilot data:** re-analysed descriptively with the frozen and addendum code
+  (`results/h6_part2_pilot_analysis.json`, `docs/h6_part2_pilot_tables.md`,
+  `results/h6_part2_pilot_export/`). This adds no new calls. The 4 pilot
+  families are disjoint from the confirmatory 12.
+- **Plan:** `docs/h6_part2_execution_plan.md`. Stage II-B awaits explicit
+  authorization.
+
+
 ### Heterogeneous pilot Claude ↔ GPT (gpt-6-astra) — NOT pre-registered; authorized by the user 2026-11-16
 
 - The pre-registered II-A pilot is homogeneous only. At the user's request a

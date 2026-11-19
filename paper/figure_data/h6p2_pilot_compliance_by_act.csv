@@ -1,0 +1,13 @@
+model,required_act,n,rate
+claude,CLAIM,48,1.0
+claude,CONFIRMATION,32,1.0
+claude,CORRECTION,48,1.0
+claude,NOTHING,52,1.0
+claude,RECEIVED,84,1.0
+claude,VERIFIED,24,0.9583333333333334
+gpt_astra,CLAIM,48,1.0
+gpt_astra,CONFIRMATION,32,1.0
+gpt_astra,CORRECTION,48,1.0
+gpt_astra,NOTHING,52,1.0
+gpt_astra,RECEIVED,84,1.0
+gpt_astra,VERIFIED,24,1.0
