@@ -34,7 +34,7 @@ check("3,456 session records", len(ses) == 3456, str(len(ses)))
 check("no duplicate conversation", len(set(rc)) == len(rc))
 check("raw order == frozen order (prefix-resumed)", rc == order[:len(rc)])
 check("sessions match raw", [s["conversation"] for s in ses] == rc)
-check("all responses from " + cfg["expected_model"], {r["model"] for r in raw} == {cfg["expected_model"]}, str(Counter(r["model"] for r in raw)))
+check("all answered responses from " + cfg["expected_model"], {(r.get("model_version") or r["model"]) for r in raw if not r.get("error")} == {cfg["expected_model"]}, str(Counter((r.get("model_version") or r["model"]) for r in raw if not r.get("error"))))
 check("one CLI version", len({r["cli_version"].split(" [")[0] for r in raw}) == 1, str({r["cli_version"].split(" [")[0] for r in raw}))
 errs = [r for r in raw if r["error"]]
 print(f"INFO technical failures logged: {len(errs)}  " + "; ".join(f"{r['conversation']}: {r['error'][:80]}" for r in errs))

@@ -1,0 +1,15 @@
+h6_single-claude: model sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+authorization h6-single-claude: cap 3801, charged 936, left 2865
+frozen order: 3456 conversations; resume at index 932; 2524 to run
+first: H6_value_d11e11cr0d31e31_t6r__value__Mp__r__srcA__t6__r0__mS0
+{
+ "invocations": 767,
+ "subprocess_attempts": 769,
+ "budget_charged": 771,
+ "cost_usd": 48.008196499999976,
+ "cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+ "elapsed_s": 7126.8,
+ "stopped": "usage limit: 3 consecutive technical failures (watcher): exit 1: ",
+ "sessions.jsonl": "results/h6_single_claude_s2_sessions.jsonl",
+ "raw.jsonl": "results/h6_single_claude_s2_raw.jsonl"
+}

@@ -1,0 +1,27 @@
+{
+  "config_name": "h6_single-claude",
+  "created_at": 1795009495.4523132,
+  "git_commit": "0b47bebe386dde9955f8ca2a84c49493b93dde89",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h6_single_claude.json",
+  "config_sha256": "9a00c31a5e496c4cb8cffadd01257dd2a051a8f12b287ced6da80e94840284fb",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 932,
+      "input_tokens": 1860,
+      "output_tokens": 584899,
+      "cost_usd": 58.470779000000036,
+      "errors": 2
+    }
+  },
+  "notes": "H6 Part I segment from frozen index 0: {'invocations': 932, 'subprocess_attempts': 934, 'budget_charged': 936, 'cost_usd': 58.470779000000036, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 7186.5, 'stopped': 'usage limit: 3 consecutive technical failures (watcher): exit 1: ', 'sessions.jsonl': 'results/h6_single_claude_s1_sessions.jsonl', 'raw.jsonl': 'results/h6_single_claude_s1_raw.jsonl'}"
+}

@@ -1,0 +1,15 @@
+PASS 3,456 raw records  [3456]
+PASS 3,456 session records  [3456]
+PASS no duplicate conversation
+PASS raw order == frozen order (prefix-resumed)
+PASS sessions match raw
+PASS all answered responses from claude-sonnet-5-5  [Counter({'claude-sonnet-5-5': 3450})]
+PASS one CLI version  [{'2.1.317 (Claude Code)'}]
+INFO technical failures logged: 6  H6_value_d11e11cr1d30e31_t6r__value__Dp__r__srcA__t6__r1__mPAER: exit 1: ; H6_none_d10e11cr0d31e31_t5r__value__Mm__r__srcA__t5__r3__mA1: exit 1: ; H6_none_d11e10cr1d31e31_t3b__value__N__b__srcB__t3__r0__mC: exit 1: ; H6_value_d11e10cr1d30e31_t3r__value__Mm__r__srcA__t3__r1__mU: exit 1: ; H6_flag_d11e10cr0d31e31_t3r__value__Mm__r__srcB__t3__r1__mA1: exit 1: ; H6_flag_d11e11cr1d30e31_t6b__value__Mm__b__srcB__t6__r2__mPAER: exit 1: 
+PASS executed prompt sha256 == frozen manifest (every call)  [0 differ]
+INFO ledger: 4 start / 4 finish events; attempts charged in finish events 3469; authorized cap 3801
+PASS attempts within authorized cap
+INFO parse_status: {'value': 2382, 'unknown': 1068, 'error': 6}
+INFO tokens in 6,900 out 2,141,239; cost_usd reported 216.727035 (subscription)
+ALL PASS
+INFO ledger budget (runner accounting, dry-run of h6_part1_run.py): cap 3801, charged 3469, left 332

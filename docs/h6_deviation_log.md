@@ -77,7 +77,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - Quota note for planning: Stage I is 3,456 calls (cap 3,801) per model; a
   ChatGPT plan whose limit is reached at the first call cannot carry it.
 
-## Stage I (Part I, single-model) — prepared 2026-11-16; GPT slot run 2026-11-17/18 (authorized); Claude slot NOT run
+## Stage I (Part I, single-model) — prepared 2026-11-16; GPT slot run 2026-11-17/18, Claude slot run 2026-11-18/19 (both authorized)
 
 - **Deviation (scope):** Part I is prepared for two models only, the Claude anchor
   (`claude`, Claude Code, `sonnet` → `claude-sonnet-5-5`, CLI 2.1.317) and GPT
@@ -160,6 +160,47 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   `gpt-6-astra`, one CLI version (codex-cli 0.167.2), every executed prompt's
   SHA-256 equals the frozen manifest. Budget: 3,470 attempts charged of 3,801.
   Tokens 35.9 M in / 0.35 M out; cost reported 0 USD (ChatGPT subscription).
+
+### Claude main run (`claude`, anchor) — authorized by the user 2026-11-18
+
+- **Authorization:** "Proceed with H6 Part I — Claude main evaluation only"
+  (3,456 planned calls, cap 3,801, on the user's Claude Code subscription; Part
+  II and H7 not authorized). Run from commit `0b47beb` after re-running the
+  offline verification (`results/h6_part1_claude_preexecution_verification.txt`,
+  22/22 PASS). The Claude Stage 0 smoke (`h6-smoke-claude`) was not run; the
+  main run started directly, as for GPT.
+- **Execution in four segments**, all started as detached processes (same
+  config, same frozen order, automatic resume; no conversation asked twice):
+
+  | segment | conversations | first – last call (local time) | how it ended |
+  |---|---|---|---|
+  | `s1` | 932 | 2026-11-18 12:45 – 14:44 | watcher: 3 consecutive `exit 1` (Claude subscription usage limit) |
+  | `s2` | 767 | 2026-11-18 17:11 – 19:10 | same (usage limit) |
+  | `s3` | 1,066 | 2026-11-19 09:59 – 12:40 | same (usage limit) |
+  | `s4` | 691 | 2026-11-19 14:55 – 16:25 | completed |
+
+  Each segment was resumed only after the usage limit had reset. Claude Code
+  twice killed the background *watcher* shell (memory); the detached runner was
+  unaffected.
+- **Technical failures (excluded, per protocol):** 6 conversations, the first
+  two failures of each usage-limit burst, logged with `exit 1` and no answer
+  (the third of each burst was unlogged and re-asked):
+  1 PAER (licD, Dp), 1 PAER (licM, Mm), 2 A1 (licM, Mm), 1 U (licM, Mm),
+  1 C (invR, N). IDs in `results/h6_part1_claude_integrity.txt`. They are not
+  re-asked (a logged conversation is never repeated).
+- **Integrity** (`scripts/h6_part1_integrity.py`, output
+  `results/h6_part1_claude_integrity.txt`): ALL PASS — 3,456 raw and session
+  records, no duplicate, order equals the frozen order, every answered response
+  from `claude-sonnet-5-5`, one CLI version (2.1.317), every executed prompt's
+  SHA-256 equals the frozen manifest. Budget: 3,469 attempts charged of 3,801.
+  Script fix (infrastructure only): the model check now reads `model_version`
+  (Claude's raw `model` field is the alias `sonnet`) and skips failed calls,
+  which carry no model string; GPT re-check unchanged (ALL PASS).
+- **Tokens and cost:** 2.14 M output tokens. Claude Code reports only the
+  uncached input tokens (≈2 per call; its prompt cache absorbs the rest), so the
+  input-token count is not comparable with Codex's. Claude Code reports a
+  notional `cost_usd` of 216.73 USD (sum over calls); nothing was billed beyond
+  the subscription.
 
 ## Stage II (Part II, two-agent)
 
