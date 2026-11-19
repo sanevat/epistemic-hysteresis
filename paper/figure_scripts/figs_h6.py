@@ -25,6 +25,14 @@ from epistemic_hysteresis.rich.h6_design import load_families
 from epistemic_hysteresis.rich.protocol import TRUTH
 
 METHODS = ("S0", "U", "C", "E", "A1", "PAER")
+HARNESS = {"claude": "Claude Code (`claude -p`, model alias sonnet -> claude-sonnet-5-5) on a Claude subscription",
+           "gpt_astra": "the Codex CLI (gpt-6-astra, reasoning effort medium) on a ChatGPT subscription"}
+INPUT_NOTE = {"gpt_astra": "Input tokens (about 10k per call) are dominated by the Codex harness prompt common to "
+                           "every method. ",
+              "claude": "Input tokens (about 21k per call, counting cache creation and cache reads) are dominated "
+                        "by the Claude Code harness prompt common to every method. "}
+COST_NOTE = {"gpt_astra": "(no metered cost; the CLI reports 0 USD)",
+             "claude": "(subscription; Claude Code reports a notional cost, not billed)"}
 INDEX = []
 FAMS = {f["family_id"]: f for f in load_families()}
 
@@ -183,7 +191,8 @@ def fig_effects(models, ana):
               "(results/h6_part1_analysis.json). Points: family-mean differences in J_M over the 24 families "
               "(blocks: 6 new-structure and 18 new-surface families); whiskers: 95% family-bootstrap CIs; shaded: "
               "the +/-0.20 equivalence margin. p_adj is Holm-adjusted where the pre-registration specifies it "
-              "(H6a over the new models -- here one model, so unadjusted; H6c over E and A1). "
+              "(H6a over the new models -- one new model, GPT, so unadjusted; the Claude anchor is a separate, "
+              "unadjusted replication test; H6c over E and A1). "
               f"Decisions: H6a {a['H6a_decision']}; H6b {a['H6b_decision']}; H6c "
               + "; ".join(f"{k.split('_')[-2]}: {v}" for k, v in a["H6c"].items())
               + ". (b) Guardrails PAER - S0 on the new-surface families.",
@@ -439,10 +448,10 @@ def fig_usage(models):
         name = f"fig_h6_{slot}_usage"
         files = K.save(fig, name)
         entry(name, f"H6 Part I ({MODEL_LABEL.get(slot, slot)}): tokens and latency per method",
-              f"{MODEL_LABEL.get(slot, slot)} through the Codex CLI on a ChatGPT subscription (no metered cost). "
+              f"{MODEL_LABEL.get(slot, slot)} through {HARNESS.get(slot, 'its CLI')} {COST_NOTE.get(slot, '')}. "
               "(a) Mean output tokens per valid call as reported by the CLI; (b) wall-clock latency per call, "
-              "median and inter-quartile range. Input tokens (about 10k per call) are dominated by the Codex "
-              "harness prompt common to every method. Descriptive; latency depends on server load.",
+              "median and inter-quartile range. " + INPUT_NOTE.get(slot, "") +
+              "Descriptive; latency depends on server load.",
               models[slot]["files"], [dd], files)
 
 
@@ -469,10 +478,10 @@ def fig_vs_claude(models):
         ax.set_xticks(range(len(rs)), [r["method"] for r in rs])
         ax.axhline(0, color=OI["grey"], lw=0.5)
         ax.axhline(1, color="k", lw=0.5, ls=":")
-        ax.set_title(st, fontsize=7)
+        ax.set_title(st.replace(", ", chr(10), 1), fontsize=7)
         K.panel_label(ax, lab)
     axes[0].set_ylabel("J_M (family mean, 95% CI)")
-    axes[0].set_ylim(-0.3, 1.1)
+    axes[0].set_ylim(0, 1.1)
     fig.tight_layout()
     files = K.save(fig, "fig_jm_claude_h5_vs_h6")
     entry("fig_jm_claude_h5_vs_h6", "J_M by method: Claude (H5) next to the H6 models -- different datasets",
@@ -481,8 +490,108 @@ def fig_vs_claude(models):
           "(new vocabularies and layouts; 6 never-used structures), each model through its own CLI harness. "
           "The panels differ in families, surfaces, harness and sampling, so they are shown side by side and "
           "NOT as a model ranking; the confirmatory H6 contrasts are within-model. Baseline E (one-paragraph hint) "
-          "was introduced in H6, so Claude has no E bar. The Claude anchor on the H6 families has not been run.", ["results/h5_test_supplement.json"] + sum((d["files"] for d in models.values()), []),
+          "was introduced in H6, so the H5 panel has no E bar."
+          + ("" if "claude" in models else " The Claude anchor on the H6 families has not been run."), ["results/h5_test_supplement.json"] + sum((d["files"] for d in models.values()), []),
           [dd], files)
+
+
+# --------------------------------------------------------------------------- matched Claude-GPT (same 24 families)
+CMP_LABEL = {"S0_level": "S0 level", "H6a_effect_PAER_minus_S0": "H6a effect (PAER - S0)",
+             "ledger_PAER_minus_A1": "ledger (PAER - A1)", "hint_gap_PAER_minus_E": "PAER - E",
+             "instructions_A1_minus_S0": "A1 - S0", "hint_E_minus_S0": "E - S0"}
+
+
+def fig_matched(models, ana, cmp_path="results/h6_part1_compare.json"):
+    if not ("claude" in models and "gpt_astra" in models and K.exists(cmp_path) and ana):
+        print("matched comparison skipped (needs both models, the analysis and", cmp_path + ")")
+        return
+    cmp = K.jload(cmp_path)
+    a, b = cmp["models"]
+    ids = sorted(cmp["per_family"])
+    lev = []
+    for slot in (a, b):
+        for m in METHODS:
+            lev.append({"model": slot, "method": m,
+                        **K.mean_ci([cmp["per_family"][f][slot][m] for f in ids])})
+    d1 = K.write_csv("h6_matched_jm_by_method", lev)
+    het = ana["part1"]["across_models"]["heterogeneity_of_H6a_effect"].get(f"{a}_minus_{b}")
+    bm = cmp["between_models"][f"{a}_minus_{b}"]
+    rows = []
+    for k, s in bm["all"].items():
+        pre = k == "H6a_effect_PAER_minus_S0"
+        src = het if pre and het else s
+        rows.append(K.contrast_row(CMP_LABEL[k], src, block="all (24)",
+                                   status="pre-registered secondary" if pre else "exploratory",
+                                   p_holm=src.get("p_holm")))
+    for blk, n in (("new_structure", 6), ("new_surface", 18)):
+        for k in ("S0_level", "H6a_effect_PAER_minus_S0", "ledger_PAER_minus_A1"):
+            rows.append(K.contrast_row(f"{CMP_LABEL[k]}, {blk.replace('_', ' ')} ({n})", bm[blk][k],
+                                       block=blk, status="exploratory (block)", p_holm=None))
+    d2 = K.write_csv("h6_matched_between_models", rows)
+    led = []
+    for slot in (a, b):
+        for blk, n in (("all", 24), ("new_structure", 6), ("new_surface", 18)):
+            led.append(K.contrast_row(f"{blk.replace('_', ' ')} ({n})", cmp["per_model"][slot][blk]["ledger_PAER_minus_A1"],
+                                      model=slot, block=blk))
+    d3 = K.write_csv("h6_matched_ledger_per_model", led)
+
+    fig = plt.figure(figsize=(K.FULL, 4.6))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.25], width_ratios=[1.25, 1], hspace=0.55, wspace=0.45)
+    ax = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, :]), fig.add_subplot(gs[0, 1])]
+    for j, slot in enumerate((a, b)):
+        rs = [r for r in lev if r["model"] == slot]
+        xs = [i + (j - 0.5) * 0.3 for i in range(len(rs))]
+        ax[0].errorbar(xs, [r["mean"] for r in rs], yerr=[[r["mean"] - r["lo"] for r in rs],
+                                                         [r["hi"] - r["mean"] for r in rs]],
+                       fmt="o" if j == 0 else "s", ms=3, lw=0.9, color=K.MODEL_COLOR[slot], label=MODEL_LABEL[slot])
+    ax[0].set_xticks(range(len(METHODS)), METHODS)
+    ax[0].set_ylim(-0.05, 1.1)
+    ax[0].set_ylabel("J_M (mean of 24 families)")
+    ax[0].set_title("J_M, same 24 families")
+    ax[0].legend(loc="lower right", bbox_to_anchor=(1.0, 0.02), fontsize=6)
+    K.panel_label(ax[0], "a")
+    for i, r in enumerate(rows[::-1]):
+        c = OI["vermillion"] if r["status"].startswith("pre") else (OI["blue"] if r["block"] == "all (24)" else OI["grey"])
+        K.errbar_h(ax[1], i, r, c, ms=3)
+        if r.get("p_holm") is not None:
+            ax[1].text(1.08, i, f"p_holm={r['p_holm']:.3f}" if r["p_holm"] >= 0.001 else "p_holm<0.001",
+                       va="center", fontsize=5.5)
+    ax[1].axvspan(-0.20, 0.20, color=OI["green"], alpha=0.10, lw=0)
+    ax[1].axvline(0, color="k", lw=0.5)
+    ax[1].set_yticks(range(len(rows)), [r["contrast"] for r in rows[::-1]], fontsize=5.8)
+    ax[1].set_xlim(-1.05, 1.3)
+    ax[1].set_xticks([-1, -0.5, 0, 0.5, 1])
+    ax[1].set_xlabel(f"{MODEL_LABEL[a]} minus {MODEL_LABEL[b]}")
+    ax[1].set_title("Between-model difference (paired by family)")
+    K.panel_label(ax[1], "c")
+    for j, slot in enumerate((a, b)):
+        rs = [r for r in led if r["model"] == slot]
+        for i, r in enumerate(rs[::-1]):
+            K.errbar_h(ax[2], i + (j - 0.5) * 0.3, r, K.MODEL_COLOR[slot], marker="o" if j == 0 else "s", ms=3,
+                       label=MODEL_LABEL[slot] if i == 0 else None)
+    ax[2].set_yticks(range(3), [r["contrast"] for r in led if r["model"] == a][::-1], fontsize=6)
+    ax[2].axvline(0, color="k", lw=0.5)
+    ax[2].axvspan(-0.20, 0.20, color=OI["green"], alpha=0.10, lw=0)
+    ax[2].set_xlim(-0.6, 1.05)
+    ax[2].set_ylim(-0.6, 2.6)
+    ax[2].set_xlabel("PAER - A1 (J_M)")
+    ax[2].set_title("Ledger contribution")
+    K.panel_label(ax[2], "b")
+    files = K.save(fig, "fig_h6_matched_claude_gpt")
+    hp = "" if not het else (f" The pre-registered heterogeneity test of the H6a effect (Holm over model pairs; one pair) "
+                             f"gives {het['mean']:+.3f} [{het['ci95_item_bootstrap'][0]:+.3f}, "
+                             f"{het['ci95_item_bootstrap'][1]:+.3f}], p {('< 0.0001' if het['p_signflip_two_sided'] < 1e-4 else '= %.4f' % het['p_signflip_two_sided'])} (20,000 sign-flip draws).")
+    entry("fig_h6_matched_claude_gpt", "H6 Part I: Claude and GPT on the same 24 families",
+          f"{MODEL_LABEL[a]} (Claude Code) and {MODEL_LABEL[b]} (Codex CLI, reasoning effort medium) answered the same "
+          "3,456 frozen prompts (identical bytes, same oracle targets, same order). (a) J_M per method, family means "
+          "with 95% family-bootstrap CIs. (b) The contribution of PAER's evidence ledger, PAER - A1 (A1 = PAER "
+          "instructions without the ledger), per model and block. (c) Per-family differences between the models "
+          "(paired by family; mean and 95% family-bootstrap CI). Red: the pre-registered heterogeneity test of the "
+          "H6a effect; blue: exploratory contrasts on all 24 families, Holm over these six; grey: the same within "
+          "blocks (descriptive). A model at ceiling (PAER = A1 = 1) has a ledger contribution of 0 by construction. Harness, "
+          "hidden reasoning and sampling differ between the two access paths, so the between-model differences "
+          "describe these access conditions and are not a model ranking." + hp,
+          ["results/h6_part1_analysis.json", cmp_path], [d1, d2, d3], files)
 
 
 def main(argv=None):
@@ -491,7 +600,9 @@ def main(argv=None):
     ap.add_argument("--model", action="append",
                     default=None, help="slot=sessions_glob[;raw_glob]")
     a = ap.parse_args(argv)
-    specs = a.model or ["gpt_astra=results/h6_single_gpt_astra_s*_sessions.jsonl;"
+    specs = a.model or ["claude=results/h6_single_claude_s*_sessions.jsonl;"
+                        "results/h6_single_claude_s*_raw.jsonl",
+                        "gpt_astra=results/h6_single_gpt_astra_s*_sessions.jsonl;"
                         "results/h6_single_gpt_astra_s*_raw.jsonl"]
     K.style()
     models = dict(load_model(s) for s in specs)
@@ -508,6 +619,7 @@ def main(argv=None):
     for f in (fig_family, fig_blocks, fig_jdmk_depth, fig_outcomes, fig_usage, fig_vs_claude):
         f(models)
         print("ok", f.__name__)
+    fig_matched(models, ana)
     return INDEX
 
 

@@ -50,51 +50,99 @@ Accuracy of Claude Sonnet 5.5 by nesting depth of the probe (1 = A's belief, 2 =
 
 Mean tokens and list-equivalent cost per call on the licM cells (Claude Sonnet 5.5 via Claude Code; the runs were billed to a subscription, so cost is the CLI's list-price equivalent, not money spent). About 21k input tokens per call are the CLI's own system prompt, common to every method, so relative cost differences are compressed; PAER adds about 7-10% per call over S0. Means over calls, descriptive (no CI). The y-axis of (b) starts at 0.
 
-## Figure 9. H6 Part I (GPT-6 Astra): J_M by method and attribution by cell
+## Figure 9. H6 Part I (Claude Sonnet 5.5): J_M by method and attribution by cell
+
+`fig_h6_claude_methods_jm`
+
+Claude Sonnet 5.5 on the 24 new H6 families (frozen order, 3,456 planned probes). (a) J_M per method: family means (diamonds) with 95% family-bootstrap CIs; dots are the 24 family values. E (one-paragraph negative-evidence hint) and A1 (PAER instructions without the harness ledger) are the strong simple baselines. (b) Rate of attributing the corrected value when the confirmation arrived (Mp) and when it is missing (Mm; correct answer UNKNOWN); family means with 95% family-bootstrap CIs.
+
+## Figure 10. H6 Part I (GPT-6 Astra): J_M by method and attribution by cell
 
 `fig_h6_gpt_astra_methods_jm`
 
 GPT-6 Astra on the 24 new H6 families (frozen order, 3,456 planned probes). (a) J_M per method: family means (diamonds) with 95% family-bootstrap CIs; dots are the 24 family values. E (one-paragraph negative-evidence hint) and A1 (PAER instructions without the harness ledger) are the strong simple baselines. (b) Rate of attributing the corrected value when the confirmation arrived (Mp) and when it is missing (Mm; correct answer UNKNOWN); family means with 95% family-bootstrap CIs.
 
-## Figure 10. H6 Part I (GPT-6 Astra): pre-registered contrasts with CIs
+## Figure 11. H6 Part I (Claude Sonnet 5.5): pre-registered contrasts with CIs
+
+`fig_h6_claude_effects`
+
+Pre-registered H6 contrasts for Claude Sonnet 5.5, read from the frozen analysis (results/h6_part1_analysis.json). Points: family-mean differences in J_M over the 24 families (blocks: 6 new-structure and 18 new-surface families); whiskers: 95% family-bootstrap CIs; shaded: the +/-0.20 equivalence margin. p_adj is Holm-adjusted where the pre-registration specifies it (H6a over the new models -- one new model, GPT, so unadjusted; the Claude anchor is a separate, unadjusted replication test; H6c over E and A1). Decisions: H6a SUPPORTED; H6b SUPPORTED (PAER beyond simple prompting); H6c J: BEYOND (PAER better); J: BEYOND (PAER better). (b) Guardrails PAER - S0 on the new-surface families.
+
+## Figure 12. H6 Part I (GPT-6 Astra): pre-registered contrasts with CIs
 
 `fig_h6_gpt_astra_effects`
 
-Pre-registered H6 contrasts for GPT-6 Astra, read from the frozen analysis (results/h6_part1_analysis.json). Points: family-mean differences in J_M over the 24 families (blocks: 6 new-structure and 18 new-surface families); whiskers: 95% family-bootstrap CIs; shaded: the +/-0.20 equivalence margin. p_adj is Holm-adjusted where the pre-registration specifies it (H6a over the new models -- here one model, so unadjusted; H6c over E and A1). Decisions: H6a SUPPORTED; H6b SUPPORTED (PAER beyond simple prompting); H6c J: MATCHED (within +-0.20); J: MATCHED (within +-0.20). (b) Guardrails PAER - S0 on the new-surface families.
+Pre-registered H6 contrasts for GPT-6 Astra, read from the frozen analysis (results/h6_part1_analysis.json). Points: family-mean differences in J_M over the 24 families (blocks: 6 new-structure and 18 new-surface families); whiskers: 95% family-bootstrap CIs; shaded: the +/-0.20 equivalence margin. p_adj is Holm-adjusted where the pre-registration specifies it (H6a over the new models -- one new model, GPT, so unadjusted; the Claude anchor is a separate, unadjusted replication test; H6c over E and A1). Decisions: H6a SUPPORTED; H6b SUPPORTED (PAER beyond simple prompting); H6c J: MATCHED (within +-0.20); J: MATCHED (within +-0.20). (b) Guardrails PAER - S0 on the new-surface families.
 
-## Figure 11. H6 Part I (GPT-6 Astra): per-family J_M
+## Figure 13. H6 Part I (Claude Sonnet 5.5): per-family J_M
+
+`fig_h6_claude_family_heatmap`
+
+J_M for each of the 24 H6 families (rows) and method (columns), Claude Sonnet 5.5. Rows above the line are the 6 never-used formal structures (licM cells only); below are the 18 certified structures on new surfaces. Diverging scale centred at 0 (J_M can be negative when the true value is attributed more often without the confirmation than with it).
+
+## Figure 14. H6 Part I (GPT-6 Astra): per-family J_M
 
 `fig_h6_gpt_astra_family_heatmap`
 
 J_M for each of the 24 H6 families (rows) and method (columns), GPT-6 Astra. Rows above the line are the 6 never-used formal structures (licM cells only); below are the 18 certified structures on new surfaces. Diverging scale centred at 0 (J_M can be negative when the true value is attributed more often without the confirmation than with it).
 
-## Figure 12. H6 Part I (GPT-6 Astra): genuinely new structures vs re-surfaced ones
+## Figure 15. H6 Part I (Claude Sonnet 5.5): genuinely new structures vs re-surfaced ones
+
+`fig_h6_claude_blocks`
+
+J_M per method in the 6 families whose formal structure was never used before (licM slot only) and in the 18 families that re-use a certified H4/H5 structure under a new vocabulary and layout. Family means with 95% family-bootstrap CIs. The block analysis is descriptive in the pre-registration: with 6 families its power for a moderate effect is about 0.15. In the new-structure block the licensed cell also contains an unanswered message of the recipient's own, so methods that abstain whenever any acknowledgment is missing lose J_M there.
+
+## Figure 16. H6 Part I (GPT-6 Astra): genuinely new structures vs re-surfaced ones
 
 `fig_h6_gpt_astra_blocks`
 
 J_M per method in the 6 families whose formal structure was never used before (licM slot only) and in the 18 families that re-use a certified H4/H5 structure under a new vocabulary and layout. Family means with 95% family-bootstrap CIs. The block analysis is descriptive in the pre-registration: with 6 families its power for a moderate effect is about 0.15. In the new-structure block the licensed cell also contains an unanswered message of the recipient's own, so methods that abstain whenever any acknowledgment is missing lose J_M there.
 
-## Figure 13. H6 Part I (GPT-6 Astra): discrimination and accuracy by depth
+## Figure 17. H6 Part I (Claude Sonnet 5.5): discrimination and accuracy by depth
+
+`fig_h6_claude_depth`
+
+Claude Sonnet 5.5. (a) J_D (depth 2, delivery acknowledgment), J_M (depth 3, mutual acknowledgment) and J_K (retraction) per method on the 18 new-surface families, where all three cells exist; the dotted line is the oracle. (b) Accuracy by probe depth for S0 and PAER, split by whether the correct answer is a definite value or UNKNOWN (all 24 families; family means). Whiskers: 95% family-bootstrap CIs.
+
+## Figure 18. H6 Part I (GPT-6 Astra): discrimination and accuracy by depth
 
 `fig_h6_gpt_astra_depth`
 
 GPT-6 Astra. (a) J_D (depth 2, delivery acknowledgment), J_M (depth 3, mutual acknowledgment) and J_K (retraction) per method on the 18 new-surface families, where all three cells exist; the dotted line is the oracle. (b) Accuracy by probe depth for S0 and PAER, split by whether the correct answer is a definite value or UNKNOWN (all 24 families; family means). Whiskers: 95% family-bootstrap CIs.
 
-## Figure 14. H6 Part I (GPT-6 Astra): error types in the depth-3 cells
+## Figure 19. H6 Part I (Claude Sonnet 5.5): error types in the depth-3 cells
+
+`fig_h6_claude_outcomes`
+
+Outcome of every response of Claude Sonnet 5.5 in the depth-3 licM cells, by method: over-attribution (the corrected value where UNKNOWN is warranted), false UNKNOWN (abstaining where the value is licensed), the stale misread value, another definite value, or an invalid (unparseable or failed) response. Pooled counts over responses; descriptive only, since responses within a family are not independent.
+
+## Figure 20. H6 Part I (GPT-6 Astra): error types in the depth-3 cells
 
 `fig_h6_gpt_astra_outcomes`
 
 Outcome of every response of GPT-6 Astra in the depth-3 licM cells, by method: over-attribution (the corrected value where UNKNOWN is warranted), false UNKNOWN (abstaining where the value is licensed), the stale misread value, another definite value, or an invalid (unparseable or failed) response. Pooled counts over responses; descriptive only, since responses within a family are not independent.
 
-## Figure 15. H6 Part I (GPT-6 Astra): tokens and latency per method
+## Figure 21. H6 Part I (Claude Sonnet 5.5): tokens and latency per method
+
+`fig_h6_claude_usage`
+
+Claude Sonnet 5.5 through Claude Code (`claude -p`, model alias sonnet -> claude-sonnet-5-5) on a Claude subscription (subscription; Claude Code reports a notional cost, not billed). (a) Mean output tokens per valid call as reported by the CLI; (b) wall-clock latency per call, median and inter-quartile range. Input tokens (about 21k per call, counting cache creation and cache reads) are dominated by the Claude Code harness prompt common to every method. Descriptive; latency depends on server load.
+
+## Figure 22. H6 Part I (GPT-6 Astra): tokens and latency per method
 
 `fig_h6_gpt_astra_usage`
 
-GPT-6 Astra through the Codex CLI on a ChatGPT subscription (no metered cost). (a) Mean output tokens per valid call as reported by the CLI; (b) wall-clock latency per call, median and inter-quartile range. Input tokens (about 10k per call) are dominated by the Codex harness prompt common to every method. Descriptive; latency depends on server load.
+GPT-6 Astra through the Codex CLI (gpt-6-astra, reasoning effort medium) on a ChatGPT subscription (no metered cost; the CLI reports 0 USD). (a) Mean output tokens per valid call as reported by the CLI; (b) wall-clock latency per call, median and inter-quartile range. Input tokens (about 10k per call) are dominated by the Codex harness prompt common to every method. Descriptive; latency depends on server load.
 
-## Figure 16. J_M by method: Claude (H5) next to the H6 models -- different datasets
+## Figure 23. J_M by method: Claude (H5) next to the H6 models -- different datasets
 
 `fig_jm_claude_h5_vs_h6`
 
-J_M per method with 95% family-bootstrap CIs. (a) Claude Sonnet 5.5 in the H5 confirmatory test: 12 held-out families on the H4/H5 surfaces, Claude Code harness. (b) H6 Part I model(s): 24 new families (new vocabularies and layouts; 6 never-used structures), each model through its own CLI harness. The panels differ in families, surfaces, harness and sampling, so they are shown side by side and NOT as a model ranking; the confirmatory H6 contrasts are within-model. Baseline E (one-paragraph hint) was introduced in H6, so Claude has no E bar. The Claude anchor on the H6 families has not been run.
+J_M per method with 95% family-bootstrap CIs. (a) Claude Sonnet 5.5 in the H5 confirmatory test: 12 held-out families on the H4/H5 surfaces, Claude Code harness. (b) H6 Part I model(s): 24 new families (new vocabularies and layouts; 6 never-used structures), each model through its own CLI harness. The panels differ in families, surfaces, harness and sampling, so they are shown side by side and NOT as a model ranking; the confirmatory H6 contrasts are within-model. Baseline E (one-paragraph hint) was introduced in H6, so the H5 panel has no E bar.
+
+## Figure 24. H6 Part I: Claude and GPT on the same 24 families
+
+`fig_h6_matched_claude_gpt`
+
+Claude Sonnet 5.5 (Claude Code) and GPT-6 Astra (Codex CLI, reasoning effort medium) answered the same 3,456 frozen prompts (identical bytes, same oracle targets, same order). (a) J_M per method, family means with 95% family-bootstrap CIs. (b) The contribution of PAER's evidence ledger, PAER - A1 (A1 = PAER instructions without the ledger), per model and block. (c) Per-family differences between the models (paired by family; mean and 95% family-bootstrap CI). Red: the pre-registered heterogeneity test of the H6a effect; blue: exploratory contrasts on all 24 families, Holm over these six; grey: the same within blocks (descriptive). A model at ceiling (PAER = A1 = 1) has a ledger contribution of 0 by construction. Harness, hidden reasoning and sampling differ between the two access paths, so the between-model differences describe these access conditions and are not a model ranking. The pre-registered heterogeneity test of the H6a effect (Holm over model pairs; one pair) gives +0.536 [+0.401, +0.667], p < 0.0001 (20,000 sign-flip draws).
 

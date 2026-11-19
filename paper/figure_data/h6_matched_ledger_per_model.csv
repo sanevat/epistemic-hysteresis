@@ -1,0 +1,7 @@
+contrast,mean,lo,hi,n_units,p_signflip_two_sided,model,block
+all (24),0.09523809523809523,0.052083333333333336,0.14136904761904762,24,0.00024998750062496874,claude,all
+new structure (6),0.1875,0.08333333333333333,0.2916666666666667,6,0.0625,claude,new_structure
+new surface (18),0.06448412698412698,0.027777777777777776,0.11011904761904762,18,0.01654917254137293,claude,new_surface
+all (24),0.0,0.0,0.0,24,1.0,gpt_astra,all
+new structure (6),0.0,0.0,0.0,6,1.0,gpt_astra,new_structure
+new surface (18),0.0,0.0,0.0,18,1.0,gpt_astra,new_surface

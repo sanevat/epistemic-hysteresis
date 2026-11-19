@@ -196,9 +196,10 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   Script fix (infrastructure only): the model check now reads `model_version`
   (Claude's raw `model` field is the alias `sonnet`) and skips failed calls,
   which carry no model string; GPT re-check unchanged (ALL PASS).
-- **Tokens and cost:** 2.14 M output tokens. Claude Code reports only the
-  uncached input tokens (≈2 per call; its prompt cache absorbs the rest), so the
-  input-token count is not comparable with Codex's. Claude Code reports a
+- **Tokens and cost:** 2.14 M output tokens. The record field `input_tokens`
+  holds only uncached input (≈2 per call); with cache creation and cache reads
+  from the CLI usage block (as the frozen analysis counts them) input is ≈21 k
+  tokens per call, mostly Claude Code's own harness prompt. Claude Code reports a
   notional `cost_usd` of 216.73 USD (sum over calls); nothing was billed beyond
   the subscription.
 
