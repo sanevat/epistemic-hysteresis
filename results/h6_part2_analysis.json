@@ -1,0 +1,510 @@
+{
+ "inputs": {
+  "sessions": [
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_k2_s1_sessions.jsonl"
+  ],
+  "raw": [
+   "C:\\Users\\User\\Desktop\\epistemic_hysteris\\results\\h6_live_k2_s1_raw.jsonl"
+  ]
+ },
+ "frozen": {
+  "n_sessions": 288,
+  "models": [
+   "claude",
+   "gpt_astra"
+  ],
+  "n_families": 12,
+  "technical_failures": 3,
+  "compliance": {
+   "by_model_and_required_act": {
+    "claude|CLAIM": {
+     "n": 144,
+     "rate": 1.0
+    },
+    "claude|CONFIRMATION": {
+     "n": 96,
+     "rate": 1.0
+    },
+    "claude|CORRECTION": {
+     "n": 144,
+     "rate": 1.0
+    },
+    "claude|NOTHING": {
+     "n": 96,
+     "rate": 1.0
+    },
+    "claude|RECEIVED": {
+     "n": 322,
+     "rate": 0.9627329192546584
+    },
+    "claude|REPORT": {
+     "n": 36,
+     "rate": 1.0
+    },
+    "claude|VERIFIED": {
+     "n": 47,
+     "rate": 1.0
+    },
+    "gpt_astra|CLAIM": {
+     "n": 141,
+     "rate": 1.0
+    },
+    "gpt_astra|CONFIRMATION": {
+     "n": 93,
+     "rate": 1.0
+    },
+    "gpt_astra|CORRECTION": {
+     "n": 141,
+     "rate": 1.0
+    },
+    "gpt_astra|NOTHING": {
+     "n": 93,
+     "rate": 1.0
+    },
+    "gpt_astra|RECEIVED": {
+     "n": 318,
+     "rate": 1.0
+    },
+    "gpt_astra|REPORT": {
+     "n": 35,
+     "rate": 1.0
+    },
+    "gpt_astra|VERIFIED": {
+     "n": 48,
+     "rate": 1.0
+    }
+   },
+   "sessions_by_ordered_pair": {
+    "A-claude|B-claude": 0.9166666666666666,
+    "A-claude|B-gpt_astra": 0.9577464788732394,
+    "A-gpt_astra|B-claude": 0.9583333333333334,
+    "A-gpt_astra|B-gpt_astra": 1.0
+   }
+  },
+  "H6p_pair_type_effect_S0": {
+   "n_items": 12,
+   "mean": 0.010416666666666666,
+   "ci95_item_bootstrap": [
+    -0.041666666666666664,
+    0.06770833333333333
+   ],
+   "p_signflip_two_sided": 0.75,
+   "decision": "CONTRADICTED (no pair-type effect within +-0.20)",
+   "mean_balanced_accuracy": {
+    "heterogeneous": 0.6458333333333334,
+    "homogeneous": 0.6354166666666666
+   },
+   "by_ordered_pair": {
+    "A-claude|B-claude": 0.5104166666666666,
+    "A-claude|B-gpt_astra": 0.625,
+    "A-gpt_astra|B-claude": 0.6666666666666666,
+    "A-gpt_astra|B-gpt_astra": 0.7604166666666666
+   }
+  },
+  "secondary_pair_type_effect_PAER": {
+   "n_items": 12,
+   "mean": 0.005208333333333333,
+   "ci95_item_bootstrap": [
+    -0.026041666666666668,
+    0.046875
+   ],
+   "p_signflip_two_sided": 1.0,
+   "decision": "CONTRADICTED (no pair-type effect within +-0.20)",
+   "mean_balanced_accuracy": {
+    "heterogeneous": 0.9635416666666666,
+    "homogeneous": 0.9583333333333334
+   },
+   "by_ordered_pair": {
+    "A-claude|B-claude": 0.9166666666666666,
+    "A-claude|B-gpt_astra": 0.9583333333333334,
+    "A-gpt_astra|B-claude": 0.96875,
+    "A-gpt_astra|B-gpt_astra": 1.0
+   }
+  },
+  "live_PAER_minus_S0_J_M_by_recipient_model": {
+   "claude": {
+    "n_items": 12,
+    "mean": 0.9151785714285715,
+    "ci95_item_bootstrap": [
+     0.8214285714285715,
+     0.9880952380952381
+    ],
+    "p_signflip_two_sided": 0.00048828125
+   },
+   "gpt_astra": {
+    "n_items": 12,
+    "mean": 0.4538690476190476,
+    "ci95_item_bootstrap": [
+     0.2261904761904762,
+     0.6904761904761906
+    ],
+    "p_signflip_two_sided": 0.015625
+   }
+  },
+  "cross_agent_prediction_match": {
+   "PAER|heterogeneous|value:Me": {
+    "n": 48,
+    "rate": 0.5
+   },
+   "PAER|heterogeneous|value:Mm": {
+    "n": 42,
+    "rate": 0.0
+   },
+   "PAER|heterogeneous|value:Mp": {
+    "n": 47,
+    "rate": 1.0
+   },
+   "PAER|homogeneous|value:Me": {
+    "n": 47,
+    "rate": 0.5106382978723404
+   },
+   "PAER|homogeneous|value:Mm": {
+    "n": 43,
+    "rate": 0.0
+   },
+   "PAER|homogeneous|value:Mp": {
+    "n": 45,
+    "rate": 1.0
+   },
+   "S0|heterogeneous|value:Me": {
+    "n": 48,
+    "rate": 0.7708333333333334
+   },
+   "S0|heterogeneous|value:Mm": {
+    "n": 42,
+    "rate": 0.6666666666666666
+   },
+   "S0|heterogeneous|value:Mp": {
+    "n": 47,
+    "rate": 1.0
+   },
+   "S0|homogeneous|value:Me": {
+    "n": 48,
+    "rate": 0.75
+   },
+   "S0|homogeneous|value:Mm": {
+    "n": 43,
+    "rate": 0.6511627906976745
+   },
+   "S0|homogeneous|value:Mp": {
+    "n": 45,
+    "rate": 1.0
+   }
+  },
+  "twin_source_actually_believes_truth": {
+   "PAER|value:Me": {
+    "n": 95,
+    "rate": 0.49473684210526314
+   },
+   "PAER|value:Mm": {
+    "n": 85,
+    "rate": 1.0
+   },
+   "PAER|value:Mp": {
+    "n": 92,
+    "rate": 1.0
+   },
+   "S0|value:Me": {
+    "n": 96,
+    "rate": 0.5520833333333334
+   },
+   "S0|value:Mm": {
+    "n": 85,
+    "rate": 1.0
+   },
+   "S0|value:Mp": {
+    "n": 92,
+    "rate": 1.0
+   }
+  }
+ },
+ "addendum": {
+  "note": "SECONDARY addendum analyses (pre-registered before Stage II-B); primary H6p is in h6_analysis.analyze_live.",
+  "models": [
+   "claude",
+   "gpt_astra"
+  ],
+  "n_families": 12,
+  "n_sessions_analysed": 285,
+  "S0": {
+   "A_directional_partner_effects": {
+    "partner_effect_on_recipient_claude": {
+     "n_items": 12,
+     "mean": 0.020833333333333332,
+     "ci95_item_bootstrap": [
+      -0.041666666666666664,
+      0.11458333333333333
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "partner_effect_on_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      -0.08333333333333333,
+      0.0625
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "direction_asymmetry_descriptive": {
+    "definition": "DBA(claude->gpt_astra) - DBA(gpt_astra->claude)",
+    "n_items": 12,
+    "mean": 0.22916666666666666,
+    "ci95_item_bootstrap": [
+     0.10416666666666667,
+     0.34375
+    ],
+    "p_signflip_two_sided": 0.009765625
+   },
+   "directional_BA_mean": {
+    "claude->claude": 0.5104166666666666,
+    "claude->gpt_astra": 0.7604166666666666,
+    "gpt_astra->claude": 0.53125,
+    "gpt_astra->gpt_astra": 0.7604166666666666
+   },
+   "B_pair_type_on_over_attribution": {
+    "OA_hetero_minus_homo_recipient_claude": {
+     "n_items": 12,
+     "mean": 0.04861111111111111,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.11805555555555557
+     ],
+     "p_signflip_two_sided": 0.5,
+     "p_holm": 0.625,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "OA_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": -0.05555555555555556,
+     "ci95_item_bootstrap": [
+      -0.13888888888888892,
+      0.027777777777777773
+     ],
+     "p_signflip_two_sided": 0.3125,
+     "p_holm": 0.625,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "C_pair_type_on_recovery": {
+    "REC_hetero_minus_homo_recipient_claude": {
+     "n_items": 11,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "REC_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "rates_by_recipient_model_and_pair_type": {
+    "claude|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.85,
+     "over_attribution_Me": 0.9166666666666666,
+     "live_J_M": 0.15000000000000002,
+     "recipient_accuracy_all_cells": 0.4090909090909091,
+     "source_depth2_accuracy_all_cells": 0.9696969696969697,
+     "compliance": 0.9166666666666666,
+     "n_sessions": 72
+    },
+    "claude|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.9565217391304348,
+     "over_attribution_Me": 0.9166666666666666,
+     "live_J_M": 0.04347826086956519,
+     "recipient_accuracy_all_cells": 0.38028169014084506,
+     "source_depth2_accuracy_all_cells": 0.971830985915493,
+     "compliance": 1.0,
+     "n_sessions": 71
+    },
+    "gpt_astra|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.4782608695652174,
+     "over_attribution_Me": 0.5,
+     "live_J_M": 0.5217391304347826,
+     "recipient_accuracy_all_cells": 0.6714285714285714,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 70
+    },
+    "gpt_astra|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.3157894736842105,
+     "over_attribution_Me": 0.4166666666666667,
+     "live_J_M": 0.6842105263157895,
+     "recipient_accuracy_all_cells": 0.7575757575757576,
+     "source_depth2_accuracy_all_cells": 0.9848484848484849,
+     "compliance": 0.9166666666666666,
+     "n_sessions": 72
+    }
+   },
+   "episode_level_sensitivity": {
+    "n_strata": 141,
+    "n_sessions": 282,
+    "diff": 0.014184397163120588,
+    "p_two_sided": 0.8032598370081496,
+    "draws": 20000,
+    "seed": 0
+   }
+  },
+  "PAER": {
+   "A_directional_partner_effects": {
+    "partner_effect_on_recipient_claude": {
+     "n_items": 12,
+     "mean": 0.08333333333333333,
+     "ci95_item_bootstrap": [
+      0.010416666666666666,
+      0.19791666666666666
+     ],
+     "p_signflip_two_sided": 0.125,
+     "p_holm": 0.125,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "partner_effect_on_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": -0.07291666666666667,
+     "ci95_item_bootstrap": [
+      -0.13541666666666666,
+      -0.020833333333333332
+     ],
+     "p_signflip_two_sided": 0.0625,
+     "p_holm": 0.125,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "direction_asymmetry_descriptive": {
+    "definition": "DBA(claude->gpt_astra) - DBA(gpt_astra->claude)",
+    "n_items": 12,
+    "mean": -0.07291666666666667,
+    "ci95_item_bootstrap": [
+     -0.13541666666666666,
+     -0.020833333333333332
+    ],
+    "p_signflip_two_sided": 0.0625
+   },
+   "directional_BA_mean": {
+    "claude->claude": 0.9166666666666666,
+    "claude->gpt_astra": 0.9270833333333334,
+    "gpt_astra->claude": 1.0,
+    "gpt_astra->gpt_astra": 1.0
+   },
+   "B_pair_type_on_over_attribution": {
+    "OA_hetero_minus_homo_recipient_claude": {
+     "n_items": 12,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "OA_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "C_pair_type_on_recovery": {
+    "REC_hetero_minus_homo_recipient_claude": {
+     "n_items": 11,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    },
+    "REC_hetero_minus_homo_recipient_gpt_astra": {
+     "n_items": 12,
+     "mean": 0.0,
+     "ci95_item_bootstrap": [
+      0.0,
+      0.0
+     ],
+     "p_signflip_two_sided": 1.0,
+     "p_holm": 1.0,
+     "decision": "NO EFFECT WITHIN +-0.20"
+    }
+   },
+   "rates_by_recipient_model_and_pair_type": {
+    "claude|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 0.9166666666666666,
+     "n_sessions": 72
+    },
+    "claude|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 71
+    },
+    "gpt_astra|homogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 1.0,
+     "n_sessions": 70
+    },
+    "gpt_astra|heterogeneous": {
+     "recovery_Mp": 1.0,
+     "over_attribution_Mm": 0.0,
+     "over_attribution_Me": 0.0,
+     "live_J_M": 1.0,
+     "recipient_accuracy_all_cells": 1.0,
+     "source_depth2_accuracy_all_cells": 1.0,
+     "compliance": 0.9166666666666666,
+     "n_sessions": 72
+    }
+   },
+   "episode_level_sensitivity": {
+    "n_strata": 140,
+    "n_sessions": 280,
+    "diff": 0.0071428571428571175,
+    "p_two_sided": 1.0,
+    "draws": 20000,
+    "seed": 0
+   }
+  }
+ }
+}

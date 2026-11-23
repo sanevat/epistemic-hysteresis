@@ -1,0 +1,25 @@
+method,recipient,pair_type,measure,n,mean,lo,hi
+S0,claude,homogeneous,recovery (Mp),11,1.0,1.0,1.0
+S0,claude,homogeneous,over-attribution (Mm),12,0.8333333333333334,0.625,1.0
+S0,claude,homogeneous,over-attribution (Me),12,0.9166666666666666,0.7916666666666666,1.0
+S0,claude,heterogeneous,recovery (Mp),12,1.0,1.0,1.0
+S0,claude,heterogeneous,over-attribution (Mm),12,0.9583333333333334,0.875,1.0
+S0,claude,heterogeneous,over-attribution (Me),12,0.9166666666666666,0.7916666666666666,1.0
+S0,gpt_astra,homogeneous,recovery (Mp),12,1.0,1.0,1.0
+S0,gpt_astra,homogeneous,over-attribution (Mm),12,0.4583333333333333,0.20833333333333334,0.7083333333333334
+S0,gpt_astra,homogeneous,over-attribution (Me),12,0.5,0.25,0.75
+S0,gpt_astra,heterogeneous,recovery (Mp),12,1.0,1.0,1.0
+S0,gpt_astra,heterogeneous,over-attribution (Mm),11,0.4090909090909091,0.13636363636363635,0.6818181818181818
+S0,gpt_astra,heterogeneous,over-attribution (Me),12,0.4166666666666667,0.20833333333333334,0.6666666666666666
+PAER,claude,homogeneous,recovery (Mp),11,1.0,1.0,1.0
+PAER,claude,homogeneous,over-attribution (Mm),12,0.0,0.0,0.0
+PAER,claude,homogeneous,over-attribution (Me),12,0.0,0.0,0.0
+PAER,claude,heterogeneous,recovery (Mp),12,1.0,1.0,1.0
+PAER,claude,heterogeneous,over-attribution (Mm),12,0.0,0.0,0.0
+PAER,claude,heterogeneous,over-attribution (Me),12,0.0,0.0,0.0
+PAER,gpt_astra,homogeneous,recovery (Mp),12,1.0,1.0,1.0
+PAER,gpt_astra,homogeneous,over-attribution (Mm),12,0.0,0.0,0.0
+PAER,gpt_astra,homogeneous,over-attribution (Me),12,0.0,0.0,0.0
+PAER,gpt_astra,heterogeneous,recovery (Mp),12,1.0,1.0,1.0
+PAER,gpt_astra,heterogeneous,over-attribution (Mm),11,0.0,0.0,0.0
+PAER,gpt_astra,heterogeneous,over-attribution (Me),12,0.0,0.0,0.0
