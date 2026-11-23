@@ -1,0 +1,15 @@
+PASS session rows unique  [288]
+PASS every raw call belongs to a scheduled session
+PASS logged sessions = a gap-free prefix of the frozen order  [288 of 288]
+PASS all 288 scheduled sessions logged
+INFO sessions with logged calls but no row (killed in progress; excluded): 0 []
+INFO technical failures (excluded): 3
+INFO compliant sessions: 273 of 288
+PASS Stage II-B: every logged action prompt re-renders from the agent's own prefix  [1771 steps in 288 sessions, 0 differ]
+PASS Stage II-B: every logged probe prompt re-renders from the agent's own transcript  [0 differ]
+PASS Stage II-B: in compliant sessions every receipt follows the partner's produced move  [0 violations]
+PASS Stage II-B: every answered call from the pinned model  [0 differ]
+PASS attempts within the authorized cap  [charged 2934 of 3220]
+INFO calls by model and kind: {"gpt_astra|act": 884, "claude|act": 887, "claude|probe": 538, "gpt_astra|probe": 554}
+INFO served model strings: {"gpt-6-astra": 1434, "claude-sonnet-5-5": 1425}
+ALL PASS

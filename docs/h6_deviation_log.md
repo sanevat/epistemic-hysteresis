@@ -252,6 +252,60 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - **Plan:** `docs/h6_part2_execution_plan.md`. Stage II-B awaits explicit
   authorization.
 
+### Stage II-B main run (claude × gpt_astra) — authorized by the user 2026-11-20, run 2026-11-20 to 2026-11-23
+
+- **Authorization:** the user authorized 2,928 planned invocations with a hard
+  cap of 3,220 attempts, on the existing Claude Code and Codex CLI
+  subscriptions only.
+- **Pre-execution checks** (2026-11-20, before the first call):
+  - HEAD `bd14d46`;
+  - `h6_part2_verify.py` 44/44 PASS;
+  - full offline test suite passed;
+  - `h6_part2_prepare.py --check` up to date;
+  - dry run: ledger charged 0, resume at index 0.
+- **Execution:** one segment `results/h6_live_k2_s1`, launched detached
+  (PID 17576).
+  - First call 2026-11-20 11:26, last call 2026-11-23 19:36.
+  - Result: 288/288 sessions, 2,863 logged calls, 2,934 attempts charged
+    (cap 3,220).
+  - No resume was needed. No Claude usage limit occurred.
+- **Codex latency pattern (operational, not a design change):**
+  - 80 GPT calls took more than 60 s, and no Claude call did.
+  - On 2026-11-20 and on the morning of 2026-11-23, about one Codex call every
+    10 minutes stalled. The first attempt hit the frozen 300 s timeout and was
+    retried (the frozen `max_retries`). Throughput was about one third of the
+    plan until the afternoon of 2026-11-23, when it recovered.
+  - The retried answers are ordinary successful calls from `gpt-6-astra`.
+- **Hung call, manual intervention (logged deviation):**
+  - On 2026-11-20 at 18:21 a Codex call (`codex.exe` under `node.exe`) hung and
+    the `subprocess.run` timeout did not return. This is a known Windows
+    behaviour when a grandchild process keeps the pipe open.
+  - The run was idle until 2026-11-23 10:28. The assistant then killed only
+    that `node.exe` / `codex.exe` pair.
+  - The adapter treated it as a timed-out attempt and retried it, exactly as a
+    timeout. The session continued.
+  - No code, prompt, schedule or budget was changed. No call was duplicated,
+    because the attempt was charged in the ledger before it started.
+- **Excluded sessions** (technical failure, frozen rule, not re-run): 3. In
+  each, both attempts of one GPT call timed out after 300 s.
+  - `H6_value_d11e10cr1d31e30_t3b__value__Mp__srcA__A-gpt_astra__B-gpt_astra`
+    (step 7);
+  - `H6_none_d11e11cr0d31e31_t4b__value__Mm__srcB__A-gpt_astra__B-gpt_astra`
+    (step 4);
+  - `H6_flag_d11e11cr1d31e30_t5r__value__Mm__srcB__A-claude__B-gpt_astra`
+    (step 6).
+- **Noncompliant sessions** (stop rule, kept in ITT): 12.
+  - In every one, Claude answered NOTHING where the rules required RECEIVED.
+  - Pairs: Claude–Claude 6, GPT–Claude 3, Claude–GPT 3.
+- **Integrity** (`scripts/h6_part2_integrity.py --segments s1`, written to
+  `results/h6_part2_integrity.txt`): ALL PASS.
+  - 1,771 action prompts and all probe prompts re-render from the agent's own
+    prefix.
+  - 0 receipt violations.
+  - Served models `claude-sonnet-5-5` (1,425) and `gpt-6-astra` (1,434).
+  - 4 error rows, all timeouts.
+- **Raw data committed before any analysis.**
+
 
 ### Heterogeneous pilot Claude ↔ GPT (gpt-6-astra) — NOT pre-registered; authorized by the user 2026-11-16
 

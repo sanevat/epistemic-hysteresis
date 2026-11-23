@@ -1,0 +1,7 @@
+{
+ "invocations": 2863,
+ "stopped": "",
+ "sessions.jsonl": "results/h6_live_k2_s1_sessions.jsonl",
+ "raw.jsonl": "results/h6_live_k2_s1_raw.jsonl",
+ "resumed_at_index": 0
+}

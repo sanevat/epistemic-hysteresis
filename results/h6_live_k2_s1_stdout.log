@@ -1,0 +1,12 @@
+H6 Part II k=2 ['claude', 'gpt_astra']: authorization h6-live-claude-gpt_astra, cap 3220, charged 0, left 3220
+frozen order: 288 sessions; resume at index 0; 288 to run
+  claude: claude_headless sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+  gpt_astra: codex_headless gpt-6-astra (expected gpt-6-astra, CLI 0.167.2)
+first: H6_value_d11e11cr1d31e30_t4r__value__Mp__srcB__A-claude__B-gpt_astra
+{
+ "invocations": 2863,
+ "stopped": "",
+ "sessions.jsonl": "results/h6_live_k2_s1_sessions.jsonl",
+ "raw.jsonl": "results/h6_live_k2_s1_raw.jsonl",
+ "resumed_at_index": 0
+}
