@@ -66,6 +66,9 @@ class Conversation(BaseModel):
     def render(self, item, local, probe) -> str:
         if self.method is None:
             return render_prompt(item, local, probe)
+        if self.method == "PAER11":              # H8: PAER v1.1 (rich/paer_v11.py); v1.0 stays frozen
+            from .paer_v11 import render_method as v11
+            return v11(self.method, item, local, probe)
         from .h6_methods import render_method   # delegates to the frozen rich/paer.py for H5 methods
         return render_method(self.method, item, local, probe)
 

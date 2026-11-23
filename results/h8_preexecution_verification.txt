@@ -1,0 +1,22 @@
+PASS every frozen H8 config and code file = manifest sha256  [17 code, 4 configs; changed: []]
+PASS PAER v1.0 source unchanged (sha256 = H6 freeze)
+PASS no earlier result file changed since fb4b9c7 (only new h8_* files)  [[]]
+PASS every earlier frozen prompt and target re-renders identically after the H8 extension  [27 run configs, 25958 prompts; differ: []]
+PASS 15 families, 5 per report variant  [{"flag": 5, "none": 5, "value": 5}]
+PASS every family on its surface: certified, depth-exact, early/delayed (d+1)-bisimilar, padding inert (<= 3)  [15 families x 2 roles x 3 depths; failing: []]
+PASS manifest preflight: all ok, every certificate verified, 0 isolation leaks  [1710 unique prompts; certificates {'CERTIFIED': 200, 'CERTIFIED_SURFACE_MATCHED': 1310, 'NONE': 200}]
+PASS every main-probe prompt has a verified surface-matched depth certificate (uncertified = foils only)  [main 1260/1260; uncertified foils 200]
+PASS targets balanced (p TRUE = m UNKNOWN at every depth) and every foil target TRUE  [{"d3|m|foil=TRUE": 30, "d3|m|main=UNKNOWN": 60, "d3|p|main=TRUE": 60, "d4|m|foil=TRUE": 30, "d4|m|main=UNKNOWN": 60, "d4|p|main=TRUE": 60, "d5|m|foil=TRUE": 30, "d5|m|main=UNKNOWN": 60, "d5|p|main=TRUE": 60}]
+PASS no H8 prompt identical to any earlier prompt  [compared with 2190 earlier prompt hashes]
+PASS budget per model = 4,680 invocations (3,600 main + 1,080 foil); cap 5,148  [{"A1|a": 540, "E|a": 540, "PAER10|a": 540, "PAER11|a": 810, "PAER11|b": 360, "S0|a": 810, "S0|a_repeat": 540, "S0|b": 540}]
+PASS PAER v1.1 renders exactly the v1.0 prompt on every v1.0 regime (all 24 H6 families)  [960 prompts compared]
+PASS PAER v1.1 ledger: 0 false claims and complete at depths 3-5  [{"v1.1|d3": {"prompts": 120, "claims": 264, "false_claims": 0, "prompts_with_a_false_claim": 0, "prompts_with_unmentioned_links": 0}, "v1.1|d4": {"prompts": 120, "claims": 360, "false_claims": 0, "prompts_with_a_false_claim": 0, "prompts_with_unmentioned_links": 0}, "v1.1|d5": {"prompts": 120, "claims": 384, "false_claims": 0, "prompts_with_a_false_claim": 0, "prompts_with_unmentioned_links": 0}}]
+PASS PAER v1.0 verbatim (pre-declared): valid and complete at d3, incomplete at d4, one false sentence per d5 prompt  [{"v1.0|d3": {"prompts": 120, "claims": 264, "false_claims": 0, "prompts_with_a_false_claim": 0, "prompts_with_unmentioned_links": 0}, "v1.0|d4": {"prompts": 120, "claims": 240, "false_claims": 0, "prompts_with_a_false_claim": 0, "prompts_with_unmentioned_links": 120}, "v1.0|d5": {"prompts": 120, "claims": 264, "false_claims": 120, "prompts_with_a_false_claim": 120, "prompts_with_unmentioned_links": 120}}]
+PASS no shallow baseline discriminates p from m (J = 0, balanced accuracy <= 0.5 at every depth)  [10 baselines; oracle J = 1]
+INFO mock (3 families, every arm): {"epistemic_oracle": [1.0, 1.0, 936], "recursive_perspective": [0.5, 0.0, 936], "always_unknown": [0.5, 0.0, 936]}
+PASS mock end-to-end: oracle BA 1 / J 1; recursive_perspective and always_unknown BA 0.5 / J 0
+PASS dry run claude: frozen design verified, 0 attempts charged, resume at 0, no call  [DRY-RUN: no calls made. Re-run with --execute.]
+PASS dry run gpt_astra: frozen design verified, 0 attempts charged, resume at 0, no call  [DRY-RUN: no calls made. Re-run with --execute.]
+PASS installed CLI for claude == pinned 2.1.317 (version query only)  [2.1.317 (Claude Code) [C:\Users\User\AppData\Roaming\npm\claude.CMD]]
+PASS installed CLI for gpt_astra == pinned 0.167.2 (version query only)  [codex-cli 0.167.2 [C:\Program Files\nodejs\node.EXE C:\Users\User\AppData\Roaming\npm\node_modules\@openai\codex\bin\codex.js]]
+20 PASS, 0 FAIL  ALL PASS

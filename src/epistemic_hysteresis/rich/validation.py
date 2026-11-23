@@ -142,7 +142,8 @@ def verify_certificate(item: Item, cert: dict) -> bool:
     if not cert.get("status", "").startswith("CERTIFIED"):
         return False
     sys, i = build_system(item)
-    probe = next(p for p in standard_probes() if p.key == cert["probe"])
+    from .model import PROBE_SETS          # any frozen probe set (H8: alternating chains up to depth 5)
+    probe = next(p for ps in PROBE_SETS.values() for p in ps() if p.key == cert["probe"])
     j = sys.index(next(r for r in sys.runs if dict(r.hidden) == cert["r_prime"]))
     k = probe.depth
     lower = agent_rooted_equivalent(sys, i, sys, j, probe.agent, k - 1)

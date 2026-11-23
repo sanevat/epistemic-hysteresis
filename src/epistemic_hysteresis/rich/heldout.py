@@ -87,6 +87,10 @@ def resolve_item(name: str, layout: str = "a", source: str = "A", para: str = "t
         if name.startswith("H6_") and h6.exists():
             from .h6_design import item_for_cell as h6_item, load_families
             return h6_item(name, load_families(str(h6)), layout, source, para)
+        h8 = FsPath("configs/h8_families.json")    # frozen H8 families (depth ladder, own surface)
+        if name.startswith("H8_") and h8.exists():
+            from .h8_design import item_for_cell as h8_item
+            return h8_item(name, layout, source, para, str(h8))
         raise KeyError(f"unknown F2-HO-R item {name!r}")
     base = ho[name]
     return base.with_(item_id=f"{name}__{layout}__src{source}__{para}", layout=layout,

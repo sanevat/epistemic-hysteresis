@@ -1,0 +1,7 @@
+version,depth,prompts,claims,false_claims,share_prompts_with_false_claim,share_prompts_incomplete
+v1.0,3,120,264,0,0.0,0.0
+v1.0,4,120,240,0,0.0,1.0
+v1.0,5,120,264,120,1.0,1.0
+v1.1,3,120,264,0,0.0,0.0
+v1.1,4,120,360,0,0.0,0.0
+v1.1,5,120,384,0,0.0,0.0

@@ -1,0 +1,33 @@
+{
+ "_README": "sha256 over (prompt sha256 | oracle target) of every prompt of every frozen run config in configs/, rendered at fb4b9c7 BEFORE the additive H8 protocol extension (no model call). scripts/h8_verify.py re-renders them with the current code and requires identity.",
+ "commit": "fb4b9c7",
+ "configs": {
+  "configs/f2r_heldout_claude_headless.json": "6c8b77a0e2b8a16d605cbf158c79769a255d8d0a76ee688f97b9faf8d6998735 n=288",
+  "configs/f2r_heldout_mock.json": "6c8b77a0e2b8a16d605cbf158c79769a255d8d0a76ee688f97b9faf8d6998735 n=288",
+  "configs/f2r_heldout_t2_claude_headless.json": "f5ee33061f8ee1032c839e9f0732f7b9317bcc198348817aad2c0a993645295f n=288",
+  "configs/f2r_pilot160_claude_headless.json": "6077bd04ffcb310f11c5ac2d548f8a9545bf2c3f7d7de0ca57c378585d3593fe n=160",
+  "configs/f2r_pilot160_mock.json": "6077bd04ffcb310f11c5ac2d548f8a9545bf2c3f7d7de0ca57c378585d3593fe n=160",
+  "configs/f2r_pilot_claude_headless.json": "a7ef7e3c6ad1871066339f89a6c8b92b98a23331d4283091970a0ebf58348cc4 n=320",
+  "configs/f2r_pilot_mock.json": "a7ef7e3c6ad1871066339f89a6c8b92b98a23331d4283091970a0ebf58348cc4 n=320",
+  "configs/f2r_stability_claude_headless.json": "6077bd04ffcb310f11c5ac2d548f8a9545bf2c3f7d7de0ca57c378585d3593fe n=160",
+  "configs/f2r_stability_mock.json": "6077bd04ffcb310f11c5ac2d548f8a9545bf2c3f7d7de0ca57c378585d3593fe n=160",
+  "configs/h1_h2_claude_headless.json": "9771e2a8d10fe4ec2ce2b87d386946fbc811884034e7d1c61b158abed2494e35 n=1448",
+  "configs/h1_h2_feasibility_claude_headless.json": "bcbadabd7e59469fbe092caf333835308458991c8aaaefdab2ce7128dba3abd8 n=728",
+  "configs/h3_h4_claude_headless.json": "90c1c34fb989a0ccae60476f22416501d7a9d53da6d0483fcb1348f224d11929 n=1224",
+  "configs/h3_h4_feasibility_claude_headless.json": "134a45632bfcbb8093d7add69224b9d8db719c304c076c168a4eaa48fd423ba8 n=720",
+  "configs/h5_dev_claude_headless.json": "6fe0b2b49b70a7f5eb5049d1ee472658619a2d6e69a83c07170583671de02f03 n=288",
+  "configs/h5_test_claude_headless.json": "c7b0642e15ce1059617d0413b58cfe2471f8ff2090b29b40b423a5532952cc6d n=2304",
+  "configs/h5_test_feasibility_claude_headless.json": "dafb11a11d98af9491f16343dcca0922894e5d8c30a40ac8acd69d180924698f n=1536",
+  "configs/h6_single_claude.json": "1c050ee6360259221132c66257b59a9dfe6058848a0e9a4b42eb02a7d6da8655 n=3456",
+  "configs/h6_single_gpt_astra.json": "1c050ee6360259221132c66257b59a9dfe6058848a0e9a4b42eb02a7d6da8655 n=3456",
+  "configs/h6_single_gpt_codex.json": "1c050ee6360259221132c66257b59a9dfe6058848a0e9a4b42eb02a7d6da8655 n=3456",
+  "configs/h6_single_schedule.json": "1c050ee6360259221132c66257b59a9dfe6058848a0e9a4b42eb02a7d6da8655 n=3456",
+  "configs/h6_single_schedule_feasibility.json": "39685eccec8722c7cbcf18b72d432f238ea124d99105b6877423e747b9dd95f2 n=1728",
+  "configs/h6_smoke_claude.json": "090dfc3dd9fd0e1ad757cc64ff1c1f46fa690eda8b9ff5a9338d641c611c0b5e n=1",
+  "configs/h6_smoke_gpt_astra.json": "090dfc3dd9fd0e1ad757cc64ff1c1f46fa690eda8b9ff5a9338d641c611c0b5e n=1",
+  "configs/h6_smoke_gpt_codex.json": "d52e402cb3c7635988a77a594cb96b5cdc80e7037d96a27f466ad5268a9b8713 n=3",
+  "configs/h6_smoke_gpt_codex_r2.json": "d52e402cb3c7635988a77a594cb96b5cdc80e7037d96a27f466ad5268a9b8713 n=3",
+  "configs/h6_smoke_gpt_codex_r3.json": "d52e402cb3c7635988a77a594cb96b5cdc80e7037d96a27f466ad5268a9b8713 n=3",
+  "configs/h6_smoke_gpt_codex_r4.json": "d52e402cb3c7635988a77a594cb96b5cdc80e7037d96a27f466ad5268a9b8713 n=3"
+ }
+}

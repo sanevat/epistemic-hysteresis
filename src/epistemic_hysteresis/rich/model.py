@@ -316,4 +316,23 @@ def extended_probes(a: str = "A", b: str = "B") -> List[Probe]:
     return standard_probes(a, b) + [Probe("K" + a, (("K", a),)), Probe("K" + b, (("K", b),))]
 
 
-PROBE_SETS = {"standard": standard_probes, "extended": extended_probes}
+def alternating_chain(start: str, depth: int) -> str:
+    """'ABAB...' of the given depth, starting with ``start``."""
+    out = [start]
+    for _ in range(depth - 1):
+        out.append("B" if out[-1] == "A" else "A")
+    return "".join(out)
+
+
+def h8_probes(a: str = "A", b: str = "B") -> List[Probe]:
+    """H8 (additive): alternating BELIEF chains of depth 1-5 from each agent.
+    Non-alternating chains reduce by KD45 introspection (B_X B_X = B_X)."""
+    out = []
+    for d in range(1, 6):
+        for st in (a, b):
+            key = alternating_chain(st, d)
+            out.append(Probe(key, tuple(("B", x) for x in key)))
+    return out
+
+
+PROBE_SETS = {"standard": standard_probes, "extended": extended_probes, "h8": h8_probes}

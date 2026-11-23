@@ -165,7 +165,7 @@ def legacy_translation(item: Item):
             if item.reports:
                 claim(r, s, h["loc"], h["d3"])
 
-    for blk in {"a": (mis, cor, rcp), "b": (mis, cor, rcp), "r": (mis, cor, rcp)}[item.layout]:
+    for blk in {"a": (mis, cor, rcp), "b": (mis, cor, rcp), "r": (mis, cor, rcp)}[item.layout[0]]:   # H8 padded layouts a<k>/b<k>
         blk()
     return ScenarioSpec(id=f"legacy__{item.item_id}", title="legacy translation", variables=[
         VariableSpec(name=q, domain=DOMAINS[item.para], world_value=TRUTH[item.para])],

@@ -33,6 +33,17 @@ Protocol rules (common knowledge, stated in every prompt):
 An ITEM fixes the protocol variant, the layout (when s's verification and
 correction happen relative to the filler notices) and the ACTUAL run.
 
+H8 extension (additive; every earlier regime, layout and surface is unchanged):
+  * ``ack`` = "mutual2" / "mutual3" -- a CONFIRMATION CHAIN of length C = 2 / 3:
+    as "mutual", and each confirmation is confirmed in turn by its receiver
+    (f3: r -> s "Got your confirmation."; f4: s -> r "Got your confirmation of my
+    confirmation."). Every confirmation can be lost; the last one is not answered.
+    "mutual" is the chain of length 1. Each extra link adds one level of genuine
+    epistemic depth (docs/h8_preregistration.md).
+  * layouts "a<k>" / "b<k>" (k = 1..3): layout a / b with k extra public notices
+    (prompt-length padding; epistemically inert, checked by bisimulation).
+  * surfaces t7-t10: new vocabularies never shown to any model before H8.
+
 H3/H4 extension (defaults reproduce the frozen protocol exactly):
   * ``ack`` -- acknowledgment regime of the CORRECTION m2 only:
       "delivery" (default, frozen): r answers the correction with "received" (e2);
@@ -67,6 +78,23 @@ DOMAINS.update({"t3": ("COPPER", "NICKEL", "ZINC"), "t4": ("GARNET", "ONYX", "TO
 TRUTH.update({"t3": "NICKEL", "t4": "TOPAZ", "t5": "DELTA", "t6": "MEADOW"})
 WRONG.update({"t3": "COPPER", "t4": "GARNET", "t5": "KAPPA", "t6": "SUMMIT"})
 VARS.update({"t3": "shelf", "t4": "vault", "t5": "batch", "t6": "route"})
+
+# H8 surfaces (additive; never shown to any model before H8).
+DOMAINS.update({"t7": ("AMBER", "COBALT", "JADE"), "t8": ("FALCON", "HERON", "RAVEN"),
+                "t9": ("LIMA", "OSLO", "PERTH"), "t10": ("ARGON", "BORON", "XENON")})
+TRUTH.update({"t7": "COBALT", "t8": "RAVEN", "t9": "LIMA", "t10": "BORON"})
+WRONG.update({"t7": "JADE", "t8": "HERON", "t9": "PERTH", "t10": "ARGON"})
+VARS.update({"t7": "dock", "t8": "lane", "t9": "crate", "t10": "slot"})
+# H8 padding notices (public, reliable; used only by the padded layouts a<k> / b<k>).
+PAD_NOTICES = ("the backup runs on MONDAY", "the archive code is 47", "the printer is on floor 3")
+# H8 confirmation chains: ack regime -> chain length C, and the texts of the links.
+CHAIN = {"mutual": 1, "mutual2": 2, "mutual3": 3}
+CONFIRMATIONS = ("Got your 'received' for my correction.", "Got your confirmation.",
+                 "Got your confirmation of my confirmation.")
+
+
+def chain_len(item: "Item") -> int:
+    return CHAIN.get(item.ack, 0)
 
 # Failure costs (plausibility). Settings for the sensitivity analysis.
 PLAUSIBILITY = {
@@ -113,6 +141,9 @@ def _canonical(h: Dict[str, object], item: Item) -> Optional[Dict[str, object]]:
         h["e2"] = 1
     if "f2" in h and not (sends_m2 and h["d2"] and h["e2"]):
         h["f2"] = 1
+    for j in (3, 4):                     # H8 chains: a link is sent only if the previous one arrived
+        if f"f{j}" in h and not (sends_m2 and h["d2"] and h["e2"] and all(h[f"f{k}"] for k in range(2, j))):
+            h[f"f{j}"] = 1
     if not (item.reports and h["cr"]):
         h["d3"] = 1
     if not (item.reports and h["cr"] and h["d3"]):
@@ -130,6 +161,11 @@ def _kappa(h, item: Item) -> int:
         losses += (sends_m2 and h["d2"] and not h["e2"])
     if item.ack == "mutual":
         losses += (sends_m2 and h["d2"] and h["e2"] and not h["f2"])
+    elif item.ack in ("mutual2", "mutual3"):      # H8 confirmation chain
+        prev = sends_m2 and h["d2"] and h["e2"]
+        for j in range(2, chain_len(item) + 2):
+            losses += (prev and not h[f"f{j}"])
+            prev = prev and h[f"f{j}"]
     reports = item.reports and h["cr"]
     losses += (reports and not h["d3"]) + (reports and h["d3"] and not h["e3"])
     k += sum(1 for var, val in item.presume if h.get(var, val) != val)
@@ -177,6 +213,14 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
                         o[s].append(Obs("sent", f"You sent Agent {r}: \"{conf}\"", None, s, "ack2"))
                         if h["f2"]:
                             o[r].append(Obs("recv", f"Agent {s} sent you: \"{conf}\"", None, s, "ack2"))
+                    elif item.ack in ("mutual2", "mutual3"):     # H8 confirmation chain
+                        for j in range(2, chain_len(item) + 2):
+                            snd, rcv = (s, r) if j % 2 == 0 else (r, s)
+                            conf = CONFIRMATIONS[j - 2]
+                            o[snd].append(Obs("sent", f"You sent Agent {rcv}: \"{conf}\"", None, snd, f"ack{j}"))
+                            if not h[f"f{j}"]:
+                                break
+                            o[rcv].append(Obs("recv", f"Agent {snd} sent you: \"{conf}\"", None, snd, f"ack{j}"))
 
     def block_rcp():
         if h["cr"]:
@@ -195,13 +239,15 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
                         o[r].append(Obs("recv", f"Agent {s} replied: \"received\" (to your report).",
                                         None, s, "ack"))
 
+    pad = int(item.layout[1:] or 0)       # H8 padded layouts a<k> / b<k>; frozen layouts have pad 0
+
     def block_fill():
-        for n in NOTICES:
+        for n in NOTICES + PAD_NOTICES[:pad]:
             both(n)
 
     order = {"a": (block_mis, block_cor, block_fill, block_rcp),
              "b": (block_mis, block_fill, block_cor, block_rcp),
-             "r": (block_fill, block_mis, block_cor, block_rcp)}[item.layout]
+             "r": (block_fill, block_mis, block_cor, block_rcp)}[item.layout[0]]
     for blk in order:
         blk()
     return o
@@ -215,10 +261,13 @@ def build_system(item: Item) -> Tuple[System, int]:
     D = DOMAINS[item.para]
     runs = {}
     f2s = (0, 1) if item.ack == "mutual" else (None,)
-    for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3, f2 in product(D, D, *([(0, 1)] * 8), f2s):
+    fvars = [f"f{j}" for j in range(2, chain_len(item) + 2)] if item.ack in ("mutual2", "mutual3") else []
+    for loc, ra, d1, e1, cs, d2, e2, cr, d3, e3, f2, *fx in product(D, D, *([(0, 1)] * 8), f2s,
+                                                                    *([(0, 1)] * len(fvars))):
         h = dict(loc=loc, ra=ra, d1=d1, e1=e1, cs=cs, d2=d2, e2=e2, cr=cr, d3=d3, e3=e3)
         if f2 is not None:
             h["f2"] = f2
+        h.update(zip(fvars, fx))
         h = _canonical(h, item)
         key = tuple(sorted(h.items()))
         if key in runs:
@@ -231,6 +280,8 @@ def build_system(item: Item) -> Tuple[System, int]:
                 d2=1, e2=1, cr=1, d3=1, e3=1)
     if item.ack == "mutual":
         base["f2"] = 1
+    for j in (range(2, chain_len(item) + 2) if item.ack in ("mutual2", "mutual3") else ()):
+        base[f"f{j}"] = 1
     actual = _canonical({**base, **dict(item.actual)}, item)
     return sys, sys._index[tuple(sorted(actual.items()))]
 
@@ -258,6 +309,17 @@ def protocol_rules(item: Item) -> str:
         lines.append(f"- When Agent {s} gets the \"received\" reply to its correction, it confirms it by "
                      f"sending Agent {r} \"Got your 'received' for my correction.\" This confirmation "
                      "can also be lost and is not itself answered.")
+    elif item.ack in ("mutual2", "mutual3"):          # H8 confirmation chain
+        txt = (f"- When Agent {s} gets the \"received\" reply to its correction, it confirms it by sending "
+               f"Agent {r} \"Got your 'received' for my correction.\" When Agent {r} gets that confirmation, "
+               f"it confirms it in turn by sending Agent {s} \"Got your confirmation.\"")
+        last = "Got your confirmation."
+        if item.ack == "mutual3":
+            txt += (f" When Agent {s} gets that, it sends Agent {r} \"Got your confirmation of my "
+                    "confirmation.\"")
+            last = "Got your confirmation of my confirmation."
+        lines.append(txt + f" Every confirmation can also be lost; the last one (\"{last}\") is not itself "
+                           "answered.")
     if item.reports and item.report_kind == "flag":
         lines.append(f"- If Agent {r} verifies, it tells Agent {s} that it has verified (without "
                      "stating the value).")
