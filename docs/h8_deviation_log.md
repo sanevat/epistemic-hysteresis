@@ -38,3 +38,35 @@
   - `tests/test_h8.py`.
 - **Earlier experiments:** nothing was run or changed (H1–H7). H7 Stage B, the
   original H3 and the H5b live-probe extension remain unrun.
+
+## GPT-only authorization, Codex watchdog, confound addendum — 2026-11-24 (before any H8 call)
+
+- **Authorization (user, 2026-11-24):** the GPT-6 Astra portion of H8 only:
+  4,680 planned invocations, strict cap 5,148 attempts (ledger
+  `h8-gpt_astra`), Codex CLI subscription only, no metered API fallback. The
+  Claude H8 portion, H7, H3 and any other experiment are **not** authorized.
+  H8d (generalization across models) therefore cannot be evaluated in this
+  stage and will be reported as "not evaluated", not as a verdict.
+- **Codex watchdog (authorized by the user).** New operational tool:
+  `src/epistemic_hysteresis/agents/codex_watchdog.py` and
+  `scripts/codex_watchdog.py`. It is a separate detached process attached to
+  the runner PID.
+  - It terminates only `node.exe` / `codex.exe` descendants of that runner
+    that were created after the watchdog started and are older than 420 s,
+    together with everything they spawned. 420 s is the frozen adapter
+    timeout of 300 s plus 120 s of grace.
+  - It is PID-reuse safe, logs crash-safely (JSONL, fsync), stops after at
+    most 200 terminations, never starts a process and never re-sends a prompt.
+  - Retries stay the adapter's (`max_retries` 2), and every attempt is charged
+    to the ledger and the cap. Usage limits still stop the run
+    (`QuotaExhausted`).
+  - Tested offline in `tests/test_codex_watchdog.py`, with no model call. The
+    tests include an end-to-end reproduction of the H6 Part II Windows pipe
+    hang, using the real adapter and a fake CLI: 2 attempts charged, one
+    record, no duplicate.
+  - No frozen file is changed. The manifest hashes are identical and
+    `scripts/h8_verify.py` gives 20 PASS.
+- **Depth-role confound documented** in `docs/h8_depth_role_confound.md`. The
+  asked agent is the recipient at d3 and d5 and the source at d4. H8a
+  (d5 − d3) is role-matched; H8b and H8c pool d4–5 and are role-mixed.
+  Documentation only: no outcome, rule or analysis changed.

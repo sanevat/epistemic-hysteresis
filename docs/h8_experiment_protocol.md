@@ -1,4 +1,4 @@
-# H8 — execution plan (prepared 2026-11-23/24; NOT RUN, awaiting authorization)
+# H8 — execution plan (prepared 2026-11-23/24; GPT slot authorized 2026-11-24, Claude slot not authorized)
 
 - **Status:** no H8 model call has been made.
 - **Design:** `docs/h8_preregistration.md`, frozen in `results/h8_manifest.json`.
@@ -57,7 +57,9 @@ Start-Process python 'scripts/h8_run.py','--slot','gpt_astra','--prefix','result
 - CLI or model drift stops the run.
 - Without `--execute` it is a dry run.
 
-**Open operational option** (not part of the design; needs the user's approval): a detached watchdog that kills only a `codex.exe` older than about 6 minutes. This enforces the frozen 300 s timeout when Windows fails to.
+**Codex watchdog** (authorized 2026-11-24, operational and not part of the design): `scripts/codex_watchdog.py --root-pid <runner pid> --log results/<prefix>_watchdog.jsonl`, started detached right after the GPT runner. It terminates only stalled `node.exe`/`codex.exe` descendants of that runner older than 420 s (frozen timeout 300 s + 120 s grace), at most 200 times, with a crash-safe JSONL log. It never starts a call; the adapter's bounded retry and the ledger cap are unchanged. See `docs/h8_deviation_log.md`.
+
+**Authorization status (2026-11-24):** only the GPT-6 Astra slot (`h8-gpt_astra`, 4,680 planned, cap 5,148) is authorized. The Claude slot is not. Depth-role confound: `docs/h8_depth_role_confound.md`.
 
 ## After the run
 
