@@ -1,0 +1,16 @@
+frozen H8 design verified against results/h8_manifest.json
+h8-gpt_astra: model gpt-6-astra (expected gpt-6-astra, CLI 0.167.2)
+authorization h8-gpt_astra: cap 5148, charged 0, left 5148
+frozen order: 3600 conversations; resume at index 0; 3600 to run
+first: H8_value_d11e11cr0d31e31_t9__d3__m__b3__srcB__t9__r0__mPAER11
+{
+ "invocations": 4680,
+ "subprocess_attempts": 4687,
+ "budget_charged": 4687,
+ "cost_usd": 0.0,
+ "cli_version": "codex-cli 0.167.2 [C:\\Program Files\\nodejs\\node.EXE C:\\Users\\User\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js]",
+ "elapsed_s": 89514.6,
+ "stopped": "",
+ "sessions.jsonl": "results/h8_gpt_astra_s1_sessions.jsonl",
+ "raw.jsonl": "results/h8_gpt_astra_s1_raw.jsonl"
+}

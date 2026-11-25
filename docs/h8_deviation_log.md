@@ -70,3 +70,38 @@
   asked agent is the recipient at d3 and d5 and the source at d4. H8a
   (d5 − d3) is role-matched; H8b and H8c pool d4–5 and are role-mixed.
   Documentation only: no outcome, rule or analysis changed.
+
+## GPT-6 Astra run — 2026-11-24 11:34 to 2026-11-25 14:26 (segment `results/h8_gpt_astra_s1`)
+
+- **Outcome:** one segment and no resume. The run covered 3,600/3,600
+  conversations and 4,680/4,680 planned calls, in the frozen randomized order.
+- **Accounting:** 4,687 subprocess attempts were charged to the ledger
+  `h8-gpt_astra` (cap 5,148). 7 calls needed a retry. Cost was $0, on the
+  Codex CLI subscription. All answered calls came from `gpt-6-astra` through
+  codex-cli 0.167.2.
+- **Integrity:** every executed prompt's sha256 equals the frozen manifest, and
+  every logged target equals the frozen oracle target.
+  `scripts/h8_integrity.py` passes (`results/h8_gpt_astra_integrity.txt`).
+- **Technical failures:** 2 calls failed both allowed attempts. Under the
+  preregistered missing-data rule they are excluded and are not re-run.
+  - `…t8__d4__p__b__srcB__t8__r1__mS0`, probe BABA: "Reconnecting... 2/5
+    (request timed out)".
+  - `…t8__d5__p__a1__srcA__t8__r101__mS0`, probe BABAB: "Reconnecting... 2/5
+    (workspace routing discovery failed)". This happened right after the wake
+    from the second sleep (below).
+- **The host PC went to sleep twice** (Windows Power-Troubleshooter log). The
+  runner and the watchdog were suspended and resumed. No call was lost or
+  duplicated.
+  - 2026-11-24 15:53 to 16:25.
+  - 2026-11-25 05:03 to 13:12 (woken by the power button).
+- **Watchdog:** 2 termination events and no errors.
+  - At wake 1, a call aged 2,160 s by wall clock was already gone, so nothing
+    was terminated.
+  - At wake 2, a call started before the sleep (wall-clock age 29,341 s) was
+    terminated, and the adapter's bounded retry followed.
+  - Known limitation, now observed: the age is measured in wall-clock time,
+    so time spent asleep counts toward the 420 s limit. A call that was
+    in flight across a sleep can therefore be terminated on wake. The effect
+    is at most one retry attempt charged to the cap. It never produces a
+    duplicate answer, and it did not change the prompt or target of any call.
+- **Not run:** Claude H8, H7, H3 and any other experiment.

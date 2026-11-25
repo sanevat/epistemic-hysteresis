@@ -1,0 +1,24 @@
+PASS 3,600 session records (frozen order)  [3600]
+PASS no duplicate conversation
+PASS sessions order == frozen order
+PASS 4,680 raw call records (= planned)  [4680]
+PASS each scheduled (conversation, probe) called exactly once  [missing 0, extra 0]
+PASS executed prompt sha256 == frozen manifest (certified, isolation-checked) for every call  [0 differ]
+PASS logged targets == frozen oracle targets  [0 differ]
+PASS all answered calls from gpt-6-astra  [{'gpt-6-astra': 4678}]
+PASS one CLI version == pinned 0.167.2  [{'codex-cli 0.167.2'}]
+PASS calls per arm == frozen budget  [{'PAER11|b': 360, 'S0|b': 540, 'PAER11|a': 810, 'A1|a': 540, 'S0|a_repeat': 540, 'PAER10|a': 540, 'S0|a': 810, 'E|a': 540}]
+INFO ledger h8-gpt_astra: 1 start / 1 finish; charged 4687; attempts summed over records 4687; cap 5148
+PASS every segment finished in the ledger
+PASS attempts within authorized cap
+INFO technical failures (excluded, missing-data rule): 2
+     H8_none_d11e11cr1d31e31_t8__d4__p__b__srcB__t8__r1__mS0 probe BABA: exit 0: Reconnecting... 2/5 (request timed out)
+     H8_flag_d11e11cr0d31e31_t8__d5__p__a1__srcA__t8__r101__mS0 probe BABAB: exit 0: Reconnecting... 2/5 (workspace routing discovery failed)
+INFO retried calls (attempts > 1): 7
+INFO parse_status: {'unknown': 1593, 'value': 3085, 'error': 2}
+INFO tokens in 49,149,408 out 713,528; cost_usd 0 (subscription)
+INFO watchdog: 2 terminations; events {'start': 1, 'heartbeat': 97, 'kill': 2, 'root_exit': 1}
+     t=1795533911.278: codex.exe age 2159.8 s -> gone, node.exe age 2159.9 s -> gone
+     t=1795608764.584: codex.exe age 29341.4 s -> terminated, node.exe age 29341.5 s -> terminated
+PASS watchdog within its kill budget, no errors
+ALL PASS
