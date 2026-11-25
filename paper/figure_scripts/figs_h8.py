@@ -357,11 +357,93 @@ def fig_h8r_design(path="results/h8r_power.json"):
           "prompts (15 families x 2 roles), not by replicates.", [path], [d1], files)
 
 
+H8R_ARMS = (("S0|a", "S0 standard", OI["grey"], "o"), ("PAER11|a", "PAER v1.1", OI["black"], "s"),
+             ("E|a", "E hint", OI["purple"], "^"), ("A1|a", "A1 no ledger", OI["orange"], "v"))
+H8R_PRIMARY = (("R1_PAER11_minus_S0_J_d5", "R1"), ("R2_depth_BA_d5_minus_d3_S0", "R2"),
+               ("R3_PAER11_minus_E_J_pooled_d3_d5", "R3"), ("R4_PAER11_minus_A1_J_pooled_d3_d5", "R4"))
+
+
+def fig_h8r_results(path="results/h8r_analysis.json"):
+    if not K.exists(path):
+        print("H8-R analysis missing: H8-R result figure skipped (H8-R not run)")
+        return
+    res = K.jload(path)
+    models = [m for m in SLOTS if m in res["per_model"]]
+    rows = []
+    fig = plt.figure(figsize=(K.FULL, 3.6))
+    gs = fig.add_gridspec(1, len(models) + 1, width_ratios=[1] * len(models) + [1.3], wspace=0.3)
+    axs = [fig.add_subplot(gs[0, c]) for c in range(len(models))]
+    for c, m in enumerate(models):
+        ax = axs[c]
+        ps = res["per_model"][m]["secondary"]["per_family_summaries"]
+        for k, (arm, lab, col, mk) in enumerate(H8R_ARMS):
+            xs, ys, lo, hi = [], [], [], []
+            for d in (3, 5):
+                s = ps.get(f"{arm}|d{d}|J")
+                if not s or s["mean"] is None:
+                    continue
+                rr = _row(s)
+                xs.append(d + (k - 1.5) * 0.12)
+                ys.append(rr["mean"])
+                lo.append(rr["mean"] - rr["lo"])
+                hi.append(rr["hi"] - rr["mean"])
+                fa = ps.get(f"{arm}|d{d}|foil_acc", {}).get("mean")
+                rows.append({"panel": "J_by_arm_depth", "model": m, "arm": arm, "depth": d, **rr,
+                             "n_families": s["n_items"], "foil_accuracy": fa})
+            ax.errorbar(xs, ys, yerr=[lo, hi], fmt=mk + "-", color=col, ms=3, lw=0.8, label=lab)
+        ax.set_xticks((3, 5), ["3\n(recipient)", "5\n(recipient)"])
+        ax.set_xlim(2.5, 5.5)
+        ax.set_ylim(-0.1, 1.05)
+        ax.axhline(0, color=OI["grey"], lw=0.5, ls=":")
+        ax.set_xlabel("depth of the probe")
+        if c == 0:
+            ax.set_ylabel("J = attrib(p) − attrib(m)")
+        ax.set_title(f"({'ab'[c]}) {K.MODEL_LABEL[m]}", loc="left")
+    h, l = axs[0].get_legend_handles_labels()
+    axs[0].legend(h, l, loc="lower left", fontsize=5.6)
+    ax = fig.add_subplot(gs[0, -1])
+    for j, (key, lab) in enumerate(H8R_PRIMARY):
+        for i, m in enumerate(models):
+            p = res["per_model"][m]["primary"][key]
+            rr = _row(p)
+            y = -(j + (i - 0.5) * 0.28)
+            K.errbar_h(ax, y, rr, K.MODEL_COLOR[m], marker="o", ms=3.5,
+                       label=K.MODEL_LABEL[m] if j == 0 else None)
+            dec = p["decision"].split(" (")[0]
+            ax.text(0.78, y, dec, fontsize=5, va="center", color=K.MODEL_COLOR[m])
+            rows.append({"panel": "primary", "model": m, "test": key, **rr, "p_holm": p["p_holm"],
+                         "decision": p["decision"]})
+    ax.set_yticks([-j for j in range(len(H8R_PRIMARY))], [l for _, l in H8R_PRIMARY], fontsize=7)
+    ax.axvline(0, color=OI["grey"], lw=0.5)
+    ax.set_xlim(-0.3, 1.45)
+    ax.set_xticks((0, 0.5))
+    ax.set_xlabel("family-level contrast (95% CI)")
+    ax.set_title("(c) reduced primary tests", loc="left")
+    ax.legend(loc="lower center", fontsize=5.6, bbox_to_anchor=(0.5, -0.32), ncol=2)
+    d1 = K.write_csv("h8r_results", rows)
+    name = "fig_h8r_results"
+    files = K.save(fig, name)
+    entry(name, "H8-R [exploratory]: Claude collapses at depth 5 under every method; GPT does not",
+          "Reduced exploratory Claude evaluation (H8-R, 1,200 planned calls, 1,197 answered), shown beside GPT-6 "
+          "Astra on the identical 840 conversations taken from H8. (a, b) J = attribution rate in cell p (target "
+          "the true value) minus in cell m (target UNKNOWN), by method and probe depth, early correction; the asked "
+          "agent is the recipient of the correction at both depths, so the depth contrast is role-matched. Family "
+          "means with 95% family-bootstrap CIs (15 families). Accuracy in cell p and on the depth d−1 foils was 1.0 "
+          "in every arm, so a J near 0 means the model attributes the value although the last link was lost. "
+          "(c) The four reduced primary contrasts: R1 PAER v1.1 − S0, J at depth 5; R2 BA of S0, depth 5 − depth 3; "
+          "R3 PAER v1.1 − E and R4 PAER v1.1 − A1, J pooled over depths 3 and 5 (family sign-flip, Holm over four; decisions to the right). For "
+          "Claude, R2 is CONTRADICTED because S0 is already near the floor at depth 3; the depth effect appears "
+          "in the scaffolded arms (PAER v1.1: J 1.0 at depth 3, 0.03 at depth 5). These results are exploratory "
+          "and do not substitute for the confirmatory H8a–H8d.",
+          [path], [d1], files)
+
+
 def main(argv=None):
     K.style()
     fig_design()
     fig_results()
     fig_h8r_design()
+    fig_h8r_results()
     return INDEX
 
 

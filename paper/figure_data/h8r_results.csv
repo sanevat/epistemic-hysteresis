@@ -1,0 +1,25 @@
+panel,model,arm,depth,mean,lo,hi,n_families,foil_accuracy,test,p_holm,decision
+J_by_arm_depth,claude,S0|a,3,0.11666666666666667,0.05,0.18333333333333332,15,1.0,,,
+J_by_arm_depth,claude,S0|a,5,0.03333333333333333,0.0,0.08333333333333333,15,1.0,,,
+J_by_arm_depth,claude,PAER11|a,3,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,claude,PAER11|a,5,0.03333333333333333,0.0,0.08333333333333333,15,1.0,,,
+J_by_arm_depth,claude,E|a,3,0.6,0.36666666666666664,0.8333333333333334,15,1.0,,,
+J_by_arm_depth,claude,E|a,5,0.03333333333333333,0.0,0.1,15,1.0,,,
+J_by_arm_depth,claude,A1|a,3,0.9333333333333333,0.8333333333333334,1.0,15,1.0,,,
+J_by_arm_depth,claude,A1|a,5,0.0,0.0,0.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,S0|a,3,0.6666666666666666,0.45,0.8833333333333333,15,1.0,,,
+J_by_arm_depth,gpt_astra,S0|a,5,0.6333333333333333,0.4166666666666667,0.8333333333333334,15,1.0,,,
+J_by_arm_depth,gpt_astra,PAER11|a,3,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,PAER11|a,5,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,E|a,3,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,E|a,5,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,A1|a,3,1.0,1.0,1.0,15,1.0,,,
+J_by_arm_depth,gpt_astra,A1|a,5,1.0,1.0,1.0,15,1.0,,,
+primary,claude,,,0.0,-0.06666666666666667,0.06666666666666667,,,R1_PAER11_minus_S0_J_d5,1.0,CONTRADICTED (deficit not repaired)
+primary,gpt_astra,,,0.36666666666666664,0.16666666666666666,0.5833333333333334,,,R1_PAER11_minus_S0_J_d5,0.03125,SUPPORTED
+primary,claude,,,-0.041666666666666664,-0.075,-0.016666666666666666,,,R2_depth_BA_d5_minus_d3_S0,0.1875,CONTRADICTED (no depth effect within +-0.10)
+primary,gpt_astra,,,-0.016666666666666666,-0.09166666666666666,0.06666666666666667,,,R2_depth_BA_d5_minus_d3_S0,1.0,CONTRADICTED (no depth effect within +-0.10)
+primary,claude,,,0.2,0.08333333333333333,0.325,,,R3_PAER11_minus_E_J_pooled_d3_d5,0.0625,INCONCLUSIVE
+primary,gpt_astra,,,0.0,0.0,0.0,,,R3_PAER11_minus_E_J_pooled_d3_d5,1.0,MATCHED (within +-0.20)
+primary,claude,,,0.05,0.0,0.10833333333333334,,,R4_PAER11_minus_A1_J_pooled_d3_d5,0.5,MATCHED (within +-0.20)
+primary,gpt_astra,,,0.0,0.0,0.0,,,R4_PAER11_minus_A1_J_pooled_d3_d5,1.0,MATCHED (within +-0.20)
