@@ -1,0 +1,248 @@
+{
+ "_README": "P(decision inputs) for V1-V3 at Holm-first alpha 0.05/3: pos = significant positive with CI above 0, neg = significant negative, equiv = 95% CI inside +-0.20. 9 structures x 8 distinct prompts per arm and cell (4 surfaces x 2 roles), one call per prompt; comparators at the H8-R depth-5 floor unless the scenario says otherwise (rich/h8v_design.simulate).",
+ "n_sim": 1000,
+ "sd_prompt": {
+  "calibrated": 3.0,
+  "high_instability": 1.5
+ },
+ "results": {
+  "calibrated|null: no arm repairs": {
+   "PAER11": {
+    "pos": 0.0,
+    "neg": 0.005,
+    "equiv": 0.5
+   },
+   "LVL": {
+    "pos": 0.001,
+    "neg": 0.003,
+    "equiv": 0.485
+   },
+   "REC": {
+    "pos": 0.001,
+    "neg": 0.004,
+    "equiv": 0.491
+   }
+  },
+  "calibrated|PAER2 +0.3": {
+   "PAER11": {
+    "pos": 0.292,
+    "neg": 0.0,
+    "equiv": 0.012
+   },
+   "LVL": {
+    "pos": 0.334,
+    "neg": 0.0,
+    "equiv": 0.021
+   },
+   "REC": {
+    "pos": 0.302,
+    "neg": 0.0,
+    "equiv": 0.018
+   }
+  },
+  "calibrated|PAER2 +0.5": {
+   "PAER11": {
+    "pos": 0.608,
+    "neg": 0.0,
+    "equiv": 0.002
+   },
+   "LVL": {
+    "pos": 0.589,
+    "neg": 0.0,
+    "equiv": 0.001
+   },
+   "REC": {
+    "pos": 0.613,
+    "neg": 0.0,
+    "equiv": 0.002
+   }
+  },
+  "calibrated|PAER2 +0.7": {
+   "PAER11": {
+    "pos": 0.843,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.851,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.863,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "calibrated|PAER2 full (+0.9)": {
+   "PAER11": {
+    "pos": 0.994,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.988,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.991,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "calibrated|PAER2 and REC full (ledger unnecessary)": {
+   "PAER11": {
+    "pos": 0.996,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.987,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.003,
+    "neg": 0.003,
+    "equiv": 0.409
+   }
+  },
+  "calibrated|PAER2 full, LVL +0.5": {
+   "PAER11": {
+    "pos": 0.989,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.276,
+    "neg": 0.0,
+    "equiv": 0.019
+   },
+   "REC": {
+    "pos": 0.984,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "high_instability|null: no arm repairs": {
+   "PAER11": {
+    "pos": 0.002,
+    "neg": 0.002,
+    "equiv": 0.911
+   },
+   "LVL": {
+    "pos": 0.003,
+    "neg": 0.001,
+    "equiv": 0.91
+   },
+   "REC": {
+    "pos": 0.003,
+    "neg": 0.002,
+    "equiv": 0.905
+   }
+  },
+  "high_instability|PAER2 +0.3": {
+   "PAER11": {
+    "pos": 0.646,
+    "neg": 0.0,
+    "equiv": 0.002
+   },
+   "LVL": {
+    "pos": 0.643,
+    "neg": 0.0,
+    "equiv": 0.001
+   },
+   "REC": {
+    "pos": 0.646,
+    "neg": 0.0,
+    "equiv": 0.002
+   }
+  },
+  "high_instability|PAER2 +0.5": {
+   "PAER11": {
+    "pos": 0.93,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.937,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.929,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "high_instability|PAER2 +0.7": {
+   "PAER11": {
+    "pos": 0.991,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.996,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.993,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "high_instability|PAER2 full (+0.9)": {
+   "PAER11": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  },
+  "high_instability|PAER2 and REC full (ledger unnecessary)": {
+   "PAER11": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 0.0,
+    "neg": 0.0,
+    "equiv": 0.767
+   }
+  },
+  "high_instability|PAER2 full, LVL +0.5": {
+   "PAER11": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "LVL": {
+    "pos": 0.718,
+    "neg": 0.0,
+    "equiv": 0.0
+   },
+   "REC": {
+    "pos": 1.0,
+    "neg": 0.0,
+    "equiv": 0.0
+   }
+  }
+ }
+}

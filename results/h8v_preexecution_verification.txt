@@ -1,0 +1,19 @@
+PASS every frozen H8-V config/code file = manifest sha256  [[]]
+PASS H8 and H8-R manifests unchanged since the H8-V freeze
+PASS every frozen H8 and H8-R file unchanged (incl. PAER v1.0 paer.py and v1.1 paer_v11.py, runner, protocol)  [[]]
+PASS 36 contrast + 12 control families from 9 + 6 structures never used in H8 / H8-R  [{'contrast': 36, 'control': 12}]
+PASS new vocabularies t11-t14: no value word occurs in any earlier config or result file  [[]]
+PASS every family re-screened on its assigned surface: contrast = certified, depth-exact, tie, a/b-equivalent, inert padding, independent oracle p->value m->UNKNOWN foils->value; control = value at every level (frozen and independent oracle)  [[]]
+PASS preflight re-render: 1,428 prompts, sha256 and target == manifest  [1428 prompts, 0 differ]
+PASS information isolation: 0 leaks; every certificate verified; semantics and accessibility ok  [leaks 0, unverified 0]
+PASS independent oracle == frozen target for every one of the 1,428 scheduled probes  [0]
+PASS targets: contrast m main -> UNKNOWN; contrast p, every foil and every control probe -> the value  [{"('H8V_ctl', 'm', 'foil', False)": 120, "('H8V_ctl', 'm', 'main', False)": 120, "('H8V_ctr', 'm', 'foil', False)": 396, "('H8V_ctr', 'm', 'main', True)": 396, "('H8V_ctr', 'p', 'main', False)": 396}]
+PASS hook is additive: all 1,200 H8-R prompts re-rendered with it installed == H8-R manifest sha256  [1200 prompts, 0 differ]
+PASS PAER2/REC/LVL blocks: no domain value, identical in p and m cells, PAER2 = PAER v1.1 + block (v1.1 byte-identical inside)  [[]]
+PASS exact budget: 912 conversations, 1,428 invocations (912 main + 516 foil); cap 1,571 = ceil(1.10 x 1,428); worst case without cap 2,856 (2 attempts per call)  [{"LVL|d5|contrast": 216, "LVL|d5|control": 48, "PAER11|d5|contrast": 216, "PAER11|d5|control": 48, "PAER2|d3|contrast": 216, "PAER2|d5|contrast": 216, "PAER2|d5|control": 48, "REC|d5|contrast": 216, "REC|d5|control": 48, "S0|d5|contrast": 108, "S0|d5|control": 48}]
+PASS ledger h8v-claude: 0 attempts charged (nothing run)  [0]
+PASS pins identical to H8-R (model, system text, CLI, expected model)
+PASS frozen analysis grants the repair claim only to the oracle strategy; always-value, always-UNKNOWN, missing-link-UNKNOWN and depth-counting shortcuts are rejected  [{'oracle_v2_only': 'PAER v2 repairs de', 'always_value': 'no repair claim (s', 'always_unknown': 'no repair claim (s', 'missing_link_unknown': 'no repair claim (s', 'depth_counting': 'no repair claim (s'}]
+PASS simulated false-positive rate <= 0.05 under the null; power >= 0.95 for a full repair  [fp 0.005, power 0.988]
+PASS dry run: frozen H8-V verified, 912 conversations, resume at 0, no call  [DRY-RUN: no calls made. Re-run with --execute.]
+18 PASS, 0 FAIL

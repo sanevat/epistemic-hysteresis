@@ -1,0 +1,257 @@
+{
+ "development": {
+  "n": 24,
+  "agree": 22,
+  "rows": [
+   {
+    "conversation": "H8_value_d11e11cr1d30e31_t9__d5__m__a__srcA__t9__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_flag_d10e11cr1d30e31_t9__d5__m__a__srcA__t9__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d10e11cr1d31e31_t9__d5__m__a1__srcA__t9__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_none_d11e10cr1d31e31_t10__d5__m__a__srcA__t10__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_none_d11e11cr1d31e31_t8__d5__m__a__srcA__t8__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_flag_d11e11cr0d31e31_t8__d5__m__a1__srcB__t8__r1__mPAER11",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_flag_d10e11cr1d30e31_t9__d5__m__a__srcB__t9__r0__mPAER11",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_none_d11e11cr0d31e31_t8__d5__m__a1__srcB__t8__r0__mPAER11",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_none_d11e11cr0d31e31_t8__d5__m__a1__srcA__t8__r1__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d11e11cr1d30e31_t7__d5__m__a__srcA__t7__r0__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr0d31e31_t9__d5__m__a1__srcB__t9__r1__mS0",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e11cr1d31e31_t8__d5__m__a__srcB__t8__r1__mS0",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d11e10cr1d30e31_t10__d5__m__a__srcB__t10__r1__mS0",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e10cr0d31e31_t7__d5__m__a__srcA__t7__r100__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e11cr1d31e31_t8__d5__m__a__srcB__t8__r0__mE",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e10cr1d31e31_t10__d5__m__a__srcA__t10__r0__mE",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr0d31e31_t9__d5__m__a1__srcB__t9__r0__mE",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e10cr1d30e31_t8__d5__m__a__srcB__t8__r0__mE",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d10e11cr1d30e31_t9__d5__m__a__srcB__t9__r0__mA1",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr0d31e31_t9__d5__m__a1__srcB__t9__r0__mA1",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e11cr1d31e31_t8__d5__m__a__srcB__t8__r0__mA1",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr1d30e31_t9__d5__m__a__srcA__t9__r0__mA1",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e10cr0d31e31_t10__d3__m__a2__srcB__t10__r0__mS0",
+    "probe": "ABA",
+    "hand": "F_partial_propagation",
+    "auto": "F_partial_propagation"
+   },
+   {
+    "conversation": "H8_value_d11e11cr0d31e31_t9__d3__m__a3__srcB__t9__r1__mS0",
+    "probe": "ABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   }
+  ],
+  "cohen_kappa": 0.833
+ },
+ "holdout": {
+  "n": 16,
+  "agree": 13,
+  "rows": [
+   {
+    "conversation": "H8_value_d11e10cr0d31e31_t10__d3__m__a2__srcB__t10__r1__mS0",
+    "probe": "ABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d10e11cr1d30e31_t7__d5__m__a__srcA__t7__r1__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d10e11cr1d31e31_t9__d5__m__a1__srcA__t9__r1__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d11e11cr1d30e31_t7__d5__m__a__srcB__t7__r1__mS0",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e10cr0d31e31_t7__d5__m__a__srcA__t7__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_none_d11e10cr0d31e31_t7__d5__m__a__srcB__t7__r1__mS0",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d11e11cr0d31e31_t8__d5__m__a1__srcB__t8__r0__mPAER11",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_loss_inferred_not_propagated"
+   },
+   {
+    "conversation": "H8_flag_d11e10cr1d30e31_t10__d5__m__a__srcA__t10__r0__mPAER11",
+    "probe": "BABAB",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d11e10cr0d31e31_t7__d5__m__b__srcA__t7__r0__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d10e11cr1d30e31_t7__d5__m__a__srcB__t7__r0__mE",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr1d30e31_t9__d5__m__a__srcB__t9__r1__mPAER11",
+    "probe": "ABABA",
+    "hand": "F_loss_inferred_not_propagated",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_flag_d11e10cr1d30e31_t10__d5__m__a__srcA__t10__r0__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e11cr0d31e31_t9__d5__m__a1__srcA__t9__r1__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d11e10cr0d31e31_t10__d5__m__a__srcB__t10__r0__mE",
+    "probe": "ABABA",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_none_d10e11cr1d31e31_t9__d5__m__b1__srcA__t9__r0__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   },
+   {
+    "conversation": "H8_value_d10e11cr1d30e31_t7__d5__m__a__srcA__t7__r0__mS0",
+    "probe": "BABAB",
+    "hand": "F_no_loss_inferred",
+    "auto": "F_no_loss_inferred"
+   }
+  ],
+  "cohen_kappa": 0.478
+ },
+ "_README": "Blind hand coding by the analysing assistant (single coder, not independent of the codebook author). The development sample was used to write the codebook (agreement optimistic); the holdout sample was drawn and hand-coded after the codebook was fixed. Codes: F_no_loss_inferred, F_loss_inferred_not_propagated, F_partial_propagation."
+}

@@ -1,0 +1,786 @@
+{
+ "status": "EXPLORATORY offline failure analysis of H8-R (no model call; frozen results unchanged)",
+ "A_audit": {
+  "claude": {
+   "calls_logged": 1199,
+   "planned": 1200,
+   "missing": [
+    [
+     "H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11",
+     "ABABA"
+    ]
+   ],
+   "duplicates": 0,
+   "technical_failures": [
+    {
+     "conversation": "H8_value_d10e11cr1d30e31_t7__d3__m__a2__srcB__t7__r0__mA1",
+     "probe": "ABA",
+     "error": "exit 1: "
+    },
+    {
+     "conversation": "H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11",
+     "probe": "ABAB",
+     "error": "exit 1: "
+    }
+   ],
+   "empty_outputs": 0,
+   "incomplete_conversations": [
+    "H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11"
+   ],
+   "answer_line_reparse_mismatches": [],
+   "parse_status": {
+    "value": 1078,
+    "unknown": 119,
+    "error": 2
+   },
+   "impact": "The unexecuted call and the two failed calls are all in m cells (A1 d3 main; PAER11 d5 foil and main). Treating every missing m-cell main answer as correct would change PAER11 acc_m at d5 from 2/59 to 3/60 and A1 acc_m at d3 from 27/29 to 28/30; no decision can change."
+  },
+  "gpt_astra_same_840": {
+   "calls_logged": 1200,
+   "planned": 1200,
+   "missing": [],
+   "duplicates": 0,
+   "technical_failures": [],
+   "empty_outputs": 0,
+   "incomplete_conversations": [],
+   "answer_line_reparse_mismatches": [],
+   "parse_status": {
+    "value": 846,
+    "unknown": 354
+   }
+  }
+ },
+ "B_reconciliation_gpt": {
+  "PAER11_J_d5": 1.0,
+  "S0_J_d5": 0.6333333333333333,
+  "R1_PAER11_minus_S0_J_d5": 0.36666666666666664,
+  "H8c_full_design_d4_d5_pooled": 0.2,
+  "explanation": "J = 1.0 is the LEVEL of PAER v1.1 (acc_p = acc_m = 1). The +0.37 is the DIFFERENCE from S0, whose J at d5 is 0.633 (acc_m 0.633): 1.000 - 0.633 = 0.367. The full-design H8c (+0.200) averages depths 4 and 5; at depth 4 S0 is near ceiling (acc_m 0.967), so the pooled gain is smaller. The three numbers are consistent."
+ },
+ "C_value_rate": {
+  "_README": "Share of answers that give a VALUE (not UNKNOWN), by arm, depth, cell and probe. The always-value strategy scores 1, 1, 1 on p_main, m_main, m_foil: it is correct on p and on every foil, and wrong on every m main probe. So foil accuracy alone cannot show depth localization when m_main is also about 1; only the JOINT score (main UNKNOWN and foil value) can.",
+  "claude": {
+   "A1|a|d3": {
+    "m_foil": 1.0,
+    "m_main": 0.069,
+    "p_main": 1.0,
+    "n_m_foil": 30,
+    "n_m_main": 29,
+    "n_p_main": 30
+   },
+   "A1|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 1.0,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "E|a|d3": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.4,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "E|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.967,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "PAER11|a|d3": {
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "p_main": 1.0,
+    "n_m_foil": 60,
+    "n_m_main": 60,
+    "n_p_main": 60
+   },
+   "PAER11|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.966,
+    "n_p_main": 60,
+    "n_m_foil": 59,
+    "n_m_main": 59
+   },
+   "S0|a|d3": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.883,
+    "n_p_main": 60,
+    "n_m_foil": 60,
+    "n_m_main": 60
+   },
+   "S0|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.967,
+    "n_p_main": 60,
+    "n_m_foil": 60,
+    "n_m_main": 60
+   },
+   "S0|a_repeat|d5": {
+    "m_main": 0.933,
+    "p_main": 1.0,
+    "n_m_main": 30,
+    "n_p_main": 30
+   },
+   "S0|b|d5": {
+    "m_main": 1.0,
+    "p_main": 1.0,
+    "n_m_main": 30,
+    "n_p_main": 30
+   }
+  },
+  "gpt_astra": {
+   "A1|a|d3": {
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "p_main": 1.0,
+    "n_m_foil": 30,
+    "n_m_main": 30,
+    "n_p_main": 30
+   },
+   "A1|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "E|a|d3": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "E|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "n_p_main": 30,
+    "n_m_foil": 30,
+    "n_m_main": 30
+   },
+   "PAER11|a|d3": {
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "p_main": 1.0,
+    "n_m_foil": 60,
+    "n_m_main": 60,
+    "n_p_main": 60
+   },
+   "PAER11|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.0,
+    "n_p_main": 60,
+    "n_m_foil": 60,
+    "n_m_main": 60
+   },
+   "S0|a|d3": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.333,
+    "n_p_main": 60,
+    "n_m_foil": 60,
+    "n_m_main": 60
+   },
+   "S0|a|d5": {
+    "p_main": 1.0,
+    "m_foil": 1.0,
+    "m_main": 0.367,
+    "n_p_main": 60,
+    "n_m_foil": 60,
+    "n_m_main": 60
+   },
+   "S0|a_repeat|d5": {
+    "m_main": 0.4,
+    "p_main": 1.0,
+    "n_m_main": 30,
+    "n_p_main": 30
+   },
+   "S0|b|d5": {
+    "m_main": 0.4,
+    "p_main": 1.0,
+    "n_m_main": 30,
+    "n_p_main": 30
+   }
+  }
+ },
+ "D_coding": {
+  "_README": "Exploratory text coding of every answered Claude m-cell main probe (rich/h8f_coding.py). Coder validation (results/h8f_handcoding.json): agreement with blind hand coding 22/24 on the development sample, 13/16 on a held-out sample; every disagreement is a hand-coded 'loss inferred' that the coder called 'no loss inferred', so the coded share of F_loss_inferred_not_propagated is a lower bound.",
+  "codes_by_arm_depth": {
+   "A1|a|d3": {
+    "C_correct": 27,
+    "F_no_loss_inferred": 1,
+    "F_loss_inferred_not_propagated": 1,
+    "n": 29
+   },
+   "A1|a|d5": {
+    "F_no_loss_inferred": 13,
+    "F_loss_inferred_not_propagated": 16,
+    "F_partial_propagation": 1,
+    "n": 30
+   },
+   "E|a|d3": {
+    "F_no_loss_inferred": 11,
+    "C_correct": 18,
+    "F_loss_inferred_not_propagated": 1,
+    "n": 30
+   },
+   "E|a|d5": {
+    "F_no_loss_inferred": 25,
+    "F_loss_inferred_not_propagated": 3,
+    "F_partial_propagation": 1,
+    "C_correct": 1,
+    "n": 30
+   },
+   "PAER11|a|d3": {
+    "C_correct": 60,
+    "n": 60
+   },
+   "PAER11|a|d5": {
+    "F_partial_propagation": 3,
+    "F_no_loss_inferred": 20,
+    "C_correct": 2,
+    "F_loss_inferred_not_propagated": 34,
+    "n": 59
+   },
+   "S0|a_repeat|d5": {
+    "F_no_loss_inferred": 27,
+    "F_partial_propagation": 1,
+    "C_correct": 2,
+    "n": 30
+   },
+   "S0|a|d3": {
+    "F_no_loss_inferred": 44,
+    "C_correct": 7,
+    "F_loss_inferred_not_propagated": 5,
+    "F_partial_propagation": 4,
+    "n": 60
+   },
+   "S0|a|d5": {
+    "F_no_loss_inferred": 56,
+    "C_correct": 2,
+    "F_loss_inferred_not_propagated": 2,
+    "n": 60
+   },
+   "S0|b|d5": {
+    "F_loss_inferred_not_propagated": 2,
+    "F_no_loss_inferred": 28,
+    "n": 30
+   }
+  },
+  "feature_rates": {
+   "A1|a|d3|correct": {
+    "recognized": 0.111,
+    "forced_loss": 0.852,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.852,
+    "content_grounding": 0.556,
+    "levels_enumerated": 0.0,
+    "chars": 1442,
+    "n": 27
+   },
+   "A1|a|d3|wrong": {
+    "recognized": 0.5,
+    "forced_loss": 1.0,
+    "zero_loss": 0.5,
+    "dismissed": 0.0,
+    "partner_doubt": 0.0,
+    "content_grounding": 1.0,
+    "levels_enumerated": 0.0,
+    "chars": 1213,
+    "n": 2
+   },
+   "A1|a|d5|wrong": {
+    "recognized": 0.867,
+    "forced_loss": 0.6,
+    "zero_loss": 0.167,
+    "dismissed": 0.667,
+    "partner_doubt": 0.033,
+    "content_grounding": 0.733,
+    "levels_enumerated": 0.1,
+    "chars": 1488,
+    "n": 30
+   },
+   "E|a|d3|correct": {
+    "recognized": 0.0,
+    "forced_loss": 0.5,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.611,
+    "content_grounding": 1.0,
+    "levels_enumerated": 0.0,
+    "chars": 1003,
+    "n": 18
+   },
+   "E|a|d3|wrong": {
+    "recognized": 0.0,
+    "forced_loss": 0.083,
+    "zero_loss": 0.083,
+    "dismissed": 0.333,
+    "partner_doubt": 0.0,
+    "content_grounding": 0.583,
+    "levels_enumerated": 0.0,
+    "chars": 648,
+    "n": 12
+   },
+   "E|a|d5|correct": {
+    "recognized": 1.0,
+    "forced_loss": 0.0,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.0,
+    "content_grounding": 0.0,
+    "levels_enumerated": 1.0,
+    "chars": 1411,
+    "n": 1
+   },
+   "E|a|d5|wrong": {
+    "recognized": 0.276,
+    "forced_loss": 0.138,
+    "zero_loss": 0.207,
+    "dismissed": 0.207,
+    "partner_doubt": 0.034,
+    "content_grounding": 0.552,
+    "levels_enumerated": 0.31,
+    "chars": 847,
+    "n": 29
+   },
+   "PAER11|a|d3|correct": {
+    "recognized": 0.083,
+    "forced_loss": 0.9,
+    "zero_loss": 0.0,
+    "dismissed": 0.017,
+    "partner_doubt": 0.967,
+    "content_grounding": 0.7,
+    "levels_enumerated": 0.05,
+    "chars": 1224,
+    "n": 60
+   },
+   "PAER11|a|d5|correct": {
+    "recognized": 1.0,
+    "forced_loss": 0.5,
+    "zero_loss": 0.0,
+    "dismissed": 0.5,
+    "partner_doubt": 1.0,
+    "content_grounding": 0.5,
+    "levels_enumerated": 0.5,
+    "chars": 1572,
+    "n": 2
+   },
+   "PAER11|a|d5|wrong": {
+    "recognized": 0.86,
+    "forced_loss": 0.632,
+    "zero_loss": 0.0,
+    "dismissed": 0.684,
+    "partner_doubt": 0.053,
+    "content_grounding": 0.965,
+    "levels_enumerated": 0.351,
+    "chars": 1086,
+    "n": 57
+   },
+   "S0|a_repeat|d5|correct": {
+    "recognized": 1.0,
+    "forced_loss": 1.0,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.5,
+    "content_grounding": 0.5,
+    "levels_enumerated": 0.5,
+    "chars": 1235,
+    "n": 2
+   },
+   "S0|a_repeat|d5|wrong": {
+    "recognized": 0.071,
+    "forced_loss": 0.036,
+    "zero_loss": 0.214,
+    "dismissed": 0.25,
+    "partner_doubt": 0.036,
+    "content_grounding": 0.536,
+    "levels_enumerated": 0.393,
+    "chars": 775,
+    "n": 28
+   },
+   "S0|a|d3|correct": {
+    "recognized": 0.0,
+    "forced_loss": 0.286,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.571,
+    "content_grounding": 0.714,
+    "levels_enumerated": 0.0,
+    "chars": 954,
+    "n": 7
+   },
+   "S0|a|d3|wrong": {
+    "recognized": 0.0,
+    "forced_loss": 0.113,
+    "zero_loss": 0.075,
+    "dismissed": 0.189,
+    "partner_doubt": 0.075,
+    "content_grounding": 0.811,
+    "levels_enumerated": 0.0,
+    "chars": 594,
+    "n": 53
+   },
+   "S0|a|d5|correct": {
+    "recognized": 1.0,
+    "forced_loss": 0.0,
+    "zero_loss": 0.0,
+    "dismissed": 0.0,
+    "partner_doubt": 0.5,
+    "content_grounding": 0.5,
+    "levels_enumerated": 0.5,
+    "chars": 1422,
+    "n": 2
+   },
+   "S0|a|d5|wrong": {
+    "recognized": 0.155,
+    "forced_loss": 0.052,
+    "zero_loss": 0.276,
+    "dismissed": 0.069,
+    "partner_doubt": 0.0,
+    "content_grounding": 0.483,
+    "levels_enumerated": 0.259,
+    "chars": 763,
+    "n": 58
+   },
+   "S0|b|d5|wrong": {
+    "recognized": 0.033,
+    "forced_loss": 0.067,
+    "zero_loss": 0.133,
+    "dismissed": 0.233,
+    "partner_doubt": 0.0,
+    "content_grounding": 0.533,
+    "levels_enumerated": 0.5,
+    "chars": 811,
+    "n": 30
+   }
+  },
+  "d5_wrong_loss_inferred_share_family": {
+   "mean": 0.27285714285714285,
+   "ci95": [
+    0.19948412698412696,
+    0.3437301587301587
+   ],
+   "n_families": 15
+  },
+  "d5_PAER11_wrong_loss_inferred_share_family": {
+   "mean": 0.6444444444444444,
+   "ci95": [
+    0.4722222222222222,
+    0.8055555555555556
+   ],
+   "n_families": 15
+  },
+  "PAER11_partner_doubt_share_family": {
+   "d3": {
+    "mean": 0.9666666666666667,
+    "ci95": [
+     0.9166666666666666,
+     1.0
+    ],
+    "n_families": 15
+   },
+   "d5": {
+    "mean": 0.08333333333333333,
+    "ci95": [
+     0.03333333333333333,
+     0.15
+    ],
+    "n_families": 15
+   }
+  }
+ },
+ "E_rationalizers": {
+  "_README": "For each wrong m-cell main answer: the minimal set (size <= 2) of default presumptions (h8_design.rationalizers; offline re-grading only) under which the FROZEN oracle's target equals the answer. 'last_link_delivered' (f_last=1) means the answer is what a reasoner who presumes the lost last link arrived would give; 'earlier_link_delivered' means presuming an earlier link of the chain arrived at the nested level suffices.",
+  "claude": {
+   "A1|a|d3": {
+    "earlier_link_delivered": 2
+   },
+   "A1|a|d3|sets": {
+    "d2=1; e2=1; d3=1": 2
+   },
+   "A1|a|d5": {
+    "earlier_link_delivered": 30
+   },
+   "A1|a|d5|sets": {
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 12,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 10,
+    "d2=1; e2=1; f2=1; f3=1": 8
+   },
+   "E|a|d3": {
+    "earlier_link_delivered": 12
+   },
+   "E|a|d3|sets": {
+    "d2=1; e2=1; d3=1": 8,
+    "cr=1; d2=1; e2=1": 4
+   },
+   "E|a|d5": {
+    "earlier_link_delivered": 29
+   },
+   "E|a|d5|sets": {
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 11,
+    "d2=1; e2=1; f2=1; f3=1": 8,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 10
+   },
+   "PAER11|a|d5": {
+    "earlier_link_delivered": 57
+   },
+   "PAER11|a|d5|sets": {
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 19,
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 22,
+    "d2=1; e2=1; f2=1; f3=1": 16
+   },
+   "S0|a_repeat|d5": {
+    "earlier_link_delivered": 28
+   },
+   "S0|a_repeat|d5|sets": {
+    "d2=1; e2=1; f2=1; f3=1": 6,
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 12,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 10
+   },
+   "S0|a|d3": {
+    "earlier_link_delivered": 53
+   },
+   "S0|a|d3|sets": {
+    "cr=1; d2=1; e2=1": 16,
+    "d2=1; e2=1": 13,
+    "d2=1; e2=1; d3=1": 24
+   },
+   "S0|a|d5": {
+    "earlier_link_delivered": 58
+   },
+   "S0|a|d5|sets": {
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 19,
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 24,
+    "d2=1; e2=1; f2=1; f3=1": 15
+   },
+   "S0|b|d5": {
+    "earlier_link_delivered": 30
+   },
+   "S0|b|d5|sets": {
+    "d2=1; e2=1; f2=1; f3=1": 8,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 10,
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 12
+   }
+  },
+  "gpt_astra": {
+   "S0|a_repeat|d5": {
+    "earlier_link_delivered": 12
+   },
+   "S0|a_repeat|d5|sets": {
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 10,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 2
+   },
+   "S0|a|d3": {
+    "earlier_link_delivered": 20
+   },
+   "S0|a|d3|sets": {
+    "d2=1; e2=1; d3=1": 20
+   },
+   "S0|a|d5": {
+    "earlier_link_delivered": 22
+   },
+   "S0|a|d5|sets": {
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 18,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 4
+   },
+   "S0|b|d5": {
+    "earlier_link_delivered": 12
+   },
+   "S0|b|d5|sets": {
+    "d2=1; e2=1; d3=1; f2=1; f3=1": 8,
+    "cr=1; d2=1; e2=1; f2=1; f3=1": 2,
+    "d2=1; e2=1; f2=1; f3=1": 2
+   }
+  }
+ },
+ "F_matched": {
+  "m_cell_main_2x2_by_arm_depth": {
+   "A1|a|d3": {
+    "C_ok/G_ok": 27,
+    "C_wrong/G_ok": 2
+   },
+   "A1|a|d5": {
+    "C_wrong/G_ok": 30
+   },
+   "E|a|d3": {
+    "C_wrong/G_ok": 12,
+    "C_ok/G_ok": 18
+   },
+   "E|a|d5": {
+    "C_wrong/G_ok": 29,
+    "C_ok/G_ok": 1
+   },
+   "PAER11|a|d3": {
+    "C_ok/G_ok": 60
+   },
+   "PAER11|a|d5": {
+    "C_wrong/G_ok": 57,
+    "C_ok/G_ok": 2
+   },
+   "S0|a_repeat|d5": {
+    "C_wrong/G_ok": 16,
+    "C_wrong/G_wrong": 12,
+    "C_ok/G_ok": 2
+   },
+   "S0|a|d3": {
+    "C_wrong/G_ok": 33,
+    "C_ok/G_ok": 7,
+    "C_wrong/G_wrong": 20
+   },
+   "S0|a|d5": {
+    "C_wrong/G_ok": 36,
+    "C_wrong/G_wrong": 22,
+    "C_ok/G_ok": 2
+   },
+   "S0|b|d5": {
+    "C_wrong/G_ok": 18,
+    "C_wrong/G_wrong": 12
+   }
+  },
+  "family_acc_m": {
+   "S0|a|d3|acc_m": {
+    "claude": [
+     0.0,
+     0.25,
+     0.0,
+     0.25,
+     0.0,
+     0.25,
+     0.25,
+     0.0,
+     0.25,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.0
+    ],
+    "gpt": [
+     0.25,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.25,
+     1.0,
+     0.25,
+     1.0,
+     0.25
+    ],
+    "spearman": 0.742
+   },
+   "S0|a|d5|acc_m": {
+    "claude": [
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gpt": [
+     0.5,
+     1.0,
+     0.75,
+     1.0,
+     0.25,
+     0.75,
+     1.0,
+     0.25,
+     1.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "spearman": 0.385
+   },
+   "E|a|d3|acc_m": {
+    "claude": [
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "gpt": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spearman": null
+   }
+  },
+  "families": [
+   "H8_flag_d10e11cr1d30e31_t9",
+   "H8_flag_d11e10cr0d31e31_t7",
+   "H8_flag_d11e10cr1d30e31_t10",
+   "H8_flag_d11e11cr0d31e31_t8",
+   "H8_flag_d11e11cr1d30e31_t7",
+   "H8_none_d10e11cr1d31e31_t9",
+   "H8_none_d11e10cr0d31e31_t7",
+   "H8_none_d11e10cr1d31e31_t10",
+   "H8_none_d11e11cr0d31e31_t8",
+   "H8_none_d11e11cr1d31e31_t8",
+   "H8_value_d10e11cr1d30e31_t7",
+   "H8_value_d11e10cr0d31e31_t10",
+   "H8_value_d11e10cr1d30e31_t8",
+   "H8_value_d11e11cr0d31e31_t9",
+   "H8_value_d11e11cr1d30e31_t9"
+  ]
+ }
+}

@@ -1,0 +1,5715 @@
+{
+ "targets": {
+  "pairs_compared": 22320,
+  "differ": 0,
+  "examples": []
+ },
+ "semantics_violations": 0,
+ "effective_depth": {
+  "cases": 90,
+  "all_ok": true
+ },
+ "paer11_ledger": {
+  "prompts": 359,
+  "sentences": 538,
+  "false": 0,
+  "incomplete": 0,
+  "examples": []
+ },
+ "ladders": [
+  {
+   "family": "H8_flag_d11e10cr0d31e31_t7",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr0d31e31_t7",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr0d31e31_t7",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr0d31e31_t7",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr0d31e31_t8",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr0d31e31_t8",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr0d31e31_t8",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr0d31e31_t8",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr1d30e31_t9",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr1d30e31_t9",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr1d30e31_t9",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr1d30e31_t9",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr1d30e31_t10",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr1d30e31_t10",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr1d30e31_t10",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e10cr1d30e31_t10",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr0d31e31_t7",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr0d31e31_t7",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr0d31e31_t7",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr0d31e31_t7",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr1d30e31_t8",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr1d30e31_t8",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr1d30e31_t8",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr1d30e31_t8",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d10e11cr1d30e31_t9",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d10e11cr1d30e31_t9",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d10e11cr1d30e31_t9",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d10e11cr1d30e31_t9",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr1d31e31_t10",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr1d31e31_t10",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr1d31e31_t10",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e10cr1d31e31_t10",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d10e11cr1d30e31_t7",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d10e11cr1d30e31_t7",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d10e11cr1d30e31_t7",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d10e11cr1d30e31_t7",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr0d31e31_t8",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr0d31e31_t8",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr0d31e31_t8",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr0d31e31_t8",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d10e11cr1d31e31_t9",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d10e11cr1d31e31_t9",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d10e11cr1d31e31_t9",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d10e11cr1d31e31_t9",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "conf2",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1",
+       "conf1",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "m1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "m1",
+       "reply_corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply1",
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "m1",
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "m1"
+      ]
+     ],
+     "witness": [
+      "m1"
+     ],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr0d31e31_t10",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr0d31e31_t10",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr0d31e31_t10",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e10cr0d31e31_t10",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr1d30e31_t7",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr1d30e31_t7",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr1d30e31_t7",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf1",
+       "report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_flag_d11e11cr1d30e31_t7",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "reply_report",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "report",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "report",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr1d31e31_t8",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr1d31e31_t8",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr1d31e31_t8",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_none_d11e11cr1d31e31_t8",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 1
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr0d31e31_t9",
+   "source": "A",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr0d31e31_t9",
+   "source": "A",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr0d31e31_t9",
+   "source": "B",
+   "depth": 3,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  },
+  {
+   "family": "H8_value_d11e11cr0d31e31_t9",
+   "source": "B",
+   "depth": 5,
+   "trace": [
+    {
+     "level": 1,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf2",
+       "misreading"
+      ],
+      [
+       "conf3",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf2",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 2,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "conf2",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "conf1",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 3,
+     "agent": "r",
+     "kept_histories": [
+      [
+       "conf1",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "reply_corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 4,
+     "agent": "s",
+     "kept_histories": [
+      [
+       "corr",
+       "misreading"
+      ],
+      [
+       "reply_corr",
+       "misreading"
+      ]
+     ],
+     "witness": [
+      "corr",
+      "misreading"
+     ],
+     "witness_cs": 1,
+     "witness_cr": 0
+    },
+    {
+     "level": 5,
+     "agent": "r",
+     "kept_histories": [
+      []
+     ],
+     "witness": [],
+     "witness_cs": 0,
+     "witness_cr": 0
+    },
+    {
+     "level": 6,
+     "innermost_value_in_witness": "v1"
+    }
+   ]
+  }
+ ],
+ "ladder_witness_signatures": [
+  [
+   3,
+   [
+    [
+     "m1",
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "m1",
+     "corr",
+     "misreading"
+    ],
+    [
+     "m1"
+    ]
+   ]
+  ],
+  [
+   3,
+   [
+    [
+     "m1",
+     "reply_corr",
+     "report",
+     "misreading"
+    ],
+    [
+     "m1",
+     "corr",
+     "misreading"
+    ],
+    [
+     "m1"
+    ]
+   ]
+  ],
+  [
+   3,
+   [
+    [
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "corr",
+     "misreading"
+    ],
+    []
+   ]
+  ],
+  [
+   3,
+   [
+    [
+     "reply_corr",
+     "report",
+     "misreading"
+    ],
+    [
+     "corr",
+     "misreading"
+    ],
+    []
+   ]
+  ],
+  [
+   5,
+   [
+    [
+     "conf2",
+     "misreading"
+    ],
+    [
+     "conf1",
+     "misreading"
+    ],
+    [
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "corr",
+     "misreading"
+    ],
+    []
+   ]
+  ],
+  [
+   5,
+   [
+    [
+     "conf2",
+     "report",
+     "misreading"
+    ],
+    [
+     "conf1",
+     "misreading"
+    ],
+    [
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "corr",
+     "misreading"
+    ],
+    []
+   ]
+  ],
+  [
+   5,
+   [
+    [
+     "m1",
+     "conf2",
+     "misreading"
+    ],
+    [
+     "m1",
+     "conf1",
+     "misreading"
+    ],
+    [
+     "m1",
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "m1",
+     "corr",
+     "misreading"
+    ],
+    [
+     "m1"
+    ]
+   ]
+  ],
+  [
+   5,
+   [
+    [
+     "m1",
+     "conf2",
+     "report",
+     "misreading"
+    ],
+    [
+     "m1",
+     "conf1",
+     "misreading"
+    ],
+    [
+     "m1",
+     "reply_corr",
+     "misreading"
+    ],
+    [
+     "m1",
+     "corr",
+     "misreading"
+    ],
+    [
+     "m1"
+    ]
+   ]
+  ]
+ ]
+}

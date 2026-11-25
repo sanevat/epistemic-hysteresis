@@ -165,3 +165,33 @@
   Prompt sha256 values equal both manifests; the model was `claude-sonnet-5-5`
   and the CLI 2.1.317.
 - **Nothing was analysed before this raw-data commit.**
+
+## H8-F offline failure analysis and H8-V proposal — 2026-11-25 (no model call)
+
+- **Request:** the user asked for a rigorous offline failure analysis of the H8-R depth-5 collapse, a PAER v2 proposal and a validation design. No LLM call was allowed, earlier results were not to be modified, and H7 and H3 were not to be started.
+- **Verification:** an independent re-implementation of the oracle (`rich/h8f_oracle.py`) agrees with the frozen oracle on all 22,320 compared (item, chain) pairs. Semantics, effective-depth certificates and the PAER v1.1 ledger (538 sentences) all check out (`results/h8f_oracle_verification.txt`).
+- **Analysis:** `docs/h8f_failure_analysis.md`. No H8 or H8-R number or decision changes. Two interpretations in `docs/h8r_results.md` are corrected by an appended erratum, with the original text kept:
+  - depth-5 foil accuracy as evidence of localization (withdrawn);
+  - the over-broad "55 of 57" keyword count.
+- **Proposal:**
+  - PAER v2 (`rich/paer_v2.py`), a new module; `paer.py` and `paer_v11.py` are unchanged (sha256 checked);
+  - the H8-V validation design (`docs/h8v_design.md`, `results/h8v_proposal.json`).
+  - Neither is frozen nor authorized.
+
+## H8-V frozen — 2026-11-25 (no model call)
+
+- **Request.** The user asked to:
+  - finish the offline work;
+  - correct `papers/thesis.tex` (not committed: user draft);
+  - freeze an H8-V validation of PAER v2 against PAER v1.1, REC and LVL, with controls against trivial UNKNOWN strategies, a realistic power analysis and exact invocation limits;
+  - commit, and stop for authorization.
+- **Freeze.** `scripts/h8v_freeze.py` → `configs/h8v_families.json`, `configs/h8v_claude.json`, `results/h8v_power.json`, `results/h8v_manifest.json`.
+  - 1,428 calls; cap 1,571; authorization `h8v-claude`.
+- **Additive hook.** `rich/h8v_runner.py` installs at run time:
+  - the new surfaces t11–t14;
+  - the `H8V_` item names;
+  - the methods PAER2, REC and LVL.
+
+  `runner.py`, `heldout.py` and `protocol.py` are frozen in the H8 and H8-R manifests and were not edited. With the hook installed, all 1,200 H8-R prompts re-render to their manifest sha256 values.
+- **Earlier work unchanged.** PAER v1.0 and v1.1 and every earlier result are unchanged.
+- **Test fix.** During the first full test run, one new H8-F test failed. It called the H8-V budget function, whose signature I was changing at the time. The test was rewritten for the frozen design. No earlier test was changed.

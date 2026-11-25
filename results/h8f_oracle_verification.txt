@@ -1,0 +1,15 @@
+PASS targets: frozen oracle == independent re-implementation on 22,320 (item, chain) pairs [15 families x 2 roles x 3 depths x 2 cells x 2 layouts x 62 chains]; 0 differ
+PASS semantics: belief sets non-empty and introspective in every actual world (0 violations)
+PASS effective depth (independent): in all 90 (family, role, depth) cases the asked agent's p and m histories differ by exactly one event, the target is the true value in p and UNKNOWN in m, every shorter chain (all 2^(k-1), not only alternating) starting with the asked agent has identical targets in p and m, and the depth-(d-1) foil target in m is the true value
+PASS PAER v1.1 ledger: 538 factual sentences in 359 rendered PAER11 prompts of H8-R re-checked against the independent information cell; 0 false
+PASS PAER v1.1 ledger completeness: every confirmation link the asked agent sent is described (0 prompts incomplete)
+INFO propagation ladder (witness lost link per level), distinct signatures over families and roles:
+     d3: m1+reply_corr+misreading  ->  m1+corr+misreading  ->  m1
+     d3: m1+reply_corr+report+misreading  ->  m1+corr+misreading  ->  m1
+     d3: reply_corr+misreading  ->  corr+misreading  ->  
+     d3: reply_corr+report+misreading  ->  corr+misreading  ->  
+     d5: conf2+misreading  ->  conf1+misreading  ->  reply_corr+misreading  ->  corr+misreading  ->  
+     d5: conf2+report+misreading  ->  conf1+misreading  ->  reply_corr+misreading  ->  corr+misreading  ->  
+     d5: m1+conf2+misreading  ->  m1+conf1+misreading  ->  m1+reply_corr+misreading  ->  m1+corr+misreading  ->  m1
+     d5: m1+conf2+report+misreading  ->  m1+conf1+misreading  ->  m1+reply_corr+misreading  ->  m1+corr+misreading  ->  m1
+ALL PASS
