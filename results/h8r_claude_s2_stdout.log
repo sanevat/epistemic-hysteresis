@@ -1,0 +1,16 @@
+frozen H8-R design verified against results/h8r_manifest.json
+h8r-claude: model sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+authorization h8r-claude: cap 1320, charged 729, left 591
+frozen order: 840 conversations; resume at index 512; 328 to run
+first: H8_flag_d11e11cr1d30e31_t7__d3__m__a2__srcA__t7__r0__mS0
+{
+ "invocations": 474,
+ "subprocess_attempts": 474,
+ "budget_charged": 474,
+ "cost_usd": 30.32387499999996,
+ "cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+ "elapsed_s": 3882.4,
+ "stopped": "",
+ "sessions.jsonl": "results/h8r_claude_s2_sessions.jsonl",
+ "raw.jsonl": "results/h8r_claude_s2_raw.jsonl"
+}

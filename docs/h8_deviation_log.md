@@ -133,3 +133,35 @@
 - **Interruption:** a first freeze-and-verify run was stopped by Claude Code
   under low memory after the freeze files were written. Verification was
   re-run detached at the user's request.
+
+## H8-R authorization and launch — 2026-11-25
+
+- **Authorization:** the user authorized H8-R ("odobruvam H8-R, pushti go
+  izvrshuvanjeto"): 1,200 planned calls, cap 1,320 (ledger `h8r-claude`),
+  Claude Code subscription.
+- **Launch:** segment `results/h8r_claude_s1`, detached. The dry run passed
+  first. The first calls were served by `claude-sonnet-5-5`.
+
+## H8-R execution: usage-limit stop and resume — 2026-11-25
+
+- **Segment s1:** 512 conversations, 725 invocations, 729 attempts charged.
+  It stopped on the Claude usage limit, i.e. 3 consecutive technical failures
+  (`exit 1:`), each with 2 attempts.
+  - Two failure records are excluded under the missing-data rule:
+    - `H8_value_d10e11cr1d30e31_t7__d3__m__a2__srcB__t7__r0__mA1`, probe ABA (main);
+    - `H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11`, probe ABAB (foil).
+  - **One scheduled call was never executed:** the main probe ABABA of that
+    second conversation. The frozen runner stops at the third failure. It logs
+    a partially answered conversation as `complete: false` and does not re-run
+    it, so the probe is missing data. It is **not** re-run: doing so would need
+    a new authorization and would break the frozen resume rule.
+- **Segment s2:** after the user confirmed that the limit had reset ("limitot
+  se resetira, prodolzi go izvrshuvanjeto"), the run resumed at index 512.
+  It covered 328 conversations and 474 invocations, with 0 failures.
+- **Total:** 840 / 840 conversations and 1,199 / 1,200 calls; 1,197 answered.
+  1,203 attempts were charged against the 1,320 cap.
+- **Integrity:** `scripts/h8r_integrity.py` reports ALL PASS
+  (`results/h8r_claude_integrity.txt`). There were no duplicate calls.
+  Prompt sha256 values equal both manifests; the model was `claude-sonnet-5-5`
+  and the CLI 2.1.317.
+- **Nothing was analysed before this raw-data commit.**

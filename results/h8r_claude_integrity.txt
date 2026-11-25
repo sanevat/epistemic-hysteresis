@@ -1,0 +1,24 @@
+PASS 840 session records over segments s1,s2  [840]
+PASS no duplicate conversation across segments
+PASS sessions order == frozen H8-R order
+PASS no (conversation, probe) called twice; no unscheduled call  [extra 0]
+PASS every unexecuted call lies in a conversation logged incomplete at a usage-limit stop  [1 unexecuted]
+INFO raw call records 1199 of 1200 planned; unexecuted 1
+     unexecuted: H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11 probe ABABA
+     incomplete conversation (s1): H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11
+PASS executed prompt sha256 == H8-R and H8 manifests for every call  [0 differ]
+PASS logged targets == frozen oracle targets  [0 differ]
+PASS all answered calls from claude-sonnet-5-5  [{'claude-sonnet-5-5': 1197}]
+PASS one CLI version == pinned 2.1.317  [{'2.1.317'}]
+INFO ledger h8r-claude: 2 start / 2 finish; charged 1203; attempts summed over records 1201; cap 1320
+     results/h8r_claude_s1: invocations 725, charged 729, stopped 'usage limit: 3 consecutive technical failures (watcher): exit 1: '
+     results/h8r_claude_s2: invocations 474, charged 474, stopped ''
+PASS every segment finished in the ledger
+PASS attempts within authorized cap
+INFO technical failures (excluded, missing-data rule): 2
+     (s1) H8_value_d10e11cr1d30e31_t7__d3__m__a2__srcB__t7__r0__mA1 probe ABA: attempts 2: 'exit 1: '
+     (s1) H8_none_d11e10cr1d31e31_t10__d5__m__a__srcB__t10__r1__mPAER11 probe ABAB: attempts 2: 'exit 1: '
+INFO retried calls (attempts > 1): 2
+INFO parse_status: {'value': 1078, 'unknown': 119, 'error': 2}
+INFO tokens in 2,394 out 795,659; cost_usd 76.47 (CLI estimate; subscription)
+ALL PASS
