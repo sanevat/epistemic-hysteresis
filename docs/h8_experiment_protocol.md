@@ -59,6 +59,8 @@ Start-Process python 'scripts/h8_run.py','--slot','gpt_astra','--prefix','result
 
 **Codex watchdog** (authorized 2026-11-24, operational and not part of the design): `scripts/codex_watchdog.py --root-pid <runner pid> --log results/<prefix>_watchdog.jsonl`, started detached right after the GPT runner. It terminates only stalled `node.exe`/`codex.exe` descendants of that runner older than 420 s (frozen timeout 300 s + 120 s grace), at most 200 times, with a crash-safe JSONL log. It never starts a call; the adapter's bounded retry and the ledger cap are unchanged. See `docs/h8_deviation_log.md`.
 
+**Reduced Claude design (2026-11-25):** `docs/h8r_design.md` (H8-R, 1,200 calls, exploratory, not authorized yet).
+
 **Authorization status (2026-11-24):** only the GPT-6 Astra slot (`h8-gpt_astra`, 4,680 planned, cap 5,148) is authorized. The Claude slot is not. Depth-role confound: `docs/h8_depth_role_confound.md`.
 
 ## After the run

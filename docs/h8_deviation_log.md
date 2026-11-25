@@ -116,3 +116,20 @@
   agent's role. No estimate changed.
 - No prompt, PAER version, outcome or decision rule was changed after the
   responses were seen.
+
+## H8-R: reduced exploratory Claude design — 2026-11-25 (NO model call)
+
+- **Request:** the user judged the 4,680-call Claude H8 too expensive and asked
+  for a smaller, statistically defensible Claude evaluation of about
+  1,000–1,500 calls.
+- **Design:** H8-R, documented in `docs/h8r_design.md`, frozen in
+  `results/h8r_manifest.json`.
+  - It is a byte-identical subset of the frozen Claude schedule: 1,200 calls,
+    cap 1,320, depths 3 and 5 only.
+  - It is labelled **exploratory**. The confirmatory H8 design, manifest and
+    preregistration are unchanged.
+  - PAER v1.0 and v1.1 are unchanged.
+- **Verification:** `scripts/h8r_verify.py` gives 22 PASS and 0 FAIL.
+- **Interruption:** a first freeze-and-verify run was stopped by Claude Code
+  under low memory after the freeze files were written. Verification was
+  re-run detached at the user's request.

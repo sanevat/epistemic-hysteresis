@@ -1,0 +1,23 @@
+PASS every frozen H8-R config/code file = manifest sha256  [changed: []]
+PASS H8 confirmatory manifest unchanged since the H8-R freeze
+PASS every frozen H8 file still = H8 manifest (H8 design untouched)  [changed: []]
+PASS PAER v1.0 and v1.1 sources = H8 manifest
+PASS every H8-R conversation is byte-identical to a frozen H8 conversation
+PASS frozen randomized order preserved (strictly increasing positions)
+PASS H8-R subset == selection rule applied to the frozen schedule
+PASS model, system text, CLI and model pins identical to the frozen Claude config  [['expected_cli_version', 'expected_model', 'model', 'probe_set']]
+PASS exact budget: 1,200 invocations (840 main + 360 foil); cap 1,320  [{"A1|a": 180, "E|a": 180, "PAER11|a": 360, "S0|a": 360, "S0|a_repeat": 60, "S0|b": 60}]
+PASS only depths 3 and 5; the asked agent is the recipient in every conversation
+PASS balanced: 3 report variants x 2 role assignments  [{('flag', 'A'): 140, ('value', 'A'): 140, ('none', 'B'): 140, ('none', 'A'): 140, ('flag', 'B'): 140, ('value', 'B'): 140}]
+PASS all 15 frozen families, equal calls per family  [15]
+PASS preflight re-render: every H8-R probe is in the frozen H8 manifest  [1200 probes, 0 missing]
+PASS every re-rendered prompt sha256 and oracle target == frozen H8 manifest  [0 differ]
+PASS information isolation: 0 leaks in the re-rendered H8-R prompts; preflight all_ok  [0]
+PASS every main probe (840) has a verified depth certificate  [{'CERTIFIED': 120, 'CERTIFIED_SURFACE_MATCHED': 580, 'NONE': 80}]
+PASS targets: p -> value, m -> UNKNOWN, foils -> value  [{"('d3', 'm', 'foil', False)": 180, "('d3', 'm', 'main', True)": 180, "('d3', 'p', 'main', False)": 180, "('d5', 'm', 'foil', False)": 180, "('d5', 'm', 'main', True)": 240, "('d5', 'p', 'main', False)": 240}]
+PASS GPT-6 Astra has answered exactly the same 840 conversations (comparison on identical prompts)  [840]
+PASS H8-R analysis runs end to end on the GPT subset (no Claude data)  [{'R1_PAER11_minus_S0_J_d5': 'SUPPORTED', 'R2_depth_BA_d5_minus_d3_S0': 'CONTRADICTED (no depth effect within +-0.10)', 'R3_PAER11_minus_E_J_pooled_d3_d5': 'MATCHED (within +-0.20)', 'R4_PAER11_minus_A1_J_pooled_d3_d5': 'MATCHED (within +-0.20)'}]
+PASS simulated false-positive rate <= 0.05 under the null (all designs, both instability levels)  [0.013000000000000001]
+PASS ledger h8r-claude: 0 attempts charged (nothing run)  [0]
+PASS dry run: frozen H8-R verified, 840 conversations, resume at 0, no call  [DRY-RUN: no calls made. Re-run with --execute.]
+22 PASS, 0 FAIL

@@ -285,10 +285,83 @@ def fig_results(path="results/h8_analysis.json"):
           "UNKNOWN where a value is warranted. " + CONFOUND + " " + harness, [path], [d3], files)
 
 
+# --------------------------------------------------------------------------- H8-R (reduced Claude) design
+H8R_TESTS = (("paer", "paer", "R1 PAER v1.1 − S0\nJ at d5"),
+             ("depth", "depth", "R2 depth (S0)\nBA d5 − d3"),
+             ("vs_E_pooled", "vsE", "R3 PAER v1.1 − E\nJ, d3 and d5"),
+             ("vs_A1_pooled", "vsA1", "R4 PAER v1.1 − A1\nJ, d3 and d5"),
+             ("hyst", "hyst", "hysteresis at d5\n(secondary)"))
+H8R_DESIGNS = (("R1_all", "720 + 120 calls", OI["sky"], ":"),
+               ("R2_S0_PAER__R1_E_A1", "1,080 + 120 = 1,200 (chosen)", OI["black"], "-"),
+               ("R2_all", "1,440 + 120", OI["orange"], "--"),
+               ("R3_S0_PAER__R2_E_A1", "1,800 + 120 (full H8 replicates)", OI["purple"], "-."))
+
+
+def fig_h8r_design(path="results/h8r_power.json"):
+    if not K.exists(path):
+        print("H8-R power missing: H8-R design figure skipped")
+        return
+    pw = K.jload(path)
+    R = pw["results"]
+    rows = []
+    fig, axs = plt.subplots(2, len(H8R_TESTS), figsize=(K.FULL, 3.9), sharey=True, squeeze=False)
+    for r_, inst in enumerate(("calibrated", "high_instability")):
+        for c, (t, pre, title) in enumerate(H8R_TESTS):
+            ax = axs[r_, c]
+            for dn, lab, col, ls in H8R_DESIGNS:
+                pts = []
+                for sn, v in R.items():
+                    i, d, scen = sn.split("|")
+                    if i != inst or d != dn:
+                        continue
+                    if scen == "null" and t != "hyst":
+                        eff = 0.0
+                    elif scen.startswith(pre) and scen[len(pre):len(pre) + 1] in "+-":
+                        eff = abs(float(scen[len(pre):]))
+                    else:
+                        continue
+                    key = "neg" if t in ("depth", "hyst") and eff > 0 else "pos"
+                    val = v[t][key] if eff > 0 else v[t]["pos"] + v[t]["neg"]
+                    pts.append((eff, val))
+                    rows.append({"instability": inst, "design": dn, "test": t, "true_effect": eff,
+                                 "p_correct_direction_or_false_positive": val,
+                                 "ci_halfwidth_median": v[t]["ci_halfwidth_median"]})
+                pts.sort()
+                ax.plot([p[0] for p in pts], [p[1] for p in pts], ls, marker="o", ms=2, lw=0.9, color=col,
+                        label=lab)
+            ax.axhline(0.8, color=OI["grey"], lw=0.5, ls="--")
+            ax.set_ylim(0, 1.02)
+            if r_ == 0:
+                ax.set_title(title, loc="left", fontsize=6.2)
+            if r_ == 1:
+                ax.set_xlabel("|true effect|", fontsize=6.5)
+            if c == 0:
+                ax.set_ylabel(("calibrated (ICC 0.48)" if inst == "calibrated" else "high instability (ICC 0.20)")
+                              + "\nP(correct-direction decision)", fontsize=6.2)
+    h, l = axs[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=5.8, bbox_to_anchor=(0.5, 0.0))
+    fig.subplots_adjust(hspace=0.45, wspace=0.12, bottom=0.2, top=0.88)
+    d1 = K.write_csv("h8r_power", rows)
+    name = "fig_h8r_design"
+    files = K.save(fig, name)
+    entry(name, "H8-R (reduced, exploratory Claude evaluation): power by design",
+          "Simulation-based power of the reduced Claude H8 evaluation (H8-R), computed offline with no model call "
+          "(rich/h8r_power.py, 600 simulations per point). The generative model has family, family-by-depth and "
+          "family-by-method random effects, and a prompt-level effect shared by the exact replicates of a prompt, "
+          "so repeated questions are not independent. Its size is calibrated to the replicate ICC observed for "
+          "Claude Sonnet 5.5 in H6 Part I (0.48, top row); the bottom row uses ICC 0.20, which means more "
+          "call-to-call instability. Each point is the probability that the frozen decision rule (family sign-flip "
+          "at Holm-first alpha 0.05/4, 95% family bootstrap) reaches a decision in the true direction; at an effect "
+          "of 0 it is the false-positive rate. Grey dashed line: 0.8. The chosen design (black) has 1,200 calls; "
+          "the full-replicate variant (purple) has 1,920. Power is limited mainly by the number of distinct "
+          "prompts (15 families x 2 roles), not by replicates.", [path], [d1], files)
+
+
 def main(argv=None):
     K.style()
     fig_design()
     fig_results()
+    fig_h8r_design()
     return INDEX
 
 
