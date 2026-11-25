@@ -21,6 +21,16 @@ ARM_STYLE = {"S0|a": ("S0 standard", OI["grey"], "o"), "PAER11|a": ("PAER v1.1",
              "E|a": ("E hint", OI["purple"], "^"), "A1|a": ("A1 no ledger", OI["orange"], "v")}
 HARNESS = ("Claude Sonnet 5.5 via Claude Code (`claude -p`) and GPT-6 Astra via the Codex CLI (effort medium); "
            "stateless calls on oracle-scripted histories.")
+HARNESS_BY_MODELS = {
+    ("gpt_astra",): "GPT-6 Astra via the Codex CLI (effort medium), stateless calls on oracle-scripted histories; "
+                    "the Claude Sonnet 5.5 slot of H8 has not been run.",
+    ("claude",): "Claude Sonnet 5.5 via Claude Code (`claude -p`), stateless calls on oracle-scripted histories; "
+                 "the GPT-6 Astra slot of H8 has not been run.",
+}
+ROLE = {3: "recipient", 4: "source", 5: "recipient"}
+CONFOUND = ("The asked agent is the recipient of the correction at depths 3 and 5 and its source at depth 4 "
+            "(docs/h8_depth_role_confound.md), so depth 4 is confounded with protocol role; d3 vs d5 is the "
+            "role-matched comparison.")
 
 
 def entry(name, title, caption, sources, data, files):
@@ -145,6 +155,7 @@ def fig_results(path="results/h8_analysis.json"):
         return
     res = K.jload(path)
     models = [m for m in SLOTS if m in res["per_model"]]
+    harness = HARNESS_BY_MODELS.get(tuple(models), HARNESS)
     # ---- depth profile ----
     rows = []
     fig, axs = plt.subplots(2, len(models), figsize=(K.FULL, 4.4), squeeze=False, sharey="row")
@@ -166,9 +177,9 @@ def fig_results(path="results/h8_analysis.json"):
                     rows.append({"model": m, "arm": arm, "depth": d, "metric": metric, **rr,
                                  "n_families": pdp[key]["n_items"]})
                 ax.errorbar(xs, ys, yerr=[lo, hi], fmt=mk + "-", color=col, ms=3, lw=0.8, label=lab)
-            ax.set_xticks((3, 4, 5))
+            ax.set_xticks((3, 4, 5), [f"{d}\n({ROLE[d]})" if r_ == 1 else str(d) for d in (3, 4, 5)])
             if r_ == 1:
-                ax.set_xlabel("epistemic depth of the probe")
+                ax.set_xlabel("epistemic depth of the probe (asked agent's role)")
             ax.set_ylim((0.0, 1.03) if metric == "BA" else (-0.25, 1.05))
             if c == 0:
                 ax.set_ylabel(ylab)
@@ -187,7 +198,8 @@ def fig_results(path="results/h8_analysis.json"):
           "0.5, dotted). Bottom: J = attribution rate in p minus in m (the H4 J_M at depth d). Family means with "
           "95% family-bootstrap CIs (15 families; roles and replicates aggregated within family). PAER v1.0 is the "
           "frozen method rendered verbatim (its ledger omits links at depth 4 and contains a false sentence at "
-          "depth 5); PAER v1.1 extends only the ledger. " + HARNESS, [path], [d1], files)
+          "depth 5); PAER v1.1 extends only the ledger. Markers of methods at the same value overlap (small horizontal "
+          "offsets). " + CONFOUND + " " + harness, [path], [d1], files)
     # ---- primary forest ----
     rows = []
     labels = {"H8a_depth_BA_d5_minus_d3_S0": ("H8a depth: BA d5 − d3 (S0)", 0.10),
@@ -233,7 +245,8 @@ def fig_results(path="results/h8_analysis.json"):
           "model). H8a: depth effect on balanced accuracy (depth 5 minus depth 3, standard prompting); H8b: "
           "delayed minus early correction at depths 4-5, shown with the exact-repeat placebo (same history, "
           "independent calls), which estimates pure sampling noise; H8c: PAER v1.1 minus standard prompting on "
-          "J at depths 4-5. Green bands: pre-registered equivalence margins (+-0.10, +-0.10, +-0.20). " + HARNESS,
+          "J at depths 4-5. Green bands: pre-registered equivalence margins (+-0.10, +-0.10, +-0.20). H8b and H8c "
+          "pool depth 4 (asked agent = source) and depth 5 (recipient); H8a is role-matched. " + harness,
           [path], [d2], files)
     # ---- mechanism ----
     rows = []
@@ -269,7 +282,7 @@ def fig_results(path="results/h8_analysis.json"):
           "missing confirmation means UNKNOWN'. Over-attribution: the true value where the target is UNKNOWN "
           "(formally, it is correct only under a presumption that an earlier link of the chain arrived; "
           "results/h8_analysis.json, mechanism_rationalizers); stale: the misread value; under-attribution: "
-          "UNKNOWN where a value is warranted. " + HARNESS, [path], [d3], files)
+          "UNKNOWN where a value is warranted. " + CONFOUND + " " + harness, [path], [d3], files)
 
 
 def main(argv=None):

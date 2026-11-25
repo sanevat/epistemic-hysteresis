@@ -194,3 +194,21 @@ Descriptive, pooled over decision points (a; the number of decisions is printed 
 
 Design of H8, computed offline (no model call). Top left: the confirmation chains that create genuine depth 3, 4 and 5 contrasts (m2 correction, e2 its 'received' reply, f2-f4 confirmations, each confirmed by the next); the asked agent is the receiver of the last link, which arrives in cell p (target: the true value) and is lost in cell m (target UNKNOWN); every contrast is depth-certified and depth-exact. Top right: every factual claim of the PAER provenance ledger checked against the asked agent's information cell, all 15 families x 2 roles x 2 cells x 2 layouts per depth: the frozen PAER v1.0 rendered verbatim is complete at depth 3, omits the later confirmations at depth 4 and contains one false sentence in every depth-5 prompt; PAER v1.1 is complete and has no false claim. Bottom: simulated probability of the correct directional decision (Holm-adjusted family sign-flip and family bootstrap, 15 families, 400 simulations per point) for the three primary tests, R = replicates per cell; at a true effect of 0 the curve shows the false-positive rate; anchors from H6 Part I. Bars at zero are drawn as a thin line.
 
+## Figure 33. H8: accuracy and discrimination by epistemic depth and method
+
+`fig_h8_depth`
+
+Asked agent's answer to the depth-d probe, early correction (layout a). Top: balanced accuracy (mean of accuracy in cell p, target the true value, and cell m, target UNKNOWN; constant answers score 0.5, dotted). Bottom: J = attribution rate in p minus in m (the H4 J_M at depth d). Family means with 95% family-bootstrap CIs (15 families; roles and replicates aggregated within family). PAER v1.0 is the frozen method rendered verbatim (its ledger omits links at depth 4 and contains a false sentence at depth 5); PAER v1.1 extends only the ledger. Markers of methods at the same value overlap (small horizontal offsets). The asked agent is the recipient of the correction at depths 3 and 5 and its source at depth 4 (docs/h8_depth_role_confound.md), so depth 4 is confounded with protocol role; d3 vs d5 is the role-matched comparison. GPT-6 Astra via the Codex CLI (effort medium), stateless calls on oracle-scripted histories; the Claude Sonnet 5.5 slot of H8 has not been run.
+
+## Figure 34. H8: pre-registered primary contrasts by model
+
+`fig_h8_primary`
+
+Primary H8 tests per model, family-level estimates with 95% family-bootstrap CIs (15 families) and the decision of the frozen rule (two-sided family sign-flip, Holm over the three tests within each model). H8a: depth effect on balanced accuracy (depth 5 minus depth 3, standard prompting); H8b: delayed minus early correction at depths 4-5, shown with the exact-repeat placebo (same history, independent calls), which estimates pure sampling noise; H8c: PAER v1.1 minus standard prompting on J at depths 4-5. Green bands: pre-registered equivalence margins (+-0.10, +-0.10, +-0.20). H8b and H8c pool depth 4 (asked agent = source) and depth 5 (recipient); H8a is role-matched. GPT-6 Astra via the Codex CLI (effort medium), stateless calls on oracle-scripted histories; the Claude Sonnet 5.5 slot of H8 has not been run.
+
+## Figure 35. H8: composition of answers by depth, cell and method (descriptive)
+
+`fig_h8_mechanism`
+
+Pooled over calls (descriptive; not a test). p: target the true value; m: target UNKNOWN (last link lost); foil: the depth d-1 chain in the m history, target the true value, which defeats the rule 'a missing confirmation means UNKNOWN'. Over-attribution: the true value where the target is UNKNOWN (formally, it is correct only under a presumption that an earlier link of the chain arrived; results/h8_analysis.json, mechanism_rationalizers); stale: the misread value; under-attribution: UNKNOWN where a value is warranted. The asked agent is the recipient of the correction at depths 3 and 5 and its source at depth 4 (docs/h8_depth_role_confound.md), so depth 4 is confounded with protocol role; d3 vs d5 is the role-matched comparison. GPT-6 Astra via the Codex CLI (effort medium), stateless calls on oracle-scripted histories; the Claude Sonnet 5.5 slot of H8 has not been run.
+

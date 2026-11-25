@@ -105,3 +105,14 @@
     is at most one retry attempt charged to the cap. It never produces a
     duplicate answer, and it did not change the prompt or target of any call.
 - **Not run:** Claude H8, H7, H3 and any other experiment.
+
+## Analysis — 2026-11-25 (after the raw-data commit 02f0486)
+
+- The frozen `rich/h8_analysis.py` was run unchanged. With one model, the
+  driver `scripts/h8_analyze.py` reports H8d as NOT EVALUATED and keeps the
+  frozen rule's vacuous one-model output as `frozen_rule_output_with_one_model`.
+- The figure captions in `figs_h8.py` now name only the model that was run.
+  They state the depth-role confound, and the depth axis shows the asked
+  agent's role. No estimate changed.
+- No prompt, PAER version, outcome or decision rule was changed after the
+  responses were seen.

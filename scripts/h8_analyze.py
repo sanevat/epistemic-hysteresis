@@ -151,6 +151,13 @@ def main(argv=None) -> int:
         print("no H8 session files: H8 has not been run.")
         return 1
     res = A.analyze(per)
+    if len(per) < len(SLOTS):
+        # H8d is defined over BOTH models; with one model the frozen rule's output would be
+        # vacuous ("every model" = one model). Report it as not evaluated, keep the raw rule output.
+        g = res["H8d_generalization"]
+        g["frozen_rule_output_with_one_model"] = g["decision"]
+        g["decision"] = (f"NOT EVALUATED: only {', '.join(sorted(per))} has been run "
+                         f"(the other slot is not authorized); H8d needs both models")
     res["inputs"] = files
     res["mechanism_rationalizers"] = {m: mechanism(rows, a.families) for m, rows in per.items()}
     (ROOT / a.out).write_text(json.dumps(res, indent=1), encoding="utf-8")
