@@ -1,0 +1,10 @@
+H3 feasibility stage, GPT-6 Astra (authorization h3f-gpt_astra) -- integrity record before any analysis
+segment results/h3f_gpt_astra_s1 (single segment; not resumed)
+conversations 120/120 complete (frozen order of configs/h3f_gpt_astra.json)
+invocations 360/360; attempts charged 360 (cap 396); technical failures 0
+parse status: value 142, unknown 218, invalid 0
+model_version gpt-6-astra on 360/360; codex-cli 0.167.2 on 360/360
+prompt sha256 in results/h3_manifest.json: 360/360
+codex watchdog: 0 kills; root exit recorded
+elapsed 4,337 s
+no deviation beyond docs/h3_deviation_log.md; no analysis run

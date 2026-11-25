@@ -1,0 +1,9 @@
+{"t": 1795643529.932, "event": "start", "root_pid": 12852, "root_name": "python.exe", "kill_after_s": 420.0, "names": ["node.exe", "codex.exe"], "max_kills": 200, "dry_run": false}
+{"t": 1795644131.662, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795644733.416, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795645335.099, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795645936.811, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795646538.528, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795647140.274, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795647741.965, "event": "heartbeat", "kills": 0, "tracked": 2, "tracked_names": ["codex.exe", "node.exe"]}
+{"t": 1795647867.346, "event": "root_exit", "kills": 0, "still_tracked": 0}

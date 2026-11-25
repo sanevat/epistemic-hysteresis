@@ -1,0 +1,25 @@
+{
+  "config_name": "h3f-gpt_astra",
+  "created_at": 1795647864.3028123,
+  "git_commit": "886a644495907a0144e1ae5033160cfffff62034",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h3f_gpt_astra.json",
+  "config_sha256": "51f463cbccc32a6e7f7070ee71eb6faf54ea3605fd0da905d7706a46b06b591c",
+  "seeds": [
+    0,
+    100
+  ],
+  "accounting": {
+    "codex_headless:gpt-6-astra": {
+      "calls": 360,
+      "input_tokens": 3759868,
+      "output_tokens": 37015,
+      "cost_usd": 0.0,
+      "errors": 0
+    }
+  },
+  "notes": "H6 Part I segment from frozen index 0: {'invocations': 360, 'subprocess_attempts': 360, 'budget_charged': 360, 'cost_usd': 0.0, 'cli_version': 'codex-cli 0.167.2 [C:\\\\Program Files\\\\nodejs\\\\node.EXE C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@openai\\\\codex\\\\bin\\\\codex.js]', 'elapsed_s': 4337.3, 'stopped': '', 'sessions.jsonl': 'results/h3f_gpt_astra_s1_sessions.jsonl', 'raw.jsonl': 'results/h3f_gpt_astra_s1_raw.jsonl'}"
+}
