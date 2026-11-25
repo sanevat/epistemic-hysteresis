@@ -1,0 +1,21 @@
+PASS every frozen H3 config and code file = manifest sha256  [[]]
+PASS PAER v1.0 source unchanged (sha256 = H6 freeze)
+PASS frozen protocol, oracle, renderer, PAER v1.1, runner, baselines = H8 manifest
+PASS no tracked earlier result file modified in the working tree  [[]]
+PASS without a RESET the H3 game = the frozen protocol  [270 variants]
+PASS every family eligible in both name assignments on its surface  [24 families]
+PASS families independent (one per structure x correction x ack)
+PASS manifest: semantic checks and accessibility
+PASS manifest: every certificate verified  [{"d1|None": 288, "d2|CERTIFIED": 172, "d2|NONE": 116, "d3|CERTIFIED": 76, "d3|NONE": 212}]
+PASS manifest: 0 information-isolation leaks
+PASS manifest: prompt length identical across the three orders of a family
+PASS manifest: no prompt identical to an earlier frozen prompt  [4928 earlier hashes]
+PASS frozen PAER v1.0 ledger: 0 false delivery claims on H3 histories  [{"prompts": 144, "claims": 396, "false_claims": 0}]
+PASS no shallow (local-state) baseline solves both classes (Q < 0.75); oracle Q = 1  [best shallow order_blind Q=0.5]
+PASS mock oracle run -> H3a CONTRADICTED with U = 0  [CONTRADICTED (order-invariant within +-0.10)]
+PASS mock oracle run -> H3b CONTRADICTED with T = 1  [CONTRADICTED (legitimate order dependence is tracked, T >= 0.80)]
+PASS mock run covers the whole schedule  [768 conversations]
+PASS dry run claude: planned invocations = manifest budget  [2304 calls, cap 2534]
+PASS dry run gpt_astra: planned invocations = manifest budget  [2304 calls, cap 2534]
+
+OVERALL: PASS

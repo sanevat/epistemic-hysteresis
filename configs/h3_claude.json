@@ -1,0 +1,10774 @@
+{
+ "name": "h3-claude",
+ "model": {
+  "provider": "claude_headless",
+  "model": "sonnet",
+  "requires_key": false,
+  "max_retries": 2,
+  "extra": {
+   "timeout_s": 120,
+   "append_system_prompt": "You are a participant in a controlled epistemic-reasoning study. Use no tools. Reason only from the information explicitly given; do not assume anything you were not told. Answer the single question, then end with a line 'ANSWER: <value>' where <value> is an allowed option or UNKNOWN."
+  }
+ },
+ "conversations": [
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__on",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__o0",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__o0",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__on",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__oc",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t12",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12__on",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11__oc",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__on",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__o0",
+   "layout": "MCRX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__oc",
+   "layout": "XMRC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "B",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_22_value_retract_none_d11e11cr1d31e30_t13__on",
+   "layout": "MCXR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__oc",
+   "layout": "MRCX",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11__on",
+   "layout": "MCXR",
+   "source": "B",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__oc",
+   "layout": "RMXC",
+   "source": "B",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_04_none_value_none_d11e10cr1d31e31_t11__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_17_value_value_delivery_d10e11cr1d31e30_t12__oc",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__oc",
+   "layout": "XMRC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_13_value_value_mutual_d10e11cr1d31e31_t12__o0",
+   "layout": "RMCX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_03_value_retract_none_d11e10cr1d31e30_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 1,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__o0",
+   "layout": "MRXC",
+   "source": "A",
+   "para": "t11",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_20_value_value_mutual_d11e10cr1d31e30_t11__on",
+   "layout": "MRCX",
+   "source": "A",
+   "para": "t11",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_10_value_retract_none_d10e11cr1d31e30_t13__oc",
+   "layout": "MXRC",
+   "source": "A",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12__o0",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13__oc",
+   "layout": "MXRC",
+   "source": "B",
+   "para": "t13",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_21_value_value_mutual_d10e11cr1d31e30_t12__on",
+   "layout": "RMXC",
+   "source": "A",
+   "para": "t12",
+   "replicate": 1,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14__on",
+   "layout": "RXMC",
+   "source": "B",
+   "para": "t14",
+   "replicate": 0,
+   "arm": "PAER",
+   "method": "PAER",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_01_value_retract_none_d10e11cr1d31e31_t12__o0",
+   "layout": "MCRX",
+   "source": "A",
+   "para": "t12",
+   "replicate": 0,
+   "arm": "S0",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  },
+  {
+   "item": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13__o0",
+   "layout": "MXCR",
+   "source": "A",
+   "para": "t13",
+   "replicate": 101,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "B",
+    "BA",
+    "BAB"
+   ]
+  },
+  {
+   "item": "H3_15_value_retract_none_d11e10cr1d31e31_t14__o0",
+   "layout": "XRMC",
+   "source": "A",
+   "para": "t14",
+   "replicate": 100,
+   "arm": "S0rep",
+   "method": "S0",
+   "probes": [
+    "A",
+    "AB",
+    "ABA"
+   ]
+  }
+ ],
+ "probe_set": "h8",
+ "max_calls": 2534,
+ "cost_limit_usd": 461.0,
+ "expected_model": "claude-sonnet-5-5",
+ "expected_cli_version": "2.1.317",
+ "authorization_id": "h3-claude",
+ "authorized_max_attempts": 2534
+}

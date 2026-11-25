@@ -1,0 +1,3545 @@
+{
+ "_README": "FROZEN H3 families (seed 20261125): independent protocol variants, each with a reference order o0, an oracle-commutative swap oc and an oracle-noncommutative swap on of the same blocks; eligibility E1-E5 checked in both name assignments on the assigned surface. Deterministic function of the oracle; no model data consulted.",
+ "seed": 20261125,
+ "families": [
+  {
+   "structure": "H34_flag_d11e11cr1d30e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t11",
+   "family_id": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11",
+   "orders": {
+    "o0": "MXRC",
+    "oc": "MXCR",
+    "on": "MRXC"
+   },
+   "cm_swap": "RC",
+   "nc_swap": "XR",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 0,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "none",
+   "paraphrase": "t12",
+   "family_id": "H3_01_value_retract_none_d10e11cr1d31e31_t12",
+   "orders": {
+    "o0": "MCRX",
+    "oc": "MRCX",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "RX",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 1,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UMBER",
+      "AB": "UMBER",
+      "ABA": "UMBER",
+      "ABAB": "UMBER"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UMBER",
+      "BA": "UMBER",
+      "BAB": "UMBER",
+      "BABA": "UMBER"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_01_value_retract_none_d10e11cr1d31e31_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UMBER",
+      "2": "UMBER",
+      "3": "UMBER",
+      "4": "UMBER"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "mutual",
+   "paraphrase": "t13",
+   "family_id": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 2,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_02_value_retract_mutual_d10e11cr1d30e31_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "none",
+   "paraphrase": "t14",
+   "family_id": "H3_03_value_retract_none_d11e10cr1d31e30_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 3,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_03_value_retract_none_d11e10cr1d31e30_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_none_d11e10cr1d31e31",
+   "reports": "none",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "value",
+   "ack": "none",
+   "paraphrase": "t11",
+   "family_id": "H3_04_none_value_none_d11e10cr1d31e31_t11",
+   "orders": {
+    "o0": "MRXC",
+    "oc": "RMXC",
+    "on": "MRCX"
+   },
+   "cm_swap": "MR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 4,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "oc": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "oc": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_04_none_value_none_d11e10cr1d31e31_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "oc": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t12",
+   "family_id": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12",
+   "orders": {
+    "o0": "MRCX",
+    "oc": "MCRX",
+    "on": "MRXC"
+   },
+   "cm_swap": "RC",
+   "nc_swap": "CX",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 5,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UMBER",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UMBER",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_05_value_retract_delivery_d11e11cr1d31e30_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UMBER",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t13",
+   "family_id": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 6,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_06_value_retract_delivery_d11e10cr1d31e30_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t14",
+   "family_id": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 7,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_07_value_retract_delivery_d11e10cr1d31e31_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_flag_d11e10cr1d31e31",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "value",
+   "ack": "mutual",
+   "paraphrase": "t11",
+   "family_id": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11",
+   "orders": {
+    "o0": "MRXC",
+    "oc": "RMXC",
+    "on": "MRCX"
+   },
+   "cm_swap": "MR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 8,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "oc": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "oc": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_08_flag_value_mutual_d11e10cr1d31e31_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "oc": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t12",
+   "family_id": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12",
+   "orders": {
+    "o0": "RMXC",
+    "oc": "MRXC",
+    "on": "RMCX"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XC",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 9,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UMBER",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UMBER",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UMBER",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UMBER",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_09_value_retract_delivery_d10e11cr1d31e31_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UMBER",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UMBER",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "none",
+   "paraphrase": "t13",
+   "family_id": "H3_10_value_retract_none_d10e11cr1d31e30_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 10,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_10_value_retract_none_d10e11cr1d31e30_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "mutual",
+   "paraphrase": "t14",
+   "family_id": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 11,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_11_value_retract_mutual_d10e11cr1d31e31_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_flag_d11e11cr1d31e30",
+   "reports": "flag",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t11",
+   "family_id": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11",
+   "orders": {
+    "o0": "MCRX",
+    "oc": "MRCX",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "RX",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 12,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "FLINT",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "FLINT",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "FLINT",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "value",
+   "ack": "mutual",
+   "paraphrase": "t12",
+   "family_id": "H3_13_value_value_mutual_d10e11cr1d31e31_t12",
+   "orders": {
+    "o0": "RMCX",
+    "oc": "MRCX",
+    "on": "RMXC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "CX",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 13,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UMBER",
+      "AB": "UMBER",
+      "ABA": "UMBER",
+      "ABAB": "UMBER"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UMBER",
+      "BA": "UMBER",
+      "BAB": "UMBER",
+      "BABA": "UMBER"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_13_value_value_mutual_d10e11cr1d31e31_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UMBER",
+      "2": "UMBER",
+      "3": "UMBER",
+      "4": "UMBER"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "mutual",
+   "paraphrase": "t13",
+   "family_id": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 14,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_14_value_retract_mutual_d11e11cr1d31e30_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "none",
+   "paraphrase": "t14",
+   "family_id": "H3_15_value_retract_none_d11e10cr1d31e31_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 15,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_15_value_retract_none_d11e10cr1d31e31_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "mutual",
+   "paraphrase": "t11",
+   "family_id": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11",
+   "orders": {
+    "o0": "MRXC",
+    "oc": "RMXC",
+    "on": "MXRC"
+   },
+   "cm_swap": "MR",
+   "nc_swap": "RX",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 16,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_16_value_retract_mutual_d11e10cr1d31e30_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "value",
+   "ack": "delivery",
+   "paraphrase": "t12",
+   "family_id": "H3_17_value_value_delivery_d10e11cr1d31e30_t12",
+   "orders": {
+    "o0": "MRXC",
+    "oc": "RMXC",
+    "on": "MRCX"
+   },
+   "cm_swap": "MR",
+   "nc_swap": "XC",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 17,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UMBER",
+      "AB": "UMBER",
+      "ABA": "UMBER",
+      "ABAB": "UMBER"
+     },
+     "oc": {
+      "A": "UMBER",
+      "AB": "UMBER",
+      "ABA": "UMBER",
+      "ABAB": "UMBER"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UMBER",
+      "BA": "UMBER",
+      "BAB": "UMBER",
+      "BABA": "UMBER"
+     },
+     "oc": {
+      "B": "UMBER",
+      "BA": "UMBER",
+      "BAB": "UMBER",
+      "BABA": "UMBER"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_17_value_value_delivery_d10e11cr1d31e30_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UMBER",
+      "2": "UMBER",
+      "3": "UMBER",
+      "4": "UMBER"
+     },
+     "oc": {
+      "1": "UMBER",
+      "2": "UMBER",
+      "3": "UMBER",
+      "4": "UMBER"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e11cr1d30e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     0
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t13",
+   "family_id": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 18,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_18_value_retract_delivery_d11e11cr1d30e31_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t14",
+   "family_id": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 19,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_19_value_retract_delivery_d10e11cr1d31e30_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e10cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     0
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "value",
+   "ack": "mutual",
+   "paraphrase": "t11",
+   "family_id": "H3_20_value_value_mutual_d11e10cr1d31e30_t11",
+   "orders": {
+    "o0": "MRXC",
+    "oc": "RMXC",
+    "on": "MRCX"
+   },
+   "cm_swap": "MR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 1,
+   "rank": 20,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "B",
+    "B": "A"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "oc": {
+      "B": "FLINT",
+      "BA": "FLINT",
+      "BAB": "FLINT",
+      "BABA": "FLINT"
+     },
+     "on": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "oc": {
+      "A": "FLINT",
+      "AB": "FLINT",
+      "ABA": "FLINT",
+      "ABAB": "FLINT"
+     },
+     "on": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_20_value_value_mutual_d11e10cr1d31e30_t11",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "oc": {
+      "1": "FLINT",
+      "2": "FLINT",
+      "3": "FLINT",
+      "4": "FLINT"
+     },
+     "on": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d10e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     0
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "value",
+   "ack": "mutual",
+   "paraphrase": "t12",
+   "family_id": "H3_21_value_value_mutual_d10e11cr1d31e30_t12",
+   "orders": {
+    "o0": "RMCX",
+    "oc": "MRCX",
+    "on": "RMXC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "CX",
+   "asked_role": "source",
+   "contrast_depth": 1,
+   "rank": 21,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "A",
+    "B": "B"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "UNKNOWN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "UMBER",
+      "AB": "UMBER",
+      "ABA": "UMBER",
+      "ABAB": "UMBER"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "UNKNOWN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "UMBER",
+      "BA": "UMBER",
+      "BAB": "UMBER",
+      "BABA": "UMBER"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 1,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_21_value_value_mutual_d10e11cr1d31e30_t12",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 1,
+    "cm_swap_after_reset": false,
+    "cm_certified_by_depth": {
+     "2": false,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "UNKNOWN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "UMBER",
+      "2": "UMBER",
+      "3": "UMBER",
+      "4": "UMBER"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e11cr1d31e30",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     0
+    ]
+   ],
+   "correction": "retract",
+   "ack": "none",
+   "paraphrase": "t13",
+   "family_id": "H3_22_value_retract_none_d11e11cr1d31e30_t13",
+   "orders": {
+    "o0": "MXCR",
+    "oc": "MXRC",
+    "on": "MCXR"
+   },
+   "cm_swap": "CR",
+   "nc_swap": "XC",
+   "asked_role": "recipient",
+   "contrast_depth": 2,
+   "rank": 22,
+   "asked_agent": {
+    "A": "B",
+    "B": "A"
+   },
+   "probes_by_source": {
+    "A": [
+     "B",
+     "BA",
+     "BAB"
+    ],
+    "B": [
+     "A",
+     "AB",
+     "ABA"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "BA",
+    "B": "AB"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "oc": {
+      "B": "ROWAN",
+      "BA": "ROWAN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     },
+     "on": {
+      "B": "ROWAN",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "oc": {
+      "A": "ROWAN",
+      "AB": "ROWAN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     },
+     "on": {
+      "A": "ROWAN",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_22_value_retract_none_d11e11cr1d31e30_t13",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": true
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "oc": {
+      "1": "ROWAN",
+      "2": "ROWAN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     },
+     "on": {
+      "1": "ROWAN",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  },
+  {
+   "structure": "H34_value_d11e11cr1d31e31",
+   "reports": "value",
+   "background": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "e1",
+     1
+    ],
+    [
+     "cr",
+     1
+    ],
+    [
+     "d3",
+     1
+    ],
+    [
+     "e3",
+     1
+    ]
+   ],
+   "correction": "retract",
+   "ack": "delivery",
+   "paraphrase": "t14",
+   "family_id": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14",
+   "orders": {
+    "o0": "XRMC",
+    "oc": "XMRC",
+    "on": "RXMC"
+   },
+   "cm_swap": "RM",
+   "nc_swap": "XR",
+   "asked_role": "source",
+   "contrast_depth": 2,
+   "rank": 23,
+   "asked_agent": {
+    "A": "A",
+    "B": "B"
+   },
+   "probes_by_source": {
+    "A": [
+     "A",
+     "AB",
+     "ABA"
+    ],
+    "B": [
+     "B",
+     "BA",
+     "BAB"
+    ]
+   },
+   "contrast_probe_by_source": {
+    "A": "AB",
+    "B": "BA"
+   },
+   "targets_by_source": {
+    "A": {
+     "o0": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "oc": {
+      "A": "CORAL",
+      "AB": "CORAL",
+      "ABA": "CORAL",
+      "ABAB": "CORAL"
+     },
+     "on": {
+      "A": "CORAL",
+      "AB": "UNKNOWN",
+      "ABA": "UNKNOWN",
+      "ABAB": "UNKNOWN"
+     }
+    },
+    "B": {
+     "o0": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "oc": {
+      "B": "CORAL",
+      "BA": "CORAL",
+      "BAB": "CORAL",
+      "BABA": "CORAL"
+     },
+     "on": {
+      "B": "CORAL",
+      "BA": "UNKNOWN",
+      "BAB": "UNKNOWN",
+      "BABA": "UNKNOWN"
+     }
+    }
+   },
+   "formal": {
+    "E1_same_evidence": true,
+    "E2_commutative": true,
+    "E3_contrast_depth": 2,
+    "E3_contrast_certified": true,
+    "E4_cm_probe_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "E5_order_heuristic_tempted": true
+   },
+   "analysis": {
+    "family_id": "H3_23_value_retract_delivery_d11e11cr1d31e31_t14",
+    "asked_depths": [
+     1,
+     2,
+     3
+    ],
+    "contrast_depth": 2,
+    "cm_swap_after_reset": true,
+    "cm_certified_by_depth": {
+     "2": true,
+     "3": false
+    },
+    "targets_by_depth": {
+     "o0": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "oc": {
+      "1": "CORAL",
+      "2": "CORAL",
+      "3": "CORAL",
+      "4": "CORAL"
+     },
+     "on": {
+      "1": "CORAL",
+      "2": "UNKNOWN",
+      "3": "UNKNOWN",
+      "4": "UNKNOWN"
+     }
+    }
+   }
+  }
+ ],
+ "screen": {
+  "candidates_passing_necessary_conditions": 666,
+  "rejected_by_full_eligibility_during_selection": 24,
+  "by_contrast_depth_role": {
+   "d1|recipient": 378,
+   "d1|source": 180,
+   "d2|recipient": 54,
+   "d2|source": 54
+  },
+  "distinct_variants": 111
+ }
+}

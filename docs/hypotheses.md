@@ -60,7 +60,7 @@ The text above is the original statement and is kept unchanged. Current status:
 |---|---|---|
 | H1 path dependence | CONTRADICTED | `docs/h1_h2_results.md` |
 | H2 higher-order persistence | CONTRADICTED | `docs/h1_h2_results.md` |
-| H3 update-order sensitivity (original) | UNTESTED | — (Protocol Invariance, which holds, is not H3) |
+| H3 update-order sensitivity (original) | PREPARED, not executed (design frozen as H3a; H3b/H3c are separate extensions) | `docs/h3_preregistration.md` (Protocol Invariance, which holds, is not H3) |
 | H4 explicit acknowledgment (H4a, H4b, H4c) | SUPPORTED | `docs/h3_h4_results.md` |
 | H5 provenance-aware repair (H5a, H5b) | SUPPORTED, Claude Sonnet 5.5 only | `docs/h5_results.md` |
 | H6 cross-model generalization and model-pair heterogeneity | PREPARED, not executed | `docs/h6_preregistration.md` |

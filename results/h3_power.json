@@ -1,0 +1,694 @@
+{
+ "_README": "H3 simulation-based power analysis (no model data beyond the published anchors).\n\nGenerative model (per model, per family f; the family is the unit):\n  * every call answers the oracle target with probability\n        acc_fk = logistic(logit(anchor) + u_f + v_fk),  u ~ N(0, 0.5), v ~ N(0, 0.3),\n    and otherwise one of the two other answers (a fixed 'preferred' error with\n    probability 0.8 -- errors are mostly systematic, as observed in H4-H8 --\n    else the remaining one). This produces realistic exact-repeat discordance\n    (H8 S0 exact repeats: GPT-6 Astra 0.078, Claude Sonnet 5.5 0.05).\n  * H3a effect delta: in the commutative partner order oc, each call is\n    replaced with probability delta_f = delta * exp(w_f), w ~ N(0, 0.3), by an\n    order-driven answer that differs from the call's o0 modal answer.\n  * H3b tracking tau: at the contrast probe the call in the noncommutative\n    partner order on answers ITS OWN target with probability tau_f (logit-normal\n    around tau, sd 0.5) and otherwise the o0 target (order-blind), each further\n    corrupted by the accuracy model above with anchor 0.95.\n  * H3c gain g: PAER raises the logit of correctness so that the expected joint\n    pair-correctness Q rises by about g.\nDecisions exactly as ``h3_analysis`` with Holm approximated by alpha = 0.05/3.\nCalls per family per model: ``calls_per_family``.\n",
+ "anchors": {
+  "claude": 0.75,
+  "gpt_astra": 0.85
+ },
+ "n_sim": 200,
+ "calls_per_family_by_R": {
+  "1": 48,
+  "2": 96
+ },
+ "points": [
+  {
+   "model": "claude",
+   "F": 12,
+   "R": 1,
+   "calls_per_model": 576,
+   "H3a_delta0.0": {
+    "S": 0.01,
+    "C": 0.145,
+    "I": 0.845
+   },
+   "H3a_delta0.2": {
+    "S": 0.13,
+    "C": 0.05,
+    "I": 0.82
+   },
+   "H3a_delta0.3": {
+    "S": 0.37,
+    "C": 0.005,
+    "I": 0.625
+   },
+   "H3b_tau0.65": {
+    "S": 0.195,
+    "C": 0.0,
+    "I": 0.805
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.15,
+    "I": 0.85
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.01,
+    "C": 0.7,
+    "I": 0.29
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.46,
+    "C": 0.18,
+    "I": 0.36
+   }
+  },
+  {
+   "model": "claude",
+   "F": 12,
+   "R": 2,
+   "calls_per_model": 1152,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.515,
+    "I": 0.48
+   },
+   "H3a_delta0.2": {
+    "S": 0.315,
+    "C": 0.055,
+    "I": 0.63
+   },
+   "H3a_delta0.3": {
+    "S": 0.675,
+    "C": 0.01,
+    "I": 0.315
+   },
+   "H3b_tau0.65": {
+    "S": 0.49,
+    "C": 0.0,
+    "I": 0.51
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.27,
+    "I": 0.73
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.975,
+    "I": 0.02
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.805,
+    "C": 0.1,
+    "I": 0.095
+   }
+  },
+  {
+   "model": "claude",
+   "F": 16,
+   "R": 1,
+   "calls_per_model": 768,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.215,
+    "I": 0.78
+   },
+   "H3a_delta0.2": {
+    "S": 0.245,
+    "C": 0.04,
+    "I": 0.715
+   },
+   "H3a_delta0.3": {
+    "S": 0.57,
+    "C": 0.005,
+    "I": 0.425
+   },
+   "H3b_tau0.65": {
+    "S": 0.365,
+    "C": 0.0,
+    "I": 0.635
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.215,
+    "I": 0.785
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.86,
+    "I": 0.135
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.605,
+    "C": 0.185,
+    "I": 0.21
+   }
+  },
+  {
+   "model": "claude",
+   "F": 16,
+   "R": 2,
+   "calls_per_model": 1536,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.68,
+    "I": 0.315
+   },
+   "H3a_delta0.2": {
+    "S": 0.555,
+    "C": 0.03,
+    "I": 0.415
+   },
+   "H3a_delta0.3": {
+    "S": 0.86,
+    "C": 0.0,
+    "I": 0.14
+   },
+   "H3b_tau0.65": {
+    "S": 0.715,
+    "C": 0.0,
+    "I": 0.285
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.24,
+    "I": 0.76
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.995,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.92,
+    "C": 0.065,
+    "I": 0.015
+   }
+  },
+  {
+   "model": "claude",
+   "F": 20,
+   "R": 1,
+   "calls_per_model": 960,
+   "H3a_delta0.0": {
+    "S": 0.01,
+    "C": 0.36,
+    "I": 0.63
+   },
+   "H3a_delta0.2": {
+    "S": 0.29,
+    "C": 0.015,
+    "I": 0.695
+   },
+   "H3a_delta0.3": {
+    "S": 0.72,
+    "C": 0.0,
+    "I": 0.28
+   },
+   "H3b_tau0.65": {
+    "S": 0.47,
+    "C": 0.0,
+    "I": 0.53
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.145,
+    "I": 0.855
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.945,
+    "I": 0.05
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.735,
+    "C": 0.125,
+    "I": 0.14
+   }
+  },
+  {
+   "model": "claude",
+   "F": 20,
+   "R": 2,
+   "calls_per_model": 1920,
+   "H3a_delta0.0": {
+    "S": 0.01,
+    "C": 0.885,
+    "I": 0.105
+   },
+   "H3a_delta0.2": {
+    "S": 0.675,
+    "C": 0.045,
+    "I": 0.28
+   },
+   "H3a_delta0.3": {
+    "S": 0.96,
+    "C": 0.0,
+    "I": 0.04
+   },
+   "H3b_tau0.65": {
+    "S": 0.815,
+    "C": 0.0,
+    "I": 0.185
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.3,
+    "I": 0.7
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.995,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.975,
+    "C": 0.02,
+    "I": 0.005
+   }
+  },
+  {
+   "model": "claude",
+   "F": 24,
+   "R": 1,
+   "calls_per_model": 1152,
+   "H3a_delta0.0": {
+    "S": 0.015,
+    "C": 0.45,
+    "I": 0.535
+   },
+   "H3a_delta0.2": {
+    "S": 0.42,
+    "C": 0.03,
+    "I": 0.55
+   },
+   "H3a_delta0.3": {
+    "S": 0.8,
+    "C": 0.005,
+    "I": 0.195
+   },
+   "H3b_tau0.65": {
+    "S": 0.62,
+    "C": 0.0,
+    "I": 0.38
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.22,
+    "I": 0.78
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.0,
+    "C": 0.985,
+    "I": 0.015
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.845,
+    "C": 0.105,
+    "I": 0.05
+   }
+  },
+  {
+   "model": "claude",
+   "F": 24,
+   "R": 2,
+   "calls_per_model": 2304,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.895,
+    "I": 0.1
+   },
+   "H3a_delta0.2": {
+    "S": 0.77,
+    "C": 0.05,
+    "I": 0.18
+   },
+   "H3a_delta0.3": {
+    "S": 0.985,
+    "C": 0.0,
+    "I": 0.015
+   },
+   "H3b_tau0.65": {
+    "S": 0.92,
+    "C": 0.0,
+    "I": 0.08
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.36,
+    "I": 0.64
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.995,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.995,
+    "C": 0.005,
+    "I": 0.0
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 12,
+   "R": 1,
+   "calls_per_model": 576,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.365,
+    "I": 0.63
+   },
+   "H3a_delta0.2": {
+    "S": 0.165,
+    "C": 0.035,
+    "I": 0.8
+   },
+   "H3a_delta0.3": {
+    "S": 0.425,
+    "C": 0.0,
+    "I": 0.575
+   },
+   "H3b_tau0.65": {
+    "S": 0.17,
+    "C": 0.0,
+    "I": 0.83
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.135,
+    "I": 0.865
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.015,
+    "C": 0.725,
+    "I": 0.26
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.27,
+    "C": 0.32,
+    "I": 0.41
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 12,
+   "R": 2,
+   "calls_per_model": 1152,
+   "H3a_delta0.0": {
+    "S": 0.02,
+    "C": 0.76,
+    "I": 0.22
+   },
+   "H3a_delta0.2": {
+    "S": 0.515,
+    "C": 0.025,
+    "I": 0.46
+   },
+   "H3a_delta0.3": {
+    "S": 0.84,
+    "C": 0.0,
+    "I": 0.16
+   },
+   "H3b_tau0.65": {
+    "S": 0.435,
+    "C": 0.0,
+    "I": 0.565
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.245,
+    "I": 0.755
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.975,
+    "I": 0.02
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.63,
+    "C": 0.25,
+    "I": 0.12
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 16,
+   "R": 1,
+   "calls_per_model": 768,
+   "H3a_delta0.0": {
+    "S": 0.0,
+    "C": 0.44,
+    "I": 0.56
+   },
+   "H3a_delta0.2": {
+    "S": 0.3,
+    "C": 0.055,
+    "I": 0.645
+   },
+   "H3a_delta0.3": {
+    "S": 0.68,
+    "C": 0.0,
+    "I": 0.32
+   },
+   "H3b_tau0.65": {
+    "S": 0.345,
+    "C": 0.0,
+    "I": 0.655
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.235,
+    "I": 0.765
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.0,
+    "C": 0.905,
+    "I": 0.095
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.515,
+    "C": 0.29,
+    "I": 0.195
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 16,
+   "R": 2,
+   "calls_per_model": 1536,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.865,
+    "I": 0.13
+   },
+   "H3a_delta0.2": {
+    "S": 0.67,
+    "C": 0.03,
+    "I": 0.3
+   },
+   "H3a_delta0.3": {
+    "S": 0.96,
+    "C": 0.0,
+    "I": 0.04
+   },
+   "H3b_tau0.65": {
+    "S": 0.65,
+    "C": 0.0,
+    "I": 0.35
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.225,
+    "I": 0.775
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.0,
+    "C": 1.0,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.8,
+    "C": 0.18,
+    "I": 0.02
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 20,
+   "R": 1,
+   "calls_per_model": 960,
+   "H3a_delta0.0": {
+    "S": 0.0,
+    "C": 0.575,
+    "I": 0.425
+   },
+   "H3a_delta0.2": {
+    "S": 0.375,
+    "C": 0.045,
+    "I": 0.58
+   },
+   "H3a_delta0.3": {
+    "S": 0.8,
+    "C": 0.0,
+    "I": 0.2
+   },
+   "H3b_tau0.65": {
+    "S": 0.475,
+    "C": 0.0,
+    "I": 0.525
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.16,
+    "I": 0.84
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.95,
+    "I": 0.045
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.585,
+    "C": 0.305,
+    "I": 0.11
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 20,
+   "R": 2,
+   "calls_per_model": 1920,
+   "H3a_delta0.0": {
+    "S": 0.01,
+    "C": 0.92,
+    "I": 0.07
+   },
+   "H3a_delta0.2": {
+    "S": 0.85,
+    "C": 0.02,
+    "I": 0.13
+   },
+   "H3a_delta0.3": {
+    "S": 0.985,
+    "C": 0.0,
+    "I": 0.015
+   },
+   "H3b_tau0.65": {
+    "S": 0.795,
+    "C": 0.0,
+    "I": 0.205
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.22,
+    "I": 0.78
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.995,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.89,
+    "C": 0.11,
+    "I": 0.0
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 24,
+   "R": 1,
+   "calls_per_model": 1152,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.715,
+    "I": 0.28
+   },
+   "H3a_delta0.2": {
+    "S": 0.515,
+    "C": 0.045,
+    "I": 0.44
+   },
+   "H3a_delta0.3": {
+    "S": 0.9,
+    "C": 0.0,
+    "I": 0.1
+   },
+   "H3b_tau0.65": {
+    "S": 0.665,
+    "C": 0.0,
+    "I": 0.335
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.165,
+    "I": 0.835
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.975,
+    "I": 0.02
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.715,
+    "C": 0.235,
+    "I": 0.05
+   }
+  },
+  {
+   "model": "gpt_astra",
+   "F": 24,
+   "R": 2,
+   "calls_per_model": 2304,
+   "H3a_delta0.0": {
+    "S": 0.005,
+    "C": 0.97,
+    "I": 0.025
+   },
+   "H3a_delta0.2": {
+    "S": 0.9,
+    "C": 0.025,
+    "I": 0.075
+   },
+   "H3a_delta0.3": {
+    "S": 0.995,
+    "C": 0.0,
+    "I": 0.005
+   },
+   "H3b_tau0.65": {
+    "S": 0.89,
+    "C": 0.0,
+    "I": 0.11
+   },
+   "H3b_tau0.95": {
+    "S": 0.0,
+    "C": 0.325,
+    "I": 0.675
+   },
+   "H3c_logitgain0.0": {
+    "S": 0.005,
+    "C": 0.995,
+    "I": 0.0
+   },
+   "H3c_logitgain1.0": {
+    "S": 0.985,
+    "C": 0.015,
+    "I": 0.0
+   }
+  }
+ ],
+ "effect_scale": {
+  "claude": {
+   "U_at_delta0.1": 0.047,
+   "U_at_delta0.2": 0.085,
+   "U_at_delta0.3": 0.153,
+   "Qgain_at_logit0.5": 0.099,
+   "Qgain_at_logit1.0": 0.163,
+   "Qgain_at_logit1.5": 0.192,
+   "T_at_tau0.5": 0.445,
+   "T_at_tau0.65": 0.566,
+   "T_at_tau0.95": 0.843
+  },
+  "gpt_astra": {
+   "U_at_delta0.1": 0.058,
+   "U_at_delta0.2": 0.106,
+   "U_at_delta0.3": 0.16,
+   "Qgain_at_logit0.5": 0.074,
+   "Qgain_at_logit1.0": 0.125,
+   "Qgain_at_logit1.5": 0.164,
+   "T_at_tau0.5": 0.431,
+   "T_at_tau0.65": 0.568,
+   "T_at_tau0.95": 0.836
+  }
+ }
+}
