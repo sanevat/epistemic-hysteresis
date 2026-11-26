@@ -94,9 +94,13 @@ def fig_classes(an):
     for ax, (key, title, ref) in zip(axs, (("U", "commutative pairs: U (oracle 0)", 0.0),
                                             ("T", "noncommutative pairs: T (oracle 1)", 1.0))):
         y = 0
+        shown = []
         for m in models:
             for arm, mk in (("S0", "o"), ("PAER", "s")):
                 vals = [f[arm][key] for f in an[m]["all"]["per_family"].values()]
+                if all(v is None for v in vals):
+                    continue
+                shown.append(f"{K.MODEL_LABEL[m]} {arm}")
                 if arm == "S0":
                     s = _primary(an, m, "H3a" if key == "U" else "H3b")
                     lo, hi = s["ci95_item_bootstrap"]
@@ -106,7 +110,8 @@ def fig_classes(an):
                     r = {"mean": mean, "lo": lo, "hi": hi, "n": s["n_items"]}
                 else:
                     r = K.mean_ci(vals)
-                K.errbar_h(ax, y, r, K.MODEL_COLOR[m], marker=mk)
+                if r["mean"] is not None:                 # an arm that was not run (e.g. PAER in the feasibility stage)
+                    K.errbar_h(ax, y, r, K.MODEL_COLOR[m], marker=mk)
                 rows.append({"panel": key, "model": m, "arm": arm, **r})
                 y += 1
         ax.axvline(ref, color=OI["black"], lw=0.6)
@@ -115,8 +120,7 @@ def fig_classes(an):
         else:
             ax.axvline(0.80, color=OI["grey"], lw=0.6, ls="--")
         ax.set_yticks(range(y))
-        ax.set_yticklabels([f"{K.MODEL_LABEL[m]} {a}" for m in models for a in ("S0", "PAER")] if key == "U"
-                           else [""] * y)
+        ax.set_yticklabels(shown if key == "U" else [""] * y)
         ax.invert_yaxis()
         ax.set_title(title)
     for ax, s in zip(axs, "ab"):
@@ -154,7 +158,7 @@ def fig_sensitivity(rows_by_model):
                 k = ("unchanged" if a["answer"] == b["answer"] else
                      "changed (oracle direction)" if b["answer"] == b["target"] else "changed (wrong)")
                 groups[(arm, "Nc")][k] += 1
-        labels = [(arm, c) for arm in ("S0", "PAER") for c in ("Cm", "Nc")]
+        labels = [(arm, c) for arm in ("S0", "PAER") for c in ("Cm", "Nc") if groups[(arm, c)]]
         for y, key in enumerate(labels):
             tot = sum(groups[key].values()) or 1
             left = 0.0
@@ -267,6 +271,9 @@ def fig_models(an):
 
 def fig_paer(an):
     models = [m for m in SLOTS if m in an]
+    if not any(f["PAER"]["Q"] is not None for m in models for f in an[m]["all"]["per_family"].values()):
+        print("no PAER data (feasibility stage): fig_h3_paer skipped")
+        return
     fig, axs = plt.subplots(1, 3, figsize=(K.FULL, 1.8))
     out = []
     for ax, key in zip(axs, ("Q", "U", "T")):
@@ -308,7 +315,7 @@ def fig_errors(rows_by_model):
             if r["repeat"]:
                 continue
             cnt[(r["arm"], r["member"])][error_type(r)] += 1
-        labels = [(a, mm) for a in ("S0", "PAER") for mm in ("o0", "oc", "on")]
+        labels = [(a, mm) for a in ("S0", "PAER") for mm in ("o0", "oc", "on") if cnt[(a, mm)]]
         for y, key in enumerate(labels):
             tot = sum(cnt[key].values()) or 1
             left = 0.0
