@@ -1,0 +1,19 @@
+PASS frozen full H3 design unchanged (results/h3_manifest.json hashes)  [[]]
+PASS H3-R configs and code = results/h3r_manifest.json  [[]]
+PASS both slots run the identical schedule
+PASS all 24 frozen families  [24 families]
+PASS arms S0 {o0,oc,on}, S0rep {o0,oc}, PAER {o0,oc,on}
+PASS both name assignments in every family x arm x member
+PASS asked probes at depths 1-3
+PASS every H3-R prompt byte-identical to a frozen H3 prompt (sha256)  [{"unique_prompts": 672, "not_in_frozen_manifest": 0, "hash_differs_from_frozen": 0}]
+PASS no H3-R conversation coincides with a feasibility conversation
+PASS H3-R replicate ids disjoint from feasibility ids  [{"10": 288, "11": 288, "110": 96, "111": 96}]
+PASS mock oracle run -> H3a CONTRADICTED, U = 0  [CONTRADICTED (order-invariant within +-0.10)]
+PASS mock oracle run -> H3b CONTRADICTED, T = 1  [CONTRADICTED (legitimate order dependence is tracked, T >= 0.80)]
+PASS mock oracle run -> H3c CONTRADICTED (no deficit), G = 0  [CONTRADICTED (no deficit to repair)]
+PASS mock run covers the whole H3-R schedule  [768 conversations]
+PASS H3-R analysis refuses feasibility sessions  [h3f_claude_s1_sessions.jsonl]
+PASS dry run claude: planned invocations = manifest budget, cap = 1.10 x  [1920 calls, cap 2112, auth h3r-claude]
+PASS dry run gpt_astra: planned invocations = manifest budget, cap = 1.10 x  [1920 calls, cap 2112, auth h3r-gpt_astra]
+
+OVERALL: PASS

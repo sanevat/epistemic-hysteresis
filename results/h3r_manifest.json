@@ -1,0 +1,107 @@
+{
+ "label": "H3-R (reduced confirmatory execution; separate from the frozen full design)",
+ "git_commit_at_preparation": "6ce896ebf43d3d93b3f5016e91ced997d772291f",
+ "design": {
+  "label": "H3-R",
+  "F": 24,
+  "R": 2,
+  "on_probes": "contrast"
+ },
+ "seed": 20261128,
+ "replicate_ids": {
+  "10": 288,
+  "11": 288,
+  "110": 96,
+  "111": 96
+ },
+ "families": [
+  "H3_00_flag_retract_delivery_d11e11cr1d30e31_t11",
+  "H3_01_value_retract_none_d10e11cr1d31e31_t12",
+  "H3_02_value_retract_mutual_d10e11cr1d30e31_t13",
+  "H3_03_value_retract_none_d11e10cr1d31e30_t14",
+  "H3_04_none_value_none_d11e10cr1d31e31_t11",
+  "H3_05_value_retract_delivery_d11e11cr1d31e30_t12",
+  "H3_06_value_retract_delivery_d11e10cr1d31e30_t13",
+  "H3_07_value_retract_delivery_d11e10cr1d31e31_t14",
+  "H3_08_flag_value_mutual_d11e10cr1d31e31_t11",
+  "H3_09_value_retract_delivery_d10e11cr1d31e31_t12",
+  "H3_10_value_retract_none_d10e11cr1d31e30_t13",
+  "H3_11_value_retract_mutual_d10e11cr1d31e31_t14",
+  "H3_12_flag_retract_delivery_d11e11cr1d31e30_t11",
+  "H3_13_value_value_mutual_d10e11cr1d31e31_t12",
+  "H3_14_value_retract_mutual_d11e11cr1d31e30_t13",
+  "H3_15_value_retract_none_d11e10cr1d31e31_t14",
+  "H3_16_value_retract_mutual_d11e10cr1d31e30_t11",
+  "H3_17_value_value_delivery_d10e11cr1d31e30_t12",
+  "H3_18_value_retract_delivery_d11e11cr1d30e31_t13",
+  "H3_19_value_retract_delivery_d10e11cr1d31e30_t14",
+  "H3_20_value_value_mutual_d11e10cr1d31e30_t11",
+  "H3_21_value_value_mutual_d10e11cr1d31e30_t12",
+  "H3_22_value_retract_none_d11e11cr1d31e30_t13",
+  "H3_23_value_retract_delivery_d11e11cr1d31e31_t14"
+ ],
+ "budget_per_model": {
+  "conversations": 768,
+  "invocations": 1920,
+  "by_arm": {
+   "PAER": 672,
+   "S0": 672,
+   "S0rep": 576
+  },
+  "by_member": {
+   "o0": 864,
+   "oc": 864,
+   "on": 192
+  },
+  "by_depth": {
+   "d1": 672,
+   "d2": 672,
+   "d3": 576
+  }
+ },
+ "hard_cap_attempts_per_model": 2112,
+ "budget_total_two_models": 3840,
+ "hard_cap_total_two_models": 4224,
+ "frozen_full_design_reference": {
+  "manifest": "results/h3_manifest.json",
+  "manifest_sha256": "81c0091f28329d018d2e7109b494f826c44a2cf0c4314bace50bab11c7fe90d1",
+  "invocations_per_model": 2304
+ },
+ "prompt_equality_with_frozen": {
+  "unique_prompts": 672,
+  "not_in_frozen_manifest": 0,
+  "hash_differs_from_frozen": 0
+ },
+ "power_reference": {
+  "file": "results/h3r_power.json",
+  "sha256": "8c066798ce49bec79a6e352f8475f36b536a9c78686bdd4ad0cf8b55b212ba75",
+  "pilot_input": "results/h3f_tidy_rows.json",
+  "pilot_input_sha256": "417870b736e06bd97b75b7c22c1b8107c11691e4e7ec92c121be676e62522e89",
+  "n_sim": 400
+ },
+ "config_sha256": {
+  "configs/h3r_claude.json": "e622eb383c958613c17f9c12c8d5ff587d85e938e5767a81b5b045001caf891e",
+  "configs/h3r_gpt_astra.json": "92c0db6235f26908817883e4a49cf4e10d0b23260b2e086f9d3d5f36dbe810e7"
+ },
+ "code_sha256": {
+  "src/epistemic_hysteresis/rich/h3_protocol.py": "4072d90f527cdd3947ad4bae5f3ec0f3c3880a487e379a631b7da4b476b7811d",
+  "src/epistemic_hysteresis/rich/h3_design.py": "cd7ffe6e9783fab0ad2d4c3ddc58863d922e057440ee60355adcca7956bfb6f3",
+  "src/epistemic_hysteresis/rich/h3_analysis.py": "94e49a3a77d6a94c036fa5059a953a288da54f2614341995b8b18292fb344a22",
+  "src/epistemic_hysteresis/rich/h3_power.py": "587bad6ee0e5fac58219e704751d5c0518d06f8d894fc06f2008e10c839514a5",
+  "src/epistemic_hysteresis/rich/paer.py": "1650cbb3b01c693edb2f362ac3330f82944576c02a3dc725b29d523ec4edca48",
+  "src/epistemic_hysteresis/rich/protocol.py": "c7f4b5e014ebe54e74281a4c6b2c69cf9edb1085ae3b5346937678a2511f0d13",
+  "src/epistemic_hysteresis/rich/model.py": "635595490683860c67ed7c0cb41d4da58383ea78121535626c9e8e33ad553145",
+  "src/epistemic_hysteresis/rich/runner.py": "4ab3025ae1ac516f026554da34bb696c7a700ea6341adc84d843682fcf63ad4f",
+  "src/epistemic_hysteresis/rich/baselines.py": "e46ebbe2c5830f89f59157ec1c61a3b4d732cb9ac6a2a845bb92707f7b446ccd",
+  "src/epistemic_hysteresis/rich/selection.py": "b3886bc01d206a4e4cf26b19f2e6b88c5449389f42218e9ad99668ba78d38a24",
+  "src/epistemic_hysteresis/rich/h34_design.py": "dac11699e9499610d4ea9e11fe20e2bfcd8d2cba8c26123c314fbc897a575219",
+  "src/epistemic_hysteresis/agents/prompting.py": "2ca4dc09fad5793141bc15754dd70fd7194fb55ba3f8900e719c62d81c3d0832",
+  "scripts/h3_run.py": "edff34bd95b554189afd74f40a12485c88fad940c1587766d1fa142304e3b6d3",
+  "scripts/h3_analyze.py": "44bd3a268eba703af0a73edcb8667ffb7ca6da88fd8513ec1523a8aa41e68f1f",
+  "scripts/h6_part1_run.py": "d8ca5babd48480148d017212e880f925420342c4110520ad766c66ca27ff983f",
+  "src/epistemic_hysteresis/rich/h3r_design.py": "6e6d342617be914d21863a3e79e40dcedb5967efbce74c111ad0b61e9adb1c73",
+  "src/epistemic_hysteresis/rich/h3r_power.py": "fdd5c151459d94a67b5850b5712cf313716e7b1e582f17c11aae511cf6897610",
+  "scripts/h3r_run.py": "e1574c231b0c95004fbe7a604bd4d3554d672f3a0d08a8a8f59105fc4ef5921f",
+  "scripts/h3r_analyze.py": "9ef3d79a1e2e3a3f1a57d21cd97f67a2b4f11ba6d01a762fe16aa96bf3f4ca4b"
+ }
+}
