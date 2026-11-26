@@ -1,0 +1,16 @@
+frozen H8-V design verified against results/h8v_manifest.json
+h8v-claude: model sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+authorization h8v-claude: cap 1571, charged 0, left 1571
+frozen order: 912 conversations; resume at index 0; 912 to run
+first: H8V_ctr_none_d10e11cr0d31e31_t12__d3__p__a2__srcB__t12__r0__mPAER2
+{
+ "invocations": 173,
+ "subprocess_attempts": 175,
+ "budget_charged": 177,
+ "cost_usd": 11.510509500000003,
+ "cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+ "elapsed_s": 1803.2,
+ "stopped": "usage limit: 3 consecutive technical failures (watcher): exit 1: ",
+ "sessions.jsonl": "results/h8v_claude_s1_sessions.jsonl",
+ "raw.jsonl": "results/h8v_claude_s1_raw.jsonl"
+}

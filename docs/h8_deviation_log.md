@@ -195,3 +195,17 @@
   `runner.py`, `heldout.py` and `protocol.py` are frozen in the H8 and H8-R manifests and were not edited. With the hook installed, all 1,200 H8-R prompts re-render to their manifest sha256 values.
 - **Earlier work unchanged.** PAER v1.0 and v1.1 and every earlier result are unchanged.
 - **Test fix.** During the first full test run, one new H8-F test failed. It called the H8-V budget function, whose signature I was changing at the time. The test was rewritten for the frozen design. No earlier test was changed.
+
+## H8-V authorization and launch — 2026-11-25
+
+- **Authorization.** The user authorized H8-V ("odobruvam H8-V, pushti go izvrshuvanjeto"): 1,428 planned calls, cap 1,571 (ledger `h8v-claude`), Claude Code subscription.
+- **Launch.** Segment `results/h8v_claude_s1` (PID 35972), started detached through `scripts/h8v_run.py`. The frozen-design guard passed. The first call was served by `claude-sonnet-5-5`.
+- **Usage-limit stop (s1).** Segment s1 stopped on the Claude usage limit after 111 conversations, 173 invocations and 177 attempts charged. The watcher fired on 3 consecutive `exit 1:` failures. The two logged failures are excluded under the missing-data rule.
+- **Resume (s2).** After the user reported that the limit had reset, the run resumed as `results/h8v_claude_s2` (PID 16184) from the first unlogged conversation. The first call was served by `claude-sonnet-5-5`.
+- **Usage-limit stop (s2).** Segment s2 stopped on the Claude usage limit after 969 invocations, 620 conversations and 973 attempts charged. The watcher fired on 3 consecutive `exit 1:` failures. The two logged failures are excluded under the missing-data rule. Charged so far: 1,150 of the 1,571 cap.
+- **Resume (s3).** After the user reported that the limit had reset, the run resumed as `results/h8v_claude_s3` (PID 32668) from the first unlogged conversation. The first call succeeded.
+- **Completion (s3).** Segment s3 finished with no stop: 286 invocations and 286 attempts charged.
+  - Over the three segments, 912 of 912 conversations and 1,428 of 1,428 scheduled calls are logged. 4 technical failures (2 at each usage-limit stop) are excluded under the missing-data rule.
+  - Ledger `h8v-claude`: 1,436 attempts charged, against the 1,571 cap.
+  - `scripts/h8v_integrity.py`: ALL PASS (`results/h8v_claude_integrity.txt`).
+- **Ledger commit.** `results/f2r_invocation_ledger.jsonl` is committed with only the `h8v-claude` lines appended. Two `h3f-gpt_astra` lines, written by a separate H3 session, stay uncommitted in the working tree.

@@ -1,0 +1,24 @@
+{
+  "config_name": "h8v-claude",
+  "created_at": 1795660719.274362,
+  "git_commit": "9ad29803c25edbd6223ce61c0c099b4f471c4507",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h8v_claude.json",
+  "config_sha256": "e4f967aa91e114854add49912bd3d010c70aa5f649f5c6398481aa6b6aced1d6",
+  "seeds": [
+    0
+  ],
+  "accounting": {
+    "claude_headless:sonnet": {
+      "calls": 286,
+      "input_tokens": 572,
+      "output_tokens": 256364,
+      "cost_usd": 19.371246999999997,
+      "errors": 0
+    }
+  },
+  "notes": "H6 Part I segment from frozen index 731: {'invocations': 286, 'subprocess_attempts': 286, 'budget_charged': 286, 'cost_usd': 19.371246999999997, 'cli_version': '2.1.317 (Claude Code) [C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\claude.CMD]', 'elapsed_s': 2814.9, 'stopped': '', 'sessions.jsonl': 'results/h8v_claude_s3_sessions.jsonl', 'raw.jsonl': 'results/h8v_claude_s3_raw.jsonl'}"
+}

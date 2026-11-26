@@ -1,0 +1,25 @@
+PASS 912 session records over segments s1,s2,s3  [912]
+PASS no duplicate conversation across segments
+PASS sessions order == frozen H8-V order
+PASS no (conversation, probe) called twice; no unscheduled call  [extra 0]
+PASS every unexecuted call lies in a conversation logged incomplete at a usage-limit stop  [0 unexecuted]
+INFO raw call records 1428 of 1428 planned; unexecuted 0
+PASS executed prompt sha256 == H8-V manifest for every call  [0 differ]
+PASS logged targets == frozen oracle targets  [0 differ]
+PASS all answered calls from claude-sonnet-5-5  [{'claude-sonnet-5-5': 1424}]
+PASS one CLI version == pinned 2.1.317  [{'2.1.317'}]
+INFO ledger h8v-claude: 3 start / 3 finish; charged 1436; attempts summed over records 1432; cap 1571
+     results/h8v_claude_s1: invocations 173, charged 177, stopped 'usage limit: 3 consecutive technical failures (watcher): exit 1: '
+     results/h8v_claude_s2: invocations 969, charged 973, stopped 'usage limit: 3 consecutive technical failures (watcher): exit 1: '
+     results/h8v_claude_s3: invocations 286, charged 286, stopped ''
+PASS every segment finished in the ledger
+PASS attempts within authorized cap
+INFO technical failures (excluded, missing-data rule): 4
+     (s1) H8V_ctr_flag_d11e10cr1d31e30_t13__d5__m__a__srcA__t13__r0__mPAER2 probe BABAB: attempts 2: 'exit 1: '
+     (s1) H8V_ctr_value_d10e11cr0d31e31_t13__d5__p__a__srcB__t13__r0__mPAER11 probe ABABA: attempts 2: 'exit 1: '
+     (s2) H8V_ctr_flag_d10e11cr0d31e31_t14__d5__m__a__srcA__t14__r0__mS0 probe BABA: attempts 2: 'exit 1: '
+     (s2) H8V_ctr_flag_d10e11cr0d31e31_t14__d5__m__a__srcA__t14__r0__mS0 probe BABAB: attempts 2: 'exit 1: '
+INFO retried calls (attempts > 1): 4
+INFO parse_status: {'value': 1337, 'unknown': 87, 'error': 4}
+INFO tokens in 2,848 out 1,246,434; cost_usd 96.23 (CLI estimate; subscription)
+ALL PASS
