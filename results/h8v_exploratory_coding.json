@@ -1,0 +1,71 @@
+{
+ "status": "exploratory, descriptive (calls, not structures); coder rich/h8f_coding.py unchanged, applied to every contrast m-cell main probe",
+ "m_cell_main_codes": {
+  "LVL|d5": {
+   "F_no_loss_inferred": 66,
+   "F_partial_propagation": 1,
+   "F_loss_inferred_not_propagated": 5
+  },
+  "PAER11|d5": {
+   "F_loss_inferred_not_propagated": 32,
+   "F_no_loss_inferred": 28,
+   "C_correct": 11,
+   "F_partial_propagation": 1
+  },
+  "PAER2|d3": {
+   "C_correct": 58,
+   "F_partial_propagation": 8,
+   "F_loss_inferred_not_propagated": 2,
+   "F_no_loss_inferred": 4
+  },
+  "PAER2|d5": {
+   "F_no_loss_inferred": 51,
+   "C_correct": 9,
+   "F_partial_propagation": 5,
+   "F_loss_inferred_not_propagated": 6
+  },
+  "REC|d5": {
+   "F_no_loss_inferred": 54,
+   "F_loss_inferred_not_propagated": 7,
+   "C_correct": 9,
+   "F_partial_propagation": 2
+  },
+  "S0|d5": {
+   "F_no_loss_inferred": 32,
+   "F_loss_inferred_not_propagated": 2,
+   "F_partial_propagation": 1
+  }
+ },
+ "wrong_answer_features": {
+  "LVL|d5": {
+   "wrong": 72,
+   "partner_doubt": 1,
+   "forced_loss": 6
+  },
+  "PAER11|d5": {
+   "wrong": 61,
+   "partner_doubt": 1,
+   "forced_loss": 32
+  },
+  "PAER2|d3": {
+   "wrong": 14,
+   "partner_doubt": 8,
+   "forced_loss": 4
+  },
+  "PAER2|d5": {
+   "wrong": 62,
+   "partner_doubt": 5,
+   "forced_loss": 10
+  },
+  "REC|d5": {
+   "wrong": 63,
+   "partner_doubt": 2,
+   "forced_loss": 11
+  },
+  "S0|d5": {
+   "wrong": 35,
+   "partner_doubt": 1,
+   "forced_loss": 2
+  }
+ }
+}

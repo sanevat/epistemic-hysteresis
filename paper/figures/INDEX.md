@@ -45,3 +45,4 @@ Conventions: the unit of inference is the family (H4-H6) or the item (H1/H2); ev
 | 37 | `fig_h8r_results` | H8-R [exploratory]: Claude collapses at depth 5 under every method; GPT does not | `paper\figure_data\h8r_results.csv` | `results/h8r_analysis.json` |
 | 38 | `fig_h8f_failure` | H8-F [exploratory]: how Claude fails at depth 5 | `paper\figure_data\h8f_failure.csv` | `results/h8f_failure_analysis.json` |
 | 39 | `fig_h8f_ladder` | H8-F: the uncertainty-propagation ladder that the depth-5 answer requires | `paper\figure_data\h8f_ladder.csv` | `results/h8f_oracle_verification.json`, `results/h8f_failure_analysis.json` |
+| 40 | `fig_h8v_results` | H8-V: PAER v2 does not repair depth 5 | `paper\figure_data\h8v_results.csv` | `results/h8v_analysis.json` |

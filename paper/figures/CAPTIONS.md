@@ -236,3 +236,9 @@ Offline failure analysis of H8-R (no model call). (a) Share of answers giving a 
 
 Formal witness, computed by the independent re-implementation of the oracle (rich/h8f_oracle.py; it agrees with the frozen oracle on all 22,320 compared item-chain pairs). At each level of the question the agent of that level keeps its fewest-failure histories. Shown is the history that makes the nested belief fail, and in it the link whose delivery is in doubt. Each perspective shift moves the doubt one link earlier in the confirmation chain, until the innermost agent, in that history, never received the correction. Depth 3 needs two such shifts and depth 5 needs four. Shaded: how far Claude's written reasoning with PAER v1.1 carries the doubt. At depth 3, 97% of correct answers attribute the doubt to the other agent. At depth 5, 95% of wrong answers stop at the first level and evaluate every deeper level on the delivered correction (descriptive text coding; Figure fig_h8f_failure).
 
+## Figure 40. H8-V: PAER v2 does not repair depth 5
+
+`fig_h8v_results`
+
+Pre-registered validation of PAER v2 on 9 unseen depth-5 contrast structures × 4 new surfaces (Claude Sonnet 5.5, 912 conversations). (a) Accuracy at depth 5 in the p cell (target the value) and the m cell (target UNKNOWN; for the contrast this equals J because p accuracy is 1). Every method answers the value in the m cell in most structures; PAER v2 reaches J = 0.13. At depth 3 PAER v2 gives m accuracy 0.81, below the G3 guardrail of 0.90. Controls (all target the value): accuracy 1.00 for every method. (b) Pre-registered contrasts in J at depth 5 with item-bootstrap 95% CIs (unit = structure); the grey band is the ±0.20 equivalence margin. Guardrail G1 (joint localization ≥ 0.70) fails at 0.13. Headline: no repair claim.
+
