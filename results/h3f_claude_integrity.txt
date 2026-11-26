@@ -1,0 +1,9 @@
+H3 feasibility stage, Claude Sonnet 5.5 (authorization h3f-claude) -- integrity record before any analysis
+segment results/h3f_claude_s1 (single segment; not resumed)
+conversations 120/120 complete (frozen order of configs/h3f_claude.json)
+invocations 360/360; attempts charged 360 (cap 396); technical failures 0
+parse status: {'value': 234, 'unknown': 126}
+model_version {'claude-sonnet-5-5': 360}; cli {'2.1.317 (Claude Code)': 360}
+prompt sha256 in results/h3_manifest.json: 360/360
+elapsed 3,075 s; ran after the other session's H8V run had exited (no concurrent Claude run)
+no deviation beyond docs/h3_deviation_log.md; no analysis run

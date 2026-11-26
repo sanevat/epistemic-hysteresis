@@ -1,0 +1,16 @@
+frozen H3 design verified against results/h3_manifest.json
+h3f-claude: model sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+authorization h3f-claude: cap 396, charged 0, left 396
+frozen order: 120 conversations; resume at index 0; 120 to run
+first: H3_08_flag_value_mutual_d11e10cr1d31e31_t11__oc__RMXC__srcA__t11__r100__mS0
+{
+ "invocations": 360,
+ "subprocess_attempts": 360,
+ "budget_charged": 360,
+ "cost_usd": 21.859897999999973,
+ "cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+ "elapsed_s": 3074.5,
+ "stopped": "",
+ "sessions.jsonl": "results/h3f_claude_s1_sessions.jsonl",
+ "raw.jsonl": "results/h3f_claude_s1_raw.jsonl"
+}
