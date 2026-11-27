@@ -1,0 +1,17 @@
+H3-R design verified against results/h3r_manifest.json
+frozen H3 design verified against results/h3_manifest.json
+h3r-gpt_astra: model gpt-6-astra (expected gpt-6-astra, CLI 0.167.2)
+authorization h3r-gpt_astra: cap 2112, charged 1247, left 865
+frozen order: 768 conversations; resume at index 496; 272 to run
+first: H3_03_value_retract_none_d11e10cr1d31e30_t14__oc__XMRC__srcA__t14__r110__mS0
+{
+ "invocations": 678,
+ "subprocess_attempts": 679,
+ "budget_charged": 679,
+ "cost_usd": 0.0,
+ "cli_version": "codex-cli 0.167.2 [C:\\Program Files\\nodejs\\node.EXE C:\\Users\\User\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\bin\\codex.js]",
+ "elapsed_s": 8320.4,
+ "stopped": "",
+ "sessions.jsonl": "results/h3r_gpt_astra_s2_sessions.jsonl",
+ "raw.jsonl": "results/h3r_gpt_astra_s2_raw.jsonl"
+}

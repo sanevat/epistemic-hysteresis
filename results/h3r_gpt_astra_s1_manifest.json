@@ -1,0 +1,27 @@
+{
+  "config_name": "h3r-gpt_astra",
+  "created_at": 1795736727.664669,
+  "git_commit": "62e6afa0a346729d4c74631964b8fb666991d612",
+  "python_version": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "package_version": "0.1.0",
+  "claude_cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+  "config_path": "configs/h3r_gpt_astra.json",
+  "config_sha256": "711d505802295b81371d4d941cb5429c06b55057e34eaa12f6ae9cb1ca830164",
+  "seeds": [
+    10,
+    11,
+    110,
+    111
+  ],
+  "accounting": {
+    "codex_headless:gpt-6-astra": {
+      "calls": 1242,
+      "input_tokens": 13095455,
+      "output_tokens": 141302,
+      "cost_usd": 0.0,
+      "errors": 2
+    }
+  },
+  "notes": "H6 Part I segment from frozen index 0: {'invocations': 1242, 'subprocess_attempts': 1245, 'budget_charged': 1247, 'cost_usd': 0.0, 'cli_version': 'codex-cli 0.167.2 [C:\\\\Program Files\\\\nodejs\\\\node.EXE C:\\\\Users\\\\User\\\\AppData\\\\Roaming\\\\npm\\\\node_modules\\\\@openai\\\\codex\\\\bin\\\\codex.js]', 'elapsed_s': 12562.4, 'stopped': 'usage limit: 3 consecutive technical failures (watcher): exit 1: Reconnecting... 2/5 (workspace routing discovery failed)', 'sessions.jsonl': 'results/h3r_gpt_astra_s1_sessions.jsonl', 'raw.jsonl': 'results/h3r_gpt_astra_s1_raw.jsonl'}"
+}
