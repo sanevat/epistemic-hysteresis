@@ -2,7 +2,7 @@
 
 **Model** Claude Sonnet 5.5 (`claude-sonnet-5-5`) via Claude Code headless
 (`2.1.309`), OAuth **subscription** (no API key, `provider: firstParty`).
-**Code** git `8037a99`. **Scope** 6 scenarios × 6 probes = **36 real calls**
+**Code** git `3356f3e`. **Scope** 6 scenarios × 6 probes = **36 real calls**
 (0 retries, 0 parse failures), under the authorized 42 cap. **Cost** $2.06
 list-equivalent (subscription-covered, not metered API).
 

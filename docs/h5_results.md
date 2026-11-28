@@ -5,11 +5,11 @@
 **Scope** the 12 held-out TEST families of `configs/h5_split.json`; eight methods
 (S0, U, C, PAER, A1–A4) in one randomized contemporaneous order.
 **Frozen before the run:** PAER v1.0, prompts, schedule, metrics, tests and
-thresholds (`results/h5_manifest.json`, preparation commit `d73cc00`; no revision
+thresholds (`results/h5_manifest.json`, preparation commit `0ab2f6d`; no revision
 after Stage A). Pre-registration: `docs/h5_preregistration.md`.
 
 - Pre-registered analysis: `results/h5_test_analysis.json`
-  (`rich/h5_analysis.py`, unchanged since `d73cc00`).
+  (`rich/h5_analysis.py`, unchanged since `0ab2f6d`).
 - Supplementary and robustness analyses: `results/h5_test_supplement.json`
   (`rich/h5_supplement.py`, written after the run; blocks marked `post_hoc` were
   not pre-registered and change no decision).
@@ -39,8 +39,8 @@ attainable value: all 12 families have the same sign). CI = family bootstrap,
 | wall time | 20:58–00:55 and 03:21–04:48 CEST, 10–11 Nov 2026 |
 
 Pre-execution verification (36 checks, 579/579 offline tests, no model call):
-`results/h5_test_preexecution_verification.json`, commit `3dbc444`. Raw data were
-committed before analysis (`28a7fa7`).
+`results/h5_test_preexecution_verification.json`, commit `716a97a`. Raw data were
+committed before analysis (`7225eea`).
 
 **Deviation D1.** The subscription usage limit was reached at frozen index 1663.
 Three consecutive calls failed and the watcher stopped the runner; the run

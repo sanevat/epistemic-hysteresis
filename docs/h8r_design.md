@@ -1,6 +1,6 @@
 # H8-R — reduced, exploratory Claude evaluation of H8 (frozen 2026-11-25; NOT RUN)
 
-- **Status: EXPLORATORY.** H8-R is not the confirmatory H8 evaluation. That remains the full 4,680-call design in `docs/h8_preregistration.md`, frozen at `d0afd5e` (manifest `results/h8_manifest.json`, unchanged).
+- **Status: EXPLORATORY.** H8-R is not the confirmatory H8 evaluation. That remains the full 4,680-call design in `docs/h8_preregistration.md`, frozen at `1ab97b6` (manifest `results/h8_manifest.json`, unchanged).
 - **Labelling:** every H8-R result carries the label `[H8-R exploratory]` and never substitutes for H8a–H8d.
 - **No model call** has been made for H8-R.
 

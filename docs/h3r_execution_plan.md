@@ -2,7 +2,7 @@
 
 **Status.** Proposed 2026-11-26. **No H3-R model call has been made.** Execution requires explicit authorization of the ids `h3r-gpt_astra` and `h3r-claude`. H7 is not started.
 
-**Relation to the frozen design.** The full H3 design frozen in `c1e050c` (`docs/h3_preregistration.md`, `configs/h3_*.json`, `results/h3_manifest.json`) is **unchanged**, and its hashes are re-verified by `scripts/h3r_verify.py`. H3-R is a separately labelled execution plan with its own configs, manifest and authorization ids.
+**Relation to the frozen design.** The full H3 design frozen in `4dd396f` (`docs/h3_preregistration.md`, `configs/h3_*.json`, `results/h3_manifest.json`) is **unchanged**, and its hashes are re-verified by `scripts/h3r_verify.py`. H3-R is a separately labelled execution plan with its own configs, manifest and authorization ids.
 
 ## 1. Why a confirmatory stage is needed
 

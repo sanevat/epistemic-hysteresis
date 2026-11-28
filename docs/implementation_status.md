@@ -55,7 +55,7 @@ preparation.
   - See `docs/h3_h4_overattribution_taxonomy.md`.
 - **Oracle extension:** `Item.ack` (none / delivery / mutual acknowledgment of
   the correction) and `Item.presume` (offline only).
-  - Defaults are byte-identical to `1a555d1` (digest test).
+  - Defaults are byte-identical to `39a5697` (digest test).
 - **Design:** 18 formally eligible families × 2 roles × 8 cells (value/retract ×
   N/Dp/Dm/Mp/Mm). Slot classes licD/licM/invR are depth-certified.
   - Primary H4a/b/c: discrimination J (evidence use).

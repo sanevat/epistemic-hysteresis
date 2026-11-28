@@ -48,7 +48,7 @@ raises three questions:
 rendered and is used only by the taxonomy and the structured baselines.
 
 **Preservation is verified**
-- **Default behaviour is byte-identical to commit `1a555d1`:**
+- **Default behaviour is byte-identical to commit `39a5697`:**
   - 1,908 item variants × 12 probes: runs, κ, both prompt variants, targets and
     all baseline answers give identical SHA-256 digests;
   - all 800 H1/H2 prompts and their targets are identical;

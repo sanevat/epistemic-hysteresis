@@ -92,7 +92,7 @@ are descriptive.
   (checked over every run of the systems used, and against an independent rule
   follower).
 - 0 of the H6 prompts equal an H4/H5 prompt.
-- `rich/paer.py` is byte-identical to the Stage A commit `7012d1f`
+- `rich/paer.py` is byte-identical to the Stage A commit `de51687`
   (SHA-256 `1650cbb3…ca48`, recorded in the manifest and tested).
 
 ## 6. Statistical power (`results/h6_power.json`, 400 simulations per cell)

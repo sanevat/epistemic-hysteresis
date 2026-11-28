@@ -2,7 +2,7 @@
 
 Entries are written **before** any analysis. The pre-registration
 (`docs/h3_h4_preregistration.md`), prompts, oracle, slots, baselines and
-analysis code are frozen at commit `9bd49b3`.
+analysis code are frozen at commit `d034783`.
 
 ## Execution summary (2026-11-04)
 - **Run:** smoke (schedule index 0), then main (indices 1–1223), each in a

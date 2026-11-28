@@ -3,17 +3,17 @@ PASS sha256 configs/h6_single_schedule.json == frozen manifest
 PASS sha256 configs/h6_single_schedule_feasibility.json == frozen manifest
 PASS sha256 configs/h6_models.json == frozen manifest
 PASS sha256 configs/h6_live_design.json == frozen manifest
-PASS PAER v1.0 source sha256 == frozen (7012d1f)
-PASS rich/h6_analysis.py unchanged since the H6 freeze (38e9844)
-PASS rich/h6_design.py unchanged since the H6 freeze (38e9844)
-PASS rich/h6_methods.py unchanged since the H6 freeze (38e9844)
-PASS rich/h6_power.py unchanged since the H6 freeze (38e9844)
-PASS rich/paer.py unchanged since the H6 freeze (38e9844)
-PASS rich/live.py: the only change since the freeze is the logged QuotaExhausted stop of f7ade9e
+PASS PAER v1.0 source sha256 == frozen (de51687)
+PASS rich/h6_analysis.py unchanged since the H6 freeze (d28c5f8)
+PASS rich/h6_design.py unchanged since the H6 freeze (d28c5f8)
+PASS rich/h6_methods.py unchanged since the H6 freeze (d28c5f8)
+PASS rich/h6_power.py unchanged since the H6 freeze (d28c5f8)
+PASS rich/paer.py unchanged since the H6 freeze (d28c5f8)
+PASS rich/live.py: the only change since the freeze is the logged QuotaExhausted stop of 200cd60
 PASS src/epistemic_hysteresis/rich/live.py has no uncommitted change
-PASS Part I result results/h6_part1_analysis.json unchanged since 7eb2468
-PASS Part I result results/h6_part1_compare.json unchanged since 7eb2468
-PASS Part I result docs/h6_part1_results.md unchanged since 7eb2468
+PASS Part I result results/h6_part1_analysis.json unchanged since d4ae690
+PASS Part I result results/h6_part1_compare.json unchanged since d4ae690
+PASS Part I result docs/h6_part1_results.md unchanged since d4ae690
 PASS 288 sessions  [288]
 PASS session ids unique
 PASS full factorial 12 x 4 ordered pairs x 3 cells x 2 roles, each once

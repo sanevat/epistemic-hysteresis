@@ -1,6 +1,6 @@
 # H3 — Noncommutativity of Epistemic Updates — H3-R Confirmatory Results
 
-**Stage.** This is **H3-R**, the reduced confirmatory execution of the frozen H3 design (plan `docs/h3r_execution_plan.md`, commit `574aa8f`). The author authorized it on 2026-11-26.
+**Stage.** This is **H3-R**, the reduced confirmatory execution of the frozen H3 design (plan `docs/h3r_execution_plan.md`, commit `d2def38`). The author authorized it on 2026-11-26.
 
 | what H3-R keeps from the frozen design | what H3-R changes |
 |---|---|
@@ -18,12 +18,12 @@
 
 | model | commit | conversations | valid calls / planned | technical failures (excluded, not re-run) | segments |
 |---|---|---|---|---|---|
-| GPT-6 Astra (Codex CLI 0.167.2) | `6567b77` | 768/768 | 1,918 / 1,920 | 2 (Codex connectivity) | s1–s2 |
-| Claude Sonnet 5.5 (Claude Code 2.1.317) | `e532bac` | 768/768 | 1,909 / 1,920 | 6 (claude.ai usage limit, CLI timeouts); 5 later probes of 3 interrupted conversations not asked | s1–s4 |
+| GPT-6 Astra (Codex CLI 0.167.2) | `2eb5fa9` | 768/768 | 1,918 / 1,920 | 2 (Codex connectivity) | s1–s2 |
+| Claude Sonnet 5.5 (Claude Code 2.1.317) | `fe2b719` | 768/768 | 1,909 / 1,920 | 6 (claude.ai usage limit, CLI timeouts); 5 later probes of 3 interrupted conversations not asked | s1–s4 |
 
 - Every segment stop and resume is recorded in `docs/h3_deviation_log.md`.
 - There were 0 invalid answers.
-- Analysis: `scripts/h3r_analyze.py` → `results/h3r_analysis.json` (analysis commit `bf01697`).
+- Analysis: `scripts/h3r_analyze.py` → `results/h3r_analysis.json` (analysis commit `44fc4f2`).
 - The valid-only analysis gives identical decisions.
 
 ## Primary results (family = unit; 24 families; 95% family-bootstrap CI; sign-flip p; Holm over H3a–H3c per model)

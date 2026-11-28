@@ -106,7 +106,7 @@
     duplicate answer, and it did not change the prompt or target of any call.
 - **Not run:** Claude H8, H7, H3 and any other experiment.
 
-## Analysis — 2026-11-25 (after the raw-data commit a61ad72)
+## Analysis — 2026-11-25 (after the raw-data commit a20c9a8)
 
 - The frozen `rich/h8_analysis.py` was run unchanged. With one model, the
   driver `scripts/h8_analyze.py` reports H8d as NOT EVALUATED and keeps the
