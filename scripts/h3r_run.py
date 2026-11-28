@@ -1,15 +1,4 @@
-"""H3-R runner: H3-R guard + the frozen H3 runner (no frozen file is modified).
-
-    python scripts/h3r_run.py --slot gpt_astra --prefix results/h3r_gpt_astra_s1 [--execute]
-    python scripts/h3r_run.py --slot claude    --prefix results/h3r_claude_s1    [--execute]
-
-1. Refuses to start if any file hashed in results/h3r_manifest.json (H3-R configs,
-   all frozen H3 code, the H3-R modules) differs.
-2. Delegates to scripts/h3_run.py (which re-checks the frozen H3 manifest and
-   binds the frozen run loop) with ``--config configs/h3r_<slot>.json``; the
-   authorization id of that config is ``h3r-<slot>``.
-Without --execute: dry run. --execute requires explicit authorization of H3-R.
-"""
+"""H3-R runner"""
 
 from __future__ import annotations
 

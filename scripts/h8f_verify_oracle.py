@@ -1,29 +1,4 @@
-"""H8-F: independent verification of the H8 depth-5 oracle, certificates and PAER v1.1 ledger.
-
-    python scripts/h8f_verify_oracle.py   -> results/h8f_oracle_verification.json, .txt
-
-No model call. Compares the frozen oracle against ``rich/h8f_oracle.py``,
-which re-implements the protocol from the prompt rules. The checks cover every
-frozen family, both roles, depths 3–5, cells p and m, and layouts a and b.
-
-1. Targets of every belief chain of length 1–5 starting with either agent
-   (124 chains per item), including the main probes and the foils.
-2. Semantics:
-   - belief sets are non-empty (D);
-   - kept histories are introspective: they share the agent's local state.
-3. Effective depth, recomputed independently:
-   - the asked agent's local states in p and m differ by exactly one event,
-     the last link;
-   - EVERY chain shorter than d starting with the asked agent has the same
-     target in p and m (depth-exactness, all 2^(k-1) chains, not only the
-     alternating one);
-   - the main target is the true value in p and UNKNOWN in m.
-4. PAER v1.1 ledger: every factual sentence of every rendered PAER11 prompt of
-   H8-R is re-checked against the independent information cell. Completeness:
-   every chain link the agent took part in is described.
-5. The uncertainty-propagation ladder of the depth-5 m cell (level-by-level
-   witness).
-"""
+"""H8-F"""
 
 from __future__ import annotations
 
@@ -115,7 +90,6 @@ def main() -> int:
     RES["semantics_violations"] = sem_bad
     RES["effective_depth"] = {"cases": len(depth_rows), "all_ok": ok_depth}
 
-    # ---- PAER v1.1 ledger, rendered text vs independent information cell ----
     raw = [json.loads(l) for s in ("s1", "s2")
            for l in (ROOT / f"results/h8r_claude_{s}_raw.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     paer = {(r["conversation"], r["probe"]): r for r in raw if r["conversation"].endswith("mPAER11")}
@@ -141,7 +115,6 @@ def main() -> int:
                             r"|confirms such confirmations: confirmation observed: (yes|NO)"
                             r"|this last confirmation is not answered", corr_line)
         is_src = me == "s"
-        # links: correction reply, then conf1..conf3; which ones the agent SENT
         sent_links = [n for n in ("conf1", "conf2", "conf3")[:O.DEPTH_CHAIN[d]]
                       if any(e[0] == "sent" and e[1] == n for e in M.W[i].local(me))]
         recv_links = [n for n in ("conf1", "conf2", "conf3") if any(e[0] == "recv" and e[1] == n
@@ -153,10 +126,10 @@ def main() -> int:
             claims += 1
             if e[0]:                                     # source: reply to its correction
                 ok = K("corr") if e[0] == "yes" else some_lost("corr", "reply_corr")
-            elif e[1]:                                   # recipient: confirmation of its reply = conf1
+            elif e[1]:
                 mentioned.add("conf1")
                 ok = K("reply_corr") if e[1] == "yes" else some_lost("reply_corr", "conf1")
-            elif e[2]:                                   # a confirmation the agent sent, confirmed by the next
+            elif e[2]:
                 link = sent_links[k_sent]
                 k_sent += 1
                 nxt = f"conf{int(link[-1]) + 1}"
@@ -171,8 +144,6 @@ def main() -> int:
                 false += 1
                 if len(false_ex) < 5:
                     false_ex.append(f"{conv} {probe}: {e}")
-        # completeness: one sentence per confirmation link the agent sent, plus the sentence on the
-        # reply to the correction (source: 'Reply observed'; recipient: 'confirms such replies')
         n_link_sentences = sum(1 for e in events if e[2] or not any(e))
         has_reply = any(e[0] for e in events) if is_src else any(e[1] for e in events)
         incomplete += (n_link_sentences != len(sent_links)) or not has_reply
@@ -185,7 +156,6 @@ def main() -> int:
     RES["paer11_ledger"] = {"prompts": len(paer), "sentences": claims, "false": false, "incomplete": incomplete,
                             "examples": false_ex}
 
-    # ---- the propagation ladder (depth 5, cell m, every family and role) ----
     ladders, sigs = [], set()
     for fam in fams:
         for source in ("A", "B"):

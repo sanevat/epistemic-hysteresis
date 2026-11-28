@@ -1,15 +1,4 @@
-"""H6 Part II analysis driver: frozen primary + pre-registered addendum, statistical
-tables and raw-data exports. No model call.
-
-    python scripts/h6_part2_analyze.py \
-        --sessions "results/h6_live_k2_s*_sessions.jsonl" --raw "results/h6_live_k2_s*_raw.jsonl" \
-        --out results/h6_part2_analysis.json --tables docs/h6_part2_tables.md --export results/h6_part2_export
-
-* Primary H6p and the frozen secondaries: ``h6_analysis.analyze_live`` (unchanged).
-* Addendum (secondary, pre-registered 2026-11-19): ``h6_part2_addendum.analyze``.
-* Exports (CSV, one row per unit): sessions, steps (every move), probes, calls
-  (raw invocation log without prompt text: tokens, latency, model string, errors).
-"""
+"""H6 Part II analysis driver"""
 
 from __future__ import annotations
 

@@ -1,19 +1,4 @@
-"""Validation of the F2-HO family: equivalence, depth foils, shortcut resistance.
-
-Three independent depth checks per probe (conservative policy unless stated):
-
-1. **Effective depth** (``f2_equivalence.effective_depth``): the target changes
-   at the last nesting step, so a shallower reading of the question gives a
-   different answer.
-2. **Shortcut resistance**: none of a fixed set of heuristics that avoid
-   higher-order reasoning (own-belief echo, world truth, reality projection,
-   one-level truncation, recency, other-agent's-last-assertion, majority value)
-   reproduces the target of every higher-order probe.
-3. **Counterfactual depth foil**: a minimal edit of the history (delete one event,
-   keeping the history well formed) changes the probe's target while leaving the
-   targets of all its proper prefixes unchanged -- the probe is sensitive to
-   information that exists only at its own nesting depth.
-"""
+"""Validation of the F2-HO family"""
 
 from __future__ import annotations
 
@@ -44,9 +29,6 @@ def _p(path) -> str:
     return "".join(path)
 
 
-# --------------------------------------------------------------------------- #
-# Shortcut heuristics
-# --------------------------------------------------------------------------- #
 def shortcut_answers(spec: ScenarioSpec, path: Sequence[str]) -> Dict[str, str]:
     """What each non-higher-order heuristic would answer for ``path``."""
     q = spec.query_variable
@@ -83,14 +65,11 @@ def shortcut_scores(spec: ScenarioSpec) -> Dict[str, float]:
     return {h: sum(row[h] for row in table.values()) / len(table) for h in hs}
 
 
-# --------------------------------------------------------------------------- #
-# Counterfactual depth foils
-# --------------------------------------------------------------------------- #
 def _well_formed_deletion(spec: ScenarioSpec, i: int) -> Optional[ScenarioSpec]:
     ref = spec.events[i].ref
     rest = [e for j, e in enumerate(spec.events) if j != i]
     if ref and any(e.target == ref or e.acknowledges == ref for e in rest):
-        return None  # would orphan a retraction / acknowledgment
+        return None
     return variant(spec, rest, f"del{i}")
 
 
@@ -114,9 +93,6 @@ def counterfactual_foil(spec: ScenarioSpec, path: Sequence[str]) -> Optional[dic
     return None
 
 
-# --------------------------------------------------------------------------- #
-# Report
-# --------------------------------------------------------------------------- #
 def ho_report() -> dict:
     cells = ho_cells()
     rep: dict = {"cells": {}, "contrasts": [], "policies": [p.value for p in POLICIES]}
@@ -160,7 +136,6 @@ def ho_summary(rep: dict) -> dict:
         prev = out["contrasts"].setdefault(r["contrast"], {**row, "prompt_chars_equal": {}})
         if {k: v for k, v in prev.items() if k != "prompt_chars_equal"} != row:
             raise AssertionError(f"{r['contrast']} not invariant across blocks")
-        # value-token lengths differ by paraphrase (RED/BLUE vs NORTH/SOUTH)
         prev["prompt_chars_equal"][r["paraphrase"]] = r["prompt_chars_equal"]
     for sid, c in rep["cells"].items():
         cond = sid.split("_", 1)[0]
@@ -169,7 +144,7 @@ def ho_summary(rep: dict) -> dict:
                "foils_found": {k: v is not None for k, v in c["counterfactual_foils"].items()},
                "target_roles": sorted({_role(v, c) for v in
                                        c["targets_by_policy"]["conservative"].values()})}
-        if c["source"] == "A":  # role-labelled paths mirror for source B
+        if c["source"] == "A":
             prev = out["conditions"].setdefault(cond, row)
             if prev != row:
                 raise AssertionError(f"{cond} not invariant across paraphrases")

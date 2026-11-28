@@ -1,5 +1,4 @@
-"""Execution plan for F2 runs: counterbalanced order, exact invocation counts,
-and duration factors. Pure planning -- makes no model call."""
+"""Execution plan for F2 runs"""
 
 from __future__ import annotations
 
@@ -14,16 +13,12 @@ from ..scenarios.f2_timing import probe_paths
 from ..scenarios.library import by_id
 from .matrix import ExperimentMatrix, RunSpec
 
-# Observed in the Stage A headless pilot (36 calls, results/stageA_raw.jsonl):
-# mean 6.5 s/call; per-session means 5.8-8.0 s. Planning factors only.
 OBSERVED_LATENCY_S = {"low": 5.8, "mean": 6.5, "high": 8.0}
 COND_ORDER = ("F2a", "F2b", "F2c", "F2r", "F2n", "F2w")
 
 
 def counterbalanced_runs(matrix: ExperimentMatrix) -> List[RunSpec]:
-    """Interleave conditions within each (replicate, source, paraphrase) block and
-    alternate their order across blocks (ABBA), so time-of-run drift is not
-    aligned with condition. Non-F2 scenarios keep their matrix order, first."""
+    """Interleave conditions within each (replicate, source, paraphrase) block and"""
     cells = design_cells()
     other, blocks = [], defaultdict(list)
     for rs in matrix.expand():

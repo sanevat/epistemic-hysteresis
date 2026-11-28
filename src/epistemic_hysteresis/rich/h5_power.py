@@ -1,28 +1,4 @@
-"""Simulation-based power for the H5 (PAER) confirmatory test (pure stdlib).
-
-Paired generative model. Every method is asked the SAME slots of the SAME
-families, so difficulty is shared across methods:
-
-  p(f, m, x, s) = clip( mu(m, x) + u_f + w_fx + v_fxs + t_fmx )
-      u_f   ~ N(0, sigma_fam)    family difficulty           (shared by methods)
-      w_fx  ~ N(0, sigma_cell)   family x cell               (shared)
-      v_fxs ~ N(0, sigma_slot)   slot (role) within cell     (shared)
-      t_fmx ~ N(0, tau)          method-specific deviation   (NOT shared)
-  response ~ Bernoulli(p), R replicates per slot and cell (x = licensed /
-  unlicensed cell of the contrast; 2 slots per cell per family).
-
-J(f, m) = mean attrib(licensed) - mean attrib(unlicensed); a method contrast is
-d_f = J(f, a) - J(f, b). Test = two-sided family-level sign-flip (199
-permutations) + normal-approximation 95% CI (the analysis uses the exact /
-20,000-draw sign-flip and the family bootstrap).
-
-Scenarios. "near_deterministic" matches H4: within-cell replicate disagreement
-was 2.2%, i.e. slot effects dominate and replicates add little information.
-
-Calibration (H4, standard prompting S0, 18 families):
-  licM: attrib(Mp) = 1.00, attrib(Mm) = 0.84  (J_M = 0.157)
-  licD: attrib(Dp) = 1.00, attrib(Dm) = 0.17  (J_D = 0.833)
-"""
+"""Simulation-based power for the H5 (PAER) confirmatory test (pure stdlib)."""
 
 from __future__ import annotations
 
@@ -89,8 +65,7 @@ def simulate(F: int, R: int, a: Tuple[float, float], b: Tuple[float, float], sc:
 
 def contrast(F: int, R: int, a, b, scenario: str = "central", n_sims: int = 1000, seed: int = 0,
              sesoi: float = 0.10, margin: float = 0.10) -> Dict[str, float]:
-    """P(superior: significant and CI > 0), P(equivalent: CI inside +-sesoi),
-    P(non-inferior: CI lower bound > -margin) for J(a) - J(b)."""
+    """P(superior"""
     rng = random.Random(seed)
     sc = SCENARIOS[scenario]
     sup = eq = ni = 0

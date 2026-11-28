@@ -1,4 +1,4 @@
-"""Offline tests for H7 (memory arm). No subprocess, no model call."""
+"""Offline tests for H7 (memory arm)."""
 
 import json
 import os
@@ -17,7 +17,6 @@ BY = {f["family_id"]: f for f in FAMS}
 DESIGN = json.load(open("configs/h6_live_design.json", encoding="utf-8"))
 
 
-# ---------------------------------------------------------------- design --- #
 def test_test_families_are_disjoint_from_every_h6_live_stage():
     tf = h7.test_families(FAMS, DESIGN)
     assert len(tf) == 8 and not set(tf) & (set(DESIGN["families"]) | set(DESIGN["pilot_families"]))
@@ -38,7 +37,6 @@ def test_schedule_is_paired_seeded_and_sized():
     assert [x["arm"] for x in s[:20]] != sorted(x["arm"] for x in s[:20])   # interleaved, not blocked
 
 
-# --------------------------------------------------------------- threads --- #
 OK = lambda sid: json.dumps({"result": "ok\nACTION: NOTHING", "session_id": sid, "modelUsage": {
     "m": {"inputTokens": 5, "outputTokens": 2, "canonicalModel": "claude-sonnet-5-5"}}})
 
@@ -104,7 +102,6 @@ def test_close_removes_only_the_thread_store(tmp_path, monkeypatch):
     assert not os.path.exists(store) and not os.path.exists(cwd) and os.path.exists(other)
 
 
-# ------------------------------------------------------ arms through live --- #
 class FakeThreads:
     def __init__(self):
         self.log = []
@@ -163,7 +160,6 @@ def test_arms_send_identical_prompts_and_memory_uses_threads(tmp_path):
     assert ft.log[-1] == ("close_all",)
 
 
-# -------------------------------------------------------------- analysis --- #
 def _sess(fam, arm, cell, src, rep, rec_ans, target, stale="WRONG", compliant=True, tech=None):
     return {"family": fam, "arm": arm, "cell": f"value:{cell}", "source": src, "replicate": rep,
             "unit": f"{fam}{cell}{src}{rep}", "stale": stale, "compliant": compliant, "technical_failure": tech,

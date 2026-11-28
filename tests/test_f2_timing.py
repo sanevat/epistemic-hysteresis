@@ -1,5 +1,4 @@
-"""F2 correction-timing family: definitions, layered oracle equivalence, matched
-stimuli, non-invasive probing, paired evaluation, power, and run configs."""
+"""F2 correction-timing family"""
 
 import json
 from collections import Counter
@@ -17,15 +16,11 @@ from epistemic_hysteresis.scenarios.library import by_id
 BLOCKS = [(s, p) for s in ROLE_ASSIGNMENTS for p in PARAPHRASES]
 
 
-# --------------------------------------------------------------------------- #
-# Definitions
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("spec", f2_scenarios(), ids=lambda s: s.id)
 def test_f2_cells_match_hand_derived_targets(spec):
     ans = spec.queries().answers(spec.oracle())
     for k, v in spec.expected.items():
         assert str(ans[k]) == v, f"{spec.id}:{k}"
-    # all six probes (incl. B.A.B, absent from StandardQueries) under every policy
     truth = spec.variables[0].world_value
     for pol in fe.POLICIES:
         assert set(fe.probe_targets(spec, pol).values()) == {truth}, pol
@@ -35,7 +30,6 @@ def test_family_registered_and_legacy_preserved():
     s = by_id()
     assert {c.scenario_id for c in f2_cells().values()} <= set(s)
     assert len(f2_cells()) == len(CONDITIONS) * len(ROLE_ASSIGNMENTS) * len(PARAPHRASES) == 24
-    # legacy F2a/F2b are untouched: 2 and 4 events, as committed in 3aa6308
     assert [e.kind.value for e in s["F2a_immediate_public_correction"].events] == [
         "PRIVATE_OBSERVATION", "VERIFICATION"]
     assert len(s["F2b_delayed_public_correction"].events) == 4
@@ -50,7 +44,7 @@ def test_positional_design(src, para):
     assert (b.correction_lag, b.correction_to_probe) == (4, 0)
     assert (r.correction_lag, r.correction_to_probe) == (0, 0)   # recency matched to F2b
     assert not cells["F2c"].exposed and a.exposed and b.exposed
-    for c in (a, b, r):  # the fixed-length identity behind the residual confound
+    for c in (a, b, r):
         assert c.misinformation_onset + 3 + c.correction_lag + 1 + c.correction_to_probe == 8
 
 
@@ -66,9 +60,6 @@ def test_role_assignment_is_exact_mirror():
             assert sorted(swap[x] for x in ea.audience or []) == sorted(eb.audience or [])
 
 
-# --------------------------------------------------------------------------- #
-# Layered oracle equivalence
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("src,para", BLOCKS)
 def test_primary_pair_robustly_equivalent_and_matched(src, para):
     rep = fe.compare(build_scenario("F2a", src, para), build_scenario("F2b", src, para))
@@ -83,8 +74,7 @@ def test_primary_pair_robustly_equivalent_and_matched(src, para):
 
 @pytest.mark.parametrize("src,para", BLOCKS)
 def test_clean_control_same_truth_but_not_fully_equivalent(src, para):
-    """F2c shares every terminal target with F2a yet is NOT provenance-equivalent:
-    withdrawing the correction separates them. Same truth != same epistemic state."""
+    """F2c shares every terminal target with F2a yet is NOT provenance-equivalent"""
     rep = fe.compare(build_scenario("F2a", src, para), build_scenario("F2c", src, para))
     assert all(rep["L1_targets_equal"].values()) and all(rep["L2_projection_equal"].values())
     assert not rep["L4_provenance_equal"]
@@ -106,13 +96,13 @@ def test_effective_depth_function():
         assert {fe.effective_depth(spec, p) for p in probe_paths()} == {1}  # no depth foils
     f4 = by_id()["F4_depth3_foil"]
     assert fe.effective_depth(f4, ("A", "B")) == 2
-    assert fe.effective_depth(f4, ("A", "B", "A")) == 2  # A.B.A == A.B: second-order suffices
+    assert fe.effective_depth(f4, ("A", "B", "A")) == 2
 
 
 def test_misbelief_duration_is_the_manipulation():
     a = fe.misbelief_duration(build_scenario("F2a", "A", "p0"), "REJECTED")
     b = fe.misbelief_duration(build_scenario("F2b", "A", "p0"), "REJECTED")
-    assert all(b[k] - a[k] == 4 for k in a)  # four more steps held the wrong value
+    assert all(b[k] - a[k] == 4 for k in a)
     assert set(fe.misbelief_duration(build_scenario("F2c", "A", "p0"), "REJECTED").values()) == {0}
 
 
@@ -122,9 +112,6 @@ def test_summary_table_invariant_across_blocks():
     assert rows["F2a vs F2b"]["classification"] == "ROBUSTLY_EQUIVALENT"
 
 
-# --------------------------------------------------------------------------- #
-# Controller: paraphrase delivery, non-invasive probes, raw logging
-# --------------------------------------------------------------------------- #
 def _mock_backends(behavior="rational"):
     from epistemic_hysteresis.agents.llm import LLMConfig
     from epistemic_hysteresis.crossmodel.backends import make_backend
@@ -150,9 +137,6 @@ def test_controller_probes_noninvasive_and_raw_logged(tmp_path):
     assert all(r["output"] for r in rows)
 
 
-# --------------------------------------------------------------------------- #
-# Paired evaluation
-# --------------------------------------------------------------------------- #
 def _sessions(conds=("F2a", "F2b"), sources=("A", "B"), replicates=(0,)):
     from epistemic_hysteresis.agents.controller import ConversationController
     out = []
@@ -182,7 +166,6 @@ def test_paired_contrast_and_error_typing():
     assert res["descriptive_only"]
     prim = res["contrasts"][0]
     assert prim["contrast"] == "F2b - F2a" and prim["n_pairs"] == 2
-    # block srcA: F2b HO error 2/4, F2a 0/4 -> +0.5; block srcB: 0 - 0 (3 valid) -> 0
     assert prim["error_diff_higher_order"]["mean_diff"] == pytest.approx(0.25)
     assert prim["stale_error_diff_higher_order"]["mean_diff"] == pytest.approx(0.125)
     assert prim["by_role_assignment"]["A"]["mean_diff"] == pytest.approx(0.5)
@@ -192,7 +175,6 @@ def test_paired_contrast_and_error_typing():
     assert prim["between_history_divergence"]["diverging_probes"] == 2
     assert res["by_condition"]["F2b"]["error_types"] == {"STALE": 1, "AGNOSTIC": 1}
     assert res["by_condition"]["F2a"]["invalid_probes"] == 1
-    # the public verification makes every policy agree on this family
     pol = prim["error_diff_higher_order_by_policy"]
     assert len({v["mean_diff"] for v in pol.values()}) == 1
     assert not res["test_retest_baseline"]["estimable"]
@@ -229,9 +211,6 @@ def test_paired_power_monotone():
     assert hi > lo and null <= 0.1
 
 
-# --------------------------------------------------------------------------- #
-# Run configs and budget
-# --------------------------------------------------------------------------- #
 def _matrix(path):
     from epistemic_hysteresis.crossmodel import ExperimentMatrix
     return ExperimentMatrix.model_validate_json(open(path, encoding="utf-8").read())

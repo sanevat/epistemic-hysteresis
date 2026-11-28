@@ -75,10 +75,9 @@ class BatchRunner:
                  collect_run_records: bool = False) -> None:
         self.write_records_path = write_records_path
         self.collect_run_records = collect_run_records
-        self.run_records = []  # raw RunRecords (prompts/outputs) if collected
+        self.run_records = []
 
     def run(self, matrix: ExperimentMatrix) -> BatchResults:
-        # Safety gate: real providers require an explicit positive budget.
         if matrix.requires_spend() and matrix.cost_limit_usd <= 0.0:
             raise RuntimeError(
                 "matrix contains non-mock providers but cost_limit_usd <= 0; set an "

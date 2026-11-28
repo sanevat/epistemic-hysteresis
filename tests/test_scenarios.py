@@ -5,7 +5,7 @@ from epistemic_hysteresis.scenarios.library import all_scenarios, by_id
 
 @pytest.mark.parametrize("spec", all_scenarios(), ids=lambda s: s.id)
 def test_oracle_matches_hand_verified_expectations(spec):
-    """Acceptance criterion: oracle reproduces every hand-verified answer."""
+    """Acceptance criterion"""
     orc = spec.oracle()
     answers = spec.queries().answers(orc)
     for key, expected in spec.expected.items():
@@ -30,8 +30,7 @@ def test_mutual_ack_recovers_but_correction_only_does_not():
 
 
 def test_retraction_changes_higher_order_state_c1_vs_c2():
-    """Audit fix: explicit retraction (C2) is normatively distinct from correction
-    only (C1). C1 leaves A confident B believes RED; C2 makes A UNCERTAIN."""
+    """Audit fix"""
     from epistemic_hysteresis.formal.language import UNKNOWN
 
     s = by_id()
@@ -61,7 +60,7 @@ def test_claim_then_verification_commutes():
     def build(claim_first):
         st = new_state(("A", "B"), 3)
         st.declare(Variable("loc", ("RED", "BLUE")), "BLUE")
-        f = EventFactory()  # fresh factory: timestamps follow this order
+        f = EventFactory()
         if claim_first:
             evs = [f.claim("A", ["B"], "loc", "RED"), f.verification(["A", "B"], "loc", "BLUE")]
         else:
@@ -69,5 +68,4 @@ def test_claim_then_verification_commutes():
         apply_history(st, evs)
         return st
 
-    # the rank-50 verification dominates the rank-10 claim regardless of order
     assert build(True).equivalent_to(build(False))

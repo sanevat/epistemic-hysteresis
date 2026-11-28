@@ -1,5 +1,4 @@
-"""H3-R offline tests: reduced schedule, separation from the feasibility data,
-plasmode power model. No model call."""
+"""H3-R offline tests"""
 
 import json
 from pathlib import Path
@@ -56,7 +55,6 @@ def test_replicates_disjoint_from_feasibility():
     feas = [c for c in D.schedule(fs, R_=1)]
     assert not any(RD.is_h3r_replicate(c["replicate"]) for c in feas)
     assert all(RD.is_h3r_replicate(c["replicate"]) for c in RD.schedule(fs, R=2))
-    # the frozen analysis still pairs H3-R exact repeats with their originals
     s = RD.schedule(fs, R=2)
     assert {c["replicate"] % D.REPEAT_OFFSET for c in s} == {RD.REP_BASE, RD.REP_BASE + 1}
     assert {c["replicate"] >= D.REPEAT_OFFSET for c in s if c["arm"] == "S0rep"} == {True}

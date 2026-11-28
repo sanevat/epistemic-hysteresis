@@ -1,7 +1,4 @@
-"""H8-V pre-execution verification. No model call.
-
-    python scripts/h8v_verify.py   -> results/h8v_preexecution_verification.txt
-"""
+"""H8-V pre-execution verification."""
 
 from __future__ import annotations
 
@@ -71,7 +68,6 @@ def main() -> int:
         hits += [f"{p.name}:{w}" for w in words - {"bay", "gate", "tier", "zone"} if w in txt]
     check("new vocabularies t11-t14: no value word occurs in any earlier config or result file", not hits, hits[:5])
 
-    # 3 eligibility re-verified on the ASSIGNED surface (frozen oracle + independent oracle)
     V.register_surfaces()
     mism = []
     for f in fams:
@@ -82,7 +78,6 @@ def main() -> int:
           "inert padding, independent oracle p->value m->UNKNOWN foils->value; control = value at every level "
           "(frozen and independent oracle)", not mism, mism)
 
-    # 4 preflight with the hook: prompts, certificates, isolation
     h8v_runner.install(str(ROOT / "configs/h8v_families.json"))
     pf = runner.preflight(runner.load(str(ROOT / "configs/h8v_claude.json")))
     got = {(c["conversation"], p["probe"]): p for c in pf["conversations"] for p in c["probes"]}
@@ -122,7 +117,6 @@ def main() -> int:
     check("targets: contrast m main -> UNKNOWN; contrast p, every foil and every control probe -> the value", ok_t,
           {str(k): v for k, v in sorted(tg.items())})
 
-    # 6 the hook is additive: all 1,200 H8-R prompts unchanged with it installed
     K = lambda cid: re.sub(r"__r\d+__", "__", cid)
     fr = {(K(x["conversation"]), x["probe"]): x["sha256"] for x in h8r["prompts"]}
     pf2 = runner.preflight(runner.load(str(ROOT / "configs/h8r_claude.json")))

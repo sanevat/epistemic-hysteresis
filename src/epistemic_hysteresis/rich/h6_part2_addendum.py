@@ -1,31 +1,4 @@
-"""H6 Part II addendum analyses (pre-registered 2026-11-19, BEFORE any Stage II-B
-session; docs/h6_part2_addendum_preregistration.md). SECONDARY: none of these
-changes or replaces the frozen primary H6p (``h6_analysis.analyze_live``).
-
-All measures reuse frozen definitions:
-  S(session, method)   h6_analysis.session_score (intention to treat; technical
-                       failures excluded)
-  attrib(r)            1 if the answer is the TRUE value (H4 definition)
-  recovery             m(licensed cell Mp, attrib)       = 1 - "misses" (H4)
-  over-attribution     m(unlicensed cell, attrib)        (H4), Mm and Me
-  live J_M             m(Mp, attrib) - m(Mm, attrib)     (H4 J_M; recipient
-                       depth-3 licM probe; the Me twin is reported separately)
-Unit of inference: the family (12). Episodes (sessions) are aggregated within
-family with equal weight per session. Tests: h1_analysis._summary (two-sided
-family sign-flip, exact for <= 16 families; 95% family bootstrap, seed 0).
-
-Families of tests (Holm within each):
-  A  directional partner effects on the recipient (ITT, BA weights):
-       P_X = DBA(Y -> X) - DBA(X -> X)  for recipient X in {claude, gpt}
-  B  pair type on over-attribution, per recipient model (compliant sessions,
-       unlicensed cells pooled): OA(hetero) - OA(homo)
-  C  pair type on recovery, per recipient model: REC(hetero) - REC(homo)
-Descriptive only: the direction asymmetry DBA(claude->gpt) - DBA(gpt->claude)
-(confounded with the recipient model), source depth-2 accuracy, per-cell rates.
-Sensitivity (episodes as units): stratified permutation of the pair-type label
-within (family, cell, source role, recipient model) strata, statistic = mean
-S(hetero) - mean S(homo), 20,000 draws, seed 0, under S0 and PAER.
-"""
+"""H6 Part II addendum analyses (pre-registered 2026-11-19, BEFORE any Stage II-B"""
 
 from __future__ import annotations
 
@@ -164,7 +137,6 @@ def analyze(sessions: Sequence[dict]) -> dict:
                                                       **_summary(d)}
         res["directional_BA_mean"] = {f"{a}->{b}": _mean([v for (p, q, f), v in dba.items() if (p, q) == (a, b)])
                                       for a in models for b in models}
-        # B, C: pair type on over-attribution and recovery, per recipient model
         for fam_name, cells, key in (("B_pair_type_on_over_attribution", ("value:Mm", "value:Me"), "OA"),
                                      ("C_pair_type_on_recovery", ("value:Mp",), "REC")):
             tests = {}

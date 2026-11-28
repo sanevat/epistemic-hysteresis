@@ -1,17 +1,4 @@
-"""Command-line interface for the epistemic-hysteresis research instrument.
-
-Run ``python -m epistemic_hysteresis.cli --help`` (or the ``eh`` entry point).
-
-Commands
---------
-list-scenarios   list the hand-verified + matched-condition scenarios
-oracle ID        build one scenario and print the oracle's Q1-Q6 answers
-check            rebuild every scenario and assert it matches its hand-verified
-                 expectations (non-zero exit on any mismatch)
-demo             the folder example across C0-C3 with an equivalence analysis
-score ID         run the deterministic mock agents and print the metrics
-export           dump all scenario oracle answers (+mock metrics) to JSONL
-"""
+"""Command-line interface for the epistemic-hysteresis research instrument."""
 
 from __future__ import annotations
 
@@ -185,11 +172,7 @@ def crossmodel(config: Optional[str] = typer.Option(None, help="matrix JSON (def
                trials: int = typer.Option(20, help="trials if using the built-in matrix"),
                out: str = typer.Option("results/crossmodel_trials.jsonl", help="per-trial JSONL output"),
                metric: str = typer.Option("higher_order_attribution_accuracy")) -> None:
-    """Run a cross-model matrix (MOCK by default) and print an analysis summary.
-
-    Real providers require a positive cost_limit_usd in the config; otherwise the
-    runner refuses to spend. The built-in matrix is all-mock (zero cost).
-    """
+    """Run a cross-model matrix (MOCK by default) and print an analysis summary."""
     from .crossmodel import BatchRunner, ExperimentMatrix, default_mock_matrix, stats
 
     if config:
@@ -232,11 +215,7 @@ def session(scenario_id: str,
             style_a: str = typer.Option("rational", help="A: rational|naive_first_order|stochastic"),
             style_b: str = typer.Option("rational", help="B: rational|naive_first_order|stochastic"),
             out: str = typer.Option("results/sessions.jsonl", help="append SessionLog JSONL")) -> None:
-    """Run one scenario through the two-agent controller with MOCK agents.
-
-    Shows message delivery with information isolation, the symbolic oracle's
-    answers, and non-invasive higher-order belief probes per agent.
-    """
+    """Run one scenario through the two-agent controller with MOCK agents."""
     from .agents.controller import ConversationController
     from .agents.llm import LLMConfig
     from .crossmodel.backends import make_backend
@@ -276,8 +255,7 @@ def pilot(config: Optional[str] = typer.Option(None, help="matrix JSON (default:
           trials: int = typer.Option(5, help="trials for the default mock pilot"),
           execute: bool = typer.Option(False, "--execute", help="authorize REAL paid API calls"),
           out: str = typer.Option("results/pilot_sessions.jsonl", help="SessionLog JSONL output")) -> None:
-    """Prepare/run the C0-C3 pilot. Dry-run and mock by default; real calls need
-    --execute AND a positive cost_limit_usd AND resolvable model ids/keys."""
+    """Prepare/run the C0-C3 pilot."""
     from .crossmodel import ExperimentMatrix, default_mock_matrix, run_pilot
     from .crossmodel.pilot import plan_pilot
 
@@ -292,7 +270,6 @@ def pilot(config: Optional[str] = typer.Option(None, help="matrix JSON (default:
     typer.echo(f"  scenarios: {plan['scenarios']}")
     typer.echo(f"  cost_limit_usd={plan['cost_limit_usd']} max_calls={plan['max_calls']}")
 
-    # Hard-cap real Claude headless invocations via the process-wide budget.
     if any(m.provider == "claude_headless" for m in matrix.models) and matrix.max_calls:
         from .agents.headless import GLOBAL_BUDGET
 
@@ -329,11 +306,7 @@ def pilot(config: Optional[str] = typer.Option(None, help="matrix JSON (default:
 
 @app.command()
 def freeform() -> None:
-    """Run the free-form two-agent arm with deterministic mock dialogue agents.
-
-    Agents GENERATE their own messages; the controller parses them into typed
-    events (confirmed only) and builds the belief state. Contrast with the
-    scripted baseline (`eh session`)."""
+    """Run the free-form two-agent arm with deterministic mock dialogue agents."""
     from .agents.freeform import FreeFormController, MockDialogueAgent
     from .formal.language import Variable
 
@@ -351,8 +324,7 @@ def freeform() -> None:
 
 @app.command()
 def reanalyze(paths: Optional[str] = typer.Option(None, help="comma-separated JSONL session files")) -> None:
-    """Reanalyse recorded sessions under 3 evaluation targets and 3 acceptance
-    policies (offline; no model calls). Defaults to the Claude headless logs."""
+    """Reanalyse recorded sessions under 3 evaluation targets and 3 acceptance"""
     from .eval.reanalysis import summarize
 
     pl = paths.split(",") if paths else None
@@ -398,8 +370,7 @@ def f2_audit(out: str = typer.Option("results/f2_oracle_equivalence.json",
 @app.command("f2ho-audit")
 def f2ho_audit(out: str = typer.Option("results/f2ho_validation.json",
                                        help="full F2-HO validation report (JSON)")) -> None:
-    """Validate the F2-HO family: equivalence, effective depth, shortcut
-    resistance and counterfactual depth foils."""
+    """Validate the F2-HO family"""
     from .eval.f2ho_validation import ho_report, ho_summary
 
     rep = ho_report()
@@ -424,8 +395,7 @@ def f2ho_audit(out: str = typer.Option("results/f2ho_validation.json",
 @app.command("f2ho-harden")
 def f2ho_harden(out: str = typer.Option("results/f2ho_hardening.json",
                                         help="hardening report (JSON, incl. all certificates)")) -> None:
-    """Construct-validity report: original vs hardened shortcut scores, bounded-
-    bisimulation depth certificates for every cell, commitment-solver analysis."""
+    """Construct-validity report"""
     from .eval.hardening import hardening_report
 
     rep = hardening_report()
@@ -456,8 +426,7 @@ def f2ho_harden(out: str = typer.Option("results/f2ho_hardening.json",
 @app.command("f2ho-preflight")
 def f2ho_preflight(config: str = typer.Option("configs/f2hot_pilot_claude_headless.json"),
                    out: str = typer.Option("results/f2hot_preflight_manifest.json")) -> None:
-    """Write the pre-run manifest: config hash, git commit, exact invocation
-    accounting, and the validation status of every scenario in the config."""
+    """Write the pre-run manifest"""
     from .crossmodel import ExperimentMatrix
     from .crossmodel.f2_plan import f2_plan
     from .eval.f2_analysis import build_cell, design_cells
@@ -509,8 +478,7 @@ def f2ho_preflight(config: str = typer.Option("configs/f2hot_pilot_claude_headle
 @app.command("f2r-audit")
 def f2r_audit(out: str = typer.Option("results/f2r_validation.json"),
               full_space: bool = typer.Option(True, help="also score the unfiltered candidate space")) -> None:
-    """F2-HO-R validation: semantics, accessibility, depth certificates, task
-    difficulty, layout equivalence, baselines, plausibility sensitivity."""
+    """F2-HO-R validation"""
     from collections import Counter
 
     from .rich.items import SELECTED, selected_item
@@ -572,9 +540,7 @@ def f2r_audit(out: str = typer.Option("results/f2r_validation.json"),
 def f2r_heldout_preflight(heldout_config: str = typer.Option("configs/f2r_heldout_claude_headless.json"),
                           stability_config: str = typer.Option("configs/f2r_stability_claude_headless.json"),
                           out_dir: str = typer.Option("results")) -> None:
-    """Freeze the held-out and exact-repeat evaluations BEFORE any model call:
-    draw verification, item + prompt manifests, frozen baselines, tie table,
-    byte-identity of repeat prompts with the executed pilot prompts."""
+    """Freeze the held-out and exact-repeat evaluations BEFORE any model call"""
     import hashlib
     from collections import Counter
 
@@ -585,7 +551,6 @@ def f2r_heldout_preflight(heldout_config: str = typer.Option("configs/f2r_heldou
     from .rich.ties import tie_record
 
     commit = _git_commit()
-    # ---- held-out ------------------------------------------------------------
     hcfg = runner.load(heldout_config)
     draw, pool = heldout_draw()
     committed = list(load_heldout())
@@ -614,7 +579,6 @@ def f2r_heldout_preflight(heldout_config: str = typer.Option("configs/f2r_heldou
         "frozen_baselines": fb, "preflight": pf, "tie_table": ties}
     FsPath(out_dir, "f2r_heldout_preflight.json").write_text(json.dumps(held, indent=1, default=str),
                                                             encoding="utf-8")
-    # ---- exact repeat --------------------------------------------------------
     scfg = runner.load(stability_config)
     spf = runner.preflight(scfg)
     executed = {}
@@ -673,8 +637,7 @@ def f2r_heldout_report(sessions: str = typer.Option(..., help="comma-separated h
 @app.command("f2r-stability-report")
 def f2r_stability_report(repeat_prefix: str = typer.Option("results/f2r_stability"),
                          out: str = typer.Option("results/f2r_stability_report.json")) -> None:
-    """Exact-repeat analysis (pre-specified full report): pair repeat responses
-    with the pilot by prompt hash."""
+    """Exact-repeat analysis (pre-specified full report)"""
     from .rich.stability_full import full_report
 
     orig = ["results/f2r_pilot160_smoke", "results/f2r_pilot160_main"]
@@ -704,8 +667,7 @@ def h1_prepare(n_items: int = typer.Option(32), reps: int = typer.Option(3),
                feas_items: int = typer.Option(16), feas_reps: int = typer.Option(3),
                power_file: Optional[str] = typer.Option(None, help="precomputed power grid JSON"),
                out_dir: str = typer.Option("results")) -> None:
-    """Freeze the H1/H2 timing experiment: item allocation, schedules, configs,
-    noise calibration, power, manifest with every unique prompt hash (no calls)."""
+    """Freeze the H1/H2 timing experiment"""
     import hashlib
     from collections import Counter
 
@@ -847,7 +809,7 @@ def f2r_pilot(config: str = typer.Option("configs/f2r_pilot_mock.json"),
     typer.echo(("MOCK (" + cfg.mock_policy + ") -- pipeline validation, NOT findings")
                if cfg.is_mock() else "REAL-MODEL OUTPUTS -- descriptive")
     bc = result["baselines_certified"]
-    fmt = lambda x, n: "n/a" if x is None else f"{x:.{n}f}"   # no valid answers (e.g. usage limit at once)
+    fmt = lambda x, n: "n/a" if x is None else f"{x:.{n}f}"
     typer.echo(f"  primary error on certified probes (mean): {result['mean_primary_error_certified']}")
     typer.echo("  accuracy on certified probes: model=" + fmt(bc['model_accuracy'], 3) + " " +
                " ".join(f"{b}={fmt(bc[b + '_accuracy'], 2)}" for b in ("recursive_perspective",
@@ -866,8 +828,7 @@ def f2_pilot(config: str = typer.Option("configs/f2_pilot_mock.json", help="matr
              prefix: str = typer.Option("results/f2_pilot", help="output path prefix"),
              min_blocks: int = typer.Option(48, help="pre-registered N of F2a/F2b blocks"),
              force: bool = typer.Option(False, "--force", help="overwrite existing outputs")) -> None:
-    """Plan (and, for mock or with --execute, run) an F2 timing experiment with
-    counterbalanced order, complete raw logging, a manifest and paired analysis."""
+    """Plan (and, for mock or with --execute, run) an F2 timing experiment with"""
     from types import SimpleNamespace
 
     from .crossmodel import ExperimentMatrix, run_pilot
@@ -1100,7 +1061,7 @@ def h5_prepare(R_M: int = typer.Option(4, "--r-m"), R_o: int = typer.Option(2, "
                dev_R_M: int = typer.Option(2, "--dev-r-m"), dev_R_o: int = typer.Option(1, "--dev-r-o"),
                power_file: Optional[str] = typer.Option(None, help="precomputed power JSON"),
                out_dir: str = typer.Option("results")) -> None:
-    """Freeze the H5 (PAER) evaluation: dev/test split, configs, manifest (no model calls)."""
+    """Freeze the H5 (PAER) evaluation"""
     import hashlib
     import statistics
     from collections import defaultdict
@@ -1216,7 +1177,7 @@ def h6_prepare(R_M: int = typer.Option(4, "--r-m"), R_o: int = typer.Option(2, "
                feas_R_M: int = typer.Option(2, "--feas-r-m"), feas_R_o: int = typer.Option(1, "--feas-r-o"),
                n_sims: int = typer.Option(400, help="power simulations per cell (0 = skip power)"),
                out_dir: str = typer.Option("results")) -> None:
-    """Freeze the H6 cross-model design: families, schedules, slots, manifest, power (no model calls)."""
+    """Freeze the H6 cross-model design"""
     from .rich import h6_power
     from .rich.h6_prepare import prepare
 

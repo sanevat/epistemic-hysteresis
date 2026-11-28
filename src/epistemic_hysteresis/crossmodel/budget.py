@@ -1,8 +1,4 @@
-"""Exact CLI-invocation budgeting for the scripted and free-form arms.
-
-Counts every real model call a run would make, so a pilot can be bounded before
-execution. Scripted probes dominate; free-form adds generation turns.
-"""
+"""Exact CLI-invocation budgeting for the scripted and free-form arms."""
 
 from __future__ import annotations
 
@@ -28,23 +24,13 @@ def estimate_invocations(
     role_reversal: bool = True, freeform_scenarios: int = 0, freeform_turns: int = 8,
     probe_failure_retry_rate: float = 0.05, max_retries: int = 2,
 ) -> BudgetEstimate:
-    """Exact-ish invocation estimate.
-
-    * Scripted probes: ``depth`` probes per agent × 2 agents = ``2*depth`` per
-      (pair × scenario × trial). Role reversal is already encoded in ``n_pairs``
-      (both A/B orders are separate pairs), so it is NOT multiplied again here.
-    * Free-form: ``freeform_turns`` generation calls + ``2*depth`` end probes per
-      free-form (pair × scenario × trial).
-    * Retries: expected extra calls from transient failures, bounded by
-      ``max_retries``.
-    """
+    """Exact-ish invocation estimate."""
     per_cell = 2 * depth
     scripted = n_pairs * n_scenarios * n_trials * per_cell
     ff_cells = n_pairs * freeform_scenarios * n_trials
     ff_gen = ff_cells * freeform_turns
     ff_probe = ff_cells * per_cell
     base = scripted + ff_gen + ff_probe
-    # expected retries: each call may need up to (max_retries-1) extra attempts
     retries = int(round(base * probe_failure_retry_rate * max(0, max_retries - 1)))
     return BudgetEstimate(
         scripted_probe_calls=scripted, freeform_generation_calls=ff_gen,

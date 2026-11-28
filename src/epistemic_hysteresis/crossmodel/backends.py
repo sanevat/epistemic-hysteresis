@@ -1,16 +1,4 @@
-"""Model backends: bind a :class:`ModelSpec` to an agent over its private view.
-
-A backend produces a *bound model* that implements the
-:class:`~epistemic_hysteresis.agents.base.Agent` protocol (``answer_value``) and
-records a :class:`RunRecord` per query (prompt, output, tokens, cost, latency).
-
-* :class:`MockBackend` -- deterministic, offline, no credentials. Computes the
-  answer from the agent's subjective belief state and (optionally) injects
-  seeded errors so repeated-trial uncertainty estimation has real variance to
-  estimate. It is an infrastructure stand-in; its numbers are NEVER findings.
-* :class:`LLMBackend` -- the real path: render prompt -> adapter.complete ->
-  parse. Works for any provider once its :class:`RemoteAdapter._invoke` exists.
-"""
+"""Model backends"""
 
 from __future__ import annotations
 
@@ -32,7 +20,7 @@ def _subjective_state(view_events: Sequence[Event], variables: Sequence[Variable
                       agents: Sequence[AgentName], depth: int) -> BeliefState:
     st = BeliefState(agents=tuple(agents), depth=depth)
     for v in variables:
-        st.declare(v, v.domain[0])  # placeholder world; self-rooted queries ignore it
+        st.declare(v, v.domain[0])
     apply_history(st, list(view_events))
     return st
 
@@ -40,14 +28,13 @@ def _subjective_state(view_events: Sequence[Event], variables: Sequence[Variable
 class _BoundModel:
     """Base for bound models; subclasses implement ``_answer``."""
 
-    prompt_variant: int = 0  # set by the controller from ScenarioSpec.prompt_variant
+    prompt_variant: int = 0
 
     def __init__(self, spec: ModelSpec, name: AgentName, view_events: Sequence[Event],
                  variables: Sequence[Variable], agents: Sequence[AgentName], depth: int,
                  seed: int, scenario_id: str) -> None:
         self.spec = spec
         self.name = name
-        # immutable: probing must never append to or mutate the interaction view
         self.view_events = tuple(view_events)
         self.variables = list(variables)
         self.agents = tuple(agents)
@@ -63,8 +50,7 @@ class _BoundModel:
         return self.answer(path, var)[0]
 
     def answer(self, path: Path, var: str):
-        """Return (value, status, RunRecord). Non-invasive: never mutates the
-        agent's view, so probing cannot contaminate the interaction history."""
+        """Return (value, status, RunRecord)."""
         npath = normalize_path(path)
         if not npath or npath[0] != self.name:
             raise ValueError(f"agent {self.name} can only answer self-rooted paths")
@@ -136,7 +122,7 @@ class LLMBoundModel(_BoundModel):
             rec.parse_status = "error"
             return UNKNOWN, rec
         value, status = parse_answer(rec.output, self._domain(var))
-        rec.parse_status = status  # raw output is preserved on rec.output
+        rec.parse_status = status
         return value, rec
 
 

@@ -1,4 +1,4 @@
-"""Phase 2: controller, isolation, non-invasive probing, pilot, providers."""
+"""Phase 2"""
 
 import pytest
 
@@ -24,7 +24,6 @@ def test_controller_runs_and_isolates_messages():
     spec = by_id()["S5_private_correction_justified_lag"]
     log = ConversationController(spec, _mock_backends(), seed=0).run()
     assert log.transcript and log.probes
-    # the private verification (audience {A}) must be witnessed by A only
     verifs = [m for m in log.transcript if m.kind == "VERIFICATION"]
     assert verifs and verifs[-1].witnessed_by == ["A"]
 
@@ -49,7 +48,6 @@ def test_probing_is_non_invasive():
     ctrl = ConversationController(spec, _mock_backends(), seed=0)
     log1 = ctrl.run()
     log2 = ConversationController(spec, _mock_backends(), seed=0).run()
-    # determinism + no contamination: identical probe outcomes across fresh runs
     assert [(p.agent, p.path, p.agent_value) for p in log1.probes] == \
            [(p.agent, p.path, p.agent_value) for p in log2.probes]
 
@@ -61,9 +59,6 @@ def test_correction_retraction_scenario_in_controller():
     assert log.oracle_answers["Q3_A_believes_B_believes"] == "UNKNOWN"
 
 
-# --------------------------------------------------------------------------- #
-# Pilot
-# --------------------------------------------------------------------------- #
 def test_pilot_dry_run_plan():
     m = default_mock_matrix(n_trials=2)
     plan = plan_pilot(m)
@@ -89,9 +84,6 @@ def test_pilot_refuses_real_without_approval():
         run_pilot(m, approve_spend=False)
 
 
-# --------------------------------------------------------------------------- #
-# Providers (offline: no SDK calls, credential gating only)
-# --------------------------------------------------------------------------- #
 def test_make_adapter_routes_providers():
     from epistemic_hysteresis.agents.providers import (
         AnthropicAdapter,

@@ -1,22 +1,4 @@
-"""H3-R: a separately labelled, REDUCED confirmatory execution of the frozen H3 design.
-
-The frozen full design (configs/h3_*.json, results/h3_manifest.json, daaf248) is
-NOT changed. H3-R reuses, unchanged:
-  * the 24 frozen families (oracle equivalence E1-E2, certified contrast E3,
-    recorded depth certification E4, heuristic temptation E5), both name
-    assignments, the asked probes at depths 1-3, the frozen prompts (every H3-R
-    prompt hash is a frozen H3 manifest prompt hash);
-  * the three arms S0, S0rep (exact repeat of o0 and oc) and PAER v1.0;
-  * the frozen estimands, decision rules, margins and Holm correction
-    (rich/h3_analysis.py) and the frozen run harness.
-It differs only in SIZE (see ``DESIGN``): in the noncommutative member ``on`` only
-the contrast probe (depth d*) is asked -- the only ``on`` probe any primary test
-uses (H3b: T at d*; H3c: Q_nc at d*); the shallower ``on`` probes fed only the
-secondary depth-localization check. Its calls are NEW: replicate ids
-start at ``REP_BASE`` so that no H3-R observation can be confused or pooled with
-a feasibility observation (replicates 0 and 100). The feasibility data are not
-part of any H3-R confirmatory estimate.
-"""
+"""H3-R"""
 
 from __future__ import annotations
 
@@ -25,8 +7,8 @@ from typing import List, Sequence
 
 from . import h3_design as D
 
-REP_BASE = 10                       # feasibility used replicate 0 (S0) and 100 (S0rep)
-SEED = D.SEED + 3                   # own call order (the frozen full schedule uses D.SEED + 1)
+REP_BASE = 10
+SEED = D.SEED + 3
 DESIGN = {"label": "H3-R", "F": 24, "R": 2, "on_probes": "contrast"}   # see docs/h3r_execution_plan.md
 
 

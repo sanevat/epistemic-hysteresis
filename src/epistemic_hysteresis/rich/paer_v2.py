@@ -1,49 +1,4 @@
-"""PAER v2 (PROPOSED; NOT FROZEN; NEVER RUN): PAER v1.1 plus explicit recursive
-uncertainty propagation.
-
-PAER v1.0 (``rich/paer.py``) and v1.1 (``rich/paer_v11.py``) are frozen and are
-NOT modified; this module imports them and only appends a new, separately
-versioned block.
-
-Why (docs/h8f_failure_analysis.md)
-----------------------------------
-In H8-R, Claude Sonnet 5.5 with PAER v1.1 was perfect at depth 3 but wrong in
-57 of 59 depth-5 m-cell probes. The failure analysis found two things:
-- The ledger did its job for evidence RECOGNITION: most wrong answers mention
-  the missing last confirmation, and many infer a loss.
-- The doubt was not carried into the other agent's perspective. In only 3 of
-  the 57 wrong answers did Claude attribute to the other agent any doubt about
-  an earlier link, against 58 of the 60 correct depth-3 answers.
-
-The answers instead evaluated every nested level on the first-order content
-("the correction was delivered in every kept history"). They dismissed losses
-of acknowledgments as concerning "only who knows what", not the value.
-
-What v2 adds
-------------
-A constant procedure block, which is the same text for every item and cell
-except for the agent names, read off the public question. It asks for a
-level-by-level worksheet. Inside EVERY kept history of a level, the next
-level's agent's own observations and fewest-failure explanations must be
-determined. It states one general propagation rule of the protocol: an
-acknowledgment that an agent did not receive is, for that agent, an expected
-but unobserved acknowledgment, so a doubt about a late confirmation can become
-a doubt about an earlier link a level deeper.
-
-v2 contains no item-specific information beyond v1.1. The new block is a
-function of the probe (the question) only. It never states how many levels the
-doubt travels or what the answer is. ``tests/test_paer_v2.py`` checks that:
-- v1.1 is byte-identical as a prefix;
-- the block is cell-invariant;
-- the block holds no oracle target and no value of the domain.
-
-Ablations used by the proposed validation (docs/h8v_design.md):
-- ``PAER2``: v1.1 + recursive propagation block;
-- ``REC``: the recursive block without the ledger, histories or nested blocks
-  of PAER;
-- ``LVL``: a generic "work level by level" instruction with no carry rule, the
-  strong generic baseline.
-"""
+"""PAER v2 (PROPOSED; NOT FROZEN; NEVER RUN)"""
 
 from __future__ import annotations
 
@@ -106,7 +61,7 @@ def method_block(method: str, item: Item, local: Sequence[Obs], probe: Probe) ->
 
 
 def render_method(method: str, item: Item, local: Sequence[Obs], probe: Probe, variant: int = 0) -> str:
-    """The frozen prompt with the method block between the observations and the question (as v1.1)."""
+    """The frozen prompt with the method block between the observations and the question (as..."""
     base = render_prompt(item, local, probe, variant)
     q = question(item, probe)
     head, sep, tail = base.rpartition("\n\n" + q)

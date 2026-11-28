@@ -1,31 +1,4 @@
-"""Baselines for the H3/H4 repair-protocol experiment.
-
-Kept separate from ``baselines.BASELINES`` so that earlier frozen analyses (which
-iterate over that registry) are unchanged.
-
-Shallow (see ``baselines``): always_unknown, world_truth (a fixed delivery
-presumption at the surface: the other agent believes the truth), latest_message,
-flat_commitment, recursive_perspective (every message seen), recursive_pessimistic
-(a message counts as seen only if its "received" reply arrived: the strongest
-acknowledgment-aware shallow heuristic).
-
-Structured (full interpreted-system reasoning with one systematic deviation):
-  credulous_oracle       the oracle semantics, except that where the minimal-
-                         normality explanations disagree, a value is returned if
-                         ANY explanation yields the true value (credulous instead
-                         of skeptical belief). This is the deviation that every
-                         existing over-attribution error is consistent with
-                         (results/h3_h4_overattribution_taxonomy.json).
-  presumptive_content_delivery   the oracle semantics with an extra default
-                         presumption that every CONTENT message (m1, correction,
-                         report) was delivered (``Item.presume``; replies not
-                         presumed): the asymmetric single presumptions found by
-                         the taxonomy.
-  egocentric_collapse    the oracle value of the chain WITHOUT its innermost
-                         operator (depth k answered as depth k-1: "the other
-                         believes what I believe ..."), a bounded-depth reasoner.
-  epistemic_oracle       reference.
-"""
+"""Baselines for the H3/H4 repair-protocol experiment."""
 
 from __future__ import annotations
 

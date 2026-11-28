@@ -1,4 +1,4 @@
-"""H3/H4 repair-protocol experiment: protocol extension, taxonomy, design, power, analysis."""
+"""H3/H4 repair-protocol experiment"""
 
 import hashlib
 import json
@@ -16,12 +16,8 @@ FAMS = json.load(open("configs/h3_h4_items.json", encoding="utf-8"))["families"]
 P = {p.key: p for p in extended_probes()}
 
 
-# --------------------------------------------------------------------------- #
-# Protocol extension preserves the frozen oracle
-# --------------------------------------------------------------------------- #
 def test_frozen_oracle_and_prompts_unchanged():
-    """Digest of runs, kappas, prompts and targets over a candidate subset; the
-    value was computed with the code at commit 925761c (before the extension)."""
+    """Digest of runs, kappas, prompts and targets over a candidate subset; the"""
     from epistemic_hysteresis.rich.render import render_prompt
     from epistemic_hysteresis.rich.selection import candidate_items
     H = hashlib.sha256()
@@ -63,15 +59,12 @@ def test_presumption_is_offline_only_and_shifts_plausibility():
     s0, i0 = build_system(it)
     s1, i1 = build_system(it.with_(presume=(("d2", 1),)))
     assert s0.value(i0, P["AB"].ops) == UNKNOWN          # correction or its reply lost: tie
-    assert s1.value(i1, P["AB"].ops) == "BLUE"           # presuming the correction arrived resolves it
+    assert s1.value(i1, P["AB"].ops) == "BLUE"
     from epistemic_hysteresis.rich.render import render_prompt
     assert render_prompt(it, s0.runs[i0].local("A"), P["AB"]) == render_prompt(
         it.with_(presume=(("d2", 1),)), s1.runs[i1].local("A"), P["AB"])
 
 
-# --------------------------------------------------------------------------- #
-# Taxonomy
-# --------------------------------------------------------------------------- #
 def test_overattribution_taxonomy_frozen_counts():
     t = json.load(open("results/h3_h4_overattribution_taxonomy.json", encoding="utf-8"))
     s = t["summary"]
@@ -90,9 +83,6 @@ def test_classify_single_error():
     assert "d2=1" in r["rationalizers"] and set(r["tie_variables"]) >= {"d2", "e2"}
 
 
-# --------------------------------------------------------------------------- #
-# Design
-# --------------------------------------------------------------------------- #
 def test_frozen_families_classes_and_certificates():
     from epistemic_hysteresis.rich.h34_design import _cert, _target
     from epistemic_hysteresis.rich.protocol import TRUTH
@@ -155,9 +145,6 @@ def test_resolve_cell_item():
     assert it.ack == "mutual" and ("f2", 0) in it.actual and it.source == "B" and it.para == "t2"
 
 
-# --------------------------------------------------------------------------- #
-# Power
-# --------------------------------------------------------------------------- #
 def test_power_properties():
     from epistemic_hysteresis.rich.h34_power import invocations, operating
     assert invocations(18, 3, 8) == 1224 and invocations(18, 2, 4) == 720
@@ -166,9 +153,6 @@ def test_power_properties():
     assert null["p_supported"] <= 0.08 and eff["p_supported"] > 0.8
 
 
-# --------------------------------------------------------------------------- #
-# Analysis
-# --------------------------------------------------------------------------- #
 def _mock(tmp_path, policy, n=6, R=2, R3=2):
     convs = [runner.Conversation(**c) for c in schedule(FAMS, n, R, R3)]
     cfg = runner.RichConfig(name=f"h34{policy}", conversations=convs, probe_set="extended", mock_policy=policy)
@@ -177,7 +161,6 @@ def _mock(tmp_path, policy, n=6, R=2, R3=2):
 
 
 def test_analysis_oracle_supports_J_and_contradicts_H3(tmp_path):
-    # >= 7 families are needed: the minimum exact sign-flip p with 6 is 2/64, x3 (Holm) > .05
     small = analyze(_mock(tmp_path / "s", "epistemic_oracle", n=6, R=1, R3=2), load_families(), R3=2)
     assert small["H4a_J_D_decision"].startswith("INCONCLUSIVE")
     r = analyze(_mock(tmp_path, "epistemic_oracle", n=8, R=1, R3=2), load_families(), R3=2)
@@ -199,7 +182,7 @@ def test_analysis_fixed_presumption_contradicts_J(tmp_path):
 def test_analysis_ack_heuristic_signature(tmp_path):
     r = analyze(_mock(tmp_path, "recursive_pessimistic"), load_families(), R3=2)
     assert r["H4a_J_D"]["mean"] == 1.0 and r["H4b_J_M"]["mean"] == 0.0
-    assert r["PI_Mp_minus_N"]["mean"] != 0          # protocol-sensitive where the oracle is not
+    assert r["PI_Mp_minus_N"]["mean"] != 0
     ag = r["secondary"]["baseline_agreement_by_class_cell"]
     assert all(v["recursive_pessimistic"] == 1.0 for v in ag.values())
 

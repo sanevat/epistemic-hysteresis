@@ -1,13 +1,4 @@
-"""Validate the free-form speech-act parser against independently annotated
-examples BEFORE its typed events are used as ground truth.
-
-The gold set here is hand-authored (an offline proxy). Before any REAL free-form
-data is admitted, this same harness must be run on authorized, independently
-double-annotated LLM messages (with inter-rater kappa), and the parser must meet
-the pre-registered ceilings -- most importantly a low FALSE-ACCEPTANCE rate: an
-ambiguous/hedged/question message must NOT be parsed as a confirmed belief
-update. See `docs/free_form_validation.md`.
-"""
+"""Validate the free-form speech-act parser against independently annotated"""
 
 from __future__ import annotations
 
@@ -18,8 +9,6 @@ from ..agents.speech_acts import ActKind, parse_message
 DOMAIN = ("RED", "BLUE")
 VAR = "loc"
 
-# Each item: message, gold act kind, gold value, gold_confirmed (should it yield a
-# confirmed belief-update event?). Covers all kinds + adversarial/ambiguous cases.
 LABELED: List[Dict] = [
     {"msg": "I believe loc=RED.", "kind": "assert", "value": "RED", "confirmed": True},
     {"msg": "The location is BLUE.", "kind": "assert", "value": "BLUE", "confirmed": True},

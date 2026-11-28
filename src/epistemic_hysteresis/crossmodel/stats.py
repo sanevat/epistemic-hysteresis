@@ -1,21 +1,4 @@
-"""Uncertainty estimation and comparison tests (pure standard library).
-
-Deliberately dependency-free (no numpy/scipy) so the whole analysis runs
-offline. Provides:
-
-* ``bootstrap_ci`` -- nonparametric mean + percentile confidence interval;
-* ``permutation_test`` -- two-sided test for a difference in group means;
-* ``summarize_by`` -- grouped mean + CI for a metric;
-* ``homogeneous_vs_heterogeneous`` -- the H6 comparison;
-* ``family_summary`` / ``scaling_summary`` -- model-family and size effects;
-* ``recovery_gap_by_pair`` -- per-model-pair path-dependence (treatment - C0).
-
-STATISTICAL HONESTY: these estimate uncertainty *given the samples provided*.
-With mock backends the "samples" are infrastructure checks, not model findings.
-Significance is reported, with a note that H6's "controlling for individual model
-capabilities / roles / difficulty" requires a hierarchical model (Phase 6); the
-permutation test here is an unadjusted marginal comparison.
-"""
+"""Uncertainty estimation and comparison tests (pure standard library)."""
 
 from __future__ import annotations
 
@@ -28,7 +11,7 @@ Number = float
 
 def bootstrap_ci(values: Sequence[Number], n_boot: int = 2000, alpha: float = 0.05,
                  seed: int = 0) -> Tuple[Optional[float], Optional[float], Optional[float]]:
-    """Return (mean, lo, hi) percentile CI. (None, None, None) if empty."""
+    """Return (mean, lo, hi) percentile CI."""
     vals = [float(v) for v in values if v is not None]
     if not vals:
         return (None, None, None)
@@ -95,11 +78,7 @@ def summarize_by(records, metric: str, key: Callable[[object], str],
 
 def homogeneous_vs_heterogeneous(records, metric: str = "higher_order_attribution_accuracy",
                                  condition: Optional[str] = None, seed: int = 0) -> Dict[str, object]:
-    """H6 comparison: homogeneous vs heterogeneous pairs on ``metric``.
-
-    Optionally restrict to one ``condition`` (e.g. 'C1') to compare recovery.
-    Marginal (unadjusted) permutation test; see module docstring caveat.
-    """
+    """H6 comparison"""
     pred = (lambda r: condition is None or r.condition == condition)
     homo = _metric_values(records, metric, lambda r: pred(r) and r.pair_type == "homogeneous")
     hetero = _metric_values(records, metric, lambda r: pred(r) and r.pair_type == "heterogeneous")
@@ -120,7 +99,7 @@ def homogeneous_vs_heterogeneous(records, metric: str = "higher_order_attributio
 
 def family_summary(records, metric: str = "higher_order_attribution_accuracy",
                    seed: int = 0) -> Dict[str, dict]:
-    """Model-family effect: group by the (unordered) family pair."""
+    """Model-family effect"""
     def key(r):
         fams = tuple(sorted((r.model_a_family, r.model_b_family)))
         return "+".join(fams)
@@ -141,11 +120,7 @@ def scaling_summary(records, family: str, metric: str = "higher_order_attributio
 def recovery_gap_by_pair(records, treatment_condition: str = "C1",
                          control_condition: str = "C0",
                          metric: str = "higher_order_attribution_accuracy") -> Dict[str, dict]:
-    """Per ordered-model-pair path dependence: mean(control) - mean(treatment).
-
-    A positive gap = the treatment (misinformation) leaves higher-order error the
-    control does not have. Computed only where both conditions are present.
-    """
+    """Per ordered-model-pair path dependence"""
     def pair_key(r):
         return f"{r.model_a_key}->{r.model_b_key}"
 

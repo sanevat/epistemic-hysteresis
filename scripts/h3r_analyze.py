@@ -1,14 +1,4 @@
-"""H3-R confirmatory analysis (run only after the H3-R raw data are committed).
-
-    python scripts/h3r_analyze.py [--out results/h3r_analysis.json]
-
-Reads ONLY results/h3r_<slot>_s*_sessions.jsonl and refuses any session whose
-replicate id is not an H3-R id (feasibility replicates 0/100 can never enter).
-Confirmatory: the frozen rich/h3_analysis.py on all 24 families (all calls and
-valid-only), Holm over H3a-H3c per model. Secondary (labelled): the same
-analysis on the 12 families never run in the feasibility stage, and on the 12
-that were.
-"""
+"""H3-R confirmatory analysis (run only after the H3-R raw data are committed)."""
 
 from __future__ import annotations
 
@@ -26,7 +16,7 @@ from epistemic_hysteresis.rich import h3_design as D       # noqa: E402
 from epistemic_hysteresis.rich import h3r_design as RD     # noqa: E402
 
 PATTERN = {"claude": "results/h3r_claude_s*_sessions.jsonl", "gpt_astra": "results/h3r_gpt_astra_s*_sessions.jsonl"}
-FEAS_FAMILIES = 12     # the feasibility option ran the first 12 frozen families
+FEAS_FAMILIES = 12
 
 
 def load(pattern: str) -> list:

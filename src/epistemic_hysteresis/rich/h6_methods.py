@@ -1,19 +1,4 @@
-"""H6 prompting methods: the frozen H5 methods plus one new strong simple baseline.
-
-PAER v1.0 and every H5 method (S0, U, C, PAER, A1-A4) are rendered by
-``rich/paer.py``, which is NOT modified: this module only delegates to it. The
-single addition is
-
-  E   targeted negative-evidence hint. One paragraph that states PAER's key
-      insight directly -- an expected but unobserved acknowledgment is evidence
-      of a loss; do not presume delivery; the other agent can only rely on what
-      it has itself observed -- with NO ledger, NO flags computed for the agent
-      and NO reasoning procedure. It is the strongest baseline that is still
-      "just a prompt sentence": if E matches PAER, the provenance machinery is
-      unnecessary for that model.
-
-Like every method, E is a constant string: it cannot depend on hidden state.
-"""
+"""H6 prompting methods"""
 
 from __future__ import annotations
 

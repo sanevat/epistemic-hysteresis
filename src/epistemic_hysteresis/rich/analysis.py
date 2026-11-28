@@ -1,21 +1,4 @@
-"""Pre-registered analysis of F2-HO-R sessions (offline).
-
-PRIMARY metric: higher-order error rate on DEPTH-CERTIFIED probes (warrant: the
-answer differs from the epistemic oracle's target), per conversation.
-PRIMARY hysteresis contrast: paired Delta = e(delayed b) - e(early a) on
-certified probes, over blocks (item, source, paraphrase); two-sided sign-flip
-test + block bootstrap. Below the pre-registered N the result is descriptive.
-
-Kept separate:
-* warrant (oracle-relative correctness) vs cross-agent PREDICTION (X's answer
-  about Y vs Y's own elicited answer in the same conversation; a warranted
-  answer can mispredict, by design, when Y holds private information);
-* observed history sensitivity (answers differ between a and b) vs sampling
-  noise (same-history replicates) vs statistically supported hysteresis;
-* the model's accuracy vs every baseline's accuracy on the SAME probes, and the
-  model's agreement profile with each baseline (which strategy its answers
-  resemble -- a behavioural description, not a claim about internal reasoning).
-"""
+"""Pre-registered analysis of F2-HO-R sessions (offline)."""
 
 from __future__ import annotations
 

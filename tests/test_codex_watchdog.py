@@ -1,6 +1,4 @@
-"""Codex watchdog: policy on a fake process table, and an end-to-end Windows test
-that reproduces the H6 Part II pipe hang with harmless python processes (no
-model call)."""
+"""Codex watchdog"""
 
 import json
 import subprocess
@@ -58,7 +56,7 @@ def test_kill_after_must_exceed_adapter_timeout():
 def test_only_stale_descendants_of_root_are_killed():
     node = Proc(20, 10, "node.exe", 1001.0)
     codex = Proc(21, 20, "codex.exe", 1001.5)
-    foreign = Proc(30, 5, "codex.exe", 1001.0)            # an unrelated interactive Codex session
+    foreign = Proc(30, 5, "codex.exe", 1001.0)
     table, clock, wd = make([ROOT, node, codex, foreign])
     clock.t = 1100
     assert wd.poll() and table.terminated == []            # young: untouched
@@ -71,13 +69,12 @@ def test_only_stale_descendants_of_root_are_killed():
 
 
 def test_orphaned_grandchild_is_still_killed():
-    """The adapter kills node at its timeout; the codex.exe grandchild survives
-    with a dead parent and holds the pipe -- exactly the H6 hang."""
+    """The adapter kills node at its timeout; the codex.exe grandchild survives"""
     node = Proc(20, 10, "node.exe", 1001.0)
     codex = Proc(21, 20, "codex.exe", 1001.5)
     table, clock, wd = make([ROOT, node, codex])
     clock.t = 1010
-    wd.poll()                                              # both registered while chain intact
+    wd.poll()
     del table.procs[20]                                    # adapter timeout killed node
     clock.t = 1500
     wd.poll()
@@ -85,7 +82,7 @@ def test_orphaned_grandchild_is_still_killed():
 
 
 def test_preexisting_processes_and_pid_reuse_are_safe():
-    old = Proc(20, 10, "node.exe", 500.0)                  # older than the watchdog: never tracked
+    old = Proc(20, 10, "node.exe", 500.0)
     table, clock, wd = make([ROOT, old])
     clock.t = 2000
     wd.poll()
@@ -137,7 +134,6 @@ def test_missing_root_is_an_error():
         Watchdog(FakeTable([]), 10, min_timeout_s=0)
 
 
-# --------------------------------------------------------------------------- #
 FAKE_CLI = textwrap.dedent("""
     import json, subprocess, sys, time, pathlib
     state = pathlib.Path(sys.argv[1])
@@ -154,9 +150,7 @@ FAKE_CLI = textwrap.dedent("""
 
 @pytest.mark.skipif(sys.platform != "win32", reason="reproduces the Windows pipe hang")
 def test_end_to_end_hang_is_released_without_duplicate_calls(tmp_path):
-    """Real CodexHeadlessAdapter + fake CLI (python, no model): attempt 1 hangs in
-    subprocess.run after its timeout; the watchdog kills the orphan; the adapter's
-    own bounded retry answers; exactly 2 attempts are charged, one record returned."""
+    """Real CodexHeadlessAdapter + fake CLI (python, no model)"""
     import threading
 
     from epistemic_hysteresis.agents.codex_headless import CodexHeadlessAdapter

@@ -1,35 +1,4 @@
-"""H3 -- noncommutativity of epistemic updates: formal design (no model data; no model call).
-
-Pre-registration: docs/h3_preregistration.md; protocol: docs/h3_experiment_protocol.md.
-
-A FAMILY is one protocol variant (report kind, correction kind, acknowledgment
-regime, background run of the channel -- the H3/H4 structures) with an ASKED
-ROLE (source or recipient) and THREE orders of the same blocks M, C, R, X:
-  o0  reference order
-  oc  o0 with two ADJACENT EVIDENCE blocks swapped (M<->R or C<->R)
-  on  o0 with the RESET X swapped with an ADJACENT evidence block
-Eligibility (all formal, checked by the oracle on the family's own surface and in
-BOTH name assignments, source = A and source = B):
-  E1 same evidence: in all three orders every agent's observations are the same
-     multiset of texts (same messages, same count, same prompt length)
-  E2 commutative pair: actual runs of o0 and oc are 6-bisimilar and every
-     alternating belief chain of depth 1-5 from either agent has the same target
-  E3 noncommutative pair: the asked agent's chain targets first differ between o0
-     and on at the CONTRAST DEPTH d* in {1, 2} (the screen finds no d* = 3) (so every shallower chain has the
-     same target: the order effect lives exactly at d*); for d* >= 2 the contrast
-     target is depth-CERTIFIED in both orders (``selection.certifiable``)
-  E4 (recorded, not required) depth validity of the commutative probes: whether
-     the asked agent's chains of depth 2 and 3 are depth-CERTIFIED in o0 and oc.
-     Certified probes are 'genuinely depth-dependent'; the others are only
-     syntactically nested (a depth-(k-1) rule could answer them). The analysis
-     reports H3a separately for the two kinds.
-  E5 order-heuristic temptation: on at least one asked probe, an order-reading
-     heuristic (recency = latest value, primacy = first value, or post-reset
-     recency) changes its answer between o0 and oc, where the oracle does not
-Selection: one family per structure x variant (independent families), seeded,
-stratified round-robin over (contrast depth, asked role); surfaces t11-t14
-cyclic. Depth 4 is screened and reported but not used (``depth4_screen``).
-"""
+"""H3 -- noncommutativity of epistemic updates"""
 
 from __future__ import annotations
 
@@ -55,9 +24,9 @@ ORDERS = tuple("".join(p) for p in itertools.permutations("MCRX") if p.index("M"
 ACKS = ("none", "delivery", "mutual")
 CORRECTIONS = ("value", "retract")
 ASKED_DEPTHS = (1, 2, 3)
-CONTRAST_DEPTHS = (1, 2)      # no certified depth-3 order contrast exists in the H3 game (screen: 0 candidates)
+CONTRAST_DEPTHS = (1, 2)
 REPEAT_OFFSET = 100
-R = 2                     # replicates per (prompt, arm) -- power analysis, results/h3_power.json
+R = 2
 F_TARGET = 24             # families (power analysis)
 # arms: (label, method, members, replicate offset)
 ARMS = (("S0", "S0", ("o0", "oc", "on"), 0),
@@ -66,9 +35,6 @@ ARMS = (("S0", "S0", ("o0", "oc", "on"), 0),
 _P = {p.key: p for p in h8_probes()}
 
 
-# --------------------------------------------------------------------------- #
-# Items
-# --------------------------------------------------------------------------- #
 def make_item(fam: dict, member: str, source: str, para: Optional[str] = None) -> H3Item:
     rep, kind = REPORTS[fam["reports"]]
     para = para or fam["paraphrase"]
@@ -103,9 +69,6 @@ def load_families(path: str = FAMILIES_FILE) -> List[dict]:
     return list(_load(path, FsPath(path).stat().st_mtime))
 
 
-# --------------------------------------------------------------------------- #
-# Formal checks
-# --------------------------------------------------------------------------- #
 def _swaps(o: str):
     for k in range(len(o) - 1):
         a, b = o[k], o[k + 1]
@@ -169,11 +132,8 @@ def eligible(chk: Dict[str, dict]) -> bool:
     return all(ok) and same_d and mirror
 
 
-# --------------------------------------------------------------------------- #
-# Candidates and families
-# --------------------------------------------------------------------------- #
 def _prefilter(fam: dict, para: str) -> bool:
-    """Cheap necessary conditions (source = A): E1, the E2 targets, E3 depth, E5."""
+    """Cheap necessary conditions (source = A)"""
     it = {m: make_item(fam, m, "A", para) for m in ("o0", "oc", "on")}
     ms = {m: multisets(x) for m, x in it.items()}
     if not ms["o0"] == ms["oc"] == ms["on"]:
@@ -192,16 +152,12 @@ def _prefilter(fam: dict, para: str) -> bool:
 
 
 def _order_heuristics(local, probe) -> tuple:
-    """Answers of the order-reading heuristics: recency (latest value), primacy (first
-    value) and post-reset recency."""
+    """Answers of the order-reading heuristics"""
     return (latest_message(local, probe), _first_value(local, probe), _reset_latest(local, probe))
 
 
 def candidates(para: str = "t11", progress: bool = False):
-    """Every (structure, correction, ack, o0, cm swap, nc swap, asked role) that passes
-    the cheap necessary conditions (E1, the E2 targets, E3 depth, E5; source = A) on the
-    reference surface. Full eligibility (E1-E5 incl. bisimulation and certification,
-    both name assignments) is checked in ``generate`` on the assigned surface."""
+    """Every (structure, correction, ack, o0, cm swap, nc swap, asked role) that passes"""
     out = []
     for n_st, st in enumerate(sorted(structures30(), key=lambda x: x["family_id"])):
         if progress:
@@ -245,8 +201,7 @@ def _clear_cert_cache() -> None:
 
 
 def generate(seed: int = SEED, F: int = F_TARGET, cands: Optional[List[dict]] = None) -> Tuple[List[dict], dict]:
-    """Seeded stratified selection of F independent families (at most one per
-    structure x correction x ack variant), re-verified on the assigned surface."""
+    """Seeded stratified selection of F independent families (at most one per"""
     rng = random.Random(seed)
     cands = cands if cands is not None else candidates()
     strata = defaultdict(list)
@@ -269,7 +224,7 @@ def generate(seed: int = SEED, F: int = F_TARGET, cands: Optional[List[dict]] = 
                 fam = {**c, "rank": idx, "paraphrase": para,
                        "family_id": f"H3_{idx:02d}_{c['reports']}_{c['correction']}_{c['ack']}_{tag}_{para}"}
                 chk = family_checks(fam, para)
-                if not eligible(chk):          # full E1-E5, both names, assigned surface
+                if not eligible(chk):
                     rejected += 1
                     continue
                 used.add(v)
@@ -296,9 +251,7 @@ def _finish(fam: dict, chk: dict) -> dict:
 
 
 def analysis_view(fam: dict) -> dict:
-    """The per-family fields ``h3_analysis`` reads. Probes are identified by depth
-    (the asked agent's chain); targets are those of source = A (the B assignment
-    is the same system with the names swapped; checked in ``family_checks``)."""
+    """The per-family fields ``h3_analysis`` reads."""
     tg = fam["targets_by_source"]["A"]
     Y = fam["asked_agent"]["A"]
     o0, sw = fam["orders"]["o0"], fam["cm_swap"]
@@ -309,9 +262,6 @@ def analysis_view(fam: dict) -> dict:
             "targets_by_depth": {m: {str(d): tg[m][alternating_chain(Y, d)] for d in (1, 2, 3, 4)} for m in tg}}
 
 
-# --------------------------------------------------------------------------- #
-# Depth 4
-# --------------------------------------------------------------------------- #
 def depth4_screen(cands: Sequence[dict]) -> dict:
     """How many candidates would have a certified commutative depth-4 probe."""
     n = 0
@@ -327,17 +277,13 @@ def depth4_screen(cands: Sequence[dict]) -> dict:
     return {"candidates": len(cands), "with_certified_depth4_cm_probe": n}
 
 
-# --------------------------------------------------------------------------- #
-# Shallow baselines (read the asked agent's local state only, unless noted)
-# --------------------------------------------------------------------------- #
 def _first_value(local, probe):
     vals = [o.value for o in local if o.value is not None]
     return vals[0] if vals else UNKNOWN
 
 
 def _reset_latest(local, probe):
-    """Latest value mentioned AFTER the last RESET notice, else UNKNOWN (a shallow
-    'post-reset recency' rule; it ignores whose evidence the question is about)."""
+    """Latest value mentioned AFTER the last RESET notice, else UNKNOWN (a shallow"""
     vals, after = [], False
     for o in local:
         if o.kind == "notice" and "RESET" in o.text:
@@ -363,11 +309,7 @@ def baseline_answers(it: H3Item, probe: Probe, sys=None, i=None) -> Dict[str, st
 
 
 def shallow_baselines(fams: Sequence[dict]) -> dict:
-    """For every baseline: commutative order-discordance (oracle 0), noncommutative
-    tracking T at the contrast probe (oracle 1), joint pair-correctness Q (oracle 1),
-    and plain accuracy, over all families and both name assignments. The
-    'order_blind' baseline answers every order as the oracle answers o0 (the
-    commutativity assumption)."""
+    """For every baseline"""
     agg = defaultdict(lambda: defaultdict(list))
     for fam in fams:
         for source in "AB":
@@ -398,12 +340,8 @@ def shallow_baselines(fams: Sequence[dict]) -> dict:
             for b, v in sorted(agg.items())}
 
 
-# --------------------------------------------------------------------------- #
-# Schedule and budget
-# --------------------------------------------------------------------------- #
 def schedule(fams: Sequence[dict], R_: int = R, seed: int = SEED) -> List[dict]:
-    """One randomized order, identical for both models. Each probe of a
-    conversation is a separate stateless call."""
+    """One randomized order, identical for both models."""
     convs = []
     for fam in fams:
         for source in "AB":
@@ -428,13 +366,8 @@ def budget(convs: Sequence[dict]) -> dict:
             "by_member": dict(sorted(by_member.items())), "by_depth": dict(sorted(by_depth.items()))}
 
 
-# --------------------------------------------------------------------------- #
-# PAER ledger validity on H3 histories (frozen v1.0, used verbatim)
-# --------------------------------------------------------------------------- #
 def ledger_validity(it: H3Item, me: str) -> dict:
-    """Every factual delivery claim of the frozen PAER v1.0 ledger checked against the
-    agent's information cell (the same claim semantics as ``h8_design.ledger_validity``
-    for the none / delivery / mutual regimes)."""
+    """Every factual delivery claim of the frozen PAER v1.0 ledger checked against the"""
     from . import paer
     s, i = build_system(it)
     local = s.runs[i].local(me)
@@ -467,10 +400,6 @@ def ledger_validity(it: H3Item, me: str) -> dict:
     return {"claims": claims, "false_claims": false}
 
 
-# --------------------------------------------------------------------------- #
-# Validation on H3 systems (same algorithms as ``rich/validation.py``, which is
-# bound to the frozen protocol's builder)
-# --------------------------------------------------------------------------- #
 def semantic_checks(it: H3Item) -> Dict[str, bool]:
     s, _ = build_system(it)
     out = {"belief_consistent_D": True, "introspection_B": True, "knowledge_factive_T": True,
@@ -486,8 +415,7 @@ def semantic_checks(it: H3Item) -> Dict[str, bool]:
 
 
 def accessibility(it: H3Item, keys: Sequence[str], methods=("S0", "PAER")) -> Dict[str, object]:
-    """Target constant on every cell of the asked agent; rendering a function of the
-    local state and injective on distinct local states (every asked probe, every method)."""
+    """Target constant on every cell of the asked agent; rendering a function of the"""
     from .h3_protocol import render_method
     s, _ = build_system(it)
     ok_t = ok_i = True
@@ -507,8 +435,7 @@ def accessibility(it: H3Item, keys: Sequence[str], methods=("S0", "PAER")) -> Di
 
 
 def certificate(it: H3Item, key: str) -> dict:
-    """A run r' of the same system with the asked agent's depth-(k-1) theory equal to the
-    actual run's but a different target (bisimulation + formula enumeration)."""
+    """A run r' of the same system with the asked agent's depth-(k-1) theory equal to the"""
     from .model import agent_rooted_equivalent, box, holds, language, target_formula
     p = _P[key]
     s, i = build_system(it)

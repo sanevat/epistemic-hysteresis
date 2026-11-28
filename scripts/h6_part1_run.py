@@ -1,22 +1,4 @@
-"""H6 Part I (single-model) runner with automatic resume and a failure watcher.
-
-Usage:
-  python scripts/h6_part1_run.py --config configs/h6_single_claude.json --prefix results/h6_single_claude_s1 [--execute]
-  python scripts/h6_part1_run.py --config configs/h6_smoke_claude.json --prefix results/h6_smoke_claude [--execute]
-
-* No change to prompts, schedule, PAER, parser or scoring: this only drives
-  ``rich.runner.run`` on a frozen run config.
-* Resume: conversations already logged under the config's authorization id
-  (complete or partial) are never re-run. The run continues the frozen order
-  from the first conversation not in the ledger, as the pre-registration fixes;
-  the remaining attempt budget comes from the crash-safe ledger. Each segment
-  needs a NEW prefix (the runner refuses to mix files).
-* Watcher: 3 consecutive technical failures stop the run (the Claude usage limit
-  shows only as ``exit 1``). The third failing conversation is left unlogged and
-  runs on resume; the earlier failures stay logged and excluded (missing-data
-  rule). A recognised usage limit (Codex) stops at once.
-Without --execute it only prints the plan. No model is called.
-"""
+"""H6 Part I (single-model) runner with automatic resume and a failure watcher."""
 
 from __future__ import annotations
 
@@ -32,7 +14,7 @@ from epistemic_hysteresis.rich import runner
 
 
 class Watched:
-    """Adapter wrapper: N consecutive technical failures -> QuotaExhausted."""
+    """Adapter wrapper"""
 
     def __init__(self, inner, limit: int):
         self.inner, self.limit, self.streak = inner, limit, 0

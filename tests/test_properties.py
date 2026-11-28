@@ -1,9 +1,4 @@
-"""Randomized property tests for the formal oracle (stdlib, seeded, no deps).
-
-These generate many random event histories and assert invariants that must hold
-for the semantics to be sound. They complement the hand-verified scenarios by
-exercising configurations no one wrote down.
-"""
+"""Randomized property tests for the formal oracle (stdlib, seeded, no deps)."""
 
 import random
 
@@ -115,6 +110,5 @@ def test_strictly_higher_rank_wins_regardless_of_order():
         order1 = [f1.claim("A", ["B"], "loc", val_claim), f1.verification(["A", "B"], "loc", val_verify)]
         f2 = EventFactory()
         order2 = [f2.verification(["A", "B"], "loc", val_verify), f2.claim("A", ["B"], "loc", val_claim)]
-        # at B's first-order belief the verification value wins in both orders
         assert _state(order1).believed_value(("B",), "loc") == val_verify
         assert _state(order2).believed_value(("B",), "loc") == val_verify

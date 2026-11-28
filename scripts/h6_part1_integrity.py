@@ -1,7 +1,4 @@
-"""Post-execution integrity check of the H6 Part I GPT run (no model calls).
-
-    python scripts/h6_part1_integrity.py [--slot gpt_astra] [--segments s1,s2,s3,s4]
-"""
+"""Post-execution integrity check of the H6 Part I GPT run (no model calls)."""
 import argparse, hashlib, json, re, sys
 from collections import Counter
 from pathlib import Path

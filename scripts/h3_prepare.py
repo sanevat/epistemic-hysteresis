@@ -1,20 +1,4 @@
-"""Freeze the H3 design (no model call).
-
-    python scripts/h3_prepare.py                       # write families, schedule, configs, power, manifest
-    python scripts/h3_prepare.py --check               # verify that the frozen files are up to date
-    python scripts/h3_prepare.py --candidates FILE     # reuse a candidate list (JSON) computed by h3_design.candidates
-
-Writes
-  configs/h3_families.json        frozen families (formal eligibility E1-E5, both name assignments)
-  configs/h3_schedule.json        one seeded order, identical for both models (full design)
-  configs/h3_claude.json          run config, Claude Sonnet 5.5 via Claude Code (H6 Part I harness)
-  configs/h3_gpt_astra.json       run config, GPT-6 Astra via Codex CLI (H6 Part I harness)
-  configs/h3f_claude.json         FEASIBILITY option (smaller; separate authorization id)
-  configs/h3f_gpt_astra.json      FEASIBILITY option
-  results/h3_power.json           simulation-based power (h3_power.grid)
-  results/h3_manifest.json        prompts (sha256, target, certificate, isolation), formal checks,
-                                  budgets, shallow baselines, PAER ledger validity, code hashes
-"""
+"""Freeze the H3 design (no model call)."""
 
 from __future__ import annotations
 
@@ -36,7 +20,7 @@ from epistemic_hysteresis.rich.model import h8_probes            # noqa: E402
 
 CAP_FACTOR = 1.10
 SLOTS = {"claude": "configs/h8_claude.json", "gpt_astra": "configs/h8_gpt_astra.json"}   # same harness as H6/H8
-FEAS = {"families": 12, "R": 1, "arms": ("S0", "S0rep")}       # feasibility option: H3a and H3b only
+FEAS = {"families": 12, "R": 1, "arms": ("S0", "S0rep")}
 FROZEN_CODE = ["src/epistemic_hysteresis/rich/h3_protocol.py", "src/epistemic_hysteresis/rich/h3_design.py",
                "src/epistemic_hysteresis/rich/h3_analysis.py", "src/epistemic_hysteresis/rich/h3_power.py",
                "src/epistemic_hysteresis/rich/paer.py", "src/epistemic_hysteresis/rich/protocol.py",
@@ -44,7 +28,6 @@ FROZEN_CODE = ["src/epistemic_hysteresis/rich/h3_protocol.py", "src/epistemic_hy
                "src/epistemic_hysteresis/rich/baselines.py", "src/epistemic_hysteresis/rich/selection.py",
                "src/epistemic_hysteresis/rich/h34_design.py", "src/epistemic_hysteresis/agents/prompting.py",
                "scripts/h3_run.py", "scripts/h3_analyze.py", "scripts/h6_part1_run.py"]
-# figure code (paper/figure_scripts/figs_h3.py) is presentation, not inference: not frozen
 OUT = {"families": "configs/h3_families.json", "schedule": "configs/h3_schedule.json",
        "claude": "configs/h3_claude.json", "gpt_astra": "configs/h3_gpt_astra.json",
        "f_claude": "configs/h3f_claude.json", "f_gpt_astra": "configs/h3f_gpt_astra.json",
@@ -93,7 +76,7 @@ def build(cands=None) -> dict:
     fsched = [c for c in D.schedule(fams, R_=FEAS["R"]) if c["item"].split("__")[0] in keep and c["arm"] in FEAS["arms"]]
     for slot in SLOTS:
         files[OUT["f_" + slot]] = dump(run_config(slot, f"h3f-{slot}", fsched, f"h3f-{slot}"))
-    if REUSE_POWER and (ROOT / OUT["power"]).exists():          # deterministic (seeded); reuse a computed grid
+    if REUSE_POWER and (ROOT / OUT["power"]).exists():
         files[OUT["power"]] = (ROOT / OUT["power"]).read_text(encoding="utf-8")
     else:
         files[OUT["power"]] = dump({**h3_power.grid(n_sim=200),

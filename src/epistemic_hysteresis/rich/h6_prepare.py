@@ -1,8 +1,4 @@
-"""Freeze the H6 design: families, schedules, model slots, manifest, budget.
-
-No model is called. Model identifiers and prices are NOT invented here: a slot
-without a pinned identifier and price cannot be turned into a run config.
-"""
+"""Freeze the H6 design"""
 
 from __future__ import annotations
 
@@ -35,9 +31,6 @@ CAP_FACTOR = 1.10
 LIVE_FAMILIES = 12
 _P = {p.key: p for p in extended_probes()}
 
-# Model SLOTS. ``model`` / ``expected_model`` / ``price_per_mtok`` of the new
-# models are deliberately null: they are pinned by the experimenter at
-# authorization time from the provider's own documentation.
 SLOTS = {
     "claude": {"role": "anchor", "provider": "claude_headless", "model": "sonnet",
                "expected_model": "claude-sonnet-5-5", "expected_cli_version": "2.1.317",
@@ -59,11 +52,9 @@ SLOTS = {
                      "weights revision / quantization pinned. Local inference is not feasible on this machine "
                      "(4 GB GPU)."},
 }
-# ASSUMED list prices (USD per 1M tokens: input, output) for the ESTIMATE only.
-# Indicative public figures; not authoritative, not used at run time.
 ASSUMED_PRICE = {"gpt": (5.0, 30.0), "gemini": (2.0, 12.0), "open": (0.6, 2.5)}
-OUTPUT_TOKENS = {"low": 500, "central": 2000, "high": 6000}   # billed output incl. hidden reasoning
-CLAUDE_LIST_EQUIV_PER_CALL = 0.063                             # observed in H5 (subscription; not charged)
+OUTPUT_TOKENS = {"low": 500, "central": 2000, "high": 6000}
+CLAUDE_LIST_EQUIV_PER_CALL = 0.063
 
 
 def _write(path: str, obj) -> None:
@@ -82,7 +73,7 @@ def model_config(slot: str, models: dict, schedule: dict, name: str = "h6_single
         model = {"provider": "claude_headless", "model": s["model"], "requires_key": False, "max_retries": 2,
                  "extra": {"timeout_s": 120, "append_system_prompt": SYSTEM}}
         limit = round(n * 0.2, 0)
-    elif s["provider"] == "codex_headless":       # GPT via Codex CLI subscription login (deviation log)
+    elif s["provider"] == "codex_headless":
         model = {"provider": "codex_headless", "model": s["model"], "requires_key": False, "max_retries": 2,
                  "extra": {"timeout_s": 300, "append_system_prompt": SYSTEM, **s.get("extra", {})}}
         limit = round(n * 0.2, 0)
@@ -143,7 +134,6 @@ def prepare(R_M: int = 4, R_o: int = 2, feas_R_M: int = 2, feas_R_o: int = 1, ou
     _write(MODELS, {"_README": ("H6 model slots. New-model identifiers, dated snapshots and prices are null until "
                                 "pinned at authorization; an unpinned slot cannot be run."),
                     "system_text": SYSTEM, "api_max_output_tokens": API_MAX_TOKENS, "slots": SLOTS})
-    # ---- manifest: every unique Part I prompt (preflight: oracle, certificate, isolation) ----
     sched = json.loads(FsPath(SCHEDULE).read_text(encoding="utf-8"))
     seen: Dict[tuple, set] = {}
     for c in sched["conversations"]:
@@ -165,7 +155,6 @@ def prepare(R_M: int = 4, R_o: int = 2, feas_R_M: int = 2, feas_R_o: int = 1, ou
                             "certificate_verified": x["certificate_verified"], "sha256": x["prompt_sha256"]})
     earlier = _earlier_hashes()
     reused = sum(x["sha256"] in earlier for x in prompts)
-    # ---- Part II: live design ----
     live_ids = D.live_subset(fams, LIVE_FAMILIES)
     live_budget, live_prompts = {}, set()
     for k, slots in ((3, ["claude", "gemini", "gpt"]), (4, ["claude", "gemini", "gpt", "open"])):
@@ -203,7 +192,6 @@ def prepare(R_M: int = 4, R_o: int = 2, feas_R_M: int = 2, feas_R_o: int = 1, ou
                               "pass the Part I gates. Counts are maxima (a deviation ends a session early)."),
                   "seed": D.SEED, "families": live_ids, "pilot_families": pilot_ids, "cells": [f"{k}:{c}" for k, c in D.LIVE_CELLS],
                   "probe_methods": list(L.LIVE_METHODS), "act_system_text": L.ACT_SYSTEM, "budget": live_budget})
-    # ---- cost estimate ----
     n = budgets["main"]["invocations"]
     mean_in = statistics.fmean(x for v in lengths.values() for x in v) / 4 + len(SYSTEM) / 4
     est = {"basis": {"mean_input_tokens_est": round(mean_in), "output_tokens_scenarios": OUTPUT_TOKENS,

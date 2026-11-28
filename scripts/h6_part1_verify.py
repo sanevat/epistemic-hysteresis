@@ -30,7 +30,6 @@ fams = {f["family_id"]: f for f in json.loads(Path(P.FAMILIES).read_text(encodin
 check("3,456 conversations, 1 probe each", len(convs) == 3456 and all(len(c.probes) == 1 for c in convs))
 check("conversation ids unique", len({c.conv_id for c in convs}) == len(convs))
 
-# re-render every scheduled prompt; compare with the frozen manifest hashes and oracle targets
 K = lambda cid: re.sub(r"__r\d+__", "__", cid)
 frozen = {(K(x["conversation"]), x["probe"]): x for x in man["prompts"]}
 probes = {p.key: p for p in runner.RichConfig(name="x", conversations=convs[:1], probe_set="extended").probes()}

@@ -1,17 +1,4 @@
-"""H3-R offline pre-execution verification (no model call).
-
-    python scripts/h3r_verify.py [--out results/h3r_preexecution_verification.txt]
-
-1  frozen full H3 design unchanged (every hash of results/h3_manifest.json) and
-   H3-R files = results/h3r_manifest.json
-2  H3-R uses the 24 frozen families, both name assignments, all three arms, the
-   asked probes at depths 1-3; every prompt is byte-identical to a frozen prompt
-3  no H3-R conversation id or replicate id coincides with a feasibility one
-4  mock end-to-end (mock provider, oracle policy) through scripts/h3r_run.py's
-   route -> frozen h3_analysis: H3a, H3b, H3c CONTRADICTED with U = 0, T = 1, G = 0
-5  the H3-R analysis refuses feasibility sessions
-6  dry run of both slots: planned invocations = manifest budget, cap = 1.10 x
-"""
+"""H3-R offline pre-execution verification (no model call)."""
 
 from __future__ import annotations
 

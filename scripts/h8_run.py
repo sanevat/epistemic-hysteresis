@@ -1,15 +1,4 @@
-"""H8 runner: frozen-design guard + the H6 Part I runner (resume, 3-failure watcher).
-
-    python scripts/h8_run.py --slot claude    --prefix results/h8_claude_s1    [--execute]
-    python scripts/h8_run.py --slot gpt_astra --prefix results/h8_gpt_astra_s1 [--execute]
-
-Before anything else it checks that every frozen H8 config and code file still
-has the sha256 recorded in results/h8_manifest.json, and refuses to run
-otherwise. Execution is ``scripts/h6_part1_run.py`` unchanged (crash-safe
-ledger, resume from the first unlogged conversation of the frozen order, a new
-prefix per segment, CLI and model drift guards). Without --execute: dry run,
-no model is called. --execute is allowed only after explicit authorization.
-"""
+"""H8 runner"""
 
 from __future__ import annotations
 

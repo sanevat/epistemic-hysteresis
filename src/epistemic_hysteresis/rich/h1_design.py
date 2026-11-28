@@ -1,31 +1,4 @@
-"""H1/H2 timing experiment: frozen item allocation, probe allocation, schedule.
-
-Item eligibility is FORMAL only (no model data is consulted):
-  E1  candidate item (both agents believe the truth; ``selection.candidate_items``)
-  E2  >= 2 depth-CERTIFIED tie-UNKNOWN belief probes over the two role
-      assignments (the primary question class)
-  E3  early (a), delayed (b) and recency (r) layouts globally depth-3 bisimilar
-      (checked; required for the causal contrast)
-
-Ordering: the eligible items are split into the 6 strata (correction x report
-kind), each stratum is shuffled with a fixed seed, and the strata are
-interleaved round-robin. Any prefix of length N is therefore a balanced,
-pre-committed design ("take the first N"); N is chosen by the power analysis,
-not by data. Paraphrase is allocated alternately along the order (t0, t2, ...),
-so it varies BETWEEN items and is balanced in every prefix.
-
-Probe allocation per (item, role):
-  primary    certified tie-UNKNOWN belief probes        (asked R times per arm)
-  secondary  first-order belief (A, B); certified non-tie higher-order belief;
-             the KNOWLEDGE counterparts of the primary probes
-             (asked once per arm, in arms A and B only)
-
-Arms (all in the same randomized, contemporaneous schedule):
-  A  early correction             (layout a)
-  B  delayed correction           (layout b)
-  C  exact same-history repeat    (layout a again; independent invocations)
-  D  recency control              (layout r)
-"""
+"""H1/H2 timing experiment"""
 
 from __future__ import annotations
 
@@ -40,7 +13,7 @@ from .ties import tie_record
 
 SEED = 20261104
 ARM_LAYOUT = {"A": "a", "B": "b", "C": "a", "D": "r"}
-REP_OFFSET = {"A": 0, "B": 0, "C": 100, "D": 0}   # C replicate ids are disjoint from A's
+REP_OFFSET = {"A": 0, "B": 0, "C": 100, "D": 0}
 
 
 def _stratum(it: Item) -> Tuple[str, str]:
@@ -127,8 +100,7 @@ def item_from_row(row: dict) -> Item:
 
 
 def schedule(rows: List[dict], n_items: int, reps: int, seed: int = SEED) -> List[dict]:
-    """Every conversation of the design, in a fully randomized execution order
-    (all arms interleaved over time: contemporaneous controls)."""
+    """Every conversation of the design, in a fully randomized execution order"""
     convs = []
     for row in rows[:n_items]:
         para = row["paraphrase"]

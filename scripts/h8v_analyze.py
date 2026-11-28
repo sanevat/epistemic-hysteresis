@@ -1,15 +1,4 @@
-"""H8-V analysis (frozen before any H8-V call).
-
-    python scripts/h8v_analyze.py --segments s1[,s2,...]
-        -> results/h8v_analysis.json, docs/h8v_tables.md
-
-It reads results/h8v_claude_<seg>_sessions.jsonl and applies
-``rich/h8v_analysis.analyze``. The analysis has:
-- the primary tests V1–V3, with Holm correction;
-- the guardrails G1–G3;
-- the headline;
-- the secondary summaries.
-"""
+"""H8-V analysis (frozen before any H8-V call)."""
 
 from __future__ import annotations
 

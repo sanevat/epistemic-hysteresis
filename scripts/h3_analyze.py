@@ -1,11 +1,4 @@
-"""H3 pre-registered analysis (run only after the raw data are committed).
-
-    python scripts/h3_analyze.py [--sessions-claude GLOB] [--sessions-gpt GLOB] [--out results/h3_analysis.json]
-
-Reads every segment's sessions file of each model slot, applies the frozen
-``rich/h3_analysis.py`` (all calls and valid-only), and writes
-results/h3_analysis.json and results/h3_tidy_rows.json (input of the figures).
-"""
+"""H3 pre-registered analysis (run only after the raw data are committed)."""
 
 from __future__ import annotations
 

@@ -1,60 +1,4 @@
-"""The F2-HO-R protocol: a dyadic misreading-and-correction game over an
-unreliable channel. It is common knowledge, so both agents (and the oracle)
-reason over the same set of possible runs.
-
-Agents: s (source; reads a display) and r (recipient). Query variable ``loc``
-has a THREE-valued domain. Hidden variables of a run:
-
-    loc        true value (uniform: kappa 0 for each)
-    ra         s's reading; kappa +1 if ra != loc  (misreading)
-    d1         s -> r message m1 "loc=ra" delivered?      (lost: kappa +1)
-    e1         r's reply "received" to m1 delivered?        (lost: kappa +1)
-    cs         did s verify? (kappa 0 either way: both normal)
-    d2         s's correction m2 delivered?  (sent iff cs and ra != loc)
-    e2         r's reply to m2 delivered?
-    cr         did r verify? (kappa 0 either way)
-    d3         r's report m3 "I verified loc=v" delivered? (sent iff cr and the
-               protocol variant has reports)
-    e3         s's reply "received" to m3 delivered?
-
-Protocol rules (common knowledge, stated in every prompt):
-  * every received message is answered at once with "received", and replies
-    can be lost too; a sender learns of delivery only through a reply;
-  * a verification is always correct and private to the verifier;
-  * if s verifies and its reading was wrong it sends a correction: with
-    correction="value" the correction states the verified value; with
-    correction="retract" it only says the earlier reading was wrong;
-  * with reports=True, an agent r that verifies tells s what it found
-    (report_kind="value") or only THAT it verified (report_kind="flag"; this
-    keeps r's beliefs about s independent of s's beliefs about loc, which is
-    what makes depth-3 belief probes depth-bearing -- see docs/f2r_design.md);
-  * notices marked "seen by both" are reliable public events (fillers).
-
-An ITEM fixes the protocol variant, the layout (when s's verification and
-correction happen relative to the filler notices) and the ACTUAL run.
-
-H8 extension (additive; every earlier regime, layout and surface is unchanged):
-  * ``ack`` = "mutual2" / "mutual3" -- a CONFIRMATION CHAIN of length C = 2 / 3:
-    as "mutual", and each confirmation is confirmed in turn by its receiver
-    (f3: r -> s "Got your confirmation."; f4: s -> r "Got your confirmation of my
-    confirmation."). Every confirmation can be lost; the last one is not answered.
-    "mutual" is the chain of length 1. Each extra link adds one level of genuine
-    epistemic depth (docs/h8_preregistration.md).
-  * layouts "a<k>" / "b<k>" (k = 1..3): layout a / b with k extra public notices
-    (prompt-length padding; epistemically inert, checked by bisimulation).
-  * surfaces t7-t10: new vocabularies never shown to any model before H8.
-
-H3/H4 extension (defaults reproduce the frozen protocol exactly):
-  * ``ack`` -- acknowledgment regime of the CORRECTION m2 only:
-      "delivery" (default, frozen): r answers the correction with "received" (e2);
-      "none":   corrections are not answered (no e2; r's other replies unchanged);
-      "mutual": as delivery, and s, on getting that reply, confirms it with
-                "Got your 'received' for my correction." (f2, can be lost; the
-                confirmation itself is not answered).
-  * ``presume`` -- extra plausibility penalties (+1 per violated (var, value)),
-    used ONLY offline to re-grade answers under an unjustified default
-    presumption (error taxonomy / presumptive baselines). Never in prompts.
-"""
+"""The F2-HO-R protocol"""
 
 from __future__ import annotations
 
@@ -71,23 +15,18 @@ WRONG = {"t0": "RED", "t2": "CEDAR"}
 VARS = {"t0": "loc", "t2": "room"}
 NOTICES = ("the review meeting is on FRIDAY", "the report format is PDF")
 
-# H6 surface vocabularies (additive; t0/t2 above are frozen and unchanged). Never
-# shown to any model before H6. Truth / misreading positions differ from t0/t2.
 DOMAINS.update({"t3": ("COPPER", "NICKEL", "ZINC"), "t4": ("GARNET", "ONYX", "TOPAZ"),
                 "t5": ("DELTA", "KAPPA", "SIGMA"), "t6": ("HARBOR", "MEADOW", "SUMMIT")})
 TRUTH.update({"t3": "NICKEL", "t4": "TOPAZ", "t5": "DELTA", "t6": "MEADOW"})
 WRONG.update({"t3": "COPPER", "t4": "GARNET", "t5": "KAPPA", "t6": "SUMMIT"})
 VARS.update({"t3": "shelf", "t4": "vault", "t5": "batch", "t6": "route"})
 
-# H8 surfaces (additive; never shown to any model before H8).
 DOMAINS.update({"t7": ("AMBER", "COBALT", "JADE"), "t8": ("FALCON", "HERON", "RAVEN"),
                 "t9": ("LIMA", "OSLO", "PERTH"), "t10": ("ARGON", "BORON", "XENON")})
 TRUTH.update({"t7": "COBALT", "t8": "RAVEN", "t9": "LIMA", "t10": "BORON"})
 WRONG.update({"t7": "JADE", "t8": "HERON", "t9": "PERTH", "t10": "ARGON"})
 VARS.update({"t7": "dock", "t8": "lane", "t9": "crate", "t10": "slot"})
-# H8 padding notices (public, reliable; used only by the padded layouts a<k> / b<k>).
 PAD_NOTICES = ("the backup runs on MONDAY", "the archive code is 47", "the printer is on floor 3")
-# H8 confirmation chains: ack regime -> chain length C, and the texts of the links.
 CHAIN = {"mutual": 1, "mutual2": 2, "mutual3": 3}
 CONFIRMATIONS = ("Got your 'received' for my correction.", "Got your confirmation.",
                  "Got your confirmation of my confirmation.")
@@ -96,7 +35,6 @@ CONFIRMATIONS = ("Got your 'received' for my correction.", "Got your confirmatio
 def chain_len(item: "Item") -> int:
     return CHAIN.get(item.ack, 0)
 
-# Failure costs (plausibility). Settings for the sensitivity analysis.
 PLAUSIBILITY = {
     "default": {"misread": 1, "loss": 1},     # failures are rare
     "uniform": {"misread": 0, "loss": 0},     # no defaults: belief = knowledge
@@ -108,14 +46,14 @@ PLAUSIBILITY = {
 class Item:
     item_id: str
     source: str = "A"
-    layout: str = "a"            # a early | b delayed | r recency (fillers first)
+    layout: str = "a"
     correction: str = "value"    # value | retract
     reports: bool = True
-    report_kind: str = "value"   # value: "I verified: loc=v" | flag: "I have verified it myself."
+    report_kind: str = "value"
     para: str = "t0"
     actual: Tuple[Tuple[str, object], ...] = ()   # hidden values of the actual run
     plausibility: str = "default"
-    ack: str = "delivery"        # delivery | none | mutual (acknowledgment of the correction)
+    ack: str = "delivery"
     presume: Tuple[Tuple[str, object], ...] = ()   # offline re-grading only
 
     @property
@@ -141,7 +79,7 @@ def _canonical(h: Dict[str, object], item: Item) -> Optional[Dict[str, object]]:
         h["e2"] = 1
     if "f2" in h and not (sends_m2 and h["d2"] and h["e2"]):
         h["f2"] = 1
-    for j in (3, 4):                     # H8 chains: a link is sent only if the previous one arrived
+    for j in (3, 4):
         if f"f{j}" in h and not (sends_m2 and h["d2"] and h["e2"] and all(h[f"f{k}"] for k in range(2, j))):
             h[f"f{j}"] = 1
     if not (item.reports and h["cr"]):
@@ -227,7 +165,7 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
             o[r].append(Obs("verify", f"You performed a verification: {q}={h['loc']}.",
                             h["loc"], None, None))
             if item.reports:
-                if item.report_kind == "flag":   # says THAT r verified, not the value
+                if item.report_kind == "flag":
                     msg, val, act = "I have verified it myself.", None, "report_flag"
                 else:
                     msg, val, act = f"I verified: {q}={h['loc']}.", h["loc"], "report"
@@ -239,7 +177,7 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
                         o[r].append(Obs("recv", f"Agent {s} replied: \"received\" (to your report).",
                                         None, s, "ack"))
 
-    pad = int(item.layout[1:] or 0)       # H8 padded layouts a<k> / b<k>; frozen layouts have pad 0
+    pad = int(item.layout[1:] or 0)
 
     def block_fill():
         for n in NOTICES + PAD_NOTICES[:pad]:
@@ -255,9 +193,7 @@ def _observations(h, item: Item) -> Dict[str, List[Obs]]:
 
 @lru_cache(maxsize=1024)
 def build_system(item: Item) -> Tuple[System, int]:
-    """All runs of the protocol variant, and the index of the actual run.
-    Memoized: ``Item`` is a frozen dataclass and systems are never mutated
-    (only their internal query caches fill)."""
+    """All runs of the protocol variant, and the index of the actual run."""
     D = DOMAINS[item.para]
     runs = {}
     f2s = (0, 1) if item.ack == "mutual" else (None,)

@@ -1,6 +1,4 @@
-"""Construct-validity hardening: ternary F2-HO, bounded-bisimulation depth
-certificates, natural / witness-contrast controls, shortcut elimination, and the
-commitment-store construct finding."""
+"""Construct-validity hardening"""
 
 import json
 
@@ -21,9 +19,6 @@ BLOCKS = [(s, p) for s in ROLE_ASSIGNMENTS for p in T_PARAPHRASES]
 CAUSAL = ("a", "b", "r")
 
 
-# --------------------------------------------------------------------------- #
-# Task 1: non-binary scenarios
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("spec", t_scenarios(), ids=lambda s: s.id)
 def test_ternary_cells_match_hand_derivation(spec):
     c = t_cells()[spec.id]
@@ -54,7 +49,7 @@ def test_ternary_domains_and_option_order():
 
 
 def test_retraction_leaves_no_unique_complement():
-    """Binary: retracting W leaves exactly T (a pragmatic implicature). Ternary: two."""
+    """Binary"""
     from epistemic_hysteresis.scenarios.f2_ho import build_ho_scenario
     for spec, n_alt in ((build_ho_scenario("HOb", "A", "p0"), 1),
                         (build_t_scenario("U", "b", "A", "t0"), 2)):
@@ -87,9 +82,6 @@ def test_effective_depth_equals_order(prof, cond):
     assert [fe.effective_depth(spec, p) for p in probe_paths()] == [1, 2, 3, 1, 2, 3]
 
 
-# --------------------------------------------------------------------------- #
-# Task 2: formal depth certificates
-# --------------------------------------------------------------------------- #
 def test_bisimulation_checker_basics():
     s = fe.build_state(build_t_scenario("U", "b", "A", "t0"), fe.POLICIES[0])
     m = dc.kripke_from_state(s, "loc")
@@ -99,8 +91,7 @@ def test_bisimulation_checker_basics():
 
 
 def test_bisimulation_agrees_with_formula_enumeration_everywhere():
-    """Hennessy-Milner sanity check across many state pairs: (k)-bisimilar pointed
-    models agree on every enumerated depth-k formula; non-bisimilar ones differ."""
+    """Hennessy-Milner sanity check across many state pairs"""
     from epistemic_hysteresis.formal.oracle import SymbolicOracle
     specs = [build_t_scenario(p, c, "A", "t0") for p in PROFILES for c in T_CONDITIONS[p]]
     states = [fe.build_state(s, fe.POLICIES[0]) for s in specs]
@@ -131,7 +122,7 @@ def test_every_higher_order_probe_has_a_verified_certificate(prof, cond):
 def test_certificate_rejects_tampering():
     cert = dc.find_certificate(build_t_scenario("D", "b", "A", "t0"), ("A", "B"))
     bad = json.loads(json.dumps(cert))
-    bad["H_prime_events"] = cert["H"]["events"]   # H' := H: lower theory equal, target equal
+    bad["H_prime_events"] = cert["H"]["events"]
     assert not dc.verify_certificate(bad)
     bad2 = json.loads(json.dumps(cert))
     bad2["probe"] = "ABA"                         # wrong probe for this edit
@@ -139,18 +130,14 @@ def test_certificate_rejects_tampering():
 
 
 def test_effective_depth_and_certificates_are_different_notions():
-    """Effective depth is item-level (a first-order echo happens to be right on
-    THIS history); a certificate is about the probe's information requirement. In
-    the natural clean control A.B = A = BLUE (effective depth 1), yet A.B still
-    depends on depth-2 information: a certificate exists."""
+    """Effective depth is item-level (a first-order echo happens to be right on"""
     spec = build_t_scenario("U", "n", "A", "t0")
     assert fe.effective_depth(spec, ("A", "B")) == 1
     assert dc.find_certificate(spec, ("A", "B"))["status"].startswith("CERTIFIED")
 
 
 def test_no_certificate_claimed_when_none_exists():
-    """S2: A's only evidence is a private observation. No count-preserving edit
-    changes A.B while keeping A's first-order belief, so nothing is certified."""
+    """S2"""
     cert = dc.find_certificate(by_id()["S2_private_observation_isolation"], ("A", "B"))
     assert cert["status"] == "NONE" and not dc.verify_certificate(cert)
 
@@ -165,9 +152,6 @@ def test_certificates_transfer_to_mirrored_and_relabeled_cells():
     assert d["probe"] == "ABA" and d["verified"]
 
 
-# --------------------------------------------------------------------------- #
-# Task 3: controls
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("prof", PROFILES)
 def test_natural_clean_control_retracts_nothing_and_matches_count(prof):
     n = build_t_scenario(prof, "n", "A", "t0")
@@ -181,7 +165,7 @@ def test_natural_clean_control_retracts_nothing_and_matches_count(prof):
 def test_natural_clean_length_approximately_matched():
     a = fe.prompt_lengths(build_t_scenario("U", "a", "A", "t2"))
     n = fe.prompt_lengths(build_t_scenario("U", "n", "A", "t2"))
-    assert all(abs(a[k] - n[k]) <= 40 for k in a)  # neutral event replaces the retraction
+    assert all(abs(a[k] - n[k]) <= 40 for k in a)
 
 
 @pytest.mark.parametrize("prof", PROFILES)
@@ -193,9 +177,6 @@ def test_witness_contrast_differs_only_in_one_witness_set(prof):
     assert set(fe.probe_targets(w).values()) == {"BLUE"}
 
 
-# --------------------------------------------------------------------------- #
-# Task 5: shortcut elimination and the commitment-store finding
-# --------------------------------------------------------------------------- #
 def test_hardening_eliminates_every_single_shortcut():
     from epistemic_hysteresis.eval.hardening import shortcut_comparison
     comp = shortcut_comparison()
@@ -208,9 +189,7 @@ def test_hardening_eliminates_every_single_shortcut():
 
 
 def test_commitment_solver_reproduces_oracle_everywhere():
-    """Construct finding (docs/f2ho_hardening.md section 5): in two-agent scripted
-    dialogues the conservative oracle's nested targets coincide with a
-    non-recursive, witness- and dependency-aware commitment store."""
+    """Construct finding (docs/f2ho_hardening.md section 5)"""
     from epistemic_hysteresis.eval.commitment_solver import agreement
     r = agreement(all_scenarios())
     assert r["rate"] == 1.0 and r["n"] == 540
@@ -225,9 +204,6 @@ def test_witness_blind_tracking_fails_on_private_correction_items():
                        for p in HO)
 
 
-# --------------------------------------------------------------------------- #
-# Analysis + configs
-# --------------------------------------------------------------------------- #
 def test_hardened_analysis_profiles_controls_and_distractor():
     from epistemic_hysteresis.agents.controller import ConversationController
     from tests.test_f2_timing import _mock_backends
@@ -261,7 +237,6 @@ def test_hardened_pilot_budget_exact():
     from epistemic_hysteresis.crossmodel.f2_plan import f2_plan
     m = _matrix("configs/f2hot_pilot_claude_headless.json")
     plan = f2_plan(m)
-    # 2 profiles x 2 roles x (a, b at R=2 + r, n, w at R=1) = 28 conversations
     assert plan["n_conversations"] == 28 and plan["planned_cli_invocations"] == 168
     assert plan["worst_case_attempts_without_cap"] == 336 and plan["hard_attempt_cap_max_calls"] == 190
     assert m.requires_spend()

@@ -1,7 +1,4 @@
-"""Pre-execution verification of H8-R (reduced exploratory Claude evaluation). No model call.
-
-    python scripts/h8r_verify.py   -> results/h8r_preexecution_verification.txt
-"""
+"""Pre-execution verification of H8-R (reduced exploratory Claude evaluation)."""
 
 from __future__ import annotations
 

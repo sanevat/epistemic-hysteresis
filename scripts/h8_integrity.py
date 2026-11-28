@@ -1,13 +1,4 @@
-"""Post-execution integrity check of an H8 slot run (no model calls).
-
-    python scripts/h8_integrity.py --slot gpt_astra --segments s1 [--out results/h8_gpt_astra_integrity.txt]
-
-Checks: every conversation of the frozen order logged exactly once and in order;
-every executed prompt's sha256 equals the frozen manifest (hence the certified,
-isolation-checked prompt); probes per conversation as scheduled; served/requested
-model and CLI version as pinned; attempts within the authorized cap (ledger);
-call counts per arm as budgeted; watchdog events summarized.
-"""
+"""Post-execution integrity check of an H8 slot run (no model calls)."""
 import argparse
 import hashlib
 import json

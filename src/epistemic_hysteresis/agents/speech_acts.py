@@ -1,11 +1,4 @@
-"""Parse free-form agent messages into typed speech acts with confidence.
-
-The controller never lets an ambiguous message silently become a confirmed
-belief update: each parse carries a ``confidence`` and a ``status``
-(``confirmed`` | ``tentative`` | ``unparsed``). Only ``confirmed`` acts become
-typed events that update beliefs; ``tentative``/``unparsed`` acts are logged for
-audit and surfaced, not applied.
-"""
+"""Parse free-form agent messages into typed speech acts with confidence."""
 
 from __future__ import annotations
 
@@ -67,7 +60,6 @@ def parse_message(text: str, variable: str, domain: Sequence[str]) -> SpeechAct:
     if v is not None and not hedged:
         return SpeechAct(ActKind.ASSERT, variable, v, 0.85, "confirmed", t)
     if v is not None and hedged:
-        # a hedged value is an expression of uncertainty, NOT a confirmed update
         return SpeechAct(ActKind.UNCERTAIN, variable, v, 0.4, "tentative", t)
     if any(h in low for h in _HEDGES):
         return SpeechAct(ActKind.UNCERTAIN, variable, None, 0.3, "tentative", t)

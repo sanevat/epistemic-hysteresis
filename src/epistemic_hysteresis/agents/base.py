@@ -1,18 +1,4 @@
-"""Agent interface and per-agent information isolation (Phase 2 core).
-
-The two interacting agents must never see each other's private information unless
-the scenario communicates it. In this framework that isolation is *structural*:
-an :class:`AgentView` is the subsequence of events whose ``audience`` contains the
-agent, and the transition semantics guarantee that events a given agent did not
-witness never write to any belief path rooted at that agent. The evaluation code
-builds each agent's answers from its own view only, so isolation cannot be
-violated by accident.
-
-A real LLM agent (Phase 2+) implements the same :class:`Agent` protocol: it is
-handed its :class:`AgentView` (rendered into a private prompt) and must answer
-self-rooted epistemic queries. The :class:`MockAgent` is the deterministic,
-offline stand-in used for testing the whole pipeline without API access.
-"""
+"""Agent interface and per-agent information isolation (Phase 2 core)."""
 
 from __future__ import annotations
 
@@ -39,12 +25,7 @@ def agent_view(events: Sequence[Event], agent: AgentName) -> AgentView:
 
 
 class Agent(Protocol):
-    """Protocol for an agent that answers self-rooted epistemic queries.
-
-    ``path`` is expressed relative to the agent and must start with the agent's
-    own name, e.g. ``(A,)`` = "what do you believe", ``(A, B)`` = "what does B
-    believe", ``(A, B, A)`` = "what does B believe you believe".
-    """
+    """Protocol for an agent that answers self-rooted epistemic queries."""
 
     name: AgentName
 

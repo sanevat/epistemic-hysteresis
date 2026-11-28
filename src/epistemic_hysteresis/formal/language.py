@@ -1,37 +1,4 @@
-"""Epistemic language for the deterministic reference model.
-
-This module defines the *object language* over which the symbolic oracle reasons:
-
-* **Variables** -- multi-valued scenario facts (e.g. ``document_location`` with
-  domain ``("RED", "BLUE")``). Boolean propositions are just variables with
-  domain ``("TRUE", "FALSE")``.
-* **Values** -- elements of a variable's domain, plus the distinguished sentinel
-  :data:`UNKNOWN` meaning *no belief either way* (agnosticism). Representing
-  variables as multi-valued (rather than boolean atoms ``p``/``not p``) lets us
-  keep three cases apart without ambiguity:
-
-      believes location = RED    (a definite, possibly false, belief)
-      believes location = BLUE   (a different definite belief)
-      has no belief about location  (UNKNOWN)
-
-  A boolean-atom encoding collapses the last two under ``not Bel(p)``; the
-  multi-valued encoding does not. This distinction is required by the research
-  specification (knowledge vs. possibly-false belief; receipt vs. acceptance).
-
-* **Agent paths** -- a path ``(A, B)`` denotes the nesting "A believes that B
-  believes ...". The empty path ``()`` denotes the *objective world*. Paths are
-  **normalized** by collapsing consecutive duplicate agents, which encodes
-  positive and negative introspection (the K45 axioms 4 and 5): ``A`` believing
-  ``phi`` entails ``A`` believing that ``A`` believes ``phi``, so ``(A, A)`` is
-  identified with ``(A,)``.
-
-* **Epistemic formulas** -- ``Fact``, ``Bel``, ``Not``, ``And``, ``Or`` --
-  evaluated to a classical boolean by the oracle, plus a lightweight parser for
-  the CLI / scenario files.
-
-The module is pure standard library so that the formal core and its tests run
-with no third-party dependencies.
-"""
+"""Epistemic language for the deterministic reference model."""
 
 from __future__ import annotations
 
@@ -39,11 +6,8 @@ from dataclasses import dataclass
 from typing import Iterable, Sequence, Tuple, Union
 
 
-# --------------------------------------------------------------------------- #
-# Values
-# --------------------------------------------------------------------------- #
 class _Unknown:
-    """Singleton sentinel: the agent has *no* belief about the variable."""
+    """Singleton sentinel"""
 
     _instance = None
 
@@ -61,9 +25,7 @@ class _Unknown:
 
 UNKNOWN = _Unknown()
 
-# A concrete value is a string drawn from a variable's domain.
 Value = str
-# believed_value(...) returns either a concrete Value or the UNKNOWN sentinel.
 BeliefValue = Union[Value, _Unknown]
 
 # An agent identifier.
@@ -72,9 +34,6 @@ Agent = str
 Path = Tuple[Agent, ...]
 
 
-# --------------------------------------------------------------------------- #
-# Variables
-# --------------------------------------------------------------------------- #
 @dataclass(frozen=True)
 class Variable:
     """A multi-valued scenario fact with a finite, explicit domain."""
@@ -100,16 +59,8 @@ def boolean(name: str) -> Variable:
     return Variable(name, ("TRUE", "FALSE"))
 
 
-# --------------------------------------------------------------------------- #
-# Path normalization  (encodes K45 introspection)
-# --------------------------------------------------------------------------- #
 def normalize_path(path: Sequence[Agent]) -> Path:
-    """Collapse consecutive duplicate agents.
-
-    ``(A, A, B, B, A) -> (A, B, A)``. For a two-agent system the normalized
-    paths of length ``>= 1`` are exactly the *alternating* chains, i.e. the
-    higher-order theory-of-mind nesting ``A, (A,B), (A,B,A), ...``.
-    """
+    """Collapse consecutive duplicate agents."""
     out: list[Agent] = []
     for agent in path:
         if not out or out[-1] != agent:
@@ -118,11 +69,7 @@ def normalize_path(path: Sequence[Agent]) -> Path:
 
 
 def enumerate_paths(agents: Sequence[Agent], max_depth: int) -> list[Path]:
-    """All normalized paths over ``agents`` with length ``0 .. max_depth``.
-
-    Includes the empty path (the world). Length-``k`` normalized paths are the
-    alternating chains, so for two agents there are ``2`` of each length ``>=1``.
-    """
+    """All normalized paths over ``agents`` with length ``0 .."""
     if max_depth < 0:
         raise ValueError("max_depth must be >= 0")
     result: list[Path] = [()]
@@ -139,9 +86,6 @@ def enumerate_paths(agents: Sequence[Agent], max_depth: int) -> list[Path]:
     return result
 
 
-# --------------------------------------------------------------------------- #
-# Formula AST
-# --------------------------------------------------------------------------- #
 class Formula:
     """Base class for epistemic formulas (evaluated to a classical bool)."""
 
@@ -155,11 +99,7 @@ class Formula:
 
 @dataclass(frozen=True)
 class Fact(Formula):
-    """``var = value`` evaluated at the current path.
-
-    At the root path this asserts an objective-world fact; under belief
-    operators it asserts the *believed* value at that nesting.
-    """
+    """``var = value`` evaluated at the current path."""
 
     var: str
     value: Value
@@ -219,11 +159,7 @@ class Or(Formula):
 
 
 def believes(agents: Union[Agent, Iterable[Agent]], var: str, value: Value) -> Formula:
-    """Build a (possibly nested) belief formula.
-
-    ``believes("A", "loc", "BLUE")``            -> ``B_A[loc=BLUE]``
-    ``believes(["A", "B"], "loc", "BLUE")``      -> ``B_A[B_B[loc=BLUE]]``
-    """
+    """Build a (possibly nested) belief formula."""
     if isinstance(agents, str):
         agents = [agents]
     agents = list(agents)
@@ -233,15 +169,6 @@ def believes(agents: Union[Agent, Iterable[Agent]], var: str, value: Value) -> F
     return formula
 
 
-# --------------------------------------------------------------------------- #
-# Parser  (compact surface syntax, mainly for the CLI and scenario files)
-# --------------------------------------------------------------------------- #
-#   loc=BLUE                     Fact
-#   B_A[loc=BLUE]                Bel
-#   B_A[B_B[loc=BLUE]]           nested Bel
-#   ~loc=BLUE                    Not
-#   B_A[loc=BLUE] & B_B[loc=RED] And / Or
-# --------------------------------------------------------------------------- #
 def parse(text: str) -> Formula:
     """Parse the compact surface syntax into a :class:`Formula`."""
     tokens = _tokenize(text)

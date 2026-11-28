@@ -1,27 +1,4 @@
-"""H6 Part II (Stage II-B) live runner: automatic resume, failure watcher, drift guards.
-
-Usage:
-  python scripts/h6_part2_run.py --prefix results/h6_live_k2_s1             # dry run (default): plan only
-  python scripts/h6_part2_run.py --prefix results/h6_live_k2_s1 --execute   # ONLY after explicit authorization
-
-* Schedule: configs/h6_live_schedule_k2.json (frozen seeded order; 288 sessions).
-  No change to prompts, ACT_SYSTEM, PAER, probes, stop rule, parser or scoring:
-  this only drives ``rich.live.run_live``.
-* Resume: sessions already logged under the authorization (complete, partial or
-  technically failed) are never re-run. The run continues the frozen order from
-  the first session not in the ledger; the remaining attempt budget comes from
-  the crash-safe ledger (a killed segment is charged from its raw log + retries).
-  Each segment needs a NEW prefix (_s1, _s2, ...).
-* Watcher (as Part I): 3 consecutive technical failures stop the run (the Claude
-  usage limit shows only as ``exit 1``). A failure ends its session (frozen:
-  excluded, not re-run); the third failing call is raised before it is logged,
-  so its session has no logged call and runs on resume. A recognised usage limit
-  (Codex) stops at once. A session in progress when the process is killed keeps
-  its logged calls and is excluded (no complete row; not re-run).
-* Drift guards: CLI version of each slot checked before the first call; the
-  served model string of every call is compared with the pinned one.
-No model is called without --execute.
-"""
+"""H6 Part II (Stage II-B) live runner"""
 
 from __future__ import annotations
 

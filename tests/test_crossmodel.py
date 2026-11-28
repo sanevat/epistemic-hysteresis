@@ -20,16 +20,13 @@ def _mock(key, family, **kw):
                      config=LLMConfig(provider="mock", model=f"mock-{key}"), **kw)
 
 
-# --------------------------------------------------------------------------- #
-# Pairing / matrix expansion
-# --------------------------------------------------------------------------- #
 def test_make_pairs_homogeneous_and_both_role_orders():
     models = [_mock("gpt", "gpt"), _mock("claude", "claude")]
     pairs = make_pairs(models, PairingPolicy())
     homo = [p for p in pairs if p[2] == PairType.HOMOGENEOUS]
     hetero = [p for p in pairs if p[2] == PairType.HETEROGENEOUS]
     assert len(homo) == 2                       # (gpt,gpt), (claude,claude)
-    assert len(hetero) == 2                     # (gpt,claude) and (claude,gpt) -- directional
+    assert len(hetero) == 2
     assert (hetero[0][0].key, hetero[0][1].key) != (hetero[1][0].key, hetero[1][1].key)
 
 
@@ -38,7 +35,6 @@ def test_same_family_not_counted_as_heterogeneous():
               _mock("qwen-72b", "qwen", size_params_b=72.0)]
     pairs = make_pairs(models, PairingPolicy())
     assert all(p[2] == PairType.HOMOGENEOUS for p in pairs if p[0].family == p[1].family)
-    # cross-size same family pair is excluded from heterogeneous by default
     assert not any(p[2] == PairType.HETEROGENEOUS for p in pairs)
 
 
@@ -49,14 +45,10 @@ def test_matrix_expand_counts():
         pairing=PairingPolicy(), n_trials=3,
     )
     runs = m.expand()
-    # pairs: 2 homo + 2 hetero(directional) = 4; x2 scenarios x3 trials = 24
     assert len(runs) == 24
     assert all(r.seed == r.trial for r in runs)
 
 
-# --------------------------------------------------------------------------- #
-# Prompt render / parse round trip
-# --------------------------------------------------------------------------- #
 def test_prompt_render_and_parse_roundtrip():
     from epistemic_hysteresis.formal.events import EventFactory
     from epistemic_hysteresis.formal.language import Variable
@@ -68,14 +60,10 @@ def test_prompt_render_and_parse_roundtrip():
     assert parse_answer("reasoning...\nANSWER: RED", ("RED", "BLUE")) == ("RED", "value")
     assert parse_answer("ANSWER: UNKNOWN", ("RED", "BLUE")) == (UNKNOWN, "unknown")
     assert parse_answer("I think it is blue", ("RED", "BLUE")) == ("BLUE", "value")
-    # unparseable -> flagged as parse_failure, NOT silently a belief
     val, status = parse_answer("sorry, I cannot determine that", ("RED", "BLUE"))
     assert val is UNKNOWN and status == "parse_failure"
 
 
-# --------------------------------------------------------------------------- #
-# Batch runner (mock) + safety gates
-# --------------------------------------------------------------------------- #
 def test_batch_runner_mock_produces_records():
     m = default_mock_matrix(n_trials=3)
     res = BatchRunner().run(m)
@@ -104,9 +92,6 @@ def test_runner_max_calls_stops_early():
     assert res.stopped_early and "max_calls" in res.stop_reason
 
 
-# --------------------------------------------------------------------------- #
-# Stats
-# --------------------------------------------------------------------------- #
 def test_bootstrap_and_permutation():
     mean, lo, hi = stats.bootstrap_ci([1.0, 1.0, 0.0, 1.0, 0.0], seed=1)
     assert lo is not None and lo <= mean <= hi
@@ -119,7 +104,6 @@ def test_h6_homogeneous_vs_heterogeneous_runs():
     report = stats.homogeneous_vs_heterogeneous(res.records, condition="C1", seed=0)
     assert report["homogeneous"]["n"] > 0 and report["heterogeneous"]["n"] > 0
     assert report["p_value"] is not None
-    # falsifiable: we assert the machinery reports a p-value, NOT any direction
 
 
 def test_scaling_summary_has_two_sizes():
@@ -131,6 +115,6 @@ def test_scaling_summary_has_two_sizes():
 def test_recovery_gap_by_pair():
     res = BatchRunner().run(default_mock_matrix(n_trials=8))
     gaps = stats.recovery_gap_by_pair(res.records, "C1", "C0")
-    assert gaps  # at least one pair has both conditions
+    assert gaps
     for v in gaps.values():
         assert "gap_control_minus_treatment" in v

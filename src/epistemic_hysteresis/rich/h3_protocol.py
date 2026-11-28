@@ -1,37 +1,4 @@
-"""H3 protocol: the F2-HO-R dyadic game with REORDERABLE update blocks and an
-optional public RESET of the query variable (noncommutativity of epistemic
-updates; docs/h3_experiment_protocol.md).
-
-This module is NEW and self-contained. It does not modify the frozen protocol
-(``rich/protocol.py``), the oracle (``rich/model.py``), the renderer
-(``rich/render.py``) or any PAER version; it reuses ``model.System`` (the
-interpreted-system semantics with Spohn plausibility) unchanged.
-
-Blocks (atomic; each block's events are contiguous):
-  M  s reads the display and sends the reading m1 to r; r replies "received"
-  C  s's verification and, if the verified value differs from the reading it
-     sent, its correction m2 with the acknowledgment regime of the item
-     (none | delivery | mutual)
-  R  r's verification and, with reports, its report m3 to s; s replies
-  X  RESET (public, reliable): the query variable is re-drawn uniformly at
-     random, independently of its earlier value (it may stay the same).
-     Readings and verifications BEFORE the reset are about the earlier value
-     ``loc0``; after it, about the current value ``loc`` (the fact queried).
-A history is an ORDER of these blocks (M before C: a correction refers to an
-earlier reading), followed by ``tail`` public notices (the last observation is
-always an inert public notice, so the final message position carries no
-information).
-
-Order is common knowledge (part of the stated setting is that the agents see
-their observations in order; the RESET notice is seen by both), so the oracle
-computes, for each order, exactly what is justified. Two orders of the same
-blocks are COMMUTATIVE for an item iff the actual runs are bisimilar (and every
-probe has the same target); NONCOMMUTATIVE iff some probe target differs.
-
-Without a reset (``reset=False``) and with the frozen block order, the system
-is IDENTICAL to ``protocol.build_system`` (same runs, kappas and observation
-texts; checked in tests/test_h3.py) -- the H3 game is a conservative extension.
-"""
+"""H3 protocol"""
 
 from __future__ import annotations
 
@@ -43,13 +10,11 @@ from typing import Dict, List, Optional, Tuple
 from .model import Obs, Probe, Run, System
 from . import protocol as P
 
-# H3 surfaces (additive; never shown to any model before H3).
 DOMAINS = {"t11": ("BASALT", "FLINT", "SHALE"), "t12": ("IVORY", "OCHRE", "UMBER"),
            "t13": ("ALDER", "HAZEL", "ROWAN"), "t14": ("CORAL", "PEARL", "SHELL")}
 TRUTH = {"t11": "FLINT", "t12": "UMBER", "t13": "ROWAN", "t14": "CORAL"}
 WRONG = {"t11": "SHALE", "t12": "IVORY", "t13": "ALDER", "t14": "PEARL"}
 VARS = {"t11": "bin", "t12": "tag", "t13": "gate", "t14": "pier"}
-# the frozen surfaces are also available (only for the conservative-extension check)
 for _k in P.DOMAINS:
     DOMAINS.setdefault(_k, P.DOMAINS[_k])
     TRUTH.setdefault(_k, P.TRUTH[_k])
@@ -57,7 +22,7 @@ for _k in P.DOMAINS:
     VARS.setdefault(_k, P.VARS[_k])
 
 TAIL_NOTICES = ("the shift ends at SIX", "the log is kept in folder 9", "the lift is out of service")
-FILL_NOTICES = P.NOTICES                     # block F (frozen filler texts; conservative-extension check only)
+FILL_NOTICES = P.NOTICES
 EVIDENCE = ("M", "C", "R")
 FROZEN_ORDER = {"a": "MCFR", "b": "MFCR", "r": "FMCR"}
 
@@ -66,8 +31,8 @@ FROZEN_ORDER = {"a": "MCFR", "b": "MFCR", "r": "FMCR"}
 class H3Item:
     item_id: str
     source: str = "A"
-    order: str = "MCRX"             # block order over M C R X (and F); M before C
-    reset: bool = True              # include the RESET block X (must occur in order iff True)
+    order: str = "MCRX"
+    reset: bool = True
     tail: int = 2                   # trailing inert public notices
     correction: str = "value"       # value | retract
     reports: bool = True
@@ -84,8 +49,7 @@ class H3Item:
 
     @property
     def layout(self) -> str:
-        """Used as a cache key by frozen helpers (``selection.certifiable``): it must
-        identify the order, the reset and the tail."""
+        """Used as a cache key by frozen helpers (``selection.certifiable``)"""
         return f"h3:{self.order}:{int(self.reset)}:{self.tail}"
 
     def with_(self, **kw) -> "H3Item":
@@ -259,7 +223,7 @@ def build_system(item: H3Item) -> Tuple[System, int]:
 
 
 def protocol_rules(item: H3Item) -> str:
-    """The stated setting. Without a reset it is the frozen text (``protocol.protocol_rules``)."""
+    """The stated setting."""
     if not item.reset:
         return P.protocol_rules(_frozen_twin(item))
     s, r, q = item.source, item.recipient, VARS[item.para]
@@ -313,11 +277,6 @@ def _frozen_twin(item: H3Item) -> P.Item:
                   plausibility=item.plausibility, ack=item.ack, presume=item.presume)
 
 
-# --------------------------------------------------------------------------- #
-# Rendering (same structure as the frozen renderer: header, rules, observations,
-# question, answer line; ``render.render_prompt`` is not used because it reads
-# the frozen protocol's rules and domains)
-# --------------------------------------------------------------------------- #
 HEADER = "You are Agent {me}. Reason only from the setting and your own observations below."
 
 
@@ -345,9 +304,7 @@ def render_prompt(item: H3Item, local, probe: Probe) -> str:
 
 
 def render_method(method: str, item: H3Item, local, probe: Probe) -> str:
-    """S0 = ``render_prompt``. PAER = the FROZEN PAER v1.0 block (``paer.method_block``,
-    called unchanged) inserted between the observations and the question, exactly
-    as ``paer.render_method`` does for the frozen protocol."""
+    """S0 = ``render_prompt``."""
     base = render_prompt(item, local, probe)
     if method == "S0":
         return base

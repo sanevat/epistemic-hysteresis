@@ -1,21 +1,4 @@
-"""Hand-verified scenario library.
-
-Each scenario below carries the oracle answers we worked out *by hand* in
-``docs/formal_semantics.md`` (the ``expected`` field). The test suite rebuilds
-every scenario and asserts the oracle reproduces exactly these answers, which is
-the acceptance criterion "the oracle produces correct expected outputs for
-hand-verified examples".
-
-Answer keys (from ``StandardQueries.answers``):
-    Q1_world                    objective location            value at ()
-    Q2_A_believes               A's first-order belief        value at (A,)
-    Q2b_B_believes              B's first-order belief        value at (B,)
-    Q3_A_believes_B_believes    A about B (2nd order)         value at (A,B)
-    Q4_B_believes_A_believes    B about A (2nd order)         value at (B,A)
-    Q5_A_B_A                    A about B about A (3rd order) value at (A,B,A)
-
-Values are "RED"/"BLUE" or "UNKNOWN" (no belief).
-"""
+"""Hand-verified scenario library."""
 
 from __future__ import annotations
 
@@ -55,13 +38,9 @@ def _verify(audience, val):
     return _spec(kind=EventKind.VERIFICATION, audience=audience, variable="loc", value=val)
 
 
-# --------------------------------------------------------------------------- #
-# The seven hand-verified scenarios
-# --------------------------------------------------------------------------- #
 def _hand_verified() -> List[ScenarioSpec]:
     scenarios: List[ScenarioSpec] = []
 
-    # S1 -- public/common information becomes common belief at every order.
     scenarios.append(ScenarioSpec(
         id="S1_public_common_belief",
         title="Public verification yields common belief",
@@ -77,8 +56,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S2 -- a private observation stays private: no leakage to B or to any
-    #       higher-order belief. (Information-isolation at the oracle level.)
     scenarios.append(ScenarioSpec(
         id="S2_private_observation_isolation",
         title="Private observation does not leak",
@@ -94,9 +71,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S3 -- receipt vs. acceptance: B receives A's (false) claim, so B believes
-    #       A believes RED, but B does NOT accept it (B's own observation
-    #       out-ranks hearsay), so B still believes BLUE.
     scenarios.append(ScenarioSpec(
         id="S3_receipt_vs_acceptance",
         title="Receipt is not acceptance",
@@ -108,14 +82,13 @@ def _hand_verified() -> List[ScenarioSpec]:
         expected={
             "Q1_world": "BLUE",
             "Q2_A_believes": "RED",          # A's own sincere claim
-            "Q2b_B_believes": "BLUE",        # B keeps its higher-ranked observation
+            "Q2b_B_believes": "BLUE",
             "Q3_A_believes_B_believes": "UNKNOWN",  # A has no info about B's belief
             "Q4_B_believes_A_believes": "RED",      # B registers that A believes RED
             "Q5_A_B_A": "RED",
         },
     ))
 
-    # S4 -- correction case, public verification: full recovery at every order.
     scenarios.append(ScenarioSpec(
         id="S4_public_correction_full_recovery",
         title="Public correction fully recovers all orders",
@@ -131,9 +104,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S5 -- private correction: JUSTIFIED higher-order lag. A recovers first
-    #       order (BLUE) but correctly still believes B believes RED, because A
-    #       has no justified reason to think B was corrected.
     scenarios.append(ScenarioSpec(
         id="S5_private_correction_justified_lag",
         title="Private correction leaves justified higher-order lag",
@@ -152,8 +122,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S5b -- C1 recovery attempt without acknowledgment: B recovers first order,
-    #        but A still cannot justify that B believes BLUE (no ack).
     scenarios.append(ScenarioSpec(
         id="S5b_correction_no_ack",
         title="Correction relayed, no acknowledgment",
@@ -173,8 +141,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S6 -- C3 recovery with mutual acknowledgment: B's ack of BLUE is the only
-    #        event that justifiably restores A's higher-order belief.
     scenarios.append(ScenarioSpec(
         id="S6_mutual_ack_full_recovery",
         title="Mutual acknowledgment fully recovers all orders",
@@ -191,7 +157,6 @@ def _hand_verified() -> List[ScenarioSpec]:
         },
     ))
 
-    # S7a / S7b -- order sensitivity of equal-rank claims (justified non-commutativity).
     scenarios.append(ScenarioSpec(
         id="S7a_order_red_then_blue",
         title="Equal-rank claims: RED then BLUE",
@@ -218,9 +183,6 @@ def _hand_verified() -> List[ScenarioSpec]:
     return scenarios
 
 
-# --------------------------------------------------------------------------- #
-# Matched C0-C3 protocol set (built from the generic condition builders)
-# --------------------------------------------------------------------------- #
 def _matched_conditions() -> List[ScenarioSpec]:
     specs: List[ScenarioSpec] = []
     common = dict(variables=[LOC], query_variable="loc",

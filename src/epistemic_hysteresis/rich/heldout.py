@@ -1,17 +1,4 @@
-"""Held-out evaluation set for F2-HO-R: reproducible draw, registry, and
-baselines frozen BEFORE any held-out model observation.
-
-Draw procedure (the one used to create configs/f2r_heldout_proposal.json):
-  1. candidate pool = ``selection.candidate_items()`` (144 items: actual runs x
-     protocol variants in which both agents believe the truth) MINUS the 8
-     frozen pilot items (matched by protocol variant + actual hidden run) -> 136;
-  2. strata = (correction, report kind or "none"); 6 strata;
-  3. ``random.Random(20261103)``; for each stratum in sorted order, sample 2
-     items from the stratum sorted by item_id.
-``heldout_draw()`` re-implements this and must reproduce the committed set
-exactly (tested), which shows the set is a deterministic function of the
-stated procedure -- no discretionary choice of items was possible.
-"""
+"""Held-out evaluation set for F2-HO-R"""
 
 from __future__ import annotations
 
@@ -70,7 +57,7 @@ def resolve_item(name: str, layout: str = "a", source: str = "A", para: str = "t
         return selected_item(name, layout, source, para)
     ho = load_heldout()
     if name not in ho:
-        h1 = FsPath("configs/h1_h2_items.json")   # frozen H1/H2 allocation (candidate ids)
+        h1 = FsPath("configs/h1_h2_items.json")
         if h1.exists():
             from .h1_design import item_from_row
             rows = {r["item_id"]: r for r in json.loads(h1.read_text(encoding="utf-8"))["items"]}
@@ -78,16 +65,16 @@ def resolve_item(name: str, layout: str = "a", source: str = "A", para: str = "t
                 base = item_from_row(rows[name])
                 return base.with_(item_id=f"{name}__{layout}__src{source}__{para}", layout=layout,
                                   source=source, para=para)
-        h34 = FsPath("configs/h3_h4_items.json")   # frozen H3/H4 families (cell names)
+        h34 = FsPath("configs/h3_h4_items.json")
         if name.startswith("H34_") and h34.exists():
             from .h34_design import item_for_cell
             return item_for_cell(name, json.loads(h34.read_text(encoding="utf-8"))["families"],
                                  layout, source, para)
-        h6 = FsPath("configs/h6_families.json")    # frozen H6 families (cell names, own surface)
+        h6 = FsPath("configs/h6_families.json")
         if name.startswith("H6_") and h6.exists():
             from .h6_design import item_for_cell as h6_item, load_families
             return h6_item(name, load_families(str(h6)), layout, source, para)
-        h8 = FsPath("configs/h8_families.json")    # frozen H8 families (depth ladder, own surface)
+        h8 = FsPath("configs/h8_families.json")
         if name.startswith("H8_") and h8.exists():
             from .h8_design import item_for_cell as h8_item
             return h8_item(name, layout, source, para, str(h8))
@@ -97,9 +84,6 @@ def resolve_item(name: str, layout: str = "a", source: str = "A", para: str = "t
                       source=source, para=para)
 
 
-# --------------------------------------------------------------------------- #
-# Baselines frozen before the held-out run
-# --------------------------------------------------------------------------- #
 def _rows(items: List[Item], para: str = "t0") -> List[dict]:
     from .selection import item_rows
     out = []
@@ -110,9 +94,7 @@ def _rows(items: List[Item], para: str = "t0") -> List[dict]:
 
 
 def fit_transfer_mixture(train_rows: List[dict]) -> Dict[str, str]:
-    """For each (kind, depth), the single listed shallow baseline with the
-    highest accuracy on the TRAINING rows (certified probes). Fixed rule,
-    applied unchanged to held-out rows."""
+    """For each (kind, depth), the single listed shallow baseline with the"""
     from .selection import SHALLOW
     groups = defaultdict(list)
     for r in train_rows:
@@ -130,8 +112,7 @@ def apply_mixture(rule: Dict[str, str], row: dict) -> str:
 
 
 def frozen_baselines(para: str = "t0") -> dict:
-    """Everything the held-out model results will be compared against,
-    computed from targets and baselines only (no model data)."""
+    """Everything the held-out model results will be compared against,"""
     from .selection import SHALLOW, candidate_items, set_scores
     ho = list(load_heldout().values())
     ho_keys = {(it.correction, it.reports, it.report_kind,

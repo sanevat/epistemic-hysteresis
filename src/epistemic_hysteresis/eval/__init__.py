@@ -1,4 +1,4 @@
-"""Evaluation: metrics and the scenario/agent scoring runner."""
+"""Evaluation"""
 
 from .metrics import (
     ExampleResult,

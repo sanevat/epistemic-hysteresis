@@ -1,4 +1,4 @@
-"""Formal reference model: language, events, belief state, transitions, oracle."""
+"""Formal reference model"""
 
 from .belief_state import BeliefState, Support, new_state
 from .events import (

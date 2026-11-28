@@ -1,13 +1,4 @@
-"""H5 Stage B supplementary report (written AFTER the confirmatory run).
-
-Nothing here changes a pre-registered decision: those come only from
-``rich/h5_analysis.py`` (frozen at 2f7d0b6). This module adds reporting detail
-(per-family tables, effect sizes, a global Holm adjustment) and robustness /
-sensitivity analyses. Everything not named in ``docs/h5_preregistration.md`` is
-labelled ``post_hoc``.
-
-    python -m epistemic_hysteresis.rich.h5_supplement
-"""
+"""H5 Stage B supplementary report (written AFTER the confirmatory run)."""
 
 from __future__ import annotations
 
@@ -61,7 +52,6 @@ def main() -> None:
                       "here. Blocks marked post_hoc were not pre-registered.",
            "n_responses": len(rows), "n_valid": sum(r["valid"] for r in rows)}
 
-    # ---- per-family table (pre-registered metrics, reporting detail) -------- #
     out["per_family"] = {
         f: {"reports": fams[f]["reports"], "prior_exposure": fams[f].get("prior_exposure") or [],
             **{m: {n: family_metric(rows, f, m, n) for n in (METRICS if m in FULL_METHODS else ("J_M",))}
@@ -78,7 +68,6 @@ def main() -> None:
             [family_metric(rows, f, m, n) for f in ids])
             for n in (METRICS if m in FULL_METHODS else ("J_M",))} for m in methods}
 
-    # ---- effect sizes + adjusted p ------------------------------------------ #
     con = contrasts(rows, ids)
     p = {k: v["p_signflip_two_sided"] for k, v in con.items()}
     pre = {"H5a": p["H5a"], "H5b_U": p["H5b_U"], "H5b_C": p["H5b_C"],
@@ -102,7 +91,6 @@ def main() -> None:
         f"{a}_minus_{b}": effect(diff(rows, ids, "J_M", a, b))
         for i, a in enumerate(ABLATIONS) for b in ABLATIONS[i + 1:]}
 
-    # ---- robustness ---------------------------------------------------------- #
     rob = {}
     # leave-one-family-out
     loo = {}
@@ -115,26 +103,23 @@ def main() -> None:
                      "min_ci_lower": min(r[1] for r in res), "max_p": max(r[2] for r in res),
                      "p_floor_11_families": 2 / 2 ** 11}
     rob["leave_one_family_out_post_hoc"] = loo
-    # worst-case imputation of the three failed calls (D1), against PAER
     imp = [dict(r) for r in rows]
     for r in imp:
         if not r["valid"]:
             r["valid"] = True
-            if r["method"] == "PAER":      # PAER Mm: impute an over-attribution
+            if r["method"] == "PAER":
                 r.update(attrib=1, err=1, unknown=0)
-            else:                           # ablation Mp: impute a correct attribution
+            else:
                 r.update(attrib=1, err=0, unknown=0)
     rob["worst_case_imputation_of_3_failed_calls_post_hoc"] = {
         "rule": "PAER value:Mm failure imputed as over-attribution; A1/A4 value:Mp failures imputed as correct",
         "PAER_J_M": statistics.fmean(family_metric(imp, f, "PAER", "J_M") for f in ids),
         **{k: {x: v[x] for x in ("mean", "ci95_item_bootstrap", "p_signflip_two_sided")}
            for k, v in contrasts(imp, ids).items()}}
-    # replicate halves (replicates are unseeded labels; a split-half stability check)
     for lab, keep in (("replicates_0_1", (0, 1)), ("replicates_2_3", (2, 3))):
         sub = [r for r in rows if r["rep"] in keep]
         rob[f"split_half_{lab}_post_hoc"] = {k: {x: v[x] for x in ("mean", "ci95_item_bootstrap", "p_signflip_two_sided")}
                                              for k, v in contrasts(sub, ids).items()}
-    # before / after the usage-limit interruption (D1), and schedule quarters
     rob["segments_post_hoc"] = {}
     for lab, lo, hi in (("segment1_before_interruption_idx_0_1665", 0, 1666), ("segment2_after_idx_1666_2303", 1666, 2304),
                         ("quarter1", 0, 576), ("quarter2", 576, 1152), ("quarter3", 1152, 1728), ("quarter4", 1728, 2304)):
@@ -151,7 +136,6 @@ def main() -> None:
         name: {"ci_lower_range_seeds_0_9": (lambda v: [min(v), max(v)])(
             [_boot([x for x in diff(rows, ids, "J_M", a, b) if x is not None], seed=s)[0] for s in range(10)])}
         for name, a, b in CONTRASTS}
-    # exposure (pre-registered, descriptive) extended to all contrasts
     unexp = [f for f in ids if not fams[f].get("prior_exposure")]
     exp_ = [f for f in ids if fams[f].get("prior_exposure")]
     rob["exposure_sensitivity"] = {
@@ -160,14 +144,12 @@ def main() -> None:
                         for k, v in contrasts(rows, unexp).items()},
         "exposed_9": {k: {x: v[x] for x in ("mean", "ci95_item_bootstrap", "p_signflip_two_sided")}
                       for k, v in contrasts(rows, exp_).items()}}
-    # subgroups extended to all contrasts (pre-registered subgroups; descriptive)
     rob["subgroups_all_contrasts"] = {
         **{f"reports={rv}": {k: {x: v[x] for x in ("mean", "min", "max")} for k, v in
                              contrasts(rows, [f for f in ids if fams[f]["reports"] == rv]).items()}
            for rv in ("none", "value", "flag")},
         **{f"role={ro}": {k: {x: v[x] for x in ("mean", "ci95_item_bootstrap", "p_signflip_two_sided")} for k, v in
                           contrasts([r for r in rows if r["role"] == ro], ids).items()} for ro in ("A", "B")}}
-    # S0 replication: contemporaneous Stage B S0 vs the H4 S0 on the same prompts
     h4 = [r for r in tidy([s for p in H4 for s in _rd(p)], fams) if r["family"] in set(ids)]
     h4_jm = [family_metric(h4, f, "S0", "J_M") for f in ids]
     b_jm = [family_metric(rows, f, "S0", "J_M") for f in ids]
@@ -178,7 +160,6 @@ def main() -> None:
         "note": "identical prompts, non-contemporaneous H4 reference; H4 used one replicate"}
     out["robustness"] = rob
 
-    # ---- cost ---------------------------------------------------------------- #
     cost = {}
     s0 = [r for r in rows if r["method"] == "S0" and r["valid"]]
     jm = {m: statistics.fmean(family_metric(rows, f, m, "J_M") for f in ids) for m in methods}

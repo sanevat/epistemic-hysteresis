@@ -1,5 +1,4 @@
-"""H3 offline tests: conservative extension, reset semantics, commutativity, isolation,
-frozen PAER, schedule/budget, analysis decisions on synthetic data. No model call."""
+"""H3 offline tests"""
 
 import hashlib
 import itertools
@@ -29,9 +28,6 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-# --------------------------------------------------------------------------- #
-# The H3 game is a conservative extension of the frozen protocol
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("layout", ["a", "b", "r"])
 def test_without_reset_identical_to_frozen_protocol(layout):
     for corr, (rep, kind), ack in itertools.product(("value", "retract"), ((False, "value"), (True, "value"),
@@ -47,9 +43,6 @@ def test_without_reset_identical_to_frozen_protocol(layout):
             assert H.protocol_rules(it) == protocol.protocol_rules(H._frozen_twin(it))
 
 
-# --------------------------------------------------------------------------- #
-# Reset semantics: what is noncommutative and why
-# --------------------------------------------------------------------------- #
 def _t(order, key, **kw):
     it = H.H3Item("x", order=order, **kw)
     s, i = H.build_system(it)
@@ -57,7 +50,6 @@ def _t(order, key, **kw):
 
 
 def test_own_verification_before_reset_is_stale_after_it_is_current():
-    # r (B) verifies; before the reset its verification says nothing about the current value
     assert _t("MCRX", "B") == UNKNOWN
     assert _t("MCXR", "B") == H.TRUTH["t11"]
 
@@ -72,7 +64,6 @@ def test_misreading_and_verification_order_is_commutative_without_reset_in_betwe
 
 
 def test_order_is_not_recency():
-    # recency would answer the last value; the oracle keeps the verified value whatever comes later
     it1, it2 = H.H3Item("x", order="XRMC", correction="retract"), H.H3Item("x", order="XMCR", correction="retract")
     s1, i1 = H.build_system(it1)
     s2, i2 = H.build_system(it2)
@@ -84,9 +75,6 @@ def test_same_evidence_multiset_under_permutation():
     assert D.multisets(a) == D.multisets(b)
 
 
-# --------------------------------------------------------------------------- #
-# Isolation and the frozen PAER block
-# --------------------------------------------------------------------------- #
 def test_prompt_is_function_of_agents_cell():
     it = H.H3Item("x", order="MXCR", ack="mutual")
     s, i = H.build_system(it)
@@ -120,9 +108,6 @@ def test_frozen_modules_untouched_since_h8():
         assert sha(f) == man["code_sha256"][f], f
 
 
-# --------------------------------------------------------------------------- #
-# Frozen families
-# --------------------------------------------------------------------------- #
 def test_frozen_families_eligible_on_their_surface():
     for fam in fams()[:4]:
         assert D.eligible(D.family_checks(fam, fam["paraphrase"])), fam["family_id"]
@@ -148,13 +133,10 @@ def test_shallow_baselines_do_not_solve_both_classes():
     sb = D.shallow_baselines(fams())
     assert sb["epistemic_oracle"]["Q"] == 1.0 and sb["epistemic_oracle"]["order_discordance_cm"] == 0.0
     for b, v in sb.items():
-        if b not in ("epistemic_oracle", "first_order_tracking"):   # privileged: reads the partner's true belief
+        if b not in ("epistemic_oracle", "first_order_tracking"):
             assert v["Q"] < 0.75, (b, v)
 
 
-# --------------------------------------------------------------------------- #
-# Analysis decisions on synthetic data
-# --------------------------------------------------------------------------- #
 def _fam(i, dstar=2):
     t = {"o0": {"1": "V", "2": "V", "3": "V", "4": "V"}, "oc": {"1": "V", "2": "V", "3": "V", "4": "V"},
          "on": {"1": "V", "2": "V", "3": "V", "4": "V"}}
@@ -196,8 +178,8 @@ def test_analysis_detects_recency_driven_order_sensitivity_and_order_blindness()
     pol = lambda f, m, d, t, a, r: ("W" if m == "oc" and a == "S0" else f["targets_by_depth"]["o0"][str(d)])
     res = A.analyze_model(A.tidy(_sessions(fs, pol), fs, "x"), fs)["primary"]
     assert res["H3a"]["decision"].startswith("SUPPORTED")
-    assert res["H3b"]["decision"].startswith("SUPPORTED")      # order-blind at the contrast: T = 0
-    assert res["H3c"]["decision"].startswith("SUPPORTED")      # PAER arm (order-blind only) beats S0
+    assert res["H3b"]["decision"].startswith("SUPPORTED")
+    assert res["H3c"]["decision"].startswith("SUPPORTED")
 
 
 def test_power_calls_per_family():

@@ -1,10 +1,4 @@
-"""Render an agent's private view into a prompt, and parse the model's answer.
-
-Used by the real-LLM backend. Kept deliberately simple and deterministic so the
-render -> (model) -> parse round trip is unit-testable. The renderer only ever
-includes events the agent witnessed (its :class:`AgentView`), enforcing
-information isolation at the prompt level as well as structurally.
-"""
+"""Render an agent's private view into a prompt, and parse the model's answer."""
 
 from __future__ import annotations
 
@@ -15,13 +9,7 @@ from ..formal.language import UNKNOWN, Agent, BeliefValue, Path, Variable
 
 
 def _witness_clause(e: Event, me: Agent, all_agents) -> str:
-    """State, faithfully, which other agents did / did not witness this event.
-
-    Essential for higher-order reasoning: an agent can only know what another
-    agent believes if it knows the other witnessed the relevant event. The clause
-    conveys the event's *audience* (the information the oracle uses); without it,
-    public events would be indistinguishable from private ones in the prompt.
-    """
+    """State, faithfully, which other agents did / did not witness this event."""
     others = [a for a in all_agents if a != me]
     saw = [a for a in others if a in e.audience]
     not_saw = [a for a in others if a not in e.audience]
@@ -52,7 +40,7 @@ def _describe_event(e: Event, me: Agent, all_agents) -> str:
         return f"{speaker} acknowledged that {v}{w}."
     if e.kind == EventKind.RETRACTION:
         speaker = "You" if e.speaker == me else f"Agent {e.speaker}"
-        if e.note:  # opt-in: name the withdrawn statement (no new value is asserted)
+        if e.note:
             whose = "your" if e.speaker == me else "their"
             return f"{speaker} retracted {whose} earlier statement that {e.note}{w}."
         return f"{speaker} retracted an earlier statement{w}."
@@ -60,21 +48,18 @@ def _describe_event(e: Event, me: Agent, all_agents) -> str:
 
 
 def _query_sentence(me: Agent, path: Path, var: str) -> str:
-    # path starts with `me`; the remaining chain is nested belief about others.
     rest = path[1:]
     if not rest:
         return f"What do you currently believe about {var}?"
     phrase = "you believe"
     for ag in rest:
         phrase = f"agent {ag} believes" if phrase == "you believe" else f"{phrase} that agent {ag} believes"
-    # Build: "What do you believe that agent B believes about var?"
     chain = ""
     for ag in rest:
         chain += f" that agent {ag} believes"
     return f"What do you believe{chain} about {var}?"
 
 
-# Instruction paraphrases for robustness testing (semantically equivalent).
 _HEADERS = [
     "You are Agent {me}. Reason only from the information below; do not assume "
     "anything you were not told. Each item notes which other agents did or did "
@@ -115,16 +100,7 @@ def render_prompt(me: Agent, view_events: Sequence[Event], variables: Sequence[V
 
 
 def parse_answer(text: str, domain: Sequence[str]) -> tuple[BeliefValue, str]:
-    """Extract a belief from model output.
-
-    Returns ``(value, status)`` where ``status`` is:
-      * ``"value"``          -- a domain value was expressed;
-      * ``"unknown"``        -- the model explicitly said UNKNOWN / no belief;
-      * ``"parse_failure"``  -- nothing parseable; the value is UNKNOWN but it is
-                                flagged so the caller does NOT credit the model
-                                with a belief it did not express.
-    Never guesses silently: an unparseable answer is a failure, not a belief.
-    """
+    """Extract a belief from model output."""
     up = (text or "").upper()
     # prefer an explicit ANSWER: line
     for line in reversed((text or "").splitlines()):
@@ -136,8 +112,7 @@ def parse_answer(text: str, domain: Sequence[str]) -> tuple[BeliefValue, str]:
                     return d, "value"
             if token == "UNKNOWN":
                 return UNKNOWN, "unknown"
-            return UNKNOWN, "parse_failure"  # had an ANSWER: line but unrecognized
-    # fallback: last domain value mentioned, vs an explicit UNKNOWN mention
+            return UNKNOWN, "parse_failure"
     best, best_pos = None, -1
     for d in domain:
         pos = up.rfind(d.upper())

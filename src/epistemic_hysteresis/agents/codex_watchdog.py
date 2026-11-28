@@ -1,39 +1,4 @@
-"""Codex watchdog: terminate stalled Codex CLI processes of ONE runner process.
-
-Why this exists (H6 Part II, 2026-11-21): on Windows ``subprocess.run(...,
-timeout=300)`` kills the direct child (``node codex.js``) when the timeout
-fires, but then calls ``communicate()`` again *without* a timeout. A grandchild
-(``codex.exe``) that inherited the stdout pipe keeps it open, so the runner
-blocks forever; one call hung for days. Killing that stalled process closes the
-pipe, ``TimeoutExpired`` propagates, and the adapter's own retry logic carries
-on (each attempt charged to the crash-safe ledger, within ``max_retries``).
-
-Safety properties:
-
-* **Process-specific.** Only processes that are descendants of ``root_pid``
-  (seen while their ancestry chain to the root was intact), created after the
-  watchdog started, and whose image name is in ``names`` (default
-  ``node.exe``/``codex.exe``) are candidates. Unrelated Codex sessions of the
-  user are never touched. A tracked process stays tracked after its parent dies
-  (that orphan is exactly the stalled grandchild).
-* **PID-reuse safe.** A process is identified by (pid, creation time); the
-  creation time is re-checked immediately before ``TerminateProcess``.
-* **Never earlier than the adapter's own timeout.** ``kill_after_s`` must exceed
-  the frozen per-call timeout (300 s) plus a grace period, so the watchdog can
-  never cut off a call that could still return an answer: it only acts after the
-  adapter has already given up on that attempt.
-* **No duplicate calls, no retries of its own.** The watchdog never starts a
-  process and never re-sends a prompt. Retries remain the adapter's (bounded by
-  ``max_retries``), and every attempt is charged to the authorization ledger
-  (bounded by the cap). Usage limits are untouched: a Codex usage-limit message
-  still raises ``QuotaExhausted`` and stops the runner.
-* **Bounded.** At most ``max_kills`` stalled calls are terminated; after that
-  the watchdog only logs (a stuck run is then visible, never silently looped).
-* **Crash-safe log.** Every event is one JSON line, flushed and fsync'ed.
-
-The process table is an injectable object, so the policy is tested offline
-with a fake table and no model call.
-"""
+"""Codex watchdog"""
 
 from __future__ import annotations
 
@@ -59,7 +24,6 @@ class Proc:
         return (self.pid, round(self.created, 3))
 
 
-# --------------------------------------------------------------------------- #
 class WindowsProcessTable:
     """Process snapshot and termination through the Win32 API (stdlib ctypes)."""
 
@@ -136,7 +100,6 @@ class WindowsProcessTable:
             self.k.CloseHandle(h)
 
 
-# --------------------------------------------------------------------------- #
 class JsonlLog:
     def __init__(self, path: Optional[str], echo: Callable[[str], None] = lambda s: None) -> None:
         self.path, self.echo = path, echo
@@ -165,7 +128,7 @@ class Watchdog:
     dry_run: bool = False
     log: JsonlLog = field(default_factory=lambda: JsonlLog(None))
     clock: Callable[[], float] = time.time
-    min_timeout_s: float = 0.0      # the adapter timeout; kill_after_s must exceed it
+    min_timeout_s: float = 0.0
 
     def __post_init__(self) -> None:
         if self.kill_after_s <= self.min_timeout_s:
@@ -185,7 +148,6 @@ class Watchdog:
         self.log.write("start", root_pid=self.root_pid, root_name=root.name, kill_after_s=self.kill_after_s,
                        names=list(self.names), max_kills=self.max_kills, dry_run=self.dry_run)
 
-    # -- helpers ------------------------------------------------------------ #
     def root_alive(self, snap: Dict[int, Proc]) -> bool:
         p = snap.get(self.root_pid)
         return p is not None and p.key == self.root.key
@@ -193,7 +155,6 @@ class Watchdog:
     def _children(self, snap: Dict[int, Proc]) -> Dict[int, List[Proc]]:
         ch: Dict[int, List[Proc]] = {}
         for p in snap.values():
-            # a child is only genuine if it was created after its parent (PID-reuse guard)
             par = snap.get(p.ppid)
             if par is not None and par.created <= p.created and p.pid != p.ppid:
                 ch.setdefault(p.ppid, []).append(p)
@@ -207,14 +168,13 @@ class Watchdog:
             stack.extend(ch.get(p.pid, []))
         return out
 
-    # -- one polling step ---------------------------------------------------- #
     def poll(self) -> bool:
-        """One step. Returns False when the watchdog should exit."""
+        """One step."""
         snap = self.table.snapshot()
         now = self.clock()
         ch = self._children(snap)
         alive = self.root_alive(snap)
-        if alive:                                         # register new descendants of the root
+        if alive:
             for p in self._subtree(self.root, snap, ch)[1:]:
                 if p.created >= self.started - 1.0:
                     self.tracked.setdefault(p.key, p)
@@ -224,7 +184,6 @@ class Watchdog:
         stale = [p for p in self.tracked.values()
                  if p.name in self.names and now - p.created > self.kill_after_s and p.key not in self.killed]
         stale_keys = {p.key for p in stale}
-        # one stalled call = a stale process whose tracked parent is not itself stale
         tops = [p for p in stale
                 if not any(q.pid == p.ppid and q.created <= p.created and q.key in stale_keys for q in stale)]
         for top in sorted(tops, key=lambda p: p.created):
@@ -234,7 +193,7 @@ class Watchdog:
                                    age_s=round(now - top.created, 1))
                     self.exhausted_logged = True
                 break
-            group = self._subtree(top, snap, ch)      # the stalled call: top + everything it spawned
+            group = self._subtree(top, snap, ch)
             results = []
             for q in sorted(group, key=lambda q: -q.created):           # leaves first
                 res = "dry-run" if self.dry_run else self.table.terminate(q)
@@ -258,7 +217,7 @@ class Watchdog:
             try:
                 if not self.poll():
                     return 0
-            except Exception as exc:                      # log and keep watching; never crash silently
+            except Exception as exc:
                 self.log.write("error", error=repr(exc)[:500])
             if self.clock() - last_hb >= heartbeat_s:
                 self.heartbeat()

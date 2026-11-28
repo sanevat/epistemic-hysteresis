@@ -1,22 +1,4 @@
-"""H8 simulation-based power analysis (no model calls, no model data beyond the
-pre-specified H6 Part I anchors stated below).
-
-Generative model (per model, per family f, depth d, cell c in {p, m}, arm a):
-    logit P(correct) = logit(base[c, d, a]) + u_f + v_{f,d}
-    u_f ~ N(0, 0.5),  v_{f,d} ~ N(0, 0.3)         (family and family x depth heterogeneity)
-    correct answers ~ Binomial(2 roles x R, P)
-'Correct' is TRUE in p and UNKNOWN in m (other answers count as wrong), so
-    BA = (acc_p + acc_m) / 2,   J = attrib_p - attrib_m = acc_p - (1 - acc_m).
-
-Anchors (H6 Part I, standard prompting, depth 3, licM): Claude acc_p 1.00, acc_m
-0.10 (over-attribution 0.90); GPT-6 Astra acc_p 1.00, acc_m 0.65 (0.35). PAER at
-depth 3: acc_m about 1.0 for both.
-
-Decisions mirror the analysis (``h8_analysis``): two-sided family sign-flip p
-(Monte Carlo, 2,000 sign vectors) and a 95% percentile family bootstrap (1,000)
--- fewer draws than the analysis, for speed; Holm over the three primary tests
-is applied as alpha = 0.05/3 for the smallest p (conservative).
-"""
+"""H8 simulation-based power analysis (no model calls, no model data beyond the"""
 
 from __future__ import annotations
 
@@ -62,9 +44,7 @@ def _decide(p, lo, hi, eq, alpha=ALPHA_HOLM_FIRST):
 
 
 def simulate(model: str, F: int, R: int, effect: Dict[str, float], n_sim: int = 400, seed: int = 0) -> dict:
-    """effect: depth (BA change d5 vs d3, S0), hyst (BA change b - a at d4-5, S0),
-    paer (J gain PAER11 - S0 at d4-5). Depth/hysteresis effects are split equally
-    over acc_p and acc_m; the PAER gain is put on acc_m (over-attribution), capped at 1."""
+    """effect"""
     rng = np.random.default_rng(seed)
     a = ANCHOR[model]
     n = 2 * R

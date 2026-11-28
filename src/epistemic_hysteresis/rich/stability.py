@@ -1,15 +1,4 @@
-"""Exact-repeat stability analysis (byte-identical prompts, same model/config).
-
-Pairs every repeat invocation with the earlier execution of the SAME prompt
-(matched by SHA-256 of the prompt text; the pairing is refused if hashes differ)
-and reports response instability separately from role-mirror sensitivity.
-
-The Claude Code headless backend exposes no seed or temperature control, so
-repeat agreement estimates the backend's sampling variability under identical
-inputs; it is not a controlled-seed reproducibility test. Repetitions are
-separated in time (different runs), so drift over time is folded into the
-estimate and is disclosed as such.
-"""
+"""Exact-repeat stability analysis (byte-identical prompts, same model/config)."""
 
 from __future__ import annotations
 

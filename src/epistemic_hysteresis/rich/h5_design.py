@@ -1,26 +1,4 @@
-"""H5 (PAER) evaluation design: family-level dev/test split, cells, schedule.
-
-Families, slots and cells are the frozen H4 ones (``configs/h3_h4_items.json``);
-oracle targets, certificates and slot classes are unchanged. Only the prompting
-METHOD varies (``rich/paer.py``).
-
-Split (formal, seeded, done once and frozen): within each report variant
-(none / value / flag; 6 families each), 2 families are drawn for DEVELOPMENT and
-4 are kept for the confirmatory TEST (6 dev / 12 test). PAER may be revised at
-most once, using dev data only, under the pre-registered revision rule; test
-families are never used for development.
-
-Cells per family (one certified slot per role per class):
-  licM  value:Mp, value:Mm    J_M (principal)
-  licD  value:Dp, value:Dm    J_D (monitored)
-  invR  value:N,  retract:N   J_K (monitored)
-
-Stage A (development, dev families): methods U, C, PAER (S0 on these exact
-prompts exists from H4); licM cells with R_dev_M replicates, licD/invR with R_dev_o.
-Stage B (confirmatory, test families, one randomized contemporaneous order):
-methods S0, U, C, PAER on all six cells (R_M on licM, R_o on licD/invR) and the
-ablations A1-A4 on the licM cells (R_M).
-"""
+"""H5 (PAER) evaluation design"""
 
 from __future__ import annotations
 
@@ -97,7 +75,7 @@ def budget(convs: Sequence[dict]) -> Dict[str, object]:
 
 
 def invocations(n_fam: int, stage: str, R_M: int, R_o: int) -> int:
-    """Per family and method: licM 4 slot-cells, licD 4, invR 4 (2 roles x 2 cells)."""
+    """Per family and method"""
     if stage == "dev":
         return n_fam * len(DEV_METHODS) * (4 * R_M + 8 * R_o)
     return n_fam * (len(MAIN) * (4 * R_M + 8 * R_o) + len(ABLATIONS) * 4 * R_M)

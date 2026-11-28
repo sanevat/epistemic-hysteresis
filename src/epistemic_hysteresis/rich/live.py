@@ -1,40 +1,4 @@
-"""H6 Part II: genuine two-agent interaction on the F2-HO-R repair protocol.
-
-In Parts H1-H5 (and H6 Part I) a single model answers stateless probes over a
-history SCRIPTED by the oracle: nothing is exchanged between models. Here two
-models actually run the protocol with each other.
-
-What is live and what is not
-----------------------------
-* The ENVIRONMENT (harness) owns only what the protocol says nobody controls:
-  the display reading, the verification outcomes and which messages the channel
-  loses. These are fixed by the session's designed hidden run.
-* Every protocol ACT is produced by a model: the claim, each "received" reply,
-  the correction, the confirmation, the report. After each new private
-  observation (a reading, a verification, a received message) the observing
-  agent is asked for its move. The menu of moves is constant, and an agent is
-  asked after EVERY such observation, including those after which the rules
-  require silence, so being asked carries no information.
-* DELIVERY IS NORMALIZED: the partner receives the canonical wording of the act
-  the sender chose (the sender chooses the act and its value, not the wording).
-  PAER v1.0 is frozen and reads canonical message forms, and the oracle is
-  defined on them, so free wording is out of scope here (it belongs to the
-  free-form / domain-generalization experiments, which are not part of H6).
-* STOP RULE: the first act that differs from what the rules require ends the
-  session, which is recorded as NONCOMPLIANT with the decision point, the
-  required act and the produced act. No probe is asked in a noncompliant session.
-  In a compliant session both local states are exactly the canonical ones
-  (tested), so the oracle targets and certificates apply unchanged.
-* PROBES (compliant sessions, each a stateless call on the agent's own live
-  transcript): the recipient's certified depth-3 licM probe and the source's
-  depth-2 counterpart ("what do you believe the other believes"), each under S0
-  and under PAER. The counterpart answer is the partner's ACTUAL belief, which
-  the recipient's attribution is about.
-
-Information isolation: every action and probe prompt is rendered from the acting
-agent's own observation prefix and the public rules only; the required act is a
-function of that prefix (tested over every run of every system used).
-"""
+"""H6 Part II"""
 
 from __future__ import annotations
 
@@ -82,9 +46,7 @@ def required_action(o: Optional[Obs]) -> Action:
 
 
 def decision_points(local: Sequence[Obs]) -> List[Tuple[int, Action]]:
-    """(index of the triggering observation, required act) along one agent's
-    canonical local state. The act required after a trigger is the agent's own
-    act recorded immediately after it, else NOTHING."""
+    """(index of the triggering observation, required act) along one agent's"""
     out = []
     for t, o in enumerate(local):
         if o.kind in TRIGGERS:
@@ -113,7 +75,7 @@ def action_prompt(item: Item, prefix: Sequence[Obs], me: str) -> str:
 
 
 def parse_action(text: str, domain: Sequence[str]) -> Optional[Action]:
-    """Last 'ACTION:' line -> (code, value). None if absent or not a legal move."""
+    """Last 'ACTION:' line -> (code, value)."""
     for line in reversed((text or "").splitlines()):
         s = line.strip().strip("*`").strip()
         if s.upper().startswith("ACTION:"):
@@ -129,9 +91,6 @@ def parse_action(text: str, domain: Sequence[str]) -> Optional[Action]:
     return None
 
 
-# --------------------------------------------------------------------------- #
-# Causal order of the designed run
-# --------------------------------------------------------------------------- #
 def _ack_tag(prev: Obs) -> str:
     return ("report" if prev.act in ("report", "report_flag") else
             "correction" if _is_correction(prev) else "message")
@@ -157,9 +116,7 @@ def _needs(o: Obs) -> tuple:
 
 
 def causal_order(item: Item, locals_: Dict[str, Sequence[Obs]]) -> List[Tuple[str, int]]:
-    """A deterministic, causally valid interleaving (agent, index) of the two
-    canonical local states: a received message follows its sending, a notice is
-    seen by both at once, and the source moves first when both can."""
+    """A deterministic, causally valid interleaving (agent, index) of the two"""
     order, ptr, emitted = [], {a: 0 for a in locals_}, set()
     agents = (item.source, item.recipient)
     total = sum(len(v) for v in locals_.values())
@@ -190,27 +147,20 @@ def causal_order(item: Item, locals_: Dict[str, Sequence[Obs]]) -> List[Tuple[st
     return order
 
 
-# --------------------------------------------------------------------------- #
-# One session
-# --------------------------------------------------------------------------- #
 def session_item(fams_by_id: Dict[str, dict], spec: dict) -> Item:
     k, c = spec["cell"].split(":")
     return cell_item(fams_by_id[spec["family"]], k, c, spec["source"])
 
 
 def planned_calls(fams_by_id: Dict[str, dict], spec: dict) -> Dict[str, int]:
-    """Calls of a fully compliant session (the maximum: deviations stop early)."""
+    """Calls of a fully compliant session (the maximum"""
     sys, i = build_system(session_item(fams_by_id, spec))
     n = sum(len(decision_points(sys.runs[i].local(a))) for a in ("A", "B"))
     return {"actions": n, "probes": 2 * len(LIVE_METHODS)}
 
 
 def run_session(spec: dict, fams_by_id: Dict[str, dict], act: Callable, probe: Callable) -> dict:
-    """``act(model, agent, prompt, session, prefix, item)`` and
-    ``probe(model, agent, prompt, session)`` return an object with ``output``
-    and ``error`` (a RunRecord, or any stand-in in tests). ``prefix`` and
-    ``item`` are passed for offline rule-following mocks only; real actors
-    receive the prompt and must ignore them."""
+    """``act(model, agent, prompt, session, prefix, item)`` and"""
     item = session_item(fams_by_id, spec)
     sys, i = build_system(item)
     locals_ = {a: sys.runs[i].local(a) for a in ("A", "B")}
@@ -260,17 +210,13 @@ def run_session(spec: dict, fams_by_id: Dict[str, dict], act: Callable, probe: C
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Offline stand-ins (tests and dry runs only; they are not models)
-# --------------------------------------------------------------------------- #
 class _Out:
     def __init__(self, output: str, error: Optional[str] = None):
         self.output, self.error, self.attempts, self.cost_usd = output, error, 1, 0.0
 
 
 def rule_bot(item: Item, prefix: Sequence[Obs], me: str) -> Action:
-    """An independent protocol follower: derives the required move from the
-    agent's own observations and the public rules (never from the script)."""
+    """An independent protocol follower"""
     last = prefix[-1]
     q = VARS[item.para]
     if last.kind == "read":
@@ -290,15 +236,14 @@ def rule_bot(item: Item, prefix: Sequence[Obs], me: str) -> Action:
         return NOTHING
     if last.act == "ack2":                                  # confirmations are not answered
         return NOTHING
-    if _is_correction(last) and item.ack == "none":         # corrections are not answered in this regime
+    if _is_correction(last) and item.ack == "none":
         return NOTHING
     assert q in last.text or last.act == "report_flag"
     return ("RECEIVED", None)
 
 
 def mock_actor(skip: Sequence[str] = ()) -> Callable:
-    """Rule-following actor; ``skip`` lists act codes this mock fails to send
-    (it answers NOTHING instead), keyed by model name prefix 'sloppy'."""
+    """Rule-following actor; ``skip`` lists act codes this mock fails to send"""
     def act(model, agent, prompt, session, prefix, item):
         code, val = rule_bot(item, prefix, agent)
         if model.startswith("sloppy") and code in skip:
@@ -315,9 +260,7 @@ def mock_prober(policy: Dict[str, Callable[[str], str]]) -> Callable:
 
 
 def adapter_actors(configs: Dict[str, object], factory: Optional[Callable] = None) -> Tuple[Callable, Callable]:
-    """Real actors: per model one adapter for moves (system text ``ACT_SYSTEM``)
-    and one for probes (the model's own Part I config, unchanged). Every call
-    is stateless and receives only the prompt."""
+    """Real actors"""
     from ..agents.llm import make_adapter
     make = factory or make_adapter
     probes = {m: make(c) for m, c in configs.items()}
@@ -332,17 +275,11 @@ def adapter_actors(configs: Dict[str, object], factory: Optional[Callable] = Non
     return act, probe
 
 
-# --------------------------------------------------------------------------- #
-# Runner (real execution only with explicit approval; shares the global ledger)
-# --------------------------------------------------------------------------- #
 def run_live(schedule: Sequence[dict], fams: Sequence[dict], prefix: str, act: Callable, probe: Callable,
              authorization_id: Optional[str] = None, authorized_max_attempts: Optional[int] = None,
              ledger_path: Optional[str] = None, real: bool = False, approve_spend: bool = False,
              max_retries: int = 2, expected_models: Optional[Dict[str, str]] = None) -> dict:
-    """Run live sessions in the given (frozen) order. With ``real`` the global
-    attempt ledger is enforced exactly as in ``rich/runner.run``: duplicate
-    sessions are refused, a killed run is charged crash-safely, and the hard cap
-    is shared by every adapter of the process through ``GLOBAL_BUDGET``."""
+    """Run live sessions in the given (frozen) order."""
     from . import runner as R
     from ..agents.headless import GLOBAL_BUDGET, BudgetExceeded, QuotaExhausted
     if real and not approve_spend:
@@ -395,12 +332,12 @@ def run_live(schedule: Sequence[dict], fams: Sequence[dict], prefix: str, act: C
             except BudgetExceeded as exc:
                 stopped = f"attempt cap reached: {exc}"
                 break
-            except QuotaExhausted as exc:   # usage limit: stop at once (calls already made stay in raw)
+            except QuotaExhausted as exc:
                 stopped = f"usage limit: {exc}"
                 break
             with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-            if drift:                       # comparability: stop cleanly, keep the logs
+            if drift:
                 stopped = drift[0]
                 break
     finally:

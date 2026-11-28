@@ -1,15 +1,4 @@
-"""Prepare the separately labelled REDUCED H3 execution (H3-R). No model call.
-
-    python scripts/h3r_prepare.py [--reuse-power]     # write configs, power, manifest
-    python scripts/h3r_prepare.py --check             # verify that the H3-R files are up to date
-
-The frozen full H3 design (configs/h3_*.json, results/h3_manifest.json) is read,
-never written. Writes
-  configs/h3r_claude.json, configs/h3r_gpt_astra.json   run configs (authorization ids h3r-<slot>)
-  results/h3r_power.json                                pilot-calibrated power (rich/h3r_power.py)
-  results/h3r_manifest.json                             design, exact budgets, caps, prompt equality
-                                                        with the frozen manifest, code and config hashes
-"""
+"""Prepare the separately labelled REDUCED H3 execution (H3-R)."""
 
 from __future__ import annotations
 
@@ -38,7 +27,7 @@ OUT = {"claude": "configs/h3r_claude.json", "gpt_astra": "configs/h3r_gpt_astra.
 CODE = h3_prepare.FROZEN_CODE + ["src/epistemic_hysteresis/rich/h3r_design.py",
                                  "src/epistemic_hysteresis/rich/h3r_power.py",
                                  "scripts/h3r_run.py", "scripts/h3r_analyze.py"]
-PILOT = "results/h3f_tidy_rows.json"         # planning input of the power analysis ONLY
+PILOT = "results/h3f_tidy_rows.json"
 P = {p.key: p for p in h8_probes()}
 
 

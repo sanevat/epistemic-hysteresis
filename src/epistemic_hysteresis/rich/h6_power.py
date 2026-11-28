@@ -1,29 +1,4 @@
-"""Simulation-based power for H6 (pure stdlib; no model data beyond the H4/H5
-calibration constants already frozen in ``h5_power``).
-
-PART I. The paired generative model of ``h5_power.simulate`` (shared family /
-cell / slot difficulty, method-specific deviation, Bernoulli replicates), with
-24 families and a Holm-corrected per-model test. Because Holm over k models
-needs the smallest p-value to pass alpha / k, power is reported at
-alpha = 0.05 (one model, or the last Holm step) and alpha = 0.05 / k (the first
-Holm step, worst case). The conjunction "supported in ALL k models" is bounded
-below by the product of the worst-case per-model powers when models are
-independent given the families.
-
-Baselines of the new models are UNKNOWN. Three S0 regimes are simulated:
-  claude_like   attrib(Mp), attrib(Mm) = 1.00, 0.84   (J_M = 0.16; H4/H5)
-  mid_deficit   1.00, 0.50                             (J_M = 0.50)
-  no_deficit    1.00, 0.10                             (J_M = 0.90; nothing to repair)
-PAER outcomes: full repair (1.00, 0.00 -- observed on Claude), partial repairs,
-and no effect.
-
-PART II. Diallel (round-robin) design over k models and G families. A session
-is compliant with probability c_A * c_B (each agent's own probability of
-executing all of its acts); a compliant session succeeds with the recipient's
-cell-specific probability plus a family effect, plus an interaction ``delta``
-on the balanced accuracy of HETEROGENEOUS pairs. The estimand, test and decision
-are exactly those of ``h6_analysis`` (D_f, sign-flip, +-0.20 bound).
-"""
+"""Simulation-based power for H6 (pure stdlib; no model data beyond the H4/H5"""
 
 from __future__ import annotations
 
@@ -72,7 +47,7 @@ def part1(F: int = 24, R_M: int = 2, k_models: int = 3, n_sims: int = 400, seed:
     for scen in ("central", "pessimistic", "near_deterministic"):
         for reg, s0 in S0_REGIMES.items():
             for name, pa in PAER_EFFECTS.items():
-                if pa[1] >= s0[1]:        # PAER cannot be worse than S0 in the unlicensed cell here
+                if pa[1] >= s0[1]:
                     continue
                 out[f"{scen} | S0 {reg} | PAER {name}"] = contrast(F, R_M, pa, s0, scen, alphas, n_sims, seed + j)
                 j += 1
@@ -82,7 +57,7 @@ def part1(F: int = 24, R_M: int = 2, k_models: int = 3, n_sims: int = 400, seed:
 
 
 def blocks(R_M: int = 2, n_sims: int = 400, seed: int = 100) -> dict:
-    """Sensitivity blocks: 6 new-structure and 18 new-surface families."""
+    """Sensitivity blocks"""
     out = {}
     for F in (6, 18):
         for name in ("full repair (as Claude)", "moderate partial"):
@@ -92,9 +67,6 @@ def blocks(R_M: int = 2, n_sims: int = 400, seed: int = 100) -> dict:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Part II
-# --------------------------------------------------------------------------- #
 def _live_once(k: int, G: int, delta: float, comp: Sequence[float], q: Sequence[Tuple[float, float]],
                sigma_fam: float, rng: random.Random) -> List[float]:
     cells = (("Mp", 0.5, 0), ("Mm", 0.25, 1), ("Me", 0.25, 1))
@@ -121,8 +93,7 @@ def _live_once(k: int, G: int, delta: float, comp: Sequence[float], q: Sequence[
 
 
 def part2(k: int, G: int, n_sims: int = 400, seed: int = 0, eq: float = 0.20) -> dict:
-    """Recipients modelled on standard prompting: success 1.00 in Mp and
-    0.16 / 0.50 / 0.90 in the unlicensed cells for three model types."""
+    """Recipients modelled on standard prompting"""
     types = [(1.00, 0.16), (1.00, 0.50), (0.95, 0.90), (1.00, 0.16)][:k]
     out = {}
     for cname, comp in (("fully compliant", [1.0] * k), ("compliance 0.95", [0.95] * k),
@@ -133,7 +104,7 @@ def part2(k: int, G: int, n_sims: int = 400, seed: int = 0, eq: float = 0.20) ->
             for _ in range(n_sims):
                 d = _live_once(k, G, delta, comp, types, 0.10, rng)
                 lo, hi = _ci(d)
-                if statistics.pstdev(d) == 0:          # degenerate: every family identical
+                if statistics.pstdev(d) == 0:
                     sup += d[0] != 0
                     con += abs(d[0]) < eq
                     continue

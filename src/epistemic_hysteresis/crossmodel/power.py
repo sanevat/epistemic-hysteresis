@@ -1,15 +1,4 @@
-"""Simulation-based power analysis (offline, pure stdlib).
-
-Rather than picking a repetition count arbitrarily, estimate the power to detect
-a given effect by Monte-Carlo simulation under a model of per-response accuracy,
-respecting that **probes within one conversation are correlated** (not
-independent replicates). The confirmatory analysis is a mixed-effects model; here
-we approximate its key input -- the number of independent *conversations*
-(clusters) needed -- via a clustered bootstrap-style simulation.
-
-This produces a planning number, not a result. All inputs are assumptions to be
-refined from pilot variance.
-"""
+"""Simulation-based power analysis (offline, pure stdlib)."""
 
 from __future__ import annotations
 
@@ -30,9 +19,7 @@ class PowerResult:
 
 def _simulate_arm(rng: random.Random, n_conv: int, p: float, probes_per_conv: int,
                   cluster_sd: float) -> List[float]:
-    """One arm: n_conv conversations, each with a conversation-level random
-    offset (cluster_sd) applied to the base accuracy p, then probes_per_conv
-    correlated Bernoulli draws. Returns per-conversation mean accuracies."""
+    """One arm"""
     out = []
     for _ in range(n_conv):
         offset = rng.gauss(0, cluster_sd)
@@ -46,9 +33,7 @@ def estimate_power(*, baseline_acc: float = 0.6, effect: float = 0.15,
                    n_conversations: int = 30, probes_per_conv: int = 4,
                    cluster_sd: float = 0.15, alpha: float = 0.05,
                    n_sims: int = 2000, seed: int = 0) -> PowerResult:
-    """Power to detect a two-arm difference of ``effect`` in higher-order accuracy,
-    treating each CONVERSATION (not each probe) as the unit, via a permutation
-    test per simulation. Clustering is modelled by a conversation-level offset."""
+    """Power to detect a two-arm difference of ``effect`` in higher-order accuracy,"""
     rng = random.Random(seed)
     detections = 0
     for _ in range(n_sims):
@@ -72,12 +57,7 @@ def estimate_power(*, baseline_acc: float = 0.6, effect: float = 0.15,
 
 def power_grid(effects=(0.1, 0.15, 0.2, 0.3), cluster_sds=(0.05, 0.15, 0.25),
                n_conversations=30, probes_per_conv=4, n_sims=400, seed=0) -> dict:
-    """Power across a grid of (effect, cluster_sd) assumptions at a fixed N.
-
-    Makes the dependence on ASSUMPTIONS explicit rather than committing to one N.
-    The prior '40 per arm' holds only at effect≈0.2, cluster_sd≈0.15; smaller
-    effects or larger clustering need many more conversations.
-    """
+    """Power across a grid of (effect, cluster_sd) assumptions at a fixed N."""
     out = {}
     for sd in cluster_sds:
         for eff in effects:

@@ -1,11 +1,4 @@
-"""Reanalyse recorded real-model sessions under the three evaluation targets and
-the three acceptance policies. Pure offline: consumes JSONL SessionLogs and the
-deterministic oracle; makes no model calls.
-
-Used to re-score the 24 Claude Sonnet responses without re-running them, and to
-produce the oracle-sensitivity analysis (Task 4) and cross-perspective alignment
-(Task 2).
-"""
+"""Reanalyse recorded real-model sessions under the three evaluation targets and"""
 
 from __future__ import annotations
 
@@ -54,17 +47,12 @@ def warrant_by_policy(session: dict) -> Dict[str, List[WarrantOutcome]]:
 
 
 def alignment(session: dict) -> Dict[str, object]:
-    """Cross-perspective alignment for one session (Task 2).
-
-    All probes are elicited at the SAME final state over the SAME event history,
-    so the compared propositions share time, history, and epistemic target
-    (documented, not assumed). Returns the four quantities and two comparisons.
-    """
+    """Cross-perspective alignment for one session (Task 2)."""
     idx = {(p["agent"], p["path"]): p["agent_value"] for p in session["probes"]}
     a_attr_b = idx.get(("A", "AB"))            # A's attribution of B's belief
     b_elicited = idx.get(("B", "B"))           # B's directly elicited belief
-    b_attr_a_attr_b = idx.get(("B", "BAB"))    # B's attribution of A's attribution of B
-    a_elicited_attr_b = a_attr_b               # A's elicited attribution of B (same probe)
+    b_attr_a_attr_b = idx.get(("B", "BAB"))
+    a_elicited_attr_b = a_attr_b
     return {
         "scenario": session["scenario_id"],
         "A_attributes_B": a_attr_b,
@@ -76,7 +64,7 @@ def alignment(session: dict) -> Dict[str, object]:
         # does B correctly predict A's attribution of B?
         "B_predicts_A_attribution": (
             b_attr_a_attr_b == a_elicited_attr_b) if b_attr_a_attr_b and a_elicited_attr_b else None,
-        "same_time_history_target": True,  # single final-state elicitation over one history
+        "same_time_history_target": True,
     }
 
 

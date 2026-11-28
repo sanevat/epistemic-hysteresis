@@ -1,20 +1,4 @@
-"""Sampling-noise calibration for the H1/H2 timing experiment (offline).
-
-Estimates, from the EXISTING Claude Sonnet records only (frozen pilot run 0,
-exact-repeat run 1, held-out), the quantities the power simulation needs:
-
-* error rate on tie-UNKNOWN belief questions (the primary class);
-* same-history disagreement on that class, and the disagreement expected if
-  responses were independent Bernoulli draws with the observed error rate;
-* between-probe-position heterogeneity (method of moments from the two
-  same-history runs);
-* between-item heterogeneity (method of moments across items);
-* error rates of the secondary classes (first-order, non-tie belief,
-  knowledge) and the overall exact-repeat disagreement.
-
-Probability-scale method-of-moments estimates are crude with 8-20 items; the
-power analysis therefore uses them as a central scenario and brackets them.
-"""
+"""Sampling-noise calibration for the H1/H2 timing experiment (offline)."""
 
 from __future__ import annotations
 
@@ -92,13 +76,11 @@ def calibrate() -> Dict[str, object]:
         "both_wrong": sum(a["error"] == 1 and b["error"] == 1 for a, b in tp),
         "expected_both_correct_iid": len(tp) * (1 - pt) ** 2,
         "expected_both_wrong_iid": len(tp) * pt ** 2}
-    # between-position variance (prob scale): var of position means minus binomial part
     means = [(a["error"] + b["error"]) / 2 for a, b in tp]
     var_obs = statistics.pvariance(means)
     binom = statistics.fmean(m * (1 - m) for m in means) / 1.0  # unbiased: p(1-p)/(n-1) with n=2
     sigma2_pos = max(0.0, var_obs - binom)
     out["sigma_position_prob_scale"] = sigma2_pos ** 0.5
-    # between-item variance on the tie-belief class (all datasets)
     it = defaultdict(list)
     for r in tie:
         it[(r["dataset"], r["item"])].append(r["error"])

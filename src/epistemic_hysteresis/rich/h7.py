@@ -1,27 +1,4 @@
-"""H7 -- memory and epistemic hysteresis in live two-agent sessions.
-
-Question: given IDENTICAL evidence, does an agent that remembers its own earlier
-turns (its moves and the reasoning it wrote) answer higher-order belief
-questions differently from an agent that re-reads its history from scratch?
-
-Two arms of the same live session (H6 Part II protocol, ``rich/live.py``):
-
-  S  stateless (= H6 Part II): every move and every probe is a fresh call that
-     receives the agent's full observation list.
-  M  memory: each agent keeps ONE Claude Code conversation for the session
-     (``agents/threads.py``); each move is the next turn of it, so the agent
-     also sees its own earlier replies. Probes are asked on a FORK of the
-     thread, which cannot change the agent's later moves.
-
-The prompt of every call is BYTE-IDENTICAL across arms (same ``action_prompt``,
-same ``render_method`` probe, same per-request system text). In a compliant
-session the observation history is identical too (the run is designed and
-delivery is normalized). The only difference is the agent's own earlier turns in
-context, so an answer difference between arms is caused by memory.
-
-This module holds the frozen design (schedule), the arm dispatch, and the
-pre-registered analysis. No model is called here.
-"""
+"""H7 -- memory and epistemic hysteresis in live two-agent sessions."""
 
 from __future__ import annotations
 
@@ -38,26 +15,21 @@ from .runner import item_wrong
 H7_SEED = SEED + 700
 ARMS = ("S", "M")
 REPLICATES = 2
-CELL_WEIGHT = {"Mp": 0.5, "Mm": 0.25, "Me": 0.25}        # as H6 BA: UNKNOWN-always or TRUE-always = 0.5
+CELL_WEIGHT = {"Mp": 0.5, "Mm": 0.25, "Me": 0.25}
 MARGIN = 0.20                                             # equivalence margin, as H6
 N_BOOT = 20000
 METHODS = L.LIVE_METHODS                                  # S0, PAER
 
 
-# --------------------------------------------------------------------------- #
-# Design
-# --------------------------------------------------------------------------- #
 def test_families(fams: Sequence[dict], live_design: dict) -> List[str]:
-    """Confirmatory families: the H6 families that no H6 live stage uses."""
+    """Confirmatory families"""
     used = set(live_design["families"]) | set(live_design["pilot_families"])
     return sorted(f["family_id"] for f in fams if f["family_id"] not in used)
 
 
 def schedule(fams: Sequence[dict], family_ids: Sequence[str], arms: Sequence[str] = ARMS,
              replicates: int = REPLICATES, model: str = "claude", seed: int = H7_SEED) -> List[dict]:
-    """family x live cell x source role x replicate x arm, one seeded order.
-    Both arms of a (family, cell, source, replicate) unit share every field but
-    the arm, so they are paired."""
+    """family x live cell x source role x replicate x arm, one seeded order."""
     by = {f["family_id"]: f for f in fams}
     out = []
     for fid in family_ids:
@@ -75,14 +47,9 @@ def schedule(fams: Sequence[dict], family_ids: Sequence[str], arms: Sequence[str
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Arm dispatch: S -> stateless adapters, M -> persistent threads
-# --------------------------------------------------------------------------- #
 def arm_actors(arm_of: Dict[str, str], stateless: Tuple[Callable, Callable], threads: Dict[str, object],
                act_system: str, probe_system: Optional[str]) -> Tuple[Callable, Callable, Callable]:
-    """(act, probe, finish). ``threads[model]`` is a :class:`ClaudeThreads` (or a
-    test double with send/fork/close_session/close_all). ``finish`` releases every
-    thread; threads of a session are also released when the next session starts."""
+    """(act, probe, finish)."""
     s_act, s_probe = stateless
     current = {"session": None}
 
@@ -110,9 +77,6 @@ def arm_actors(arm_of: Dict[str, str], stateless: Tuple[Callable, Callable], thr
     return act, probe, finish
 
 
-# --------------------------------------------------------------------------- #
-# Analysis (pre-registered; see docs/h7_preregistration.md)
-# --------------------------------------------------------------------------- #
 def _score(s: dict, role: str, method: str) -> Optional[float]:
     """1 compliant and correct; 0 compliant and wrong, or noncompliant; None technical failure."""
     if s.get("technical_failure"):
@@ -194,7 +158,7 @@ def contrast(sessions: Sequence[dict], role: str, method: str, fn: Callable = _s
 
 
 def discordance(sessions: Sequence[dict], role: str = "recipient", method: str = "S0") -> dict:
-    """Paired units, both arms compliant: how often the answers differ, and in which direction."""
+    """Paired units, both arms compliant"""
     by = defaultdict(dict)
     for s in sessions:
         if s["compliant"] and not s.get("technical_failure"):
@@ -228,10 +192,7 @@ def holm(ps: Sequence[Optional[float]]) -> List[Optional[float]]:
 
 
 def analyze(sessions: Sequence[dict]) -> dict:
-    """H7a (co-primary, Holm over the two): memory effect on the recipient's
-    depth-3 answer under S0 (stateless S0 is near floor in Mm/Me, so this arm can
-    show mainly a benefit) and under PAER (stateless PAER is near ceiling, so it
-    can show mainly a harm)."""
+    """H7a (co-primary, Holm over the two)"""
     prim = {"S0": contrast(sessions, "recipient", "S0"), "PAER": contrast(sessions, "recipient", "PAER")}
     adj = holm([prim["S0"]["p_two_sided"], prim["PAER"]["p_two_sided"]])
     for (m, c), pa in zip(prim.items(), adj):
@@ -253,13 +214,9 @@ def analyze(sessions: Sequence[dict]) -> dict:
     }
 
 
-# --------------------------------------------------------------------------- #
-# Power (simulation; descriptive planning aid, frozen before data)
-# --------------------------------------------------------------------------- #
 def power(n_fam: int, baseline: Dict[str, float], delta_mm_me: float, n_per_cell: int = 2 * REPLICATES,
           sims: int = 400, seed: int = H7_SEED) -> float:
-    """P(decision is SUPPORTED_*) when memory shifts Mm/Me accuracy by ``delta``.
-    ``baseline`` = stateless per-cell accuracy, e.g. from the II-A pilot."""
+    """P(decision is SUPPORTED_*) when memory shifts Mm/Me accuracy by ``delta``."""
     rng = random.Random(seed)
     hits = 0
     for _ in range(sims):

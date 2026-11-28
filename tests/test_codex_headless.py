@@ -1,4 +1,4 @@
-"""Offline tests for the Codex (GPT) headless adapter. No subprocess, no network."""
+"""Offline tests for the Codex (GPT) headless adapter."""
 
 import json
 
@@ -114,7 +114,7 @@ def test_runner_stops_on_usage_limit_and_leaves_conversation_rerunnable(tmp_path
     raw = [json.loads(l) for l in open(res["raw.jsonl"], encoding="utf-8")]
     assert ses == [c.conv_id for c in convs[:2]] and len(raw) == 2 and not any(r["error"] for r in raw)
     done = runner.ledger_conversations(cfg.ledger_path, "h6-q")
-    assert convs[2].conv_id not in done                               # NOT burned as a failed conversation
+    assert convs[2].conv_id not in done
     rest = cfg.model_copy(update={"conversations": convs[2:]})       # resume after the reset
     try:
         r2 = runner.run(rest, str(tmp_path / "b"), approve_spend=True,

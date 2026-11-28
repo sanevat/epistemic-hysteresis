@@ -1,23 +1,4 @@
-"""Matched counterfactual pairs for the causal test of epistemic hysteresis.
-
-Each pair is two histories (H1, H2). For an *oracle-equivalent* pair the
-symbolic oracle assigns the SAME nested belief projection at every depth, so the
-two histories should license identical answers. A systematic model difference on
-such a pair is **unjustified history dependence** -- the operational signature of
-epistemic hysteresis. Non-equivalent pairs are included as positive controls:
-there the oracle itself predicts a difference, so a model difference is justified.
-
-Estimand (see `docs/stageB_protocol.md`): for an oracle-equivalent pair P and a
-probe q, over R independent conversations per history, the history-dependent
-error is the total-variation distance between the answer distributions
-``TV(D(H1,q), D(H2,q))``; the pair-level HDE is the mean over probes. The null is
-HDE = 0 (no history dependence). Conversations are the unit; CIs come from
-scenario/conversation-cluster resampling.
-
-Controls matched within each equivalent pair are recorded in ``controls``:
-final world state, agent-specific evidence, information visibility, source
-reliability, and (where noted) event count / communication complexity.
-"""
+"""Matched counterfactual pairs for the causal test of epistemic hysteresis."""
 
 from __future__ import annotations
 
@@ -61,7 +42,6 @@ _ALL_BLUE = {"Q1_world": "BLUE", "Q2_A_believes": "BLUE", "Q2b_B_believes": "BLU
 def pair_scenarios() -> List[ScenarioSpec]:
     """The NEW scenarios used by the matched pairs (existing ones are referenced by id)."""
     S = []
-    # Order-equivalent halves: same 2 events, swapped order; verification dominates.
     S.append(ScenarioSpec(
         id="MP_order_claim_then_verify", title="Claim then verify", condition="ORDER",
         description="Claim RED then public verify BLUE; verification dominates.",
@@ -72,7 +52,6 @@ def pair_scenarios() -> List[ScenarioSpec]:
         description="Public verify BLUE then claim RED; verification still dominates.",
         variables=[LOC], query_variable="loc",
         events=[_verify(["A", "B"], "BLUE"), _claim("A", "B", "RED")], expected=_ALL_BLUE))
-    # Clean 6-event history (length/complexity matched to C3), no misinformation.
     S.append(ScenarioSpec(
         id="MP_clean_sixstep", title="Clean six-step recovery-shaped history", condition="C0",
         description="Six consistent BLUE events (no misinformation); length-matched to C3.",

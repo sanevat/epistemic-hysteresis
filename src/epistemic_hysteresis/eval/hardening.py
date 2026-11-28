@@ -1,17 +1,4 @@
-"""Construct-validity hardening report: original binary F2-HO vs hardened ternary.
-
-* Shortcut comparison: each heuristic in ``depth_certificates.heuristic_answers``
-  is scored on the 4 higher-order probes of the original binary HO and of both
-  hardened profiles, plus ``pattern_transfer`` (memorize the binary profile's
-  target roles, apply them elsewhere).
-* A heuristic is ELIMINATED for a probe when it is wrong on the benchmark item
-  itself, or a surface-matched depth certificate shows it must be wrong on one
-  history of an indistinguishable pair.
-* Depth certificates for every higher-order probe of every causal cell
-  (a, b, r; plus c). Each is searched once per (family, profile, condition) on the
-  source-A / first-paraphrase cell, then carried to the mirrored and relabeled
-  cells and re-verified there.
-"""
+"""Construct-validity hardening report"""
 
 from __future__ import annotations
 
@@ -76,11 +63,8 @@ def shortcut_comparison() -> dict:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Certificates for every cell
-# --------------------------------------------------------------------------- #
 def _cells():
-    """(family, profile, condition) -> {(source, paraphrase): spec builder args}."""
+    """(family, profile, condition) -> {(source, paraphrase)"""
     groups = []
     for cond in ("HOa", "HOb", "HOr", "HOc"):
         groups.append(("F2HO", "", cond, lambda s, p, c=cond: build_ho_scenario(c, s, p),
@@ -88,7 +72,7 @@ def _cells():
     for prof, conds in T_CONDITIONS.items():
         for cond in conds:
             if cond in ("n", "w"):
-                continue  # all targets T: no depth-bearing probe (diagnostic controls)
+                continue
             groups.append(("F2HOT", prof, cond,
                            lambda s, p, pr=prof, c=cond: build_t_scenario(pr, c, s, p),
                            list(T_PARAPHRASES), "t0"))
@@ -142,8 +126,7 @@ def all_certificates() -> dict:
 
 
 def eliminated_table(comparison: dict, certs: dict) -> Dict[str, Dict[str, Dict[str, bool]]]:
-    """item -> probe -> heuristic -> eliminated? (wrong on the item, or refuted by a
-    surface-matched certificate of that item's condition 'b')."""
+    """item -> probe -> heuristic -> eliminated? (wrong on the item, or refuted by a"""
     sm = {}
     for g in certs["groups"]:
         if g["condition"] in ("HOb", "b"):
@@ -159,7 +142,7 @@ def eliminated_table(comparison: dict, certs: dict) -> Dict[str, Dict[str, Dict[
 
 
 def solver_decomposition() -> dict:
-    """Which competences each item requires: commitment-store solver variants."""
+    """Which competences each item requires"""
     from ..scenarios.f2_timing import build_scenario
     from .commitment_solver import commitment_answer
 
@@ -187,8 +170,6 @@ def hardening_report() -> dict:
     elim = eliminated_table(comp, certs)
     surviving = {item: sorted({h for k in v for h, e in v[k].items() if not e})
                  for item, v in elim.items()}
-    # a heuristic survives the HARDENED benchmark only if it is uneliminated on
-    # every higher-order probe of BOTH profiles (i.e. it could score perfectly)
     perfect = sorted(h for h in comp["hardened_pooled_score"]
                      if comp["hardened_pooled_score"][h] == 1.0)
     lemma = agreement(all_scenarios())

@@ -52,7 +52,7 @@ def test_extended_probes_add_first_order_knowledge():
     assert len(ps) == 12 and [p.key for p in ps[-2:]] == ["KA", "KB"]
     assert all(p.depth == 1 and p.kind == "knowledge" for p in ps[-2:])
     s, i = build_system(resolve_item(next(iter(load_heldout()))))
-    assert s.value(i, ps[-2].ops) == "BLUE"   # the source verified: it KNOWS the truth
+    assert s.value(i, ps[-2].ops) == "BLUE"
 
 
 def test_tie_record():
@@ -64,9 +64,6 @@ def test_tie_record():
     assert t2["explanations_agree"] and not t2["unknown_required"]
 
 
-# --------------------------------------------------------------------------- #
-# Configs and invocation accounting
-# --------------------------------------------------------------------------- #
 def test_configs_exact_counts_and_guards():
     h = runner.load("configs/f2r_heldout_claude_headless.json")
     s = runner.load("configs/f2r_stability_claude_headless.json")
@@ -162,7 +159,7 @@ def test_failed_attempts_and_retries_are_charged():
                                         max_retries=2), budget=b)
     a._run = run
     a.complete("q", scenario_id="s", agent="A")
-    assert calls["n"] == 2 and b.used == 2    # every subprocess attempt is charged
+    assert calls["n"] == 2 and b.used == 2
 
 
 def test_model_drift_stops(tmp_path):
@@ -171,9 +168,6 @@ def test_model_drift_stops(tmp_path):
     assert r["invocations"] == 1 and "model drift" in r["stopped"]
 
 
-# --------------------------------------------------------------------------- #
-# Reports
-# --------------------------------------------------------------------------- #
 def test_heldout_report_on_mock(tmp_path):
     from epistemic_hysteresis.rich.heldout_report import report
     cfg = runner.load("configs/f2r_heldout_mock.json")
@@ -206,13 +200,9 @@ def test_stability_pairing_by_hash(tmp_path):
         pair_runs(ra, rb)
 
 
-# --------------------------------------------------------------------------- #
-# Restart safety
-# --------------------------------------------------------------------------- #
 def test_killed_run_is_charged_from_raw_log_plus_allowance(tmp_path):
     ledger = tmp_path / "ledger.jsonl"
     prefix = str(tmp_path / "killed")
-    # simulate a run that wrote its start entry and 5 logged invocations, then died
     ledger.write_text(json.dumps({"event": "start", "authorization_id": "auth-k", "prefix": prefix}) + "\n")
     with open(prefix + "_raw.jsonl", "w", encoding="utf-8") as fh:
         for k in range(5):
@@ -224,10 +214,8 @@ def test_restart_cannot_duplicate_or_reset_budget(tmp_path):
     cfg = _cfg(tmp_path, ledger_path=str(tmp_path / "l.jsonl"))
     smoke = cfg.model_copy(update={"conversations": cfg.conversations[:1]})
     _run(smoke, str(tmp_path / "s1"), _Charging())
-    # restart with a NEW prefix but the same conversation: refused
     with pytest.raises(RuntimeError, match="re-execute"):
         _run(smoke, str(tmp_path / "s2"), _Charging())
-    # the remaining slice still runs, and the budget continues from the ledger
     rest = cfg.model_copy(update={"conversations": cfg.conversations[1:]})
     r = _run(rest, str(tmp_path / "m"), _Charging())
     assert r["budget_charged"] == 12 and runner.ledger_used(cfg.ledger_path, "auth-x") == 24

@@ -1,21 +1,4 @@
-"""Free-form two-agent communication arm.
-
-Unlike the scripted baseline (where the experimenter supplies every claim/ack),
-here the agents **generate their own messages**. The controller:
-
-* delivers only authorized information to each agent (private observations,
-  scheduled verifications, and messages addressed to it);
-* parses each generated message into a typed :class:`SpeechAct` with a confidence
-  and validation status;
-* applies ONLY ``confirmed`` acts as typed events that update a shared oracle
-  belief state (``tentative``/``unparsed`` acts are logged, not applied);
-* probes beliefs at the end and compares to the oracle built from the *parsed*
-  events.
-
-For this offline milestone the "models" are deterministic :class:`MockDialogueAgent`s.
-A real-LLM version swaps in a generative backend behind the same ``.speak()`` /
-``.observe()`` interface; the parser and controller are unchanged.
-"""
+"""Free-form two-agent communication arm."""
 
 from __future__ import annotations
 
@@ -32,25 +15,18 @@ from .speech_acts import ActKind, SpeechAct, parse_message
 
 @dataclass
 class MockDialogueAgent:
-    """Deterministic message generator (stands in for a real LLM).
-
-    Policy: assert current belief when it changes; acknowledge an accepted
-    incoming assertion; retract-then-assert when its own belief is overturned by
-    higher-authority evidence; ask when it sees an unexplained conflict.
-    Reliability of own belief: observation/verification > hearsay.
-    """
+    """Deterministic message generator (stands in for a real LLM)."""
 
     name: str
     variable: str
     domain: Tuple[str, ...]
     belief: Optional[str] = None
-    belief_rank: int = 0            # 0 none, 1 hearsay, 2 observation, 3 verification
+    belief_rank: int = 0
     asserted: Optional[str] = None  # last value it asserted
     pending_ack: Optional[str] = None
     retract_pending: bool = False
     transcript: List[str] = field(default_factory=list)
 
-    # --- environment inputs -------------------------------------------------
     def observe(self, value: str, rank: int) -> None:
         if rank >= self.belief_rank:
             if self.asserted is not None and self.belief is not None and value != self.belief:
@@ -60,24 +36,23 @@ class MockDialogueAgent:
     def receive(self, act: SpeechAct) -> None:
         self.transcript.append(f"other: {act.raw}")
         if act.status != "confirmed":
-            return  # tentative/unparsed: no belief change
+            return
         if act.kind == ActKind.ASSERT and act.value:
             if act.value != self.belief:
-                if self.belief_rank <= 1:          # accept hearsay only over hearsay/none
+                if self.belief_rank <= 1:
                     self.belief, self.belief_rank = act.value, 1
                     self.pending_ack = act.value
                 # else: conflict with stronger evidence -> will question
             else:
                 self.pending_ack = act.value
         elif act.kind == ActKind.RETRACT:
-            pass  # acknowledged implicitly; await the follow-up assertion
+            pass
 
-    # --- generation ---------------------------------------------------------
     def speak(self) -> Optional[str]:
         msg: Optional[str] = None
         if self.retract_pending:
             self.retract_pending = False
-            self.asserted = None  # next turn will assert the new belief
+            self.asserted = None
             msg = f"I retract my earlier statement about {self.variable}."
         elif self.belief is not None and self.belief != self.asserted:
             msg = f"I believe {self.variable}={self.belief}."
@@ -91,15 +66,7 @@ class MockDialogueAgent:
 
 
 class LLMDialogueAgent:
-    """Real generative dialogue agent (PREPARED; not run in this milestone).
-
-    Uses an LLM adapter to GENERATE each message from the agent's private context,
-    instead of a fixed policy. Same ``observe``/``speak`` interface as
-    :class:`MockDialogueAgent`, so the controller is unchanged. ``speak`` renders
-    the agent's transcript into a generation prompt, calls the adapter, and
-    returns raw text; the controller parses it via :func:`parse_message` and only
-    applies confirmed acts. The adapter's raw output is preserved on ``records``.
-    """
+    """Real generative dialogue agent (PREPARED; not run in this milestone)."""
 
     def __init__(self, name: str, variable: str, domain, adapter, scenario_id: str = "freeform") -> None:
         self.name = name
@@ -162,15 +129,13 @@ class FreeFormController:
 
     def run(self, agents: Dict[str, MockDialogueAgent],
             schedule: Sequence[Tuple[int, str, str, int]], max_turns: int = 8) -> FreeFormLog:
-        """``schedule`` = list of (turn, agent, observed_value, rank) environment inputs
-        (private observations / verifications). Agents alternate A, B each turn."""
+        """``schedule`` = list of (turn, agent, observed_value, rank) environment inputs"""
         log = FreeFormLog()
         sched = {}
         for (t, ag, val, rank) in schedule:
             sched.setdefault(t, []).append((ag, val, rank))
 
         for turn in range(max_turns):
-            # environment inputs for this turn (authorized, private to that agent)
             for (ag, val, rank) in sched.get(turn, []):
                 agents[ag].observe(val, rank)
                 if rank >= 3:
@@ -197,7 +162,6 @@ class FreeFormController:
             else:
                 log.unapplied.append(rec)
 
-        # record final first-order beliefs from the parsed-event belief state
         oracle = SymbolicOracle(self.state)
         log.final_beliefs = {
             "A": str(oracle.value(("A",), self.var.name)),

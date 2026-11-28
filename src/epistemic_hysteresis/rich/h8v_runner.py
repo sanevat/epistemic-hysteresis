@@ -1,20 +1,4 @@
-"""H8-V hook into the frozen runner. Additive and run-time only; no frozen file is edited.
-
-``runner.py``, ``heldout.py`` and ``protocol.py`` are recorded in the H8 and H8-R
-manifests and must not change. ``install()`` therefore extends them at run time,
-for the current process only:
-
-- it registers the new vocabularies t11–t14 (``h8v_design.register_surfaces``);
-- ``runner.resolve_item`` resolves ``H8V_`` cell names from
-  ``configs/h8v_families.json`` and delegates every other name to the frozen
-  resolver unchanged;
-- ``runner.Conversation.render`` renders PAER2, REC and LVL with ``paer_v2``
-  and delegates every other method to the frozen ``render`` unchanged.
-
-``scripts/h8v_verify.py`` re-renders all 1,200 H8-R prompts with the hook
-installed and checks that every sha256 equals the H8-R manifest, so the hook
-cannot change an earlier prompt.
-"""
+"""H8-V hook into the frozen runner."""
 
 from __future__ import annotations
 

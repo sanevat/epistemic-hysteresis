@@ -1,30 +1,4 @@
-"""H8-R: reduced, EXPLORATORY Claude evaluation drawn from the frozen H8 schedule.
-
-Nothing here creates or edits a prompt. H8-R is a fixed subset of the
-conversations in ``configs/h8_claude.json`` (H8 freeze ``1d2cff7``):
-- every selected conversation dict is byte-identical to the frozen one;
-- the relative order of the frozen randomized schedule is kept;
-- therefore every prompt equals a prompt of the H8 manifest, which is certified
-  and isolation-checked, and every target equals the oracle.
-
-GPT-6 Astra has already answered the same conversations (results/h8_gpt_astra_s1),
-so the Claude-GPT comparison is on identical prompts.
-
-Selection (15 families, both roles, cells p and m, layout a = early correction):
-
-| arm | depths | replicates | foil (m cells) | calls |
-|---|---|---|---|---|
-| S0\\|a | 3, 5 | r0, r1 | yes | 360 |
-| PAER11\\|a | 3, 5 | r0, r1 | yes | 360 |
-| E\\|a | 3, 5 | r0 | yes | 180 |
-| A1\\|a | 3, 5 | r0 | yes | 180 |
-| S0\\|b (delayed, hysteresis, secondary) | 5 | r0 | no | 60 |
-| S0\\|a_repeat (exact-repeat placebo, secondary) | 5 | r100 | no | 60 |
-| **total** | | | | **1,200** |
-
-Why depths 3 and 5 only: the asked agent is the recipient at both
-(docs/h8_depth_role_confound.md); depth 4 is the source and is confounded.
-"""
+"""H8-R"""
 
 from __future__ import annotations
 

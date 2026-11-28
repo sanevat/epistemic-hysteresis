@@ -1,34 +1,4 @@
-"""Matched Claude-GPT comparison on the same 24 H6 families (EXPLORATORY).
-
-    python scripts/h6_part1_compare.py [--out results/h6_part1_compare.json]
-
-Not part of the pre-registered decisions. The only pre-registered
-between-model test is the heterogeneity of the H6a effect, which
-``eh h6-analyze`` already computes (``across_models.heterogeneity_of_H6a_effect``).
-The contrasts here re-use the frozen metric code without modification:
-``rich.h5_analysis.tidy``/``family_metric``/``diff`` and the frozen
-``rich.h1_analysis._summary`` (family sign-flip + family bootstrap, seed 0).
-No new method, baseline or metric is introduced: all contrasts are built
-from the six frozen methods (S0, U, C, E, A1, PAER) and J_M.
-
-Unit of inference: the family (paired across models: the same family under
-the same prompt bytes for both models). The probes within a family are never
-treated as independent.
-
-Contrasts, per family f, claude minus gpt_astra:
-  S0 level         J_M(S0)                       deficit size
-  H6a effect       J_M(PAER) - J_M(S0)           (= frozen heterogeneity test)
-  ledger           J_M(PAER) - J_M(A1)           what the evidence ledger adds
-  hint gap         J_M(PAER) - J_M(E)            what PAER adds over a one-paragraph hint
-  instructions     J_M(A1) - J_M(S0)             what PAER's instructions without the ledger recover
-  hint             J_M(E) - J_M(S0)
-Holm over these six (exploratory family). Each is also given within the
-new_structure (6) and new_surface (18) blocks, descriptively.
-
-Caveat stated in the output: a model at ceiling (J_M = 1 for both PAER and A1)
-has a ledger contribution of exactly 0 by construction; a between-model
-difference then partly reflects where the other model's A1 falls short.
-"""
+"""Matched Claude-GPT comparison on the same 24 H6 families (EXPLORATORY)."""
 
 from __future__ import annotations
 
@@ -48,7 +18,7 @@ from epistemic_hysteresis.rich.h5_analysis import diff, family_metric, tidy   # 
 from epistemic_hysteresis.rich.h6_analysis import load_jsonl         # noqa: E402
 from epistemic_hysteresis.rich.h6_design import load_families        # noqa: E402
 
-CONTRASTS = {  # name: (a, b) -> J_M(a) - J_M(b); b None -> level of a
+CONTRASTS = {
     "S0_level": ("S0", None),
     "H6a_effect_PAER_minus_S0": ("PAER", "S0"),
     "ledger_PAER_minus_A1": ("PAER", "A1"),

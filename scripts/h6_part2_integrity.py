@@ -1,14 +1,4 @@
-"""Post-run integrity check of Stage II-B (no model call).
-
-    python scripts/h6_part2_integrity.py --segments s1,s2 [--out results/h6_part2_integrity.txt]
-
-Checks: session rows unique; sessions run in the frozen order with no gap (the
-union of segments is a prefix of the schedule, minus nothing); every scheduled
-session present; every raw call belongs to a scheduled session; every logged
-move / probe prompt re-renders exactly from the agent's own prefix (hence
-isolation and frozen wording); genuine exchange in compliant sessions; served
-model strings as pinned; attempts within the authorized cap.
-"""
+"""Post-run integrity check of Stage II-B (no model call)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""scripts/h6_part1_run.py: resume point and failure watcher (offline)."""
+"""scripts/h6_part1_run.py"""
 import importlib.util
 import json
 from pathlib import Path

@@ -1,7 +1,0 @@
-contrast,mean,lo,hi,n_units,p_signflip_two_sided,method,kind,decision,p_holm
-pair-type effect delta (S0) [H6p],-0.046875,-0.09375,0.0,4,0.5,S0,primary,CONTRADICTED (no pair-type effect within +-0.20),
-pair-type effect delta (PAER),-0.03125,-0.09375,0.0,4,1.0,PAER,secondary,CONTRADICTED (no pair-type effect within +-0.20),
-partner effect on Claude as recipient (S0),-0.09375,-0.1875,0.0,4,0.5,S0,addendum,,1.0
-partner effect on GPT as recipient (S0),0.0,0.0,0.0,4,1.0,S0,addendum,,1.0
-partner effect on Claude as recipient (PAER),-0.0625,-0.1875,0.0,4,1.0,PAER,addendum,,1.0
-partner effect on GPT as recipient (PAER),0.0,0.0,0.0,4,1.0,PAER,addendum,,1.0

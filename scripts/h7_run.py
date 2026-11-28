@@ -1,17 +1,4 @@
-"""H7 (memory and hysteresis): freeze, run, analyze.
-
-  python scripts/h7_run.py prepare                      # write schedules + manifest (no model calls)
-  python scripts/h7_run.py run --stage dev  [--execute] [--slice a:b] [--prefix P]
-  python scripts/h7_run.py run --stage test [--execute] [--slice a:b] [--prefix P]
-  python scripts/h7_run.py analyze --sessions f1.jsonl[,f2.jsonl] --out results/h7_results.json
-
-Stages (docs/h7_experiment_protocol.md): dev = memory arm only on the 4 H6
-compliance-pilot families (exploratory, checks the memory mechanics); test = both
-arms on the 8 H6 families no H6 live stage uses (confirmatory). Each stage has
-its own ledger authorization and a hard attempt cap of planned x 1.1.
-Watcher: 3 consecutive technical failures stop the run (the Claude usage limit
-shows only as ``exit 1``); unrun sessions are resumed with --slice.
-"""
+"""H7 (memory and hysteresis)"""
 
 from __future__ import annotations
 
@@ -62,7 +49,7 @@ def prepare(_a) -> int:
                              "planned_calls_max": planned, "hard_cap_attempts": int(planned * PREP.CAP_FACTOR),
                              "authorization_id": f"h7-{st}"}
     base = {"Mp": 1.0, "Mm": 0.125, "Me": 0.0}                    # stateless S0, II-A pilot (Claude)
-    ceil = {"Mp": 1.0, "Mm": 1.0, "Me": 1.0}                      # stateless PAER, II-A pilot (Claude)
+    ceil = {"Mp": 1.0, "Mm": 1.0, "Me": 1.0}
     man["power_unadjusted"] = {
         "assumption": "stateless per-cell accuracy from the II-A Claude pilot; 8 families; 4 obs per cell/arm",
         "S0_memory_helps": {str(dl): h7.power(8, base, dl, sims=300) for dl in (0.25, 0.5)},

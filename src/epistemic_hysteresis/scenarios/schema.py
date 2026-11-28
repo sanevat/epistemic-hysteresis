@@ -1,15 +1,4 @@
-"""Typed, serializable scenario schema (Pydantic) + deterministic construction.
-
-A :class:`ScenarioSpec` is a fully declarative, JSON-serializable description of
-a scenario: its variables and world state, an ordered list of :class:`EventSpec`
-updates, the query variable/agents, and (for hand-verified scenarios) the
-*expected* oracle answers. :func:`build_oracle` realizes a spec deterministically
-into a belief state + :class:`SymbolicOracle`.
-
-Pydantic is used here (the external-facing schema layer) for validation and
-(de)serialization. The formal core it drives remains pure standard library, so
-the oracle and its tests run with no third-party dependency.
-"""
+"""Typed, serializable scenario schema (Pydantic) + deterministic construction."""
 
 from __future__ import annotations
 
@@ -37,7 +26,7 @@ class VariableSpec(BaseModel):
 
 
 class EventSpec(BaseModel):
-    """Declarative event. ``ref`` names it so a later RETRACTION can target it."""
+    """Declarative event."""
 
     kind: EventKind
     ref: Optional[str] = None
@@ -47,10 +36,8 @@ class EventSpec(BaseModel):
     audience: Optional[List[str]] = None  # explicit witness set
     variable: Optional[str] = None
     value: Optional[str] = None
-    target: Optional[str] = None         # RETRACTION: ref of the targeted event
-    acknowledges: Optional[str] = None   # ref of the claim this ack/reply depends on
-    # Optional rendered content (e.g. "loc=RED" for a RETRACTION, naming what was
-    # withdrawn). Prompt-only: no effect on the formal update. Unset = old wording.
+    target: Optional[str] = None
+    acknowledges: Optional[str] = None
     note: Optional[str] = None
 
     def realize(self, factory: EventFactory, all_agents: Tuple[str, ...],
@@ -98,15 +85,10 @@ class ScenarioSpec(BaseModel):
     query_variable: str
     agent_a: str = "A"
     agent_b: str = "B"
-    # Expected oracle answers for Q1..Q5 (+Q2b), for hand-verified scenarios.
     expected: Dict[str, str] = Field(default_factory=dict)
-    # Optional Q6 decision rule: an epistemic formula; the action is taken iff
-    # it holds in the final oracle state.
     action_formula: Optional[str] = None
     action_if_true: Optional[str] = None
     action_if_false: Optional[str] = None
-    # Instruction-wording paraphrase index passed to ``render_prompt`` (0 = the
-    # original wording). Constant within a matched pair, varied across pairs.
     prompt_variant: int = 0
 
     @model_validator(mode="after")
@@ -118,7 +100,6 @@ class ScenarioSpec(BaseModel):
             raise ValueError("depth must be >= 1")
         return self
 
-    # -- construction ------------------------------------------------------- #
     def build_state(self, policy=None) -> BeliefState:
         from ..formal.transitions import AcceptancePolicy, apply_event
 

@@ -1,56 +1,4 @@
-"""H8-V: validation of PAER v2 on genuinely unseen families (design; offline; no model call).
-
-Frozen by ``scripts/h8v_freeze.py`` (manifest ``results/h8v_manifest.json``);
-the pre-registration is ``docs/h8v_design.md``. The H8-V run itself needs a
-separate authorization.
-
-Unseen families
----------------
-H8 and H8-R used the 15 H3/H4 structures that are eligible at depths 3, 4 AND
-5. The other 15 structures never appeared in any H8 or H8-R prompt. Screened
-at the role-matched depths 3 and 5 (``screen``), they fall into two groups.
-
-- **9 contrast structures.** Eligible at d3 and d5 in both roles: certified,
-  depth-exact, with a tie in m, early/late equivalent, and inert padding.
-  They were excluded from H8 for one of two reasons:
-  - 6 because of depth 4 alone (target(m) is not UNKNOWN there);
-  - 3 because equalising prompt length with depth 4 needed 4 padding notices
-    at depth 3, one over the limit of 3.
-- **6 control structures.** The recipient verified, reported, and received the
-  reply to its report, so the value stays justified at every depth although
-  the last confirmation is lost: target(m) = target(p) = the true value. The
-  shortcut "a missing confirmation at depth d means UNKNOWN" fails them.
-
-Every item is re-verified with the independent oracle (``h8f_oracle``).
-
-New vocabularies t11–t14 are registered ADDITIVELY at run time
-(``register_surfaces``). ``protocol.py`` is frozen and is not edited. The words
-were checked to occur in no earlier config, source or result file. The
-registration leaves every earlier prompt unchanged; ``scripts/h8v_verify.py``
-re-renders all 1,200 H8-R prompts with it active.
-
-Design (one model; Claude Sonnet 5.5)
--------------------------------------
-- **Contrast families.** 9 structures × 4 new surfaces = 36 families.
-- **Control families.** 6 structures × 2 surfaces = 12 families; each surface
-  is used 3 times.
-- **Arms (methods).**
-  - S0: standard prompt;
-  - PAER11: frozen PAER v1.1;
-  - PAER2: proposed;
-  - REC: PAER2 without the ledger;
-  - LVL: generic level-by-level instruction.
-
-| block | arms | families | cells and probes |
-|---|---|---|---|
-| d5 contrast | PAER2, PAER11, REC, LVL | all 36 | p: main; m: main + foil (depth 4) |
-| d5 contrast | S0 (floor reference) | 2 seeded surfaces per structure (18 families) | as above |
-| d3 guardrail | PAER2 | 36 | as above (foil = depth 2) |
-| d5 controls | all 5 arms | 12 control families | m: main + foil |
-
-Both roles everywhere, early correction, replicate 0. Calls: 864 + 108 + 216
-+ 240 = **1,428**. The seeded order interleaves all arms.
-"""
+"""H8-V"""
 
 from __future__ import annotations
 
@@ -70,7 +18,6 @@ SEED = 20261126
 DEPTHS = (3, 5)
 ARMS = ("S0", "PAER11", "PAER2", "REC", "LVL")
 D5_ARMS_ALL_SURFACES = ("PAER2", "PAER11", "REC", "LVL")
-# New vocabularies (alphabetical domains as in t0-t10); truth / misreading positions vary.
 NEW_VOCAB = {
     "t11": ("bay", ("MAROON", "OCHRE", "TEAL"), "TEAL", "MAROON"),
     "t12": ("gate", ("ALDER", "LARCH", "SPRUCE"), "ALDER", "SPRUCE"),
@@ -94,7 +41,6 @@ def register_surfaces() -> None:
     assert not old & new, "a new vocabulary word is already used by an earlier surface"
 
 
-# --------------------------------------------------------------------------- screening
 def _pads(fam_or_st, source, para="t0"):
     lens = {d: local_len(fam_or_st, d, source, para) for d in DEPTHS}
     m = max(lens.values())
@@ -150,9 +96,8 @@ def screen() -> Dict[str, List[dict]]:
     return out
 
 
-# --------------------------------------------------------------------------- families and items
 def families(scr: Dict[str, List[dict]] = None) -> List[dict]:
-    """H8-V families: contrast structures on all four new surfaces, controls on two."""
+    """H8-V families"""
     register_surfaces()
     scr = scr or screen()
     out = []
@@ -178,7 +123,6 @@ def item_for_cell(name: str, layout: str, source: str, para: str, fams: List[dic
     return cell_item(fam, d, cell, source, para, layout)
 
 
-# --------------------------------------------------------------------------- schedule
 def _conv(fam, d, cell, source, method):
     pad = fam["pad"][source][str(d)]
     probes = [probe_key(d, source)] + ([foil_key(d, source)] if cell == "m" else [])
@@ -225,10 +169,9 @@ def budget(convs: List[dict], cap_factor: float = 1.10, max_retries: int = 2) ->
             "worst_case_attempts_without_cap": calls * max_retries}
 
 
-# --------------------------------------------------------------------------- power
 SD_FAMILY, SD_DEPTH, SD_ARM = 0.5, 0.3, 0.3
-SD_PROMPT = {"calibrated": 3.0, "high_instability": 1.5}      # H8-R calibration (replicate ICC 0.48 / 0.20)
-FLOOR = 0.033                                                 # H8-R Claude acc_m at d5 (PAER v1.1, S0, E)
+SD_PROMPT = {"calibrated": 3.0, "high_instability": 1.5}
+FLOOR = 0.033
 ALPHA = 0.05 / 3
 EQ = 0.20
 
@@ -254,14 +197,7 @@ def _boot(x, rng, n=1000):
 
 def simulate(gain: Dict[str, float], n_struct: int = 9, n_prompts: int = 8, sd_prompt: float = 3.0,
              n_sim: int = 500, seed: int = 0) -> dict:
-    """Decision probabilities for V1-V3 (PAER2 - X on J at d5, X in PAER11, LVL, REC).
-
-    ``gain[arm]`` is the true gain in d5 acc_m over the H8-R floor (acc_p 0.99 for
-    all arms). Units: 9 structures; each structure contributes ``n_prompts``
-    distinct prompts per arm and cell (4 surfaces x 2 roles); one call per prompt.
-    Returns, per comparator, P(positive significant), P(negative significant) and
-    P(CI within +-0.20) -- the inputs of SUPPORTED/BEYOND, HARM/REVERSED and
-    CONTRADICTED/MATCHED."""
+    """Decision probabilities for V1-V3 (PAER2 - X on J at d5, X in PAER11, LVL, REC)."""
     rng = np.random.default_rng(seed)
     arms = ("PAER2", "PAER11", "LVL", "REC")
     res = {k: {"pos": 0, "neg": 0, "equiv": 0} for k in arms[1:]}

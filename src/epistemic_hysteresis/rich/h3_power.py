@@ -1,24 +1,4 @@
-"""H3 simulation-based power analysis (no model data beyond the published anchors).
-
-Generative model (per model, per family f; the family is the unit):
-  * every call answers the oracle target with probability
-        acc_fk = logistic(logit(anchor) + u_f + v_fk),  u ~ N(0, 0.5), v ~ N(0, 0.3),
-    and otherwise one of the two other answers (a fixed 'preferred' error with
-    probability 0.8 -- errors are mostly systematic, as observed in H4-H8 --
-    else the remaining one). This produces realistic exact-repeat discordance
-    (H8 S0 exact repeats: GPT-6 Astra 0.078, Claude Sonnet 5.5 0.05).
-  * H3a effect delta: in the commutative partner order oc, each call is
-    replaced with probability delta_f = delta * exp(w_f), w ~ N(0, 0.3), by an
-    order-driven answer that differs from the call's o0 modal answer.
-  * H3b tracking tau: at the contrast probe the call in the noncommutative
-    partner order on answers ITS OWN target with probability tau_f (logit-normal
-    around tau, sd 0.5) and otherwise the o0 target (order-blind), each further
-    corrupted by the accuracy model above with anchor 0.95.
-  * H3c gain g: PAER raises the logit of correctness so that the expected joint
-    pair-correctness Q rises by about g.
-Decisions exactly as ``h3_analysis`` with Holm approximated by alpha = 0.05/3.
-Calls per family per model: ``calls_per_family``.
-"""
+"""H3 simulation-based power analysis (no model data beyond the published anchors)."""
 
 from __future__ import annotations
 
@@ -31,8 +11,8 @@ from .h1_analysis import _boot, _signflip
 
 ANCHORS = {"claude": 0.75, "gpt_astra": 0.85}
 ALPHA = 0.05 / 3
-PROBES = 3          # asked probes per member (asked agent's chain at depths 1..3)
-NAMINGS = 2         # both role/name assignments (source = A, source = B)
+PROBES = 3
+NAMINGS = 2
 
 
 def _lg(p):
@@ -44,7 +24,7 @@ def _sg(x):
 
 
 def calls_per_family(R: int) -> int:
-    """S0: 3 members; S0 exact repeat: o0 and oc; PAER: 3 members -- each x namings x probes x R."""
+    """S0"""
     return (3 + 2 + 3) * NAMINGS * PROBES * R
 
 
@@ -80,7 +60,6 @@ def _family(rng, anchor, R, delta, tau, gain):
                     r0, rc = _answer(rng, acc, t, alts), _answer(rng, acc, t, alts)
                     rep += (a0 != r0) + (ac != rc)
                     nr += 2
-        # noncommutative contrast probe: targets differ (t0 = 'T', tn = 'X')
         acc_n = _sg(_lg(0.95) + u + shift)
         tf_arm = _sg(_lg(tf) + (shift if arm == "PAER" else 0.0))
         p0t0 = p_on_t0 = p_on_tn = p0tn = 0
@@ -143,7 +122,7 @@ def grid(n_sim: int = 200, Fs=(12, 16, 20, 24), Rs=(1, 2)) -> dict:
 
 
 def effect_scale(model: str, R: int = 2, n: int = 400, seed: int = 7) -> dict:
-    """Expected U for each delta and expected Q gain for each logit gain (calibration of the grid)."""
+    """Expected U for each delta and expected Q gain for each logit gain (calibration of the..."""
     rng = random.Random(seed)
     out = {}
     for delta in (0.1, 0.2, 0.3):

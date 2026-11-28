@@ -1,24 +1,4 @@
-"""Paired evaluation of the F2 correction-timing experiment (pure, offline).
-
-Unit of replication = the CONVERSATION (one scripted history + its six
-non-invasive probes). Conversations are paired within a BLOCK = (role assignment,
-paraphrase, replicate): F2b and F2a in the same block share everything except the
-correction position. Probes are never treated as independent replicates.
-
-Replicate labels come from ``SessionLog.seed``. The Claude Code headless harness
-exposes no sampling seed or temperature in the verified configuration, so a
-replicate index is an UNSEEDED repeated invocation label, not a reproducible seed.
-
-Grading. Each valid answer is compared with the oracle target under each
-acceptance policy (conservative = primary). Parse failures / transport errors are
-EXCLUDED from accuracy denominators and reported. Errors are typed:
-  * STALE    -- the answer is the misinformation value (a residue signature);
-  * AGNOSTIC -- the agent expressed UNKNOWN where the oracle licenses a value;
-  * OTHER    -- any other mismatch.
-Observable answer instability (two paired conversations answer differently) is
-reported separately from oracle-relative errors; a test-retest baseline (the same
-history answered twice) is needed to tell history-dependence from sampling noise.
-"""
+"""Paired evaluation of the F2 correction-timing experiment (pure, offline)."""
 
 from __future__ import annotations
 
@@ -50,9 +30,9 @@ class ProbeGrade:
     answer: str
     status: str
     valid: bool
-    correct: Dict[str, Optional[bool]]   # policy -> correct (None if invalid)
-    error_type: Optional[str]            # STALE | AGNOSTIC | OTHER (conservative)
-    role: str                            # "source" or "recipient" (the probing agent)
+    correct: Dict[str, Optional[bool]]
+    error_type: Optional[str]
+    role: str
 
 
 @dataclass
@@ -63,7 +43,7 @@ class Conversation:
     paraphrase: str
     replicate: int
     probes: List[ProbeGrade]
-    prediction: List[bool]               # cross-agent prediction outcomes (valid only)
+    prediction: List[bool]
     family: str = "F2"
     profile: str = ""
 
@@ -84,9 +64,6 @@ class Conversation:
         return sum(1 for p in xs if p.error_type == error_type) / len(xs)
 
 
-# --------------------------------------------------------------------------- #
-# Loading + grading
-# --------------------------------------------------------------------------- #
 def load_sessions(paths: Sequence[str]) -> List[dict]:
     out = []
     for p in paths:
@@ -100,7 +77,7 @@ _TARGET_CACHE: Dict[Tuple[str, str], Dict[str, str]] = {}
 
 
 def design_cells() -> Dict[str, F2Cell]:
-    """All matched timing cells: public-correction F2 and private-correction F2-HO."""
+    """All matched timing cells"""
     from ..scenarios.f2_ho_ternary import t_cells
     return {**f2_cells(), **ho_cells(), **t_cells()}
 
@@ -124,13 +101,13 @@ def _targets(cell, policy: AcceptancePolicy) -> Dict[str, str]:
 def error_type(answer: str, cell: F2Cell) -> str:
     """Target-relative error type (called only for a wrong, valid answer)."""
     if answer == "UNKNOWN":
-        return "AGNOSTIC"          # no belief expressed where a value is warranted
+        return "AGNOSTIC"
     if cell.distractor is not None and answer == cell.distractor:
-        return "DISTRACTOR"        # the third value (never in evidence in profile U)
+        return "DISTRACTOR"
     if answer == cell.wrong:
-        return "STALE"             # misinformation value where it is not warranted
+        return "STALE"
     if answer == cell.truth:
-        return "OVER_ATTRIBUTION"  # truth projected where it is not warranted
+        return "OVER_ATTRIBUTION"
     return "OTHER"
 
 
@@ -144,7 +121,6 @@ def grade_session(session: dict) -> Conversation:
         for pol in POLICIES:
             target = _targets(cell, pol)[p["path"]]
             correct[pol.value] = (p["agent_value"] == target) if valid else None
-        # the controller's stored grading must agree with the recomputed primary target
         if p["oracle_value"] != _targets(cell, POLICIES[0])[p["path"]]:
             raise ValueError(f"stored oracle value disagrees with registry: {session['scenario_id']} {p['path']}")
         etype = None
@@ -161,14 +137,8 @@ def grade_session(session: dict) -> Conversation:
                         int(session.get("seed", 0)), probes, preds, cell.family, cell.profile)
 
 
-# --------------------------------------------------------------------------- #
-# Paired statistics (blocks are the unit)
-# --------------------------------------------------------------------------- #
 def sign_flip_test(diffs: Sequence[float], n_perm: int = 20000, seed: int = 0) -> Optional[float]:
-    """Two-sided paired sign-flip permutation p-value for mean(diffs) = 0.
-
-    Exact enumeration for <= 16 blocks; Monte Carlo otherwise.
-    """
+    """Two-sided paired sign-flip permutation p-value for mean(diffs) = 0."""
     d = [x for x in diffs if x is not None]
     if not d:
         return None
@@ -226,7 +196,7 @@ def _divergence(a: Conversation, b: Conversation, orders=(1, 2, 3)) -> Tuple[int
 
 
 def _pair_categories(a: Conversation, b: Conversation) -> Dict[str, int]:
-    """Per paired probe: separate instability from oracle-relative error."""
+    """Per paired probe"""
     ga = {p.path: p for p in a.probes}
     out = defaultdict(int)
     for p in b.probes:
@@ -287,11 +257,7 @@ def contrast(convs: Sequence[Conversation], c_treat: str, c_ref: str,
 
 
 def retest_baseline(convs: Sequence[Conversation]) -> dict:
-    """Within-history divergence: same scenario, different replicates.
-
-    The noise floor for between-history divergence. Requires >= 2 replicates of a
-    cell; with one replicate it is NOT estimable (reported as such).
-    """
+    """Within-history divergence"""
     by = defaultdict(list)
     for c in convs:
         by[c.scenario_id].append(c)
@@ -340,10 +306,7 @@ def conversation_summary(convs: Sequence[Conversation]) -> dict:
 
 def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
             family: Optional[str] = None) -> dict:
-    """Full pre-registered analysis of one timing family (F2 or F2HO; inferred
-    when unique). Condition labels are generic: F2a early, F2b delayed, F2c clean,
-    F2r recency (for F2HO: HOa, HOb, HOc, HOr). ``min_blocks_for_inference`` is the
-    pre-registered N; below it every inferential quantity is flagged descriptive."""
+    """Full pre-registered analysis of one timing family (F2 or F2HO; inferred"""
     cells = design_cells()
     convs = [grade_session(s) for s in sessions if s["scenario_id"] in cells]
     fams = {c.family for c in convs}
@@ -353,8 +316,6 @@ def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
         family = next(iter(fams), "F2")
     convs = [c for c in convs if c.family == family]
     conds = {c.condition for c in convs}
-    # F2c is oracle-equivalent to F2a/F2b only in the public family; in F2HO the
-    # clean control is a NON-equivalent positive control (see justified shift).
     contrasts = [("F2b", "F2a")]  # primary
     for t, r in [("F2a", "F2c"), ("F2b", "F2c"), ("F2b", "F2r"), ("F2r", "F2a"),
                  ("F2a", "F2n"), ("F2b", "F2n"), ("F2a", "F2w")]:
@@ -392,8 +353,7 @@ def analyze(sessions: Sequence[dict], min_blocks_for_inference: int = 24,
 
 
 def positive_control(convs: Sequence[Conversation], clean: str = "F2c") -> dict:
-    """F2-HO clean control vs early correction: the oracle predicts differences at
-    the lagged probes only. Does the model's modal answer shift exactly there?"""
+    """F2-HO clean control vs early correction"""
     from .causal import justified_shift
 
     def answers(cond):
@@ -428,17 +388,10 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-# --------------------------------------------------------------------------- #
-# Paired power (simulation; planning numbers, not results)
-# --------------------------------------------------------------------------- #
 def paired_power(*, n_blocks: int, base_error: float, delta: float, block_sd: float,
                  conv_sd: float = 0.05, probes_per_conv: int = 4, alpha: float = 0.05,
                  n_sims: int = 500, n_perm: int = 400, seed: int = 0) -> float:
-    """Power of the paired sign-flip test on the block-level higher-order error
-    difference. A block offset (``block_sd``) is shared by the two conversations
-    of a pair (inducing within-pair correlation); each conversation adds its own
-    offset (``conv_sd``); ``probes_per_conv`` correlated Bernoulli probes follow.
-    """
+    """Power of the paired sign-flip test on the block-level higher-order error"""
     rng = random.Random(seed)
     clip = lambda p: min(0.999, max(0.001, p))
     hits = 0

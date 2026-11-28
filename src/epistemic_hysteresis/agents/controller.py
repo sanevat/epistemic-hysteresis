@@ -1,23 +1,4 @@
-"""The operational two-agent conversation environment.
-
-A :class:`ConversationController` drives one scenario through two agents:
-
-1. builds the scripted event history from the :class:`ScenarioSpec`;
-2. delivers each event only to the agents in its audience, maintaining
-   **independent per-agent contexts** (information isolation);
-3. after delivery, issues **non-invasive** higher-order belief probes to each
-   agent (probes read the agent's fixed view; they never append to it, so they
-   cannot contaminate the interaction trajectory);
-4. grades every probe against the symbolic oracle and records raw model output,
-   parse status, tokens, cost, latency, and reproducibility metadata;
-5. emits a :class:`SessionLog` serializable to JSONL.
-
-Design note (research instrument, not a chatbot): the conversation is *scripted*
-by the scenario so that information is controlled exactly and the oracle can
-grade it. Agents are belief reporters, not protocol improvisers. Free-form
-message generation would forfeit matched conditions and oracle-gradability; it is
-out of scope for the graded pilot.
-"""
+"""The operational two-agent conversation environment."""
 
 from __future__ import annotations
 
@@ -50,7 +31,7 @@ class DeliveredMessage:
     speaker: Optional[str]
     audience: List[str]
     content: Optional[str]
-    witnessed_by: List[str]   # agents whose context this message entered
+    witnessed_by: List[str]
 
 
 @dataclass
@@ -96,8 +77,6 @@ class ConversationController:
         self.spec = spec
         self.backends = backends          # {role_name: _Backend}
         self.seed = seed
-        # optional JSONL of every model invocation (full prompt, full output, raw
-        # provider payload), one row per probe, keyed to scenario/agent/path
         self.raw_records_path = raw_records_path
         self.variables = [Variable(v.name, v.domain) for v in spec.variables]
         self._events = self._build_events()
@@ -121,7 +100,6 @@ class ConversationController:
                     for r, b in self.backends.items()},
         )
 
-        # 1-2. deliver messages with isolation (build per-agent views)
         for i, ev in enumerate(self._events):
             content = f"{ev.variable}={ev.value}" if ev.variable else (f"retract {ev.target_id}")
             log.transcript.append(DeliveredMessage(
@@ -191,8 +169,6 @@ class ConversationController:
             with p.open("a", encoding="utf-8") as fh:
                 for row in raw_rows:
                     fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-        # record whether any probe contaminated a view (it must not): views are
-        # tuples; re-deriving them yields identical content.
         for role in spec.agents:
             assert tuple(agents[role].view_events) == tuple(agent_view(self._events, role).events)
         return log

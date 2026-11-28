@@ -41,7 +41,6 @@ def test_private_verification_only_reaches_its_audience():
 def test_claim_receipt_vs_acceptance():
     s = _state()
     f = EventFactory()
-    # B directly observes BLUE (rank 30); A then claims RED (rank 10)
     apply_event(s, f.private_observation("B", "loc", "BLUE"))
     apply_event(s, f.claim("A", ["B"], "loc", "RED"))
     assert s.believed_value(("A",), "loc") == "RED"        # A's own sincere claim

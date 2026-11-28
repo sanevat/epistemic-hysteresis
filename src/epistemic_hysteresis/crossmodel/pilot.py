@@ -1,16 +1,4 @@
-"""Pilot orchestration: C0-C3 across validated scenarios and model pairs.
-
-Runs each (model_pair x scenario x trial) through the
-:class:`~epistemic_hysteresis.agents.controller.ConversationController` (so
-probes are non-invasive and every raw output / cost is logged), aggregates
-metrics by condition and pair type, and writes one :class:`SessionLog` per run to
-JSONL.
-
-SAFETY. Paid API calls require BOTH an explicit positive ``cost_limit_usd`` in
-the matrix AND ``approve_spend=True`` passed by the caller. A ``dry_run`` returns
-the execution plan (counts, providers, models, estimated tokens) WITHOUT making
-any call. The default pilot matrix is all-mock and free.
-"""
+"""Pilot orchestration"""
 
 from __future__ import annotations
 
@@ -41,7 +29,6 @@ def plan_pilot(matrix: ExperimentMatrix) -> dict:
     runs = matrix.expand()
     providers = sorted({m.provider for m in matrix.models})
     models = sorted({f"{m.key}:{m.model_id}@{m.provider}" for m in matrix.models})
-    # each run issues 6 probe calls at depth 3 (2 agents x 3 nesting depths)
     return {
         "matrix": matrix.name,
         "n_runs": len(runs),
@@ -59,9 +46,7 @@ def plan_pilot(matrix: ExperimentMatrix) -> dict:
 def run_pilot(matrix: ExperimentMatrix, out_sessions: Optional[str] = None,
               approve_spend: bool = False, runs: Optional[List[RunSpec]] = None,
               out_raw: Optional[str] = None) -> PilotSummary:
-    """``runs`` overrides the default ``matrix.expand()`` order (e.g. a
-    counterbalanced interleaving); ``out_raw`` appends every invocation's full
-    prompt/output/payload to a JSONL."""
+    """``runs`` overrides the default ``matrix.expand()`` order (e.g."""
     if matrix.requires_spend():
         if matrix.cost_limit_usd <= 0.0:
             raise RuntimeError("real providers present but cost_limit_usd <= 0; set a budget.")

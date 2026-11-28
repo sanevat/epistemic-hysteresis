@@ -1,19 +1,4 @@
-"""Held-out generalization report for F2-HO-R (analysis fixed before any
-held-out model observation; see docs/f2r_heldout_stability_prereg.md).
-
-Clustering: the 12 held-out ITEMS are the independent units (each item is run
-in both role assignments; the two conversations share a scenario and are not
-independent). All CIs are item-cluster bootstrap intervals; model-vs-baseline
-differences also get an exact two-sided sign-flip test over the 12 per-item
-differences. Conversation-level summaries are reported only descriptively.
-
-Three quantities are kept apart:
-* warrant      answer == oracle target (justified given the agent's information)
-* veridical    answer == the ACTUAL state the question is about (e.g. for X.Y,
-               what Y actually believes) -- a warranted answer can be non-veridical
-* prediction   X's answer about Y == Y's own elicited answer in the same
-               conversation (behavioural prediction of the model by itself)
-"""
+"""Held-out generalization report for F2-HO-R (analysis fixed before any"""
 
 from __future__ import annotations
 

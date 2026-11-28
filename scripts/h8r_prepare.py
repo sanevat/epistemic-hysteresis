@@ -1,12 +1,4 @@
-"""Freeze H8-R, the reduced exploratory Claude evaluation. No model call.
-
-    python scripts/h8r_prepare.py           # write configs/h8r_claude.json, results/h8r_power.json, results/h8r_manifest.json
-    python scripts/h8r_prepare.py --check   # verify the frozen files are up to date
-
-The run config is a subset of the frozen configs/h8_claude.json, with conversation
-dicts copied verbatim. Every prompt sha256 is taken from the H8 manifest (results/h8_manifest.json),
-which is not modified.
-"""
+"""Freeze H8-R, the reduced exploratory Claude evaluation."""
 
 from __future__ import annotations
 

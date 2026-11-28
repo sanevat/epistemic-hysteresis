@@ -1,47 +1,4 @@
-"""H8-R (reduced Claude H8) simulation-based power analysis. No model call.
-
-Generative model, per family f, depth d, arm a, cell c in {p, m}, role k and
-replicate r (a replicate is an exact repeat of the SAME frozen prompt):
-
-    logit P = logit(base[a, c] + effect) + u_f + v_{f,d} + h_{f,a} + w_{f,d,a,c,k}
-    u_f ~ N(0, 0.5)        family heterogeneity           (as in h8_power)
-    v_{f,d} ~ N(0, 0.3)    family x depth                  (as in h8_power)
-    h_{f,a} ~ N(0, 0.3)    family x method (effect heterogeneity)
-    w ~ N(0, SD_PROMPT)    prompt-level heterogeneity, SHARED by the replicates of a prompt
-    answer ~ Bernoulli(P)  independently per call         -> model instability
-
-So repeated questions are not independent (they share u, v, h and w), and
-replicates of one prompt disagree only through the Bernoulli draw.
-
-**Instability calibration** (data from completed, committed runs, not H8 Claude):
-- Claude Sonnet 5.5, H6 Part I: identical prompts asked 2–4 times disagree in
-  8.9% of pairs. The observed-scale replicate ICC within (method, target)
-  strata is 1 − disagreement / (2 p̄ (1 − p̄)), pair-weighted:
-  - 0.478 overall;
-  - 0.20 for the E stratum, the lowest.
-- GPT-6 Astra, H8 S0: ICC 0.347.
-- SD_PROMPT is chosen by grid search so that the simulated ICC matches 0.478
-  ("calibrated").
-- A "high instability" sensitivity matches ICC 0.20, which means more
-  call-to-call randomness.
-
-**Claude anchors** (H6 Part I Claude, depth 3, committed eab6512; acc_p 0.99 in every arm):
-
-| method | acc_m | source |
-|---|---|---|
-| S0 | 0.10 | H6 Part I, standard prompting |
-| PAER | 0.99 | — |
-| E | 0.49 | PAER − E on J = +0.505 |
-| A1 | 0.895 | PAER − A1 on J = +0.095 |
-
-Tests mirror ``h8r_analysis``:
-- two-sided family sign-flip, using 2,000 Monte Carlo sign vectors;
-- 95% percentile family bootstrap, using 1,000 resamples.
-
-Holm over the four reduced primary tests is approximated conservatively by
-alpha = 0.05/4. The 95% CI half-width is reported as the median simulated
-(hi − lo) / 2.
-"""
+"""H8-R (reduced Claude H8) simulation-based power analysis."""
 
 from __future__ import annotations
 
@@ -66,8 +23,7 @@ def _sig(x):
 
 
 def icc(sd_prompt: float, n_fam: int = 4000, reps: int = 4, seed: int = 1) -> float:
-    """Observed-scale replicate ICC within (method, cell) strata, as measured on the data:
-    1 - pair disagreement / (2 pbar (1 - pbar)), pair-weighted over strata with 2 pbar (1 - pbar) > 0.02."""
+    """Observed-scale replicate ICC within (method, cell) strata, as measured on the data"""
     rng = np.random.default_rng(seed)
     num = den = 0.0
     for a in ANCHOR:
@@ -93,10 +49,10 @@ def calibrate(target: float = ICC_TARGET["claude_h6_part1"]):
 
 
 def _arm_scores(rng, base_p, base_m, u, v, h, sd_prompt, R):
-    """Family-level (acc_p, acc_m, attrib_p, attrib_m) for one arm at one depth: 2 roles x R replicates."""
+    """Family-level (acc_p, acc_m, attrib_p, attrib_m) for one arm at one depth"""
     out = {}
     for c, base in (("p", base_p), ("m", base_m)):
-        w = rng.normal(0, sd_prompt, (len(u), 2))                       # prompt = family x role (x arm, depth, cell)
+        w = rng.normal(0, sd_prompt, (len(u), 2))
         pr = _sig(_logit(base) + u[:, None] + v[:, None] + h[:, None] + w)
         x = rng.random((len(u), 2, R)) < pr[:, :, None]
         out[c] = x.reshape(len(u), -1).mean(axis=1)
@@ -105,12 +61,7 @@ def _arm_scores(rng, base_p, base_m, u, v, h, sd_prompt, R):
 
 def simulate(design: Dict[str, int], effect: Dict[str, float], sd_prompt: float, n_sim: int = 400,
              seed: int = 0, hyst_R: int = 0) -> dict:
-    """design: replicates per arm at d3 and d5 (S0, PAER11, E, A1).
-    effect: depth  (S0 BA change d5 vs d3, split over acc_p and acc_m),
-            paer   (PAER11 - S0 J at d5: S0 acc_m set to PAER acc_m - paer, else the anchor),
-            vs_E / vs_A1 (PAER11 - E / A1 J at d5: baseline acc_m = PAER acc_m - effect),
-            hyst   (S0|b - S0|a BA at d5; only if hyst_R > 0).
-    """
+    """design"""
     rng = np.random.default_rng(seed)
     keys = ("paer", "depth", "vs_E", "vs_A1", "paer_pooled", "vs_E_pooled", "vs_A1_pooled")         + (("hyst",) if hyst_R else ())
     dec = {k: [] for k in keys}
@@ -180,7 +131,7 @@ SCENARIOS = {
 
 
 def _null_effect():
-    """Every arm at the same rate (S0 = E = A1 = PAER11 at acc_m 0.99): zero for every contrast."""
+    """Every arm at the same rate (S0 = E = A1 = PAER11 at acc_m 0.99)"""
     return {"paer": 0.0, "vs_E": 0.0, "vs_A1": 0.0}
 
 

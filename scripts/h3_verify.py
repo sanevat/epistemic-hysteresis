@@ -1,23 +1,4 @@
-"""H3 offline pre-execution verification (no model call).
-
-    python scripts/h3_verify.py [--out results/h3_preexecution_verification.txt]
-
-1  frozen files: every config and code hash = results/h3_manifest.json; PAER v1.0
-   source = H6 freeze; frozen protocol/oracle/renderer/PAER v1.1 = H8 manifest;
-   no earlier result file changed (only new h3_* files)
-2  conservative extension: without a RESET the H3 game equals the frozen protocol
-   (runs, plausibility, observation texts, rules) for every frozen layout and variant
-3  design: every family eligible (E1 same evidence, E2 commutative + 6-bisimilar,
-   E3 contrast at d* <= 3 and certified, E5 order heuristic tempted) in both name
-   assignments; families independent; manifest preflight (semantic checks,
-   accessibility, certificates verified, 0 isolation leaks, prompt length equal
-   across the three orders of a family, no prompt identical to an earlier one)
-4  frozen PAER v1.0 ledger: 0 false delivery claims on H3 histories
-5  shallow baselines: none solves both classes (Q < 0.75); the oracle Q = 1
-6  mock end-to-end: runner (mock provider, oracle policy) -> h3_analysis
-   (H3a CONTRADICTED, H3b CONTRADICTED, U = 0, T = 1)
-7  dry run of both slots; budgets = schedule
-"""
+"""H3 offline pre-execution verification (no model call)."""
 
 from __future__ import annotations
 
@@ -112,7 +93,7 @@ def main() -> int:
     check("frozen PAER v1.0 ledger: 0 false delivery claims on H3 histories", lv["false_claims"] == 0, json.dumps(lv))
     # 5 baselines
     sb = man["shallow_baselines"]
-    PRIV = ("epistemic_oracle", "first_order_tracking")   # oracle; privileged (reads the partner's TRUE belief)
+    PRIV = ("epistemic_oracle", "first_order_tracking")
     worst = max((v["Q"], b) for b, v in sb.items() if b not in PRIV)
     check("no shallow (local-state) baseline solves both classes (Q < 0.75); oracle Q = 1",
           worst[0] < 0.75 and sb["epistemic_oracle"]["Q"] == 1.0, f"best shallow {worst[1]} Q={worst[0]}")

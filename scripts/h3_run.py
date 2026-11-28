@@ -1,20 +1,4 @@
-"""H3 runner: frozen-design guard + the H6 Part I runner (resume, 3-failure watcher).
-
-    python scripts/h3_run.py --slot claude    --prefix results/h3_claude_s1    [--execute]
-    python scripts/h3_run.py --slot gpt_astra --prefix results/h3_gpt_astra_s1 [--execute]
-    python scripts/h3_run.py --slot mock      --prefix <scratch>/h3_mock       [--execute]   # offline
-
-1. Refuses to start if any frozen H3 config or code file differs from the sha256
-   recorded in results/h3_manifest.json.
-2. Binds the frozen, unchanged run loop (``rich/runner.run`` through
-   ``scripts/h6_part1_run.py``: crash-safe attempt ledger, resume from the first
-   unlogged conversation, CLI and model drift guards) to the H3 protocol, IN THIS
-   PROCESS ONLY: item resolution, the system builder, prompt rendering, the
-   answer domain and the logged baselines come from ``rich/h3_*``. No frozen
-   module file is modified.
-Without --execute: dry run, no model is called. --execute for a real model is
-allowed only after explicit authorization of the H3 stage.
-"""
+"""H3 runner"""
 
 from __future__ import annotations
 
@@ -63,7 +47,7 @@ def bind_h3(families_path: str = "configs/h3_families.json") -> None:
 
 
 def mock_config(path_out: str) -> str:
-    """The frozen Claude config with the mock provider (oracle policy): an offline end-to-end check."""
+    """The frozen Claude config with the mock provider (oracle policy)"""
     cfg = json.loads((ROOT / CONFIG["claude"]).read_text(encoding="utf-8"))
     cfg.update({"name": "h3-mock", "model": {"provider": "mock", "model": "mock"}, "expected_model": None,
                 "expected_cli_version": None, "authorization_id": None, "authorized_max_attempts": None,

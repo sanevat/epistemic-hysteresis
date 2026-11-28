@@ -1,16 +1,4 @@
-"""F2-HO-R proof-of-concept item catalogue.
-
-Core items (layout, role and paraphrase vary separately): protocol variant
-(correction states the value | bare retraction) x actual run, with reports off:
-
-    full      every message and reply delivered
-    ackloss   r's reply to the correction is lost (s cannot tell whether the
-              correction arrived)
-    corrloss  the correction itself is lost (s's local state is IDENTICAL to
-              ackloss; r's is not)
-
-Plus the natural clean control: s reads correctly, so no correction is ever sent.
-"""
+"""F2-HO-R proof-of-concept item catalogue."""
 
 from __future__ import annotations
 
@@ -52,17 +40,6 @@ def catalogue(layouts=("a", "b", "r"), sources=("A", "B"), paras=("t0", "t2")) -
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Frozen evaluation set v2 (rich/selection.select, size 8, certified_only=True,
-# min_certified=4): adversarially selected to minimise the best shallow baseline
-# AND post-hoc mixture, scored on depth-certifiable probes of both role
-# assignments; reproduced by `eh f2r-audit`. Values: (correction, reports,
-# report_kind, hidden variables of the ACTUAL run that differ from "all
-# delivered"; cs = cr = 1, loc = truth, ra = misreading throughout).
-#
-# v1 (selected before flag reports existed) was DISCARDED: none of its depth-3
-# belief probes was certifiable (docs/f2r_design.md, section 4).
-# --------------------------------------------------------------------------- #
 SELECTED = {
     "S1_value_flag_corrloss":        ("value",   True,  "flag",  (("d2", 0),)),
     "S2_value_norep_corrreplyloss":  ("value",   False, "value", (("e2", 0),)),

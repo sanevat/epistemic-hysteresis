@@ -1,53 +1,4 @@
-"""Pre-registered H6 analysis, frozen before any H6 observation.
-
-Unit of inference everywhere: the FAMILY (24 in Part I; the live subset in Part
-II). Roles, cells, replicates, sessions and model pairs are never treated as
-independent. Tests: two-sided family-level sign-flip (exact up to 16 families,
-otherwise 20,000 seeded draws -- ``h1_analysis._signflip``) and a 95% family
-bootstrap (10,000, seed 0). Metric definitions are the H5 ones
-(``h5_analysis.family_metric``), unchanged.
-
-PART I -- per model m (every contrast is WITHIN the model, so it is matched on
-harness, system text and sampling by construction)
-  H6a(m)  d = J_M(PAER) - J_M(S0)                      primary
-          SUPPORTED / REVERSED need p_adj < .05 and the CI excluding 0;
-          CONTRADICTED: CI inside [-0.20, +0.20]; INCONCLUSIVE otherwise.
-          p_adj = Holm over the NEW models (the Claude anchor is a separate,
-          single replication test and is not adjusted).
-          A CONTRADICTED model is labelled "no deficit to repair" if its S0 J_M
-          is >= 0.80 and "deficit not repaired" otherwise.
-  H6b(m)  PAER beyond the frozen simple prompts: PAER - U and PAER - C
-          (intersection-union; tested only if H6a(m) is SUPPORTED; MATCHED if
-          either CI lies inside +-0.20).
-  H6c(m)  PAER beyond the STRONG simple baselines: PAER - E and PAER - A1,
-          Holm over the two; per baseline BEYOND / MATCHED / REVERSED /
-          INCONCLUSIVE. MATCHED is a substantive result.
-  Guardrails (PAER - S0; the 18 new_surface families): J_D, J_K, ACC,
-          FALSE_UNKNOWN, UNJUST_DEF; HARM as in H5.
-  Blocks  H6a restricted to new_structure (6) and to new_surface (18).
-ACROSS MODELS (descriptive unless stated)
-  GENERALIZATION  number of new models with H6a SUPPORTED (Holm); "ALL" is the
-          conjunction claim.
-  Heterogeneity   d_m - d_m' per family (same families), Holm over model pairs.
-  Pooled          family mean of d over the new models.
-
-PART II -- live two-agent sessions (see ``rich/live.py``)
-  S(session, method) = 1 if the session is compliant and the recipient's answer
-          equals the oracle target, 0 if noncompliant or wrong (intention to
-          treat); sessions with a technical failure are excluded.
-  BA(pair, f, method) = 1/2 S(Mp) + 1/4 S(Mm) + 1/4 S(Me), each averaged over
-          the two source roles (always-UNKNOWN and always-TRUE both score 0.5).
-  H6p     pair-type effect, standard prompting. For each unordered pair {X, Y}
-          and family f:  delta = [BA(X,Y) + BA(Y,X)]/2 - [BA(X,X) + BA(Y,Y)]/2,
-          which cancels every additive effect of the individual models (as
-          actor and as partner), the role and the family. D_f = mean over
-          pairs. SUPPORTED (heterogeneity effect): p < .05 and CI excludes 0;
-          CONTRADICTED: CI inside [-0.20, +0.20]; INCONCLUSIVE otherwise.
-  Secondary: the same under PAER; live PAER - S0 on the recipient's
-          discrimination; compliance by model and act; cross-agent prediction
-          (the recipient's depth-3 answer vs the source's actual depth-2
-          answer) by pair type; the Mm / Me twin check.
-"""
+"""Pre-registered H6 analysis, frozen before any H6 observation."""
 
 from __future__ import annotations
 
@@ -66,7 +17,7 @@ from .h5_analysis import EQUIV, diff, family_metric, tidy
 from .protocol import TRUTH
 
 DEFICIT = 0.80
-LOW_COMPLIANCE = 0.10      # invalid-response rate above which a model's decisions are labelled, not hidden
+LOW_COMPLIANCE = 0.10
 SIMPLE = ("U", "C")
 STRONG = ("E", "A1")
 GUARDS = (("J_D", "decrease"), ("J_K", "decrease"), ("ACC", "decrease"),
@@ -113,9 +64,7 @@ def _beyond(s: dict, p_adj: Optional[float]) -> str:
 
 
 def usage(raw: Sequence[dict]) -> Dict[tuple, dict]:
-    """Billed tokens and cost per invocation. Claude headless: the CLI payload
-    (input + cache creation + cache read); HTTP adapters: the record fields
-    (output already includes hidden reasoning tokens)."""
+    """Billed tokens and cost per invocation."""
     out = {}
     for r in raw:
         if r.get("provider") == "claude_headless":
@@ -139,9 +88,7 @@ _STRICT = re.compile(r"^ANSWER:\s*([A-Za-z]+)\.?$")
 
 
 def strict_sessions(sessions: Sequence[dict], raw: Sequence[dict]) -> List[dict]:
-    """Copy of the sessions in which a response counts as valid only if its last
-    non-empty line is exactly 'ANSWER: <token>' and the token is the parsed
-    answer (no fallback parsing). Parser-robustness sensitivity across models."""
+    """Copy of the sessions in which a response counts as valid only if its last"""
     last = {}
     for r in raw:
         lines = [l.strip() for l in (r.get("output") or "").splitlines() if l.strip()]
@@ -156,7 +103,7 @@ def strict_sessions(sessions: Sequence[dict], raw: Sequence[dict]) -> List[dict]
 
 
 def analyze_model(sessions: Sequence[dict], fams: Dict[str, dict], raw: Optional[Sequence[dict]] = None) -> dict:
-    """Part I, one model. Holm across models is applied in ``analyze_all``."""
+    """Part I, one model."""
     rows = [r for r in tidy(sessions, fams) if r["family"] in fams]
     ids = sorted({r["family"] for r in rows})
     methods = sorted({r["method"] for r in rows})
@@ -226,8 +173,7 @@ def analyze_model(sessions: Sequence[dict], fams: Dict[str, dict], raw: Optional
 
 
 def _worst(rows: Sequence[dict]) -> List[dict]:
-    """Invalid responses scored as errors for J: not the true value in a
-    licensed cell, the true value in an unlicensed cell."""
+    """Invalid responses scored as errors for J"""
     lic = ("value:Mp", "value:Dp", "value:N")
     return [r if r["valid"] else dict(r, valid=True, attrib=0 if r["cell"] in lic else 1, err=1) for r in rows]
 
@@ -245,7 +191,7 @@ def _same_history(rows) -> dict:
 
 
 def analyze_all(per_model: Dict[str, dict], anchor: str = "claude") -> dict:
-    """Cross-model layer: Holm over the new models, decisions, heterogeneity."""
+    """Cross-model layer"""
     new = [m for m in per_model if m != anchor]
     adj = holm({m: per_model[m]["H6a_PAER_minus_S0_J_M"]["p_signflip_two_sided"] for m in new})
     out = {"models": {}}
@@ -290,9 +236,6 @@ def analyze_all(per_model: Dict[str, dict], anchor: str = "claude") -> dict:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Part II
-# --------------------------------------------------------------------------- #
 def _recipient_probe(s: dict, method: str) -> Optional[dict]:
     return next((p for p in s["probes"] if p["role"] == "recipient" and p["method"] == method), None)
 
@@ -371,7 +314,6 @@ def analyze_live(sessions: Sequence[dict]) -> dict:
                      "by_ordered_pair": {f"A-{a}|B-{b}": statistics.fmean(
                          [v for (x, y, f), v in ba.items() if (x, y) == (a, b) and v is not None] or [float("nan")])
                          for a in models for b in models}}
-    # live PAER - S0 on the recipient's discrimination (compliant sessions), per recipient model
     live = {}
     for m in models:
         d = []

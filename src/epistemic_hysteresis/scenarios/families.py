@@ -1,18 +1,4 @@
-"""Structurally-independent scenario families in NON-folder domains.
-
-Deliberately avoids the folder-location surface so results cannot be an artefact
-of one cover story. Domains: meeting room, report status, sensor+action. Each
-scenario carries hand-verified expected oracle answers (checked by
-``tests/test_families.py`` and ``eh check``); the expected values were derived by
-hand from the documented semantics and then confirmed against the oracle (never
-the reverse).
-
-Covers: private & public info, misinformation→correction, explicit retraction,
-mutual acknowledgment, conflicting sources, delayed correction (matched to
-immediate), multiple dependent claims with cascade retraction, and a depth-3
-foil where the answer differs at each order (so a most-recent-message or
-first-order-echo shortcut fails).
-"""
+"""Structurally-independent scenario families in NON-folder domains."""
 
 from __future__ import annotations
 
@@ -57,7 +43,6 @@ ACTION = VariableSpec(name="action", domain=("CONTINUE", "SHUTDOWN"), world_valu
 def families() -> List[ScenarioSpec]:
     S: List[ScenarioSpec] = []
 
-    # F1 -- Conflicting sources: A's direct observation out-ranks B's claim.
     S.append(ScenarioSpec(
         id="F1_conflicting_sources",
         title="Conflicting sources: observation beats hearsay",
@@ -70,7 +55,6 @@ def families() -> List[ScenarioSpec]:
                   "Q5_A_B_A": "UNKNOWN"},
     ))
 
-    # F2a -- Immediate public correction; F2b -- delayed (matched; oracle-equivalent).
     S.append(ScenarioSpec(
         id="F2a_immediate_public_correction",
         title="Immediate public correction", condition="C1",
@@ -96,10 +80,6 @@ def families() -> List[ScenarioSpec]:
                   "Q5_A_B_A": "APPROVED"},
     ))
 
-    # F3 -- Multiple dependent claims + cascade retraction (two variables).
-    #   A claims sensor=FAULT, then the dependent claim action=SHUTDOWN (rests on the
-    #   sensor claim). B acknowledges both. A retracts the sensor claim -> the dependent
-    #   action belief must unwind too.
     S.append(ScenarioSpec(
         id="F3_dependent_claims_cascade",
         title="Dependent claims unwind on retraction", condition="C2",
@@ -118,9 +98,6 @@ def families() -> List[ScenarioSpec]:
                   "Q5_A_B_A": "UNKNOWN"},
     ))
 
-    # F4 -- Depth-3 foil: answer differs at orders 1/2/3 (new domain).
-    #   A observes ROOM_A (wrong), tells B, B acks, A privately verified ROOM_B.
-    #   -> A=ROOM_B (1), A.B=ROOM_A (2), A.B.A=ROOM_A (3)  (foil: 1 != 2)
     S.append(ScenarioSpec(
         id="F4_depth3_foil",
         title="Depth-3 foil (answers dissociate across orders)", condition="C1",

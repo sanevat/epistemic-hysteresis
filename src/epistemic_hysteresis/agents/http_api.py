@@ -1,35 +1,4 @@
-"""Standard-library HTTP adapters for non-Claude models (H6 cross-model runs).
-
-Two wire formats, no SDK dependency:
-
-  openai_http   OpenAI-compatible Chat Completions (``POST {base_url}/chat/completions``).
-                Covers OpenAI itself and any compatible host of open-weight
-                models (OpenRouter, Together, Groq, Fireworks, vLLM, Ollama).
-  gemini_http   Google Gemini ``generateContent``
-                (``POST {base_url}/models/{model}:generateContent``).
-
-Same guarantees as the Claude headless adapter:
-* every HTTP attempt (including failures and retries) is charged to the
-  process-wide ``GLOBAL_BUDGET`` BEFORE it is made, so the runner's crash-safe
-  ledger and hard attempt cap apply unchanged;
-* the credential is read from the environment variable named by
-  ``api_key_env`` at call time, is never written to a record, and error text is
-  scrubbed;
-* the exact model version returned by the server is recorded
-  (``model_version``) so the runner's drift guard works;
-* the full response payload is preserved for audit;
-* no model identifier, price or endpoint is invented: all come from the
-  config, and a real run without a pinned price is refused (cost accounting).
-
-Matched conditions: the same system text and the same user prompt are sent to
-every model; no sampling parameter is sent unless the config says so
-(``extra.send_temperature``), because several providers fix it server-side.
-``extra.body`` is merged into the request for provider-specific fields that
-must be pinned (for example a reasoning-effort setting).
-
-The network boundary is the single overridable method ``_post`` (tests replace
-it; nothing in the offline suite opens a socket).
-"""
+"""Standard-library HTTP adapters for non-Claude models (H6 cross-model runs)."""
 
 from __future__ import annotations
 
@@ -57,7 +26,6 @@ class HTTPAdapter:
         price = config.extra.get("price_per_mtok")
         self.price = tuple(price) if price else None      # (input, output) USD per 1M tokens
 
-    # -- network boundary --------------------------------------------------- #
     def _post(self, url: str, headers: Dict[str, str], body: dict) -> Tuple[int, str]:  # pragma: no cover
         req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
                                      headers={"Content-Type": "application/json", **headers})
@@ -67,14 +35,12 @@ class HTTPAdapter:
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8", "replace")
 
-    # -- provider specifics (overridden) ------------------------------------- #
     def _request(self, prompt: str, key: Optional[str]) -> Tuple[str, Dict[str, str], dict]:
         raise NotImplementedError
 
     def _parse(self, payload: dict) -> Tuple[str, dict]:
         raise NotImplementedError
 
-    # ----------------------------------------------------------------------- #
     def _record(self, scenario_id, agent, prompt, **kw) -> RunRecord:
         return RunRecord(scenario_id=scenario_id, agent=agent, provider=self.config.provider,
                          model=self.config.model, temperature=self.config.temperature, seed=self.config.seed,
@@ -91,7 +57,7 @@ class HTTPAdapter:
         url, headers, body = self._request(prompt, key)
         last_err = "unknown failure"
         for attempt in range(1, self.config.max_retries + 1):
-            self.budget.charge()      # raises BudgetExceeded past the cap, before spending
+            self.budget.charge()
             start = time.time()
             try:
                 status, text = self._post(url, headers, body)
@@ -103,7 +69,7 @@ class HTTPAdapter:
             if status != 200:
                 last_err = f"http {status}: {_scrub(text)[:300]}"
                 wait = min(5 * attempt, 30) if status == 429 or _is_rate_limited(text) else min(2 ** (attempt - 1), 8)
-                if status in (400, 401, 403, 404):     # not retryable: wrong request / key / model id
+                if status in (400, 401, 403, 404):
                     return self._record(scenario_id, agent, prompt, output="", attempts=attempt,
                                         parse_status="error", error=last_err, latency_ms=latency)
                 time.sleep(wait * float(self.config.extra.get("backoff_scale", 1)))
@@ -143,7 +109,6 @@ class OpenAIChatHTTP(HTTPAdapter):
     def _parse(self, payload):
         ch = payload["choices"][0]
         u = payload.get("usage") or {}
-        # billed output already includes hidden reasoning tokens (completion_tokens)
         return (ch["message"].get("content") or ""), {
             "input_tokens": u.get("prompt_tokens"), "output_tokens": u.get("completion_tokens"),
             "model_version": payload.get("model"), "finish_reason": ch.get("finish_reason")}
@@ -169,7 +134,6 @@ class GeminiHTTP(HTTPAdapter):
         parts = (cand.get("content") or {}).get("parts") or []
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         u = payload.get("usageMetadata") or {}
-        # billed output = visible candidates + hidden thinking tokens
         out = (u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0)
         return text, {"input_tokens": u.get("promptTokenCount"), "output_tokens": out,
                       "model_version": payload.get("modelVersion"), "finish_reason": cand.get("finishReason")}

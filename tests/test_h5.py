@@ -1,4 +1,4 @@
-"""H5 (PAER): method rendering, no hidden information, design, power, analysis."""
+"""H5 (PAER)"""
 
 import json
 from collections import Counter
@@ -26,9 +26,6 @@ def _prompt(method, f, k, c, role, key, para="t0"):
     return render_method(method, it, s.runs[i].local(P[key].agent), P[key])
 
 
-# --------------------------------------------------------------------------- #
-# Rendering and information isolation
-# --------------------------------------------------------------------------- #
 def test_s0_is_byte_identical_to_frozen_prompt_and_h4_hashes():
     import hashlib
     h4 = {x["sha256"] for x in json.load(open("results/h3_h4_manifest.json", encoding="utf-8"))["prompts"]}
@@ -41,16 +38,13 @@ def test_s0_is_byte_identical_to_frozen_prompt_and_h4_hashes():
                     loc = s.runs[i].local(P[key].agent)
                     pr = render_method("S0", it, loc, P[key])
                     assert pr == render_prompt(it, loc, P[key])
-    # every S0 prompt of the H5 test config was already a frozen H4 prompt
     m = json.load(open("results/h5_manifest.json", encoding="utf-8"))
     s0 = [x for x in m["prompts"] if x["method"] == "S0"]
     assert s0 and all(x["sha256"] in h4 for x in s0)
 
 
 def test_method_prompts_depend_only_on_the_agents_information(monkeypatch):
-    """No hidden state: for every run in the asked agent's information cell, the
-    item rebuilt with THAT run as the actual run renders the same prompt; and the
-    renderer works with the system builder disabled."""
+    """No hidden state"""
     import epistemic_hysteresis.rich.paer as paer
     import epistemic_hysteresis.rich.protocol as protocol
     import epistemic_hysteresis.rich.render as render
@@ -109,8 +103,8 @@ def test_methods_and_ablations_have_the_declared_components():
     base = pr["S0"]
     q = "What do you believe that Agent A believes that you believe about loc?"
     for m in METHODS:
-        assert pr[m].endswith(base[base.index(q):])            # identical question and answer line
-        assert pr[m].startswith(base[:base.index("\n\nWhat do you")])   # identical header/rules/observations
+        assert pr[m].endswith(base[base.index(q):])
+        assert pr[m].startswith(base[:base.index("\n\nWhat do you")])
     has = lambda m, s: s in pr[m]
     assert has("PAER", "Provenance ledger") and has("PAER", "Alternative histories") and has("PAER", "Nested attribution")
     assert not has("A1", "Provenance ledger") and has("A1", "Provenance: first list")
@@ -127,9 +121,6 @@ def test_runner_method_conversation_ids_and_rendering():
     assert c0.conv_id.endswith("__r0") and c1.conv_id.endswith("__r0__mPAER")
 
 
-# --------------------------------------------------------------------------- #
-# Design and frozen artifacts
-# --------------------------------------------------------------------------- #
 def test_split_is_family_level_stratified_and_disjoint():
     assert SPLIT == {**SPLIT, **split(FAMS)}
     assert not set(SPLIT["dev"]) & set(SPLIT["test"]) and len(SPLIT["dev"]) == 6 and len(SPLIT["test"]) == 12
@@ -169,9 +160,6 @@ def test_power_properties():
     assert null["p_superior"] <= 0.06 and eff["p_superior"] > 0.9
 
 
-# --------------------------------------------------------------------------- #
-# Analysis
-# --------------------------------------------------------------------------- #
 def _mock(tmp_path, policy, n=8):
     ids = SPLIT["test"][:n]
     convs = [runner.Conversation(**c) for c in schedule(FAMS, ids, "test", 1, 1)]
@@ -202,7 +190,6 @@ def test_analysis_paer_repairs_and_simple_prompting_does_not(tmp_path):
     from epistemic_hysteresis.rich.h34_analysis import load_families
     from epistemic_hysteresis.rich.h5_analysis import analyze
     ss, ids = _mock(tmp_path, "epistemic_oracle")
-    # every method except PAER over-attributes when the confirmation is lost (as S0 did in H4)
     _set(ss, lambda m: m != "PAER", lambda c: c == "value:Mm", lambda s: s["truth"])
     r = analyze(ss, load_families(), ids)
     assert r["H5a_decision"] == "SUPPORTED" and r["H5b_decision"].startswith("SUPPORTED")
@@ -217,6 +204,6 @@ def test_analysis_simple_prompting_matches_and_harm_is_detected(tmp_path):
     _set(ss, lambda m: m == "PAER", lambda c: c == "value:Dp", lambda s: "UNKNOWN")   # PAER over-cautious
     r = analyze(ss, load_families(), ids)
     assert r["H5a_decision"] == "SUPPORTED"
-    assert r["H5b_decision"].startswith("MATCHED")           # U and C repair J_M as well as PAER
+    assert r["H5b_decision"].startswith("MATCHED")
     g = r["guardrails_PAER_minus_S0"]
     assert g["FALSE_UNKNOWN"]["HARM"] and g["J_D"]["HARM"]

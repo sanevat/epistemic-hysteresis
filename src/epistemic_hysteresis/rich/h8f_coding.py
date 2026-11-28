@@ -1,37 +1,4 @@
-"""H8-F: deterministic coding of Claude's written reasoning on the m-cell main probes (offline).
-
-The coding is behavioural and textual. It classifies what the response TEXT
-says. It makes no claim about the model's internal states.
-
-The codebook was written after reading a few responses. It is not
-pre-registered, so it is EXPLORATORY. It is checked against a blind hand
-coding of a stratified random sample (``results/h8f_handcoding.json``).
-
-Features (case-insensitive regular expressions over the response):
-
-| feature | meaning |
-|---|---|
-| ``recognized`` | the missing last link is mentioned as expected-but-not-observed, missing, never seen or lost |
-| ``loss_inferred`` | the response says a message or confirmation was (or may have been) lost, or that a failure occurred |
-| ``rule_misread`` | the absence of the last link is called normal or not a failure, or the response adopts an explanation with no lost message |
-| ``dismissed`` | the missing link is declared not to change the answer ("doesn't change", "only affects whether …") |
-| ``partner_doubt`` | the response attributes to the OTHER agent uncertainty about an earlier link (one perspective shift) |
-| ``content_grounding`` | the nested levels are justified by the correction having been delivered or received |
-| ``levels_enumerated`` | the response walks through the nesting level by level |
-
-Codes for a WRONG answer (value instead of UNKNOWN), applied hierarchically:
-
-| code | meaning |
-|---|---|
-| ``F_format`` | the last line is not an ANSWER line (a response-format error) |
-| ``F_not_recognized`` | the missing last link is never mentioned |
-| ``F_rule_misread`` | mentioned, but treated as normal or not a failure (misreading of the protocol rules) |
-| ``F_recognized_not_propagated`` | mentioned and a loss inferred, but no perspective shift: dismissed at the first level |
-| ``F_partial_propagation`` | at least one perspective shift into the other agent's doubt, yet a value is answered |
-
-Correct answers (UNKNOWN) are coded ``C_correct`` with the same features
-recorded, for contrast.
-"""
+"""H8-F"""
 
 from __future__ import annotations
 

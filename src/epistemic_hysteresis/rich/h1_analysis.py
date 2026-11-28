@@ -1,35 +1,4 @@
-"""Pre-registered analysis of the H1/H2 correction-timing experiment (offline).
-
-Unit of inference: the ITEM (independent scenario). All responses of an item
-(both roles, all probe positions, all replicates) are aggregated into one paired
-difference per contrast; tests are two-sided sign-flip permutation tests over
-items, and CIs are item-cluster bootstrap intervals. Probes, roles and
-replicates are never treated as independent replications.
-
-H1 (primary): Delta_H1 = mean_i [ err_B(i) - err_A(i) ] on PRIMARY probes
-    (certified tie-UNKNOWN higher-order belief questions), err = answer differs
-    from the conservative-default plausibility oracle target.
-  SUPPORTED     p < 0.05, the 95% CI excludes 0, AND the same-history placebo
-                (C - A) is null-consistent (p >= 0.05 and |mean| < |Delta_H1|)
-  CONTRADICTED  the 95% CI lies entirely inside [-0.10, +0.10] (no effect of the
-                smallest size of interest) and the placebo is null-consistent
-  "null-consistent placebo" = p >= 0.05 AND |mean(C - A)| < 0.10; a large but
-                non-significant placebo shift means the noise floor is too high to
-                support or contradict anything -> INCONCLUSIVE
-  INCONCLUSIVE  otherwise; INVALID if the placebo test itself is significant
-                (noise or drift exceeds the model) -- then no H1 claim is made
-
-H2 (persistence): higher-order recovery errors more persistent than first-order
-  errors. Persistence = a STALE answer (the misinformation value where it is not
-  warranted). Metric: per item, stale rate on higher-order belief probes minus
-  stale rate on first-order probes, arms A and B pooled (all post-correction).
-  SUPPORTED     p < 0.05 and CI excludes 0 (positive)
-  CONTRADICTED  CI inside [-0.05, +0.05]
-  INCONCLUSIVE  otherwise
-  Reported alongside, NOT part of H2: over-attribution (truth asserted where
-  UNKNOWN is warranted) is premature recovery, the opposite of persistence.
-  H1 support never implies H2 support; they are decided separately.
-"""
+"""Pre-registered analysis of the H1/H2 correction-timing experiment (offline)."""
 
 from __future__ import annotations
 
@@ -81,7 +50,6 @@ def _summary(d: Sequence[float]) -> dict:
             "ci95_item_bootstrap": _boot(dd), "p_signflip_two_sided": _signflip(dd)}
 
 
-# --------------------------------------------------------------------------- #
 def tidy(sessions: Sequence[dict], allocation: Dict[str, dict]) -> List[dict]:
     rows = []
     for s in sessions:
@@ -143,8 +111,7 @@ def _tv(rows, it, arm_x, arm_y):
 
 def alternative_targets(rows: List[dict], allocation: Dict[str, dict], para_of: Dict[str, str],
                         plausibility: str) -> List[dict]:
-    """Re-grade every response against the oracle under another plausibility
-    setting (same items, same answers)."""
+    """Re-grade every response against the oracle under another plausibility"""
     from .h1_design import ARM_LAYOUT, item_from_row
     from .model import extended_probes
     from .protocol import build_system
@@ -173,7 +140,6 @@ def analyze(sessions: Sequence[dict], allocation: Dict[str, dict]) -> dict:
 
     out: Dict[str, object] = {"n_items": len(items), "n_responses": len(rows),
                               "n_invalid": sum(not r["valid"] for r in rows)}
-    # --- H1 ---------------------------------------------------------------- #
     h1 = _summary(per_item_diff(rows, "primary", "B", "A"))
     placebo = _summary(per_item_diff(rows, "primary", "C", "A"))
     out["arm_error_rates_primary"] = {a: _rate(rows, lambda r, a=a: r["cls"] == "primary" and r["arm"] == a, err)
@@ -222,7 +188,6 @@ def analyze(sessions: Sequence[dict], allocation: Dict[str, dict]) -> dict:
         return "INCONCLUSIVE"
 
     out["H1_decision"] = h1_decision(h1, placebo)
-    # --- H2 ---------------------------------------------------------------- #
     ho = lambda r: r["arm"] in ("A", "B") and r["depth"] >= 2 and r["kind"] == "belief"
     fo = lambda r: r["arm"] in ("A", "B") and r["depth"] == 1
     d_stale, d_any = [], []

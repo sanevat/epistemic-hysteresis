@@ -1,4 +1,4 @@
-"""H8-R (reduced exploratory Claude evaluation): selection, budget, analysis on mock data, power. No model call."""
+"""H8-R (reduced exploratory Claude evaluation)"""
 
 import copy
 import json

@@ -1,20 +1,4 @@
-"""Validation for F2-HO-R: semantics, accessibility, depth, difficulty, equivalence.
-
-Three notions are kept apart throughout:
-
-* FORMAL MODAL DEPTH     number of nested operators in the probe formula.
-* VERIFIED DEPTH         a lower-depth indistinguishability certificate: another
-                         run of the same protocol in which the asked agent's
-                         theory up to depth k-1 is identical but the probe's
-                         target differs. So no depth-(k-1) rule is right on both.
-* TASK DIFFICULTY        how much reasoning the semantics needs to settle the
-                         answer: cell size, belief-set size, ties between
-                         equally normal explanations, evaluation-tree size, and
-                         whether a truncated chain (one operator fewer) already
-                         gives the answer.
-
-None of these is a claim about a model's internal reasoning process.
-"""
+"""Validation for F2-HO-R"""
 
 from __future__ import annotations
 
@@ -29,9 +13,6 @@ from .protocol import Item, build_system
 from .render import render_prompt
 
 
-# --------------------------------------------------------------------------- #
-# Semantic sanity properties
-# --------------------------------------------------------------------------- #
 def semantic_checks(item: Item) -> Dict[str, bool]:
     """Properties that must hold for every run of the system."""
     sys, _ = build_system(item)
@@ -54,15 +35,8 @@ def semantic_checks(item: Item) -> Dict[str, bool]:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Accessibility: the answer is determined by what the agent is shown
-# --------------------------------------------------------------------------- #
 def accessibility(item: Item) -> Dict[str, object]:
-    """For every agent and probe: (i) the target is constant on the agent's cell,
-    (ii) rendering is a function of the local state, and (iii) it is injective on
-    distinct local states. Then no two observationally indistinguishable
-    situations demand different answers, and no distinguishing information is
-    hidden from the agent."""
+    """For every agent and probe"""
     sys, _ = build_system(item)
     ok_target = ok_inj = True
     n_states = 0
@@ -81,14 +55,8 @@ def accessibility(item: Item) -> Dict[str, object]:
             "local_states_checked": n_states}
 
 
-# --------------------------------------------------------------------------- #
-# Lower-depth indistinguishability certificates
-# --------------------------------------------------------------------------- #
 def certificate(item: Item, probe: Probe, surface: bool = True) -> dict:
-    """Find r' in the same system with the asked agent's depth-(k-1) theory equal
-    to the actual run's but a different target; verify by bisimulation AND by
-    formula enumeration. Prefer r' on which every shallow baseline answers as on
-    the actual run (surface-matched), so each baseline is wrong on one of them."""
+    """Find r' in the same system with the asked agent's depth-(k-1) theory equal"""
     sys, i = build_system(item)
     X, k = probe.agent, probe.depth
     t_i = sys.value(i, probe.ops)
@@ -122,8 +90,7 @@ def certificate(item: Item, probe: Probe, surface: bool = True) -> dict:
 
 
 def _shallow(sys, j, probe):
-    """Answers of the baselines that read only the asked agent's local state
-    (privileged / log-reading solvers are excluded from surface matching)."""
+    """Answers of the baselines that read only the asked agent's local state"""
     from .baselines import flat_commitment, latest_message, recursive_perspective
     me = probe.agent
     other = "B" if me == "A" else "A"
@@ -142,7 +109,7 @@ def verify_certificate(item: Item, cert: dict) -> bool:
     if not cert.get("status", "").startswith("CERTIFIED"):
         return False
     sys, i = build_system(item)
-    from .model import PROBE_SETS          # any frozen probe set (H8: alternating chains up to depth 5)
+    from .model import PROBE_SETS
     probe = next(p for ps in PROBE_SETS.values() for p in ps() if p.key == cert["probe"])
     j = sys.index(next(r for r in sys.runs if dict(r.hidden) == cert["r_prime"]))
     k = probe.depth
@@ -153,9 +120,6 @@ def verify_certificate(item: Item, cert: dict) -> bool:
             and holds(sys, i, tau) and not holds(sys, j, tau))
 
 
-# --------------------------------------------------------------------------- #
-# Task difficulty (distinct from modal depth)
-# --------------------------------------------------------------------------- #
 def difficulty(item: Item, probe: Probe) -> dict:
     sys, i = build_system(item)
     op, a = probe.ops[0]
@@ -181,12 +145,8 @@ def difficulty(item: Item, probe: Probe) -> dict:
                 if inner else None)}
 
 
-# --------------------------------------------------------------------------- #
-# Hysteresis: matched layouts are equivalent
-# --------------------------------------------------------------------------- #
 def layout_equivalence(item_a: Item, item_b: Item, depth: int = 3) -> dict:
-    """Pointed equivalence of the actual runs AND global equivalence: every
-    counterfactual run of one layout is depth-bisimilar to its counterpart."""
+    """Pointed equivalence of the actual runs AND global equivalence"""
     s1, i1 = build_system(item_a)
     s2, i2 = build_system(item_b)
     lv = bisim_classes([s1, s2], depth)[depth]

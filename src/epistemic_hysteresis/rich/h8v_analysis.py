@@ -1,43 +1,4 @@
-"""H8-V analysis (frozen with the design, before any H8-V call).
-
-**Unit of inference:** the structure (9 contrast structures). All surfaces and
-both roles of a structure are averaged inside it. Statistics are the frozen H8
-routines:
-- two-sided family sign-flip test;
-- 95% family bootstrap (10,000 resamples, seed 0);
-- Holm correction over V1–V3.
-
-Technical failures are missing data. Any other non-parsable answer counts as
-wrong.
-
-**Metrics**
-- attrib = the answer is the true value; correct = the answer equals the
-  oracle target.
-- J(arm, d) = attrib(p, main) − attrib(m, main).
-- joint(arm, d) = share of m conversations in which the main probe is correct
-  (UNKNOWN) AND the foil is correct (the value).
-- control accuracy = share of correct answers (the value) on the control
-  families, main and foil probes.
-
-**Primary tests** (J at depth 5)
-
-| test | contrast | decision rule |
-|---|---|---|
-| V1 | PAER2 − PAER11 | SUPPORTED / HARM / CONTRADICTED (CI inside ±0.20) / INCONCLUSIVE |
-| V2 | PAER2 − LVL | BEYOND / REVERSED / MATCHED (±0.20) / INCONCLUSIVE |
-| V3 | PAER2 − REC | same as V2 |
-
-**Guardrails.** All must hold before PAER2 may be said to repair depth 5.
-
-| guardrail | condition | protects against |
-|---|---|---|
-| G1 | joint(PAER2, d5) ≥ 0.70 | blanket UNKNOWN |
-| G2 | control accuracy of PAER2 ≥ 0.80, and ≥ that of S0 − 0.10 | the counting shortcut |
-| G3 | PAER2 at d3: acc_p ≥ 0.95 and acc_m ≥ 0.90 | regression where v1.1 works |
-
-The headline is "PAER2 repairs depth 5 [H8-V]" iff V1 = SUPPORTED and G1, G2
-and G3 all hold. Every other combination is reported as it is.
-"""
+"""H8-V analysis (frozen with the design, before any H8-V call)."""
 
 from __future__ import annotations
 

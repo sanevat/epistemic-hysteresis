@@ -1,27 +1,4 @@
-"""Protocol builders for the four core experimental conditions (C0-C3).
-
-Each builder returns an ordered list of :class:`EventSpec` for a generic
-"document location"-style variable with a ``wrong`` and a ``truth`` value, for a
-two-agent system (speaker ``a`` injects and then corrects the misinformation;
-``b`` is the other agent). The conditions are *matched*: C1-C3 share an identical
-misinformation phase and differ only in how the correction is delivered.
-
-Design (see ``docs/experimental_design.md`` and ``docs/formal_semantics.md``):
-
-* The misinformation phase ends with ``b`` *acknowledging* the wrong value, so
-  that ``a`` holds a well-defined higher-order belief ("a believes b believes
-  wrong") that can subsequently lag. Without this ack, ``a`` would simply be
-  agnostic about ``b``, and there would be no higher-order belief to recover.
-* The correction reaches ``a`` privately (a verification only ``a`` sees). This
-  is what creates a *justified* higher-order lag: ``a`` now believes ``truth``
-  but has no justified reason to think ``b`` was corrected.
-* C1 relays the correction to ``b`` (first-order recovery for ``b``); C2 also
-  explicitly retracts the original false claim first; C3 additionally has ``b``
-  acknowledge the corrected value -- which is the *only* event that justifiably
-  restores ``a``'s higher-order belief about ``b``.
-
-The matched C0 baseline carries no misinformation at all.
-"""
+"""Protocol builders for the four core experimental conditions (C0-C3)."""
 
 from __future__ import annotations
 
@@ -56,7 +33,7 @@ def _retract(speaker: str, other: str, target: str, ref: str | None = None) -> E
 
 
 def _misinformation_phase(a: str, b: str, var: str, wrong: str) -> List[EventSpec]:
-    """Shared prefix for C1-C3: a observes `wrong`, tells b, b acknowledges."""
+    """Shared prefix for C1-C3"""
     return [
         _obs(a, var, wrong, ref="obs_wrong"),
         _claim(a, b, var, wrong, ref="claim_wrong"),

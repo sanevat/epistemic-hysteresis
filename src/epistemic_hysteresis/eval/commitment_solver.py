@@ -1,22 +1,4 @@
-"""A shallow COMMITMENT-STORE solver: a construct-validity probe for the benchmark.
-
-It answers a nested probe p = (X, ..., Z) from the raw event log WITHOUT any
-nested belief representation:
-
-  1. Collect the public stances of the innermost agent Z: its claims and
-     acknowledgments that every agent on p witnessed.
-  2. Drop stances that are withdrawn by a witnessed retraction, either directly
-     or because they depend (acknowledge) on a retracted claim.
-  3. Collect fact events (observation / verification / correction) witnessed by
-     every agent on p.
-  4. Answer with the highest-ranked item, latest first; UNKNOWN if none.
-
-If this solver reproduces the oracle's targets on a probe, then that probe can be
-answered by tracking who publicly committed to what (plus common facts), with
-no recursive model of the other agent's beliefs. It implements the CONSERVATIVE
-policy only. It is not used for grading; it exists to measure what the
-benchmark can and cannot discriminate.
-"""
+"""A shallow COMMITMENT-STORE solver"""
 
 from __future__ import annotations
 
@@ -31,9 +13,7 @@ _STANCE = (EventKind.CLAIM, EventKind.ACKNOWLEDGMENT, EventKind.PUBLIC_ANNOUNCEM
 
 def commitment_answer(spec, path: Sequence[str], var: str, witness_aware: bool = True,
                       dependency_aware: bool = True) -> str:
-    """``witness_aware=False`` ignores who witnessed what (any event counts);
-    ``dependency_aware=False`` ignores retraction cascades through acknowledgments.
-    The degraded variants are the "shallow event tracking" baselines."""
+    """``witness_aware=False`` ignores who witnessed what (any event counts);"""
     events = realize(spec)
     group = set(path) if witness_aware else set()
     z = path[-1]
@@ -43,7 +23,7 @@ def commitment_answer(spec, path: Sequence[str], var: str, witness_aware: bool =
         if e.kind == EventKind.RETRACTION and group <= set(e.audience):
             dead.add(e.target_id)
     changed = dependency_aware
-    while changed:  # dependency cascade (acknowledgments of withdrawn claims)
+    while changed:
         changed = False
         for e in events:
             if e.in_reply_to in dead and e.event_id not in dead:

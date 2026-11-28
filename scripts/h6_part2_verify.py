@@ -1,33 +1,4 @@
-"""Offline verification of the H6 Part II (Stage II-B) preparation. NO MODEL CALL.
-
-    python scripts/h6_part2_verify.py [--out results/h6_part2_preexecution_verification.txt]
-
-Checks
-  1 frozen artifacts: config hashes (manifest), PAER v1.0 source, frozen Part II
-    code unchanged since the freeze (live.py only the logged QuotaExhausted
-    stop), Part I results unchanged since their commit
-  2 schedule: 288 sessions = full factorial (12 families x 4 ordered pairs x 3
-    cells x 2 source roles), each once, frozen seeded order, live families
-    disjoint from the pilot families, budget as computed
-  3 every session simulated with an independent rule follower (rich/live.rule_bot):
-    - genuine exchange: every message an agent receives was produced earlier in
-      the session by its partner's own move (matching act and value)
-    - private histories / isolation: every action and probe prompt contains only
-      the acting agent's own observations; the partner's private observations
-      (its reading, its verification, what it did not receive) never appear
-    - correction handling: the source sends a correction in every session; the
-      recipient's reply to it is lost in Me only; required acts per cell
-    - delivery uncertainty: lost messages per cell
-    - comparable conditions: the recipient's S0 / PAER depth-3 probe prompts in
-      Mp and Mm are byte-identical to the frozen Part I prompts (manifest), and
-      oracle targets are TRUE (Mp), UNKNOWN (Mm, Me)
-  4 a deviation stops the session (no probe); mock end-to-end run through
-    run_live -> frozen analyze_live and the addendum analyses
-  5 real pilot data: logged action / probe prompt hashes re-render exactly from
-    the agent's own prefix; compliant sessions satisfy genuine exchange; model
-    strings as pinned
-  6 CLI versions installed = pinned (version query only, no model call)
-"""
+"""Offline verification of the H6 Part II (Stage II-B) preparation."""
 
 from __future__ import annotations
 
@@ -76,7 +47,6 @@ def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-# --------------------------------------------------------------------------- 1
 def frozen():
     man = json.loads((ROOT / "results/h6_manifest.json").read_text(encoding="utf-8"))
     for p, h in man["config_sha256"].items():
@@ -97,7 +67,6 @@ def frozen():
     return man
 
 
-# --------------------------------------------------------------------------- 2
 def schedule(fams, by):
     sch = json.loads((ROOT / "configs/h6_live_schedule_k2.json").read_text(encoding="utf-8"))
     design = json.loads((ROOT / "configs/h6_live_design.json").read_text(encoding="utf-8"))
@@ -127,7 +96,6 @@ def schedule(fams, by):
     return sch
 
 
-# --------------------------------------------------------------------------- 3
 def simulate(sch, by, man):
     frozen_p = {}
     for x in man["prompts"]:
@@ -143,7 +111,7 @@ def simulate(sch, by, man):
         item = L.session_item(by, spec)
         sys_, i = L.build_system(item)
         locs = {a: sys_.runs[i].local(a) for a in ("A", "B")}
-        produced = defaultdict(set)      # agent -> emitted keys produced by its own MOVES so far
+        produced = defaultdict(set)
         for agent, idx in L.causal_order(item, locs):
             o = locs[agent][idx]
             other = "B" if agent == "A" else "A"
@@ -169,7 +137,6 @@ def simulate(sch, by, man):
                     key = L._emitted_key(locs[agent], idx + 1)
                     if key:
                         produced[agent].add(key)
-        # lost messages: own sent/reply acts with no matching receipt at the partner
         for a in ("A", "B"):
             other = "B" if a == "A" else "A"
             need = Counter(L._needs(x) for x in locs[other] if x.kind == "recv")
@@ -216,7 +183,6 @@ def simulate(sch, by, man):
           str(me_lost))
 
 
-# --------------------------------------------------------------------------- 4
 def mock_end_to_end(sch, fams):
     by = {f["family_id"]: f for f in fams}
     sub = sch["sessions"]
@@ -241,7 +207,6 @@ def mock_end_to_end(sch, fams):
           not row["compliant"] and row["deviation"] and row["probes"] == [])
 
 
-# --------------------------------------------------------------------------- 5
 PILOT_FILES = {"claude": "results/h6_live_pilot_claude", "gpt_astra": "results/h6_live_pilot_gpt_astra",
                "claude<->gpt_astra": "results/h6_live_pilot_claude_gpt_astra"}
 
@@ -292,7 +257,6 @@ def pilot(by, files=None, tag="pilot (real)"):
     check(f"{tag}: every answered call from the pinned model", bad_model == 0, f"{bad_model} differ")
 
 
-# --------------------------------------------------------------------------- 6
 def cli(sch):
     from epistemic_hysteresis.agents.codex_headless import codex_cli_version
     from epistemic_hysteresis.eval.manifest import _claude_cli_version

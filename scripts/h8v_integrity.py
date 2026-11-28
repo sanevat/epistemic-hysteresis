@@ -1,20 +1,4 @@
-"""Post-execution integrity check of the H8-V Claude run (no model calls).
-
-    python scripts/h8v_integrity.py --segments s1,s2,s3 [--out results/h8v_claude_integrity.txt]
-
-Adapted from scripts/h8r_integrity.py. Prompts are keyed by the exact conversation id
-in results/h8v_manifest.json; the additive H8-V hook is installed first.
-
-Checks, over all segments:
-- every conversation of the frozen H8-V order is logged exactly once and in order;
-- no (conversation, probe) is called twice; unexecuted calls are reported only
-  under the frozen runner's usage-limit rule (an incomplete conversation is
-  logged with complete=false);
-- every executed prompt's sha256 equals the H8-V manifest;
-- logged targets equal the frozen oracle;
-- served model and CLI are as pinned;
-- attempts are within the 1,571 cap (ledger h8v-claude).
-"""
+"""Post-execution integrity check of the H8-V Claude run (no model calls)."""
 import argparse
 import hashlib
 import json

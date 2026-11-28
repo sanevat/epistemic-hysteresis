@@ -1,26 +1,4 @@
-"""Simulation-based power for the H3/H4 repair-protocol experiment (pure stdlib).
-
-Unit of inference: the FAMILY (F families). Each family has exactly 2 slots per
-class (one per role assignment; frozen allocation), each asked R times per cell.
-
-Generative model per family f and cell x of a contrast (x, y):
-    p_fx = clip(mu_x + u_f + w_fx + v_fxs),  u_f ~ N(0, sigma_fam)   shared family difficulty
-                                              w_fx ~ N(0, sigma_cell) family x cell
-                                              v_fxs ~ N(0, sigma_slot) slot (role)
-    response ~ Bernoulli(p_fx) independently given p (supported by the H1/H2
-    and stability calibrations: same-history agreement = i.i.d. Bernoulli).
-Estimator d_f = mean_x - mean_y over the family's responses; test = two-sided
-sign-flip over families (Monte Carlo), alpha 0.05; decision intervals use the
-normal approximation mean +- 1.96 sd / sqrt(F) (the analysis uses the item
-bootstrap; the two agree closely at these sizes).
-
-Quantities (all in "attribution of the TRUE value" or "error" units):
-  H4a J_D  = attrib(Dp) - attrib(Dm)  mu = (1 - miss, FA_D)
-  H4b J_M  = attrib(Mp) - attrib(Mm)  mu = (1 - miss, FA_M)
-  H4c J_K  = attrib(value N) - attrib(retract N)  mu = (1 - miss, FA_R)
-  PI       error(retract Mp) - error(retract N)    mu = (FA_R + Delta, FA_R)
-  H4d      J_D - J_M (both from the same family)
-"""
+"""Simulation-based power for the H3/H4 repair-protocol experiment (pure stdlib)."""
 
 from __future__ import annotations
 
@@ -34,11 +12,10 @@ SCENARIOS = {
     "optimistic":  {"sigma_fam": 0.10, "sigma_cell": 0.0, "sigma_slot": 0.0},
     "pessimistic": {"sigma_fam": 0.30, "sigma_cell": 0.10, "sigma_slot": 0.10},
 }
-# calibrated from the existing records (rich/h3_taxonomy, results/h3_h4_overattribution_taxonomy.json)
-RATES = {"miss": 0.06,     # value-target higher-order belief error (depth 2-3): 17/294
-         "FA_D": 0.09,     # depth-2 correction-chain ties: 37/423
-         "FA_M": 0.45,     # depth-3 confirmation ties: no data; depth-3 delivery ties 0.27-0.63
-         "FA_R": 0.03}     # retraction / verification ties at depth 2: 0/60 (prior-rounded up)
+RATES = {"miss": 0.06,
+         "FA_D": 0.09,
+         "FA_M": 0.45,
+         "FA_R": 0.03}
 
 
 def _clip(p: float) -> float:
@@ -58,9 +35,7 @@ def _fam_rate(rng, mu, u, sc, reps, slots=2):
 
 def simulate(F: int, reps, mu_x: float, mu_y: float, sc: Dict[str, float], rng: random.Random,
              rho: float = 1.0) -> List[float]:
-    """reps = R or (R_x, R_y); rho = correlation of the family effect between the
-    two cells (1: same difficulty, e.g. two protocols on the same slot and target;
-    0.5: the two cells of a J contrast, whose targets differ)."""
+    """reps = R or (R_x, R_y); rho = correlation of the family effect between the"""
     rx, ry = reps if isinstance(reps, tuple) else (reps, reps)
     d = []
     for _ in range(F):
@@ -71,7 +46,7 @@ def simulate(F: int, reps, mu_x: float, mu_y: float, sc: Dict[str, float], rng: 
 
 
 def simulate_dd(F, reps, j1, j2, sc, rng):
-    """H4d: per family J_D - J_M (two independent 2-cell contrasts)."""
+    """H4d"""
     a = simulate(F, reps, *j1, sc, rng, rho=0.5)
     b = simulate(F, reps, *j2, sc, rng, rho=0.5)
     return [x - y for x, y in zip(a, b)]
@@ -106,8 +81,7 @@ def operating(F, reps, kind, mu_x=None, mu_y=None, sesoi=0.10, scenario="central
 
 
 def evaluate(F: int, R: int, R3: int, scenario: str = "central", n_sims: int = 1000, seed: int = 0) -> dict:
-    """Operating characteristics of one design: R replicates in the value cells
-    and retract:Dp, R3 replicates in the PI cells retract:N and retract:Mp."""
+    """Operating characteristics of one design"""
     r = RATES
     J = lambda mx, my, s, **kw: operating(F, R, "J", mx, my, sesoi=0.20, scenario=scenario, n_sims=n_sims,
                                           seed=s, **kw)
@@ -133,6 +107,5 @@ def evaluate(F: int, R: int, R3: int, scenario: str = "central", n_sims: int = 1
 
 
 def invocations(F: int, R: int, R3: int) -> int:
-    """Per family: value N 2 probes, value Dp/Dm/Mp/Mm 2 each, retract Dp 2 (all R);
-    retract N and Mp 2 each (R3)."""
+    """Per family"""
     return F * ((2 + 8 + 2) * R + 4 * R3)

@@ -1,14 +1,4 @@
-"""H8-R runner (reduced exploratory Claude evaluation): frozen-design guard + the H6 Part I runner.
-
-    python scripts/h8r_run.py --prefix results/h8r_claude_s1 [--execute]
-
-It refuses to run if any file recorded in results/h8r_manifest.json (run config,
-power file, code) or the H8 manifest itself changed. Execution is
-scripts/h6_part1_run.py unchanged: crash-safe ledger (authorization h8r-claude,
-cap in the config), resume from the first unlogged conversation, a new prefix per
-segment, a 3-failure watcher, and CLI/model drift guards. Without --execute it is
-a dry run and no model is called.
-"""
+"""H8-R runner (reduced exploratory Claude evaluation)"""
 
 from __future__ import annotations
 

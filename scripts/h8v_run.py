@@ -1,26 +1,4 @@
-"""H8-V runner: a frozen-design guard, the H8-V hook, then the H6 Part I runner unchanged.
-
-    python scripts/h8v_run.py --prefix results/h8v_claude_s1 [--execute]
-
-Before anything else, the script refuses to run if any file recorded in
-results/h8v_manifest.json changed. That includes the configs, the power file,
-the code, and the H8 and H8-R manifests.
-
-It then installs the additive hook (``rich/h8v_runner.install``), which adds:
-- the new surfaces;
-- the H8V_ item names;
-- the PAER2, REC and LVL methods.
-
-Finally it calls ``scripts/h6_part1_run.py``, which provides:
-- the crash-safe ledger, under authorization ``h8v-claude`` with the cap set
-  in the config;
-- resume from the first unlogged conversation, with a new prefix per segment;
-- the 3-failure watcher;
-- the CLI and model drift guards.
-
-Without --execute it is a dry run and no model is called. **Execution needs
-explicit authorization.**
-"""
+"""H8-V runner"""
 
 from __future__ import annotations
 

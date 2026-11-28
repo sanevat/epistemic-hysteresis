@@ -1,12 +1,4 @@
-"""Supplementary DESCRIPTIVE outputs for the held-out evaluation.
-
-Written while the held-out main run was executing, before its results were
-seen, to provide outputs the authorization requests that the frozen
-pre-registered report (heldout_report.py) does not print verbatim: exact
-counts/denominators, overall accuracy on ALL questions, conversation-cluster CIs
-alongside item-cluster CIs, and a complete error taxonomy. It introduces no new
-inferential test and does not change the pre-registered criterion.
-"""
+"""Supplementary DESCRIPTIVE outputs for the held-out evaluation."""
 
 from __future__ import annotations
 

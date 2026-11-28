@@ -1,19 +1,4 @@
-"""LLM adapter interface, configuration, and run-record logging.
-
-This is the seam between the deterministic framework and real language models.
-It is fully specified now so the architecture supports genuine future LLM
-experiments, but the only adapter implemented is a deterministic, offline
-:class:`EchoAdapter` used for pipeline tests. A real adapter (Anthropic / OpenAI
-/ local) is a documented stub: it must read credentials from the environment
-(never from source or config files), apply retries with explicit failure
-reporting, and emit a :class:`RunRecord` for every call.
-
-Reproducibility requirements captured here:
-* separate :class:`LLMConfig` for agent A and agent B;
-* every call records prompt, raw output, model id, inference settings, scenario
-  id, seed and timestamp;
-* secrets come from environment variables named by ``api_key_env`` only.
-"""
+"""LLM adapter interface, configuration, and run-record logging."""
 
 from __future__ import annotations
 
@@ -26,16 +11,16 @@ from pydantic import BaseModel, Field
 
 
 class LLMConfig(BaseModel):
-    """Inference settings for one agent. No secret ever stored here."""
+    """Inference settings for one agent."""
 
-    provider: str = "mock"                 # mock|anthropic|openai|google|deepseek|ollama|openai_compatible
-    model: str = "mock-deterministic"      # provider model id (user-supplied; never invented)
+    provider: str = "mock"
+    model: str = "mock-deterministic"
     temperature: float = 0.0
     max_tokens: int = 512
     seed: Optional[int] = None
-    api_key_env: str = "ANTHROPIC_API_KEY"  # name of the env var holding the key
-    base_url: Optional[str] = None          # for openai_compatible / local servers
-    requires_key: bool = True               # local backends (e.g. ollama) set False
+    api_key_env: str = "ANTHROPIC_API_KEY"
+    base_url: Optional[str] = None
+    requires_key: bool = True
     max_retries: int = 3
     extra: dict = Field(default_factory=dict)
 
@@ -46,12 +31,7 @@ class LLMConfig(BaseModel):
 
 @dataclass
 class RunRecord:
-    """One logged model invocation (serialize to JSONL for reproducibility).
-
-    Carries the reproducibility + cost metadata required by the cross-model
-    protocol: exact model version, token counts, estimated USD cost, latency,
-    and retry/error state.
-    """
+    """One logged model invocation (serialize to JSONL for reproducibility)."""
 
     scenario_id: str
     agent: str
@@ -65,25 +45,18 @@ class RunRecord:
     attempts: int = 1
     error: Optional[str] = None
     # usage / cost / reproducibility
-    model_version: Optional[str] = None   # exact version string returned by the API
+    model_version: Optional[str] = None
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0.0
     latency_ms: float = 0.0
-    parse_status: str = "value"            # value | unknown | parse_failure | error
-    raw_response: Optional[str] = None     # full provider payload (e.g. CLI JSON) for audit
+    parse_status: str = "value"
+    raw_response: Optional[str] = None
 
     def to_json_dict(self) -> dict:
         return asdict(self)
 
 
-# --------------------------------------------------------------------------- #
-# Cost estimation
-# --------------------------------------------------------------------------- #
-# USD per 1K tokens (input, output). ILLUSTRATIVE placeholders for offline cost
-# *accounting* only -- NOT authoritative prices. Override per ModelSpec. Unknown
-# models fall back to DEFAULT_PRICE. Keep this table honest: it estimates spend,
-# it is not a price quote.
 PRICE_PER_1K: dict[str, tuple[float, float]] = {
     "mock-deterministic": (0.0, 0.0),
 }
@@ -91,8 +64,7 @@ DEFAULT_PRICE: tuple[float, float] = (0.0, 0.0)
 
 
 def estimate_tokens(text: str) -> int:
-    """Crude offline token estimate (~4 chars/token). Real adapters use the
-    provider's reported usage instead of this heuristic."""
+    """Crude offline token estimate (~4 chars/token)."""
     return max(1, len(text) // 4)
 
 
@@ -111,12 +83,7 @@ class LLMAdapter(Protocol):
 
 
 class EchoAdapter:
-    """Deterministic offline adapter: returns a fixed, prompt-derived string.
-
-    Not a language model -- it exists so the prompt-building / logging path can
-    be exercised in tests without network or API keys. It never fabricates an
-    epistemic answer that could be mistaken for a model finding.
-    """
+    """Deterministic offline adapter"""
 
     def __init__(self, config: Optional[LLMConfig] = None) -> None:
         self.config = config or LLMConfig()
@@ -135,21 +102,11 @@ class EchoAdapter:
 
 
 class RemoteAdapter:
-    """Scaffold for a real provider adapter (anthropic / openai / gemini / ...).
-
-    Deliberately not making live calls here: the concrete SDK call is a single
-    overridable method ``_invoke``. This class provides the parts that must exist
-    regardless of provider -- credential resolution from the environment, retry
-    with backoff, latency timing, usage/cost accounting, and explicit failure
-    reporting -- so wiring a provider is implementing one method, not re-deriving
-    the plumbing. Until ``_invoke`` is implemented, ``complete`` raises with a
-    clear message (it never fabricates an answer).
-    """
+    """Scaffold for a real provider adapter (anthropic / openai / gemini / ...)."""
 
     def __init__(self, config: LLMConfig) -> None:
         self.config = config
 
-    # Providers override this to call their SDK and return (text, usage_dict).
     def _invoke(self, prompt: str) -> tuple[str, dict]:  # pragma: no cover - stub
         raise NotImplementedError(
             f"provider {self.config.provider!r}: implement _invoke to call the SDK, "
@@ -199,13 +156,7 @@ class RemoteAdapter:
 
 
 def make_adapter(config: LLMConfig) -> LLMAdapter:
-    """Factory.
-
-    ``mock``/``echo`` are available offline. Real providers are dispatched to the
-    concrete adapters in :mod:`epistemic_hysteresis.agents.providers`, each of
-    which calls its SDK lazily (raising a clear error if the SDK/credential is
-    absent) -- all retry/cost/latency plumbing lives in :class:`RemoteAdapter`.
-    """
+    """Factory."""
     if config.provider in {"mock", "echo"}:
         return EchoAdapter(config)
     from .providers import adapter_for

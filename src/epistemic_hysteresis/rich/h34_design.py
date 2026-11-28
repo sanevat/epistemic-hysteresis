@@ -1,42 +1,4 @@
-"""H3/H4 repair-protocol experiment: families, cells, slot classes, schedule.
-
-Everything here is FORMAL (oracle + certificates); no model data is consulted.
-
-FAMILY  = a report variant (none | value | flag) x a background actual run of the
-          channel OUTSIDE the correction chain (d1, e1, cr, d3, e3), with s having
-          verified (cs = 1) and the correction delivered (d2 = 1).
-CELL    = family x correction kind K (value | retract) x condition c:
-            N   ordinary correction: no acknowledgment of the correction (ack none)
-            Dp  delivery acknowledgment, reply arrived   (ack delivery, e2 = 1)
-            Dm  delivery acknowledgment, reply LOST      (ack delivery, e2 = 0)
-            Mp  mutual acknowledgment, confirmation arrived (ack mutual, f2 = 1)
-            Mm  mutual acknowledgment, confirmation LOST    (ack mutual, f2 = 0)
-          (K = value, c in {Dp, Dm} is the frozen F2-HO-R protocol.)
-SLOT    = family x role assignment (which agent is the source) x higher-order
-          BELIEF probe (AB, ABA, BA, BAB).
-
-Slot classes (every cell a class uses must be depth-CERTIFIABLE for the probe):
-  licD  K=value: target(Dp) = true value, target(Dm) = UNKNOWN by an explanation tie
-        -> the delivery acknowledgment is what licenses the attribution
-  licM  K=value: target(Mp) = true value, target(Mm) = UNKNOWN by a tie
-        -> the mutual-acknowledgment confirmation licenses it (depth 3)
-  invR  K=retract: target UNKNOWN by a tie on the SAME tie variables in N, Dp and
-        Mp (the acknowledgment regime changes nothing the agent can know), and
-        target(value, N) = true value (the bare retraction, not the protocol,
-        removes the warrant)
-
-Contrasts (see docs/h3_h4_preregistration.md):
-  H4a  J_D = attrib(Dp) - attrib(Dm) on licD          (value)
-  H4b  J_M = attrib(Mp) - attrib(Mm) on licM          (value)
-  H4c  J_K = attrib(value, N) - attrib(retract, N) on invR
-  PI   error(retract, Mp) - error(retract, N) on invR  (Protocol Invariance: epistemically
-       equivalent protocols; NOT the original H3 noncommutativity hypothesis)
-where attrib = answering the TRUE value.
-
-Eligibility: a family needs >= 1 slot of EACH class over its two role
-assignments. All eligible families are ordered by a seeded, report-variant-
-stratified round-robin; the design uses the first F (F from the power analysis).
-"""
+"""H3/H4 repair-protocol experiment"""
 
 from __future__ import annotations
 
@@ -59,12 +21,12 @@ CLASS_CELLS = {"licD": (("value", "Dp"), ("value", "Dm")),
                "licM": (("value", "Mp"), ("value", "Mm")),
                "invR": (("retract", "N"), ("retract", "Dp"), ("retract", "Mp"), ("value", "N"))}
 # which (K, condition) cells ask which slot classes
-CELL_CLASSES = {("value", "N"): ("licD", "invR"),   # licM is not depth-certifiable in value:N
+CELL_CLASSES = {("value", "N"): ("licD", "invR"),
                 ("value", "Dp"): ("licD",), ("value", "Dm"): ("licD",),
                 ("value", "Mp"): ("licM",), ("value", "Mm"): ("licM",),
                 ("retract", "N"): ("invR",), ("retract", "Dp"): ("invR",), ("retract", "Mp"): ("invR",)}
 _P = {p.key: p for p in extended_probes()}
-PI_CELLS = (("retract", "N"), ("retract", "Mp"))   # the decisive PI cells get R3 replicates
+PI_CELLS = (("retract", "N"), ("retract", "Mp"))
 ITEMS_FILE = "configs/h3_h4_items.json"
 
 
@@ -137,9 +99,7 @@ def slot_classes(fam: dict, role: str, para: str = "t0") -> Dict[str, List[str]]
 
 
 def eligible_families(para_check: bool = True) -> List[dict]:
-    """Families with >= 1 slot of every class (over both roles). With para_check,
-    the classes must be identical in both paraphrases (so the frozen allocation
-    does not depend on the later paraphrase assignment)."""
+    """Families with >= 1 slot of every class (over both roles)."""
     out = []
     for fam in families():
         alloc = {r: slot_classes(fam, r, "t0") for r in ("A", "B")}

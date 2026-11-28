@@ -1,24 +1,4 @@
-"""F2-HO-R runner: plan, preflight, dry run, and (only with explicit approval) real
-execution. Each probe is one stateless model invocation over the asked agent's
-fixed local state, so probes cannot modify the conversation.
-
-Config (JSON):
-    name, model {LLMConfig fields}, mock_policy (baseline name, mock only),
-    conversations [{item, layout, source, para, replicate}], probe_set
-    (standard | extended), max_calls (per-run attempt cap), cost_limit_usd,
-    expected_model / expected_cli_version (drift guards), authorization_id +
-    authorized_max_attempts (GLOBAL cap shared by every run of one
-    authorization, enforced through a persistent ledger).
-
-Items are resolved by ``heldout.resolve_item``: frozen pilot items by SELECTED
-name, held-out items by candidate id.
-
-Outputs (never appended across runs): <prefix>_sessions.jsonl (one row per
-conversation: answers, oracle targets, veridical targets, every baseline's
-answers, certifiability), <prefix>_raw.jsonl (one row per invocation: full
-prompt, full output, raw CLI payload, attempts, latency, tokens, timestamp),
-<prefix>_manifest.json, <prefix>_analysis.json.
-"""
+"""F2-HO-R runner"""
 
 from __future__ import annotations
 
@@ -40,7 +20,6 @@ from .protocol import DOMAINS, build_system
 from .render import render_prompt
 from .selection import certifiable
 
-# Observed: Stage A 5.8-8.0 s per headless call; the 160-call pilot median 6.5 s.
 LATENCY_S = {"low": 5.8, "mean": 6.5, "high": 8.0}
 LEDGER = "results/f2r_invocation_ledger.jsonl"
 
@@ -51,9 +30,9 @@ class Conversation(BaseModel):
     source: str = "A"
     para: str = "t0"
     replicate: int = 0
-    arm: Optional[str] = None            # experimental arm label (e.g. H1/H2: A/B/C/D)
-    probes: Optional[List[str]] = None   # subset of the probe set (stateless probes)
-    method: Optional[str] = None         # prompting method (rich/h6_methods.METHODS); None = frozen prompt
+    arm: Optional[str] = None
+    probes: Optional[List[str]] = None
+    method: Optional[str] = None
 
     def select(self, all_probes):
         return [p for p in all_probes if self.probes is None or p.key in self.probes]
@@ -66,10 +45,10 @@ class Conversation(BaseModel):
     def render(self, item, local, probe) -> str:
         if self.method is None:
             return render_prompt(item, local, probe)
-        if self.method == "PAER11":              # H8: PAER v1.1 (rich/paer_v11.py); v1.0 stays frozen
+        if self.method == "PAER11":
             from .paer_v11 import render_method as v11
             return v11(self.method, item, local, probe)
-        from .h6_methods import render_method   # delegates to the frozen rich/paer.py for H5 methods
+        from .h6_methods import render_method
         return render_method(self.method, item, local, probe)
 
 
@@ -81,7 +60,7 @@ class RichConfig(BaseModel):
     probe_set: str = "standard"
     max_calls: Optional[int] = None
     cost_limit_usd: float = 0.0
-    expected_model: Optional[str] = None          # e.g. claude-sonnet-5-5 (canonicalModel)
+    expected_model: Optional[str] = None
     expected_cli_version: Optional[str] = None    # e.g. 2.1.317
     authorization_id: Optional[str] = None
     authorized_max_attempts: Optional[int] = None
@@ -114,9 +93,6 @@ def plan(cfg: RichConfig) -> dict:
     }
 
 
-# --------------------------------------------------------------------------- #
-# Global attempt ledger (one hard cap per authorization, across runs)
-# --------------------------------------------------------------------------- #
 def _ledger_entries(path: str, authorization_id: str) -> List[dict]:
     p = FsPath(path)
     if not p.exists():
@@ -126,14 +102,7 @@ def _ledger_entries(path: str, authorization_id: str) -> List[dict]:
 
 
 def ledger_used(path: str, authorization_id: str, max_retries: int = 2) -> int:
-    """Attempts charged to an authorization, crash-safe.
-
-    Every run writes a ``start`` entry BEFORE its first call and a ``finish``
-    entry (with the exact attempt count) at the end. A run with a start but no
-    finish (process killed) is charged from its raw log -- the sum of
-    ``attempts`` over logged invocations -- PLUS ``max_retries`` for a call that
-    may have been in flight when the process died. Over-counting is the safe
-    direction: a restart can never exceed the authorized ceiling."""
+    """Attempts charged to an authorization, crash-safe."""
     entries = _ledger_entries(path, authorization_id)
     finished = {e["prefix"]: e["attempts_charged"] for e in entries if e.get("event") == "finish"}
     used = sum(finished.values())
@@ -149,9 +118,7 @@ def ledger_used(path: str, authorization_id: str, max_retries: int = 2) -> int:
 
 
 def ledger_conversations(path: str, authorization_id: str) -> Dict[str, bool]:
-    """conv_id -> complete? for every conversation any earlier run of this
-    authorization LOGGED (complete or partial), read from its session and raw
-    files. Used to refuse duplicate execution after a restart."""
+    """conv_id -> complete? for every conversation any earlier run of this"""
     out: Dict[str, bool] = {}
     for e in _ledger_entries(path, authorization_id):
         if e.get("event") != "start":
@@ -249,10 +216,10 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                 try:
                     rec = (_mock_record(item, p, conv, cfg.mock_policy, sys, i, prompt) if adapter is None
                            else adapter.complete(prompt, scenario_id=conv.conv_id, agent=p.agent))
-                except BudgetExceeded as exc:   # hard attempt cap: stop cleanly, keep logs
+                except BudgetExceeded as exc:
                     stopped = f"attempt cap reached: {exc}"
                     break
-                except QuotaExhausted as exc:   # usage limit: stop; resume this conversation after reset
+                except QuotaExhausted as exc:
                     stopped = f"usage limit: {exc}"
                     break
                 calls += 1
@@ -260,7 +227,6 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                 cost += float(rec.cost_usd or 0.0)
                 value, status = ("UNKNOWN", "error") if rec.error else parse_answer(rec.output, DOMAINS[item.para])
                 with open(paths["raw.jsonl"], "a", encoding="utf-8") as fh:
-                    # runner fields LAST so the adapter record cannot overwrite them
                     fh.write(json.dumps({**rec.to_json_dict(), "adapter_parse_status": rec.parse_status,
                                          "conversation": conv.conv_id, "probe": p.key,
                                          "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
@@ -278,7 +244,7 @@ def run(cfg: RichConfig, prefix: str, approve_spend: bool = False,
                     stopped = f"model drift: expected {cfg.expected_model}, got {rec.model_version}"
                     break
             if stopped.startswith("usage limit") and not rows:
-                break                           # nothing was answered: leave it unlogged (re-runnable)
+                break
             with open(paths["sessions.jsonl"], "a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"conversation": conv.conv_id, **conv.model_dump(),
                                      "item_id": item.item_id, "probe_set": cfg.probe_set,
@@ -320,9 +286,7 @@ def load(path: str) -> RichConfig:
 
 
 def preflight(cfg: RichConfig) -> dict:
-    """Offline pre-execution checks for every planned invocation: oracle target,
-    certificate status (re-verified), information isolation of the exact prompt,
-    and a SHA-256 per prompt so executed prompts can be checked against it."""
+    """Offline pre-execution checks for every planned invocation"""
     from .validation import accessibility, certificate, semantic_checks, verify_certificate
 
     out = {"conversations": [], "n_prompts": 0, "all_ok": True}

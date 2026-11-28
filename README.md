@@ -1,107 +1,93 @@
-# Epistemic Hysteresis in Language Model Agents
+# Epistemic Hysteresis in LLM Agents
 
-A reproducible research instrument for studying **higher-order belief dynamics,
-misinformation retraction/correction, and epistemic recovery** in two interacting
-LLM agents, grounded in a **deterministic symbolic reference model**.
+Diploma thesis project (FINKI, UKIM).
 
-> This is research infrastructure, not a chatbot. It is designed to let the
-> central hypotheses be **falsified**. No result here is an empirical finding
-> about real language models; the symbolic oracle and mock agents validate the
-> *measurement instrument*, and real-LLM experiments are a Phase-2 task.
+The question I wanted to answer: when two LLM agents get wrong information and later a correction, do they fix not only what *they* believe, but also what they think the *other* agent believes? Or does some of the wrong belief "stick" (hysteresis)?
 
-**Central question.** Can two LLM agents recover correct factual beliefs after
-explicit correction while retaining *unjustified* incorrect beliefs about what
-the other agent believes?
+To check the answers I wrote a symbolic oracle that computes the correct nested beliefs ("A believes that B believes X") for any history of events. Every model answer is compared against it.
 
-## Why a symbolic oracle
-
-Standard public-announcement logic is **factive S5** (MindGames, EMNLP-F 2023):
-false information and belief recovery cannot even be expressed. We instead use a
-**doxastic, non-factive K45** model (false beliefs representable, à la Lorini et
-al. KR 2022) with **provenance-ranked belief revision**. The oracle computes the
-*justified* nested belief state for any history, so we can distinguish
-**justified history dependence** from **unjustified hysteresis** — and grade LLMs
-against the normative answer. See `docs/formal_semantics.md`.
-
-## Quickstart
-
-```bash
-python -m venv .venv && . .venv/Scripts/activate      # (Windows Git Bash)
-pip install -e .                                       # pydantic + typer; pytest for dev
-pip install pytest
-
-# run the offline test suite (no API keys needed)
-pytest                        # 42 tests
-
-# verify the oracle reproduces every hand-verified scenario
-eh check
-
-# the folder example across C0–C3 with a formal equivalence analysis
-eh demo
-
-# inspect one scenario / score mock agents / export results
-eh oracle S5_private_correction_justified_lag
-eh score  S5_private_correction_justified_lag --style naive_first_order
-eh export                     # -> results/oracle_answers.jsonl
-
-# two-agent session: message delivery + isolation + non-invasive probes
-eh session C2_explicit_retraction --style-b naive_first_order
-
-# cross-model family protocol (RQ5/H6), ALL-MOCK and zero-cost by default
-eh crossmodel-config          # write configs/crossmodel_default.json
-eh crossmodel --trials 30     # run matrix, print family/scaling/H6 summary
-
-# C0–C3 pilot: mock (free) by default; real needs --execute + a budget
-eh pilot                                          # mock pilot
-eh pilot --config configs/pilot_real_template.json  # dry-run (no spend)
-```
-
-`eh demo` shows the core phenomenon: under private correction (C1/C2) the oracle
-says "A believes B believes = RED" is **justified** (A has no confirmation B was
-corrected); only mutual acknowledgment (C3) restores common belief and recovers
-equivalence with the clean baseline C0.
-
-## Layout
+## What is in the repo
 
 ```
 src/epistemic_hysteresis/
-  formal/     language, events, belief_state, transitions, oracle, provenance
-  scenarios/  schema (pydantic), C0–C3 conditions, hand-verified library
-  agents/     Agent protocol, isolation, mock, prompting, controller, providers
-  eval/       metrics + scenario/agent scoring runner
-  crossmodel/ model specs, pairing, matrix, batch runner, pilot, stats (H6)
-  cli.py      list-scenarios | oracle | check | demo | score | export |
-              crossmodel-config | crossmodel | session | pilot
-tests/        71 tests (language, belief state, transitions, oracle, scenarios,
-              isolation, metrics, properties, crossmodel, phase2)
-docs/         research_specification, literature_matrix, novelty_risks,
-              formal_semantics, formal_audit, experimental_design,
-              implementation_status
-configs/      crossmodel_default.json, pilot_real_template.json
-papers/       pointer to the reference corpus (PDFs not committed)
+  formal/      the oracle (belief states, events, belief revision)
+  scenarios/   scenario definitions and conditions C0-C3
+  agents/      model adapters (Claude Code, Codex CLI, HTTP APIs, mock)
+  eval/        metrics and scoring
+  crossmodel/  running pairs of different models
+  rich/        experiment designs, power analysis and analysis for H1-H8
+scripts/       prepare / run / verify / analyze scripts for each experiment
+tests/         pytest tests (all offline)
+configs/       experiment configs
+results/       raw model outputs (.jsonl), manifests and analysis results
+docs/          pre-registrations, deviation logs and results for each hypothesis
+paper/figures/ figures for every experiment
+papers/figs/   figures used in the thesis
 ```
 
-### Cross-model protocol (RQ5 / H6)
+## Setup
 
-Five+ labeled model families (GPT, Claude, Gemini, Qwen, Llama/DeepSeek) as an
-experimental factor — **not** an architecture claim. Homogeneous & heterogeneous
-pairs, both role orders (directional effects), open-weight scaling (qwen 7B/72B),
-repeated seeds with bootstrap CIs, a permutation test for **H6** (homogeneous vs
-heterogeneous recovery — falsifiable, no assumed improvement), and tracked
-tokens/cost/latency/versions. **Infrastructure-first:** the default matrix is
-all-mock and runs offline; real API runs require an explicit positive
-`cost_limit_usd` or the runner refuses to spend.
+Python 3.11 or newer.
 
-## Design commitments
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -e .
+pip install pytest
+```
 
-- **Offline-first.** The formal core is pure standard library; the full test
-  suite runs with no third-party deps beyond pytest and **no API keys**.
-- **No secrets in source.** LLM credentials are read from environment variables
-  named in `LLMConfig.api_key_env` only.
-- **Reproducible & deterministic.** Scenarios build deterministically; events
-  carry ids/timestamps/seeds; `RunRecord` logs prompt/output/model/settings.
-- **Honest accounting.** Mock outputs are never presented as model findings;
-  semantics restrictions (R1–R4) and UNAVAILABLE references are stated openly.
+Run the tests (no API keys needed, everything is offline):
 
-See `docs/implementation_status.md` for what is done, what is not, and the next
-task.
+```bash
+pytest
+```
+
+Some basic commands:
+
+```bash
+eh check                                   # oracle matches all hand-checked scenarios
+eh demo                                    # small example across conditions C0-C3
+eh oracle S5_private_correction_justified_lag
+eh score S5_private_correction_justified_lag --style naive_first_order
+```
+
+## Models
+
+- **Claude Sonnet 5.5**, called through Claude Code in headless mode (`claude -p`)
+- **GPT-6 Astra**, called through the Codex CLI
+
+Every call is stateless and gets a scripted history, so the oracle knows the correct answer for each question.
+
+## How an experiment is run
+
+Every hypothesis goes through the same steps:
+
+1. **prepare**: generates the scenarios, config and a manifest with hashes of the code and prompts
+2. **verify**: offline checks with a mock model (the analysis has to give the expected result)
+3. **run**: real model calls, with a hard limit on the number of calls
+4. **analyze**: the pre-registered analysis (bootstrap CIs over scenario families, sign-flip tests, Holm correction)
+
+Example for H3-R:
+
+```bash
+python scripts/h3r_verify.py
+python scripts/h3r_run.py --slot gpt_astra --prefix results/h3r_gpt_astra_s1 --execute
+python scripts/h3r_analyze.py
+```
+
+The design of each experiment is written down before running it (`docs/*_preregistration.md`). Everything that changed during a run is noted in `docs/*_deviation_log.md`.
+
+## Hypotheses and results
+
+| | hypothesis | result | details |
+|---|---|---|---|
+| H1 | path dependence | not supported | `docs/h1_h2_results.md` |
+| H2 | higher-order errors persist more than first-order | not supported | `docs/h1_h2_results.md` |
+| H3 | sensitivity to the order of updates | no unjustified order effect in either model; GPT under-tracks legitimate order changes (T = 0.51), Claude does not (T = 0.93) | `docs/h3r_results.md` |
+| H4 | explicit acknowledgment helps | supported | `docs/h3_h4_results.md` |
+| H5 | provenance-aware repair (PAER) | supported for Claude | `docs/h5_results.md` |
+| H6 | different model pairs | see results | `docs/h6_part1_results.md`, `docs/h6_part2_results.md` |
+| H7 | memory | prepared, not run yet | `docs/h7_preregistration.md` |
+| H8 | deeper nested beliefs | see results | `docs/h8_gpt_results.md`, `docs/h8r_results.md`, `docs/h8v_results.md` |
+
+All results are about the models' *answers* in this setup, not about what happens inside the models.

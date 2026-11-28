@@ -1,17 +1,4 @@
-"""H6 Stage II-A compliance pilot, one model with itself (homogeneous pair).
-
-Usage:  python scripts/h6_live_pilot.py --slot claude --prefix results/h6_live_pilot_claude [--execute]
-
-* Schedule: the FROZEN k=3 compliance-pilot order (h6_design.schedule_live over
-  claude, gemini, gpt with homogeneous_only=True, seed of h6_live_design.json),
-  filtered to the sessions of ``--slot``. The relative order is unchanged.
-* Model: the slot's own Part I config (h6_prepare.model_config), so probes use
-  exactly the Part I adapter settings; moves use ACT_SYSTEM (rich/live.py).
-* Ledger: authorization ``h6-live-pilot-<slot>``, hard cap = planned x 1.1.
-* Watcher: 3 consecutive technical failures stop the run (as in H5 D1: the Claude
-  usage limit shows only as ``exit 1``); a recognised usage limit stops at once.
-Without --execute it only prints the plan.
-"""
+"""H6 Stage II-A compliance pilot, one model with itself (homogeneous pair)."""
 
 from __future__ import annotations
 
@@ -48,7 +35,7 @@ def main() -> int:
     design = json.load(open("configs/h6_live_design.json", encoding="utf-8"))
     sch = [s for s in D.schedule_live(fams, design["pilot_families"], PILOT_SLOTS, homogeneous_only=True)
            if s["model_A"] == a.slot or (a.slot.startswith("gpt") and s["model_A"] == "gpt")]
-    for s in sch:                                  # a re-pinned GPT slot keeps the gpt sessions' order
+    for s in sch:
         if s["model_A"] != a.slot:
             s.update(model_A=a.slot, model_B=a.slot, session=s["session"].replace("-gpt", f"-{a.slot}"))
     planned = sum(sum(L.planned_calls(by, s).values()) for s in sch)
@@ -88,9 +75,7 @@ def _family(slot: str) -> str:
 
 
 def hetero(a) -> int:
-    """Heterogeneous pilot (NOT pre-registered; descriptive): both ordered pairs
-    of two slots on the 4 compliance-pilot families, in the seeded order of
-    ``schedule_live`` over the two model families, heterogeneous sessions only."""
+    """Heterogeneous pilot (NOT pre-registered; descriptive)"""
     x, y = a.pair.split(",")
     fams = json.load(open(PREP.FAMILIES, encoding="utf-8"))
     fams = fams["families"] if isinstance(fams, dict) else fams

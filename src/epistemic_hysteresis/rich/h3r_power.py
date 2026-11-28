@@ -1,36 +1,4 @@
-"""H3-R: pilot-calibrated (plasmode) power for reduced confirmatory executions of H3.
-
-PLANNING ONLY. The feasibility observations (results/h3f_tidy_rows.json) are used
-here to calibrate nuisance structure -- per-family, per-(member, depth) answer
-distributions, between-family heterogeneity, exact-repeat noise -- and never as
-confirmatory data. Every confirmatory H3-R estimate comes from NEW calls.
-
-Generative model (per model; one simulated data set = one execution):
-  * families: F families drawn with replacement from the 12 pilot families
-    (the 12 unseen frozen families are assumed exchangeable with them);
-  * a call to (family, arm, member, depth) draws an answer from the smoothed
-    pilot distribution of that cell: (counts + ALPHA * base) / (n + ALPHA), where
-    counts pool both name assignments and S0 + S0rep (identical prompts), and
-    base puts the model's pooled accuracy at that (member, depth) on the oracle
-    target and spreads the rest uniformly over the other answers of the domain
-    (three values + UNKNOWN);
-  * H3a scenario delta: under the null (delta = 0) o0 and oc share one cell
-    (pooled o0 + oc counts: identical targets, E2); with delta > 0 each simulated
-    (family, depth) cell is order-sensitive with probability delta: its oc
-    prompt systematically prefers the runner-up answer (the top two answers of
-    the cell exchanged, for S0, S0rep and PAER alike -- the effect belongs to the
-    prompt), so the effect is clustered and stable under exact repetition, as
-    the pilot's order discordance was (it sat in a few families). Scenario 'pilot' keeps o0 and oc as separate cells
-    (the observed pilot order difference, inflated by its own sampling noise);
-  * H3b scenario T: the contrast cells (o0/oc and on at d*) are mixed toward the
-    oracle (T above the pilot value) or the on cell toward the o0 cell
-    (order-blind; T below it) with one weight that sets the expected family-mean T;
-  * H3c scenario g: PAER = S0 with the logit of the target probability of every
-    cell shifted by g (other answers rescaled).
-Analysis: the FROZEN estimands (``h3_analysis.family_stats``), the frozen
-decision rules (``h3_analysis._decide_a/_b/_c``) and Holm over the three tests;
-only the Monte Carlo resolution of the bootstrap / sign-flip is reduced (numpy).
-"""
+"""H3-R"""
 
 from __future__ import annotations
 
@@ -49,7 +17,6 @@ ALPHA = 1.0
 NAMES = "AB"
 ALL_ARMS = (("S0", ("o0", "oc", "on")), ("S0rep", ("o0", "oc")), ("PAER", ("o0", "oc", "on")))
 
-# Candidate executions. FULL is the frozen design (unchanged; listed for comparison).
 DESIGNS = {
     "FULL":   {"F": 24, "R": 2, "on_probes": "all",      "families": "all"},
     "R2C":    {"F": 24, "R": 2, "on_probes": "contrast", "families": "all"},
@@ -71,9 +38,6 @@ def calls(design: dict) -> int:
     return design["F"] * calls_per_family(design["R"], design["on_probes"])
 
 
-# --------------------------------------------------------------------------- #
-# Pilot calibration
-# --------------------------------------------------------------------------- #
 def _lg(p):
     p = min(max(p, 1e-4), 1 - 1e-4)
     return math.log(p / (1 - p))
@@ -84,7 +48,7 @@ def _sg(x):
 
 
 def calibrate(rows: Sequence[dict], views: Sequence[dict], alpha: float = ALPHA) -> List[dict]:
-    """One calibrated family per pilot family with data: domain, targets, smoothed cells."""
+    """One calibrated family per pilot family with data"""
     by = {v["family_id"]: v for v in views}
     cnt = defaultdict(Counter)
     glob_ok, glob_n = Counter(), Counter()
@@ -130,7 +94,7 @@ def expected_T(fam, cells) -> float:
 
 
 def _mix_T(fam, cells, w):
-    """w >= 0: contrast cells toward the oracle; w < 0: on cell toward o0 (order-blind)."""
+    """w >= 0"""
     v = fam["view"]
     d = v["contrast_depth"]
     c = dict(cells)
@@ -145,7 +109,7 @@ def _mix_T(fam, cells, w):
 
 
 def cells_for(fam, scenario: dict, w_T: float, rng=None) -> Dict[str, Dict]:
-    """Answer distributions per arm: {'S0': {(member, depth): p}, 'PAER': ...}."""
+    """Answer distributions per arm"""
     base = fam["sep"] if scenario.get("pilot_order") else fam["pool"]
     base = _mix_T(fam, base, w_T) if w_T else dict(base)
     delta = scenario.get("delta", 0.0)
@@ -153,8 +117,6 @@ def cells_for(fam, scenario: dict, w_T: float, rng=None) -> Dict[str, Dict]:
         for d in fam["view"]["asked_depths"]:
             p = base[("oc", d)]
             if rng is not None and rng.random() < delta:
-                # this (family, depth) cell is order-sensitive: the oc prompt systematically
-                # prefers the o0 runner-up (top two answers of the cell exchanged)
                 order = np.argsort(-p, kind="stable")
                 q = p.copy()
                 q[order[0]], q[order[1]] = p[order[1]], p[order[0]]
@@ -179,16 +141,13 @@ def solve_w(fams, scenario, T_target: Optional[float]) -> float:
     lo, hi = (0.0, 1.0) if T_target >= f(0.0) else (-1.0, 0.0)
     for _ in range(60):
         mid = (lo + hi) / 2
-        if f(mid) < T_target:              # expected T increases with w on both branches
+        if f(mid) < T_target:
             lo = mid
         else:
             hi = mid
     return (lo + hi) / 2
 
 
-# --------------------------------------------------------------------------- #
-# One simulated execution, analysed with the frozen estimands
-# --------------------------------------------------------------------------- #
 def _np_summary(d, rng, n_boot, n_perm):
     x = np.array([v for v in d if v is not None], float)
     n = len(x)
@@ -295,7 +254,7 @@ def _job(args):
 
 
 def grid(pilot_rows: Dict[str, Sequence[dict]], views, designs=DESIGNS, n_sim=400, seed=0, processes=1) -> dict:
-    """Deterministic: every (model, scenario, design) point has its own seed."""
+    """Deterministic"""
     out = {"_README": __doc__, "alpha": ALPHA, "n_sim": n_sim, "seed": seed, "designs": {}, "points": []}
     for name, d in designs.items():
         out["designs"][name] = {**d, "calls_per_model": calls(d),

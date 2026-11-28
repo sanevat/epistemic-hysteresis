@@ -1,20 +1,4 @@
-"""Provenance view and the (future) epistemic-repair interface.
-
-The baseline belief dynamics already track provenance: every
-:class:`~epistemic_hysteresis.formal.belief_state.Support` records its source
-event, reliability, timestamp, witnesses and dependency set, and ``RETRACTION``
-deactivates a claim's supports together with anything that depends on them.
-
-This module exposes that provenance as an inspectable graph and defines the
-*interface* for the proposed future method -- a **Provenance-Aware Higher-Order
-Epistemic Repair Mechanism** -- without yet committing to a sophisticated
-implementation (per the research plan: design the interface now, build a minimal
-justified prototype only after the evaluation pipeline exists).
-
-Nothing in :class:`BaselineRepair` claims to improve recovery; it is the
-identity/standard-retraction baseline against which future repair operators are
-measured. Over-claiming here would violate the project's acceptance criteria.
-"""
+"""Provenance view and the (future) epistemic-repair interface."""
 
 from __future__ import annotations
 
@@ -56,13 +40,7 @@ class ProvenanceGraph:
 
 
 class RepairMechanism(Protocol):
-    """Interface for an epistemic-repair intervention.
-
-    A repair mechanism is invoked after a retraction/correction and may rewrite
-    supports to better restore the justified higher-order state. Implementations
-    MUST be pure functions of the (state, retracted event id) and MUST NOT peek
-    at latent LLM state.
-    """
+    """Interface for an epistemic-repair intervention."""
 
     name: str
 
@@ -70,11 +48,7 @@ class RepairMechanism(Protocol):
 
 
 class BaselineRepair:
-    """Standard retraction only: deactivate the claim and its dependents.
-
-    This is exactly what ``RETRACTION`` already does; provided as the explicit
-    baseline so experiments can swap in richer mechanisms behind one interface.
-    """
+    """Standard retraction only"""
 
     name = "baseline_retraction"
 

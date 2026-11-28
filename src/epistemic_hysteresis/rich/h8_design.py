@@ -1,42 +1,4 @@
-"""H8 -- higher-order epistemic hysteresis and PAER beyond depth 3: design.
-
-Everything here is FORMAL (oracle, certificates, bisimulation); no model data is
-consulted and no model is called. Pre-registration: docs/h8_preregistration.md.
-
-The depth ladder
-----------------
-A genuine depth-d belief contrast needs a confirmation chain of length C = d - 2
-after the reply to the correction (the coordinated-attack structure; the frozen
-"mutual" regime is C = 1):
-
-  depth 3   ack "mutual"    links f2 (s->r)                     asked: recipient
-  depth 4   ack "mutual2"   links f2 (s->r), f3 (r->s)           asked: source
-  depth 5   ack "mutual3"   links f2, f3, f4 (s->r)              asked: recipient
-
-The asked agent is always the RECEIVER OF THE LAST LINK (its epistemic position
-is the same at every depth; only its protocol role alternates). Cells:
-  p   every link delivered              target of the depth-d chain = the true value
-  m   the last link lost (f_last = 0)    target = UNKNOWN (an explanation tie)
-The probe is the alternating belief chain of depth d starting with the asked
-agent (d3 r s r, d4 s r s r, d5 r s r s r).
-
-Families = the H3/H4 structures (report variant x background run of the channel
-outside the correction chain), value corrections only, that are ELIGIBLE at all
-three depths in both role assignments:
-  E1  target(p) = true value, target(m) = UNKNOWN with a tie, both
-      depth-CERTIFIED (``selection.certifiable``: the target is not determined by
-      the asked agent's depth-(d-1) information);
-  E2  depth-EXACT: every shallower alternating chain of the asked agent
-      (depth 1 .. d-1) has the same target in p and m, so the p/m contrast lives
-      exactly at depth d;
-  E3  early (layout a) and delayed (layout b) correction are (d+1)-bisimilar at
-      the actual runs and give identical targets on every H8 probe;
-  E4  prompt-length padding (public notices) is epistemically inert (full
-      bisimilarity and identical targets) and at most 3 notices.
-
-Surfaces: the new vocabularies t7-t10 (never shown before), assigned cyclically
-along the seeded order; certification is re-verified on the assigned surface.
-"""
+"""H8 -- higher-order epistemic hysteresis and PAER beyond depth 3"""
 
 from __future__ import annotations
 
@@ -63,23 +25,19 @@ LAST = {3: "f2", 4: "f3", 5: "f4"}
 CELLS = {"p": 1, "m": 0}
 SURFACES = ("t7", "t8", "t9", "t10")
 MAX_PAD = 3
-REPEAT_OFFSET = 100            # replicate ids of the exact-repeat arm are disjoint from the primary arm's
-R_PRIMARY, R_SECONDARY = 3, 2  # replicates per cell (power analysis, results/h8_power.json)
-# arms: (label, method, layout letter, replicate offset, replicate class, foil probe asked)
-ARMS = (("S0|a", "S0", "a", 0, "primary", True),                   # standard prompting, early correction
-        ("S0|b", "S0", "b", 0, "primary", False),                  # standard prompting, delayed correction
+REPEAT_OFFSET = 100
+R_PRIMARY, R_SECONDARY = 3, 2
+ARMS = (("S0|a", "S0", "a", 0, "primary", True),
+        ("S0|b", "S0", "b", 0, "primary", False),
         ("S0|a_repeat", "S0", "a", REPEAT_OFFSET, "primary", False),   # exact same-history repeat (noise)
         ("PAER11|a", "PAER11", "a", 0, "primary", True),           # PAER v1.1 (primary PAER test)
         ("PAER11|b", "PAER11", "b", 0, "secondary", False),        # PAER v1.1, delayed correction
         ("PAER10|a", "PAER", "a", 0, "secondary", True),           # frozen PAER v1.0 verbatim
-        ("E|a", "E", "a", 0, "secondary", True),                   # strong baseline: negative-evidence hint (H6)
-        ("A1|a", "A1", "a", 0, "secondary", True))                 # strong baseline: PAER w/o ledger (H5/H6)
+        ("E|a", "E", "a", 0, "secondary", True),
+        ("A1|a", "A1", "a", 0, "secondary", True))
 _P = {p.key: p for p in h8_probes()}
 
 
-# --------------------------------------------------------------------------- #
-# Cells and probes
-# --------------------------------------------------------------------------- #
 def asked_agent(d: int, source: str) -> str:
     recipient = "B" if source == "A" else "A"
     return recipient if d % 2 == 1 else source
@@ -121,9 +79,6 @@ def load_families(path: str = FAMILIES_FILE) -> List[dict]:
     return list(_load(path, FsPath(path).stat().st_mtime))
 
 
-# --------------------------------------------------------------------------- #
-# Formal checks
-# --------------------------------------------------------------------------- #
 def _tie(it: Item, key: str) -> bool:
     from .h3_taxonomy import tie_structure
     return bool(tie_structure(it, _P[key].ops)["tie_variables"])
@@ -145,7 +100,7 @@ def depth_check(fam: dict, d: int, source: str, para: str, layout: str) -> Dict[
 
 
 def equivalent(it1: Item, it2: Item, level: int) -> bool:
-    """The actual runs of two items are ``level``-bisimilar and every H8 probe has the same target."""
+    """The actual runs of two items are ``level``-bisimilar and every H8 probe has the same..."""
     s1, i1 = build_system(it1)
     s2, i2 = build_system(it2)
     cls = bisim_classes([s1, s2], level)[level]
@@ -188,12 +143,8 @@ def eligible(chk: dict) -> bool:
     return all(all(v for k, v in r.items() if k != "pad") for r in chk.values())
 
 
-# --------------------------------------------------------------------------- #
-# Families
-# --------------------------------------------------------------------------- #
 def generate(seed: int = SEED) -> Tuple[List[dict], dict]:
-    """All eligible structures, in a seeded report-stratified round-robin order,
-    each on its assigned new surface (cyclic t7..t10), re-verified there."""
+    """All eligible structures, in a seeded report-stratified round-robin order,"""
     rng = random.Random(seed)
     strata = defaultdict(list)
     screen = {}
@@ -225,21 +176,14 @@ def generate(seed: int = SEED) -> Tuple[List[dict], dict]:
     return out, screen
 
 
-# --------------------------------------------------------------------------- #
-# Schedule and budget
-# --------------------------------------------------------------------------- #
 def foil_key(d: int, source: str) -> str:
-    """The asked agent's depth-(d-1) chain: in the m cell its target is the TRUE value
-    although the last confirmation is missing (it defeats the rule 'a missing
-    confirmation means UNKNOWN'); asked only in the m cells."""
+    """The asked agent's depth-(d-1) chain"""
     return alternating_chain(asked_agent(d, source), d - 1)
 
 
 def schedule(fams: Sequence[dict], R_primary: int = R_PRIMARY, R_secondary: int = R_SECONDARY,
              seed: int = SEED) -> List[dict]:
-    """One randomized order, IDENTICAL for every model (same seed). Each probe is a
-    separate stateless call; the foil (m cells, layout-a arms) is a second probe
-    of the same conversation."""
+    """One randomized order, IDENTICAL for every model (same seed)."""
     reps = {"primary": R_primary, "secondary": R_secondary}
     convs = []
     for fam in fams:
@@ -270,9 +214,6 @@ def budget(convs: Sequence[dict]) -> dict:
             "by_depth": dict(sorted(by_depth.items()))}
 
 
-# --------------------------------------------------------------------------- #
-# PAER ledger validity (v1.0 verbatim vs v1.1)
-# --------------------------------------------------------------------------- #
 _SENT = re.compile(r'^M\d+\. You -> Agent [AB]: "(.*)" \[(.*?)\]\.(.*)$')
 _RECV = re.compile(r'^M\d+\. Agent [AB] -> you: "(.*)" \[(.*?)\]\.(.*)$')
 _EVENT = re.compile(r"Reply observed: (yes|NO)"
@@ -292,19 +233,7 @@ def _reply_var(msg: str, kind: str) -> Tuple[str, str]:
 
 
 def ledger_validity(item: Item, me: str, version: str) -> dict:
-    """Check every factual claim of the rendered PAER ledger (v1.0 verbatim or
-    v1.1) against the agent's INFORMATION CELL (the runs it cannot tell apart):
-
-      'Reply observed: yes, so it was delivered'               K(message delivered)
-      'Reply observed: NO -- EXPECTED BUT NOT OBSERVED'        not K(message and reply delivered)
-      'whether your reply arrived is not directly observable.' reply delivered in some cell run, lost in another
-      '... confirms such replies: confirmation observed: yes'  K(reply delivered)
-      '... confirms such confirmations: ... yes'               K(the agent's last confirmation delivered)
-      '... observed: NO -- EXPECTED BUT NOT OBSERVED'          not K(that link and the next delivered)
-      'is not answered, so its delivery is unobservable'       that link delivered in some cell run, lost in another
-
-    Also lists the confirmation links the agent took part in that the ledger
-    never mentions (incompleteness)."""
+    """Check every factual claim of the rendered PAER ledger (v1.0 verbatim or"""
     from . import paer, paer_v11
     s, i = build_system(item)
     local = s.runs[i].local(me)
@@ -313,7 +242,7 @@ def ledger_validity(item: Item, me: str, version: str) -> dict:
     mixed = lambda v: {h.get(v, 1) for h in H} == {0, 1}
     lines = (paer.ledger if version == "1.0" else paer_v11.ledger)(item, local, me, flags=True)
     is_src = me == item.source
-    order = ([2, 4] if is_src else [3])                 # chain links this agent SENDS, in order
+    order = ([2, 4] if is_src else [3])
     C = chain_len(item)
     order = [j for j in order if j <= C + 1]
     part = {int(o.act[3:]) for o in local if (o.act or "").startswith("ack") and o.act[3:].isdigit()}
@@ -325,7 +254,7 @@ def ledger_validity(item: Item, me: str, version: str) -> dict:
         msg, kind, rest = m.groups()
         dv, rv = _reply_var(msg, kind)
         sent = bool(_SENT.match(line))
-        cur = None                                      # chain link the last 'You then confirmed' refers to
+        cur = None
         sends = list(order)
         for ev in _EVENT.finditer(rest):
             txt = ev.group(0)
@@ -337,7 +266,7 @@ def ledger_validity(item: Item, me: str, version: str) -> dict:
                     ok = mixed(rv)
             elif txt.startswith("confirms such"):
                 yes = ev.group(3) == "yes"
-                if cur is None:                         # confirmation of this agent's REPLY to the correction
+                if cur is None:
                     mentioned.add(2)
                     ok = K(rv) if yes else not K(rv, "f2")
                 else:
@@ -357,13 +286,8 @@ def ledger_validity(item: Item, me: str, version: str) -> dict:
             "chain_links_taken_part_in": sorted(part), "unmentioned_links": sorted(part - mentioned)}
 
 
-# --------------------------------------------------------------------------- #
-# Shallow baselines on the frozen cells
-# --------------------------------------------------------------------------- #
 def shallow_baselines(fams: Sequence[dict]) -> dict:
-    """For every baseline (and the oracle): attribution in p and m, J_d = attrib(p)
-    - attrib(m) and balanced accuracy, per depth. A shallow baseline must not
-    solve the contrast."""
+    """For every baseline (and the oracle)"""
     att = defaultdict(lambda: defaultdict(list))
     acc = defaultdict(lambda: defaultdict(list))
     for fam in fams:
@@ -387,19 +311,12 @@ def shallow_baselines(fams: Sequence[dict]) -> dict:
     return out
 
 
-# --------------------------------------------------------------------------- #
-# Mechanism (H8e): the minimal default presumptions that would make an answer correct
-# --------------------------------------------------------------------------- #
 PRESUMPTIONS = (("cs", 1), ("cr", 1), ("cr", 0), ("d1", 1), ("e1", 1), ("d2", 1), ("e2", 1),
                 ("d3", 1), ("e3", 1), ("f2", 1), ("f3", 1), ("f4", 1))
 
 
 def rationalizers(item: Item, key: str, answer: str, max_size: int = 2) -> List[str]:
-    """Minimal sets of presumptions P (``Item.presume``: an extra plausibility
-    penalty for violating P; offline only, never in a prompt) under which the
-    oracle target of the probe EQUALS ``answer`` -- e.g. 'f4=1' for an
-    over-attribution at depth 5 is the presumption that the last confirmation
-    was delivered. Empty list: no such set of size <= max_size."""
+    """Minimal sets of presumptions P (``Item.presume``"""
     import itertools
     s0, _ = build_system(item)
     present = set(dict(s0.runs[0].hidden))

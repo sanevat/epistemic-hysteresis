@@ -1,27 +1,4 @@
-"""Persistent Claude Code conversations ("threads") for the H7 memory arm.
-
-The stateless adapter (:mod:`.headless`) starts every call from nothing. Here an
-agent keeps ONE Claude Code conversation for a whole live session: each new
-call is appended to it with ``--resume``, so the model sees its own earlier
-turns (prompts AND its own replies, including its reasoning).
-
-* first call of a thread: ``--session-id <uuid>`` (persistence on);
-* later calls: ``--resume <uuid>``;
-* probes: ``--resume <uuid> --fork-session``, a NEW branch that sees the whole
-  thread but is never written back to it, so asking a probe cannot change the
-  agent's later moves (verified with live calls before H7 was frozen: a fork
-  recalls the thread, and the main thread does not see the fork).
-
-Everything else is the stateless adapter unchanged: same binary, model, tool
-denial, MCP isolation, ``--setting-sources user``, API-key stripping, and the
-same per-request ``--append-system-prompt``. Each thread has its own fixed,
-empty working directory (Claude Code stores sessions per directory); ``close``
-deletes that directory and the thread's session store.
-
-No retries inside a thread: a failed turn may already be recorded in the
-conversation, so repeating it could duplicate a turn. A failure is returned as
-an error record and ends the live session as a technical failure.
-"""
+"""Persistent Claude Code conversations ("threads") for the H7 memory arm."""
 
 from __future__ import annotations
 
@@ -59,7 +36,6 @@ class ClaudeThreads:
         self.root = root or tempfile.mkdtemp(prefix="eh_threads_")
         self.threads: Dict[Tuple[str, str], Tuple[str, str]] = {}     # key -> (session uuid, cwd)
 
-    # -- argv ------------------------------------------------------------- #
     def _argv(self, system: Optional[str], sid: str, new: bool, fork: bool) -> list:
         argv = [a for a in self.base._argv() if a != "--no-session-persistence"]
         if "--append-system-prompt" in argv:                     # per-request system text
@@ -71,7 +47,6 @@ class ClaudeThreads:
             return argv + ["--session-id", sid]
         return argv + ["--resume", sid] + (["--fork-session"] if fork else [])
 
-    # -- calls ------------------------------------------------------------ #
     def send(self, key: Tuple[str, str], prompt: str, system: Optional[str], *, scenario_id: str,
              agent: str) -> RunRecord:
         """Next turn of the agent's thread (creates the thread on first use)."""
@@ -91,7 +66,7 @@ class ClaudeThreads:
             self.threads[key] = (str(uuid.uuid4()), tempfile.mkdtemp(prefix=_PREFIX, dir=self.root))
         sid, cwd = self.threads[key]
         argv = self._argv(system, sid, new, fork)
-        self.base.budget.charge()                                 # before spending; raises past the cap
+        self.base.budget.charge()
         start = time.time()
         try:
             rc, out, err = self.base._run(argv, cwd=cwd, prompt=prompt)
@@ -119,7 +94,6 @@ class ClaudeThreads:
                                                                    "fork": fork}}))[:64000]
         return rec
 
-    # -- cleanup ---------------------------------------------------------- #
     def close(self, key: Tuple[str, str]) -> None:
         sid_cwd = self.threads.pop(key, None)
         if not sid_cwd:

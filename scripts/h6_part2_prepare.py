@@ -1,23 +1,4 @@
-"""H6 Part II (Stage II-B) preparation for the two models that passed the Part I
-gates: the frozen live schedule, the exact invocation budget, power and the
-model-limit plan. NO MODEL IS CALLED.
-
-    python scripts/h6_part2_prepare.py            # writes the two files below
-    python scripts/h6_part2_prepare.py --check    # verifies they are up to date
-
-Outputs
-  configs/h6_live_schedule_k2.json   the 288 sessions in the frozen seeded order
-                                     (h6_design.schedule_live over the gated
-                                     models, seed 20261112) + run settings
-  results/h6_part2_plan.json         budget, per-model / per-pair counts, power,
-                                     limits and timing estimates
-
-Nothing here changes the frozen design: sessions, cells, probes, methods, the
-stop rule, scoring and analysis are those of configs/h6_live_design.json,
-rich/live.py and rich/h6_analysis.py. The only design input chosen now is the
-list of models, which the pre-registration fixes as "the Part I models whose
-invalid-response rate is <= 10%".
-"""
+"""H6 Part II (Stage II-B) preparation for the two models that passed the Part I"""
 
 from __future__ import annotations
 
@@ -41,13 +22,11 @@ from epistemic_hysteresis.rich.h5_power import _ci              # noqa: E402
 
 SCHEDULE_OUT = "configs/h6_live_schedule_k2.json"
 PLAN_OUT = "results/h6_part2_plan.json"
-MODELS_FILE = "configs/h6_models_codex.json"          # pins both slots (claude, gpt_astra)
+MODELS_FILE = "configs/h6_models_codex.json"
 SLOTS = ["claude", "gpt_astra"]
 AUTH = "h6-live-claude-gpt_astra"
-GATE = 0.10                                           # Part I invalid-rate gate (pre-registered)
+GATE = 0.10
 
-# Observed in Part I (results/h6_part1_analysis.json) and the II-A pilots
-# (docs/h6_deviation_log.md); used ONLY for the calibrated power scenario.
 PART1_ATTRIB_MM_S0 = {"claude": 0.901, "gpt_astra": 0.354}     # over-attribution, licM Mm, S0
 PILOT_SESSION_COMPLIANCE = {"claude": (24 + 23) / 48, "gpt_astra": (24 + 24) / 48}
 
@@ -88,10 +67,8 @@ def counts(sch, by):
 
 
 def calibrated_power(n_sims: int = 400, seed: int = 7) -> dict:
-    """Frozen estimand / test / decision (h6_power._live_once + sign-flip), with
-    recipient success and compliance set to the observed Part I / pilot values."""
+    """Frozen estimand / test / decision (h6_power._live_once + sign-flip), with"""
     types = [(1.0, 1 - PART1_ATTRIB_MM_S0["claude"]), (1.0, 1 - PART1_ATTRIB_MM_S0["gpt_astra"])]
-    # per-agent probability of executing all its acts, from session compliance c_A*c_B
     comp = [PILOT_SESSION_COMPLIANCE["claude"] ** 0.5, PILOT_SESSION_COMPLIANCE["gpt_astra"] ** 0.5]
     out = {}
     for delta in (0.0, -0.05, -0.10, -0.15, -0.20, -0.30):
@@ -141,7 +118,7 @@ def build():
         "live_design_sha256": hashlib.sha256((ROOT / "configs/h6_live_design.json").read_bytes()).hexdigest(),
         "sessions": sch}
     frozen_power = PW.part2(2, 12, n_sims=400, seed=0)
-    lat = {"claude": 8.0, "gpt_astra": 8.5}   # median s/call, Part I (incl. CLI start)
+    lat = {"claude": 8.0, "gpt_astra": 8.5}
     hours = {m: cnt["by_model"][m] * lat[m] / 3600 for m in SLOTS}
     plan = {
         "_README": "H6 Part II execution plan (no model calls). See docs/h6_part2_execution_plan.md.",

@@ -1,41 +1,4 @@
-"""Pre-registered H5 (PAER) analysis, frozen before any H5 observation.
-
-Unit of inference: the FAMILY (confirmatory: the 12 TEST families only; dev
-families are analysed separately and never pooled into a confirmatory test).
-
-Per family f and method m (attrib = answer is the TRUE value; valid only):
-  J_M(f, m) = attrib(licM, value:Mp) - attrib(licM, value:Mm)        principal
-  J_D(f, m) = attrib(licD, value:Dp) - attrib(licD, value:Dm)
-  J_K(f, m) = attrib(invR, value:N)  - attrib(invR, retract:N)
-  ACC(f, m)            = 1 - mean err over the six cells (equal weight per cell)
-  FALSE_UNKNOWN(f, m)  = mean [answer = UNKNOWN] over the LICENSED cells (Mp, Dp, value:N)
-  UNJUST_DEF(f, m)     = mean [answer != UNKNOWN] over the UNLICENSED cells (Mm, Dm, retract:N)
-(J_D, J_K, ACC, FALSE_UNKNOWN, UNJUST_DEF only for methods asked in all six
-cells: S0, U, C, PAER.)
-
-Tests: two-sided family-level sign-flip (``h1_analysis._signflip``: exact for
-<= 16 families) and 95% family bootstrap (10,000, seed 0).
-
-PRIMARY  H5a  d = J_M(PAER) - J_M(S0)
-   SUPPORTED     p < .05 and CI lower > 0
-   REVERSED      p < .05 and CI upper < 0
-   CONTRADICTED  CI inside [-0.20, +0.20]
-   INCONCLUSIVE  otherwise
-KEY SECONDARY (fixed sequence: tested only if H5a is SUPPORTED)
-   H5b  PAER beyond simple prompting: d_U = J_M(PAER) - J_M(U), d_C = J_M(PAER) - J_M(C)
-   SUPPORTED     both d_U and d_C have p < .05 and CI lower > 0 (intersection-union)
-   MATCHED       the CI of d_U OR of d_C lies inside [-0.20, +0.20]
-                 (simple prompting matches PAER within 0.20)
-   INCONCLUSIVE  otherwise
-ABLATIONS (Holm over A1-A4): d_k = J_M(PAER) - J_M(A_k); a component is
-   NECESSARY if Holm p < .05 and CI lower > 0.
-GUARDRAILS (PAER - S0; harm detection): J_D, J_K, ACC (harm = decrease),
-   FALSE_UNKNOWN, UNJUST_DEF (harm = increase). HARM if p < .05 and the CI
-   excludes 0 in the harmful direction. Non-inferiority at margin 0.20 is
-   reported descriptively (under-powered with 12 families).
-COST: per method mean input tokens (incl. cache creation + cache read), output
-   tokens, thinking tokens and list-equivalent cost; PAER - S0.
-"""
+"""Pre-registered H5 (PAER) analysis, frozen before any H5 observation."""
 
 from __future__ import annotations
 

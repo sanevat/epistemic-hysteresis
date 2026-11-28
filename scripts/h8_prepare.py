@@ -1,17 +1,4 @@
-"""Freeze the H8 design (no model call).
-
-    python scripts/h8_prepare.py            # write families, schedule, run configs, power, manifest
-    python scripts/h8_prepare.py --check    # verify that the frozen files are up to date
-
-Writes
-  configs/h8_families.json     15 depth-ladder families on new surfaces
-  configs/h8_schedule.json     one seeded order, identical for both models
-  configs/h8_claude.json       run config, Claude Sonnet 5.5 via Claude Code (H6 Part I harness)
-  configs/h8_gpt_astra.json    run config, GPT-6 Astra via Codex CLI (H6 Part I harness)
-  results/h8_power.json        simulation-based power (h8_power.grid)
-  results/h8_manifest.json     prompts (sha256, target, certificate, isolation), formal checks,
-                               budgets, code hashes of the frozen H8 code
-"""
+"""Freeze the H8 design (no model call)."""
 
 from __future__ import annotations
 
@@ -117,7 +104,6 @@ def manifest(fams, sched, budget, cap) -> dict:
                         if isinstance(x, dict) and "sha256" in x}
         except Exception:
             pass
-    # ledger validity of PAER v1.0 verbatim and v1.1, every cell x layout x role
     lv = defaultdict(lambda: Counter())
     for fam in fams:
         for src in ("A", "B"):

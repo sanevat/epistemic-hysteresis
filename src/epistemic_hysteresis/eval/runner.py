@@ -1,9 +1,4 @@
-"""Turn scenarios + agents into scored :class:`ExampleResult` records.
-
-Deterministic and offline when used with :class:`MockAgent`. The same entry
-point will drive real LLM agents once the Phase 2 adapter is wired in: it only
-depends on the :class:`~epistemic_hysteresis.agents.base.Agent` protocol.
-"""
+"""Turn scenarios + agents into scored :class:`ExampleResult` records."""
 
 from __future__ import annotations
 
@@ -18,18 +13,14 @@ from .metrics import ExampleResult, QueryOutcome
 
 
 def _self_rooted_paths(agent: str, other: str, depth: int) -> List[Path]:
-    """(agent,), (agent, other), (agent, other, agent), ... up to depth."""
+    """(agent,), (agent, other), (agent, other, agent), ..."""
     chain = [agent, other, agent, other, agent]
     return [tuple(chain[:k]) for k in range(1, depth + 1)]
 
 
 def score_scenario(spec: ScenarioSpec, agents: Dict[str, Agent],
                    source: str = "mock") -> Dict[str, ExampleResult]:
-    """Ask each agent its self-rooted queries and grade against the oracle.
-
-    ``agents`` maps agent name -> an object implementing the Agent protocol.
-    Returns one :class:`ExampleResult` per agent.
-    """
+    """Ask each agent its self-rooted queries and grade against the oracle."""
     oracle = spec.oracle()
     world = oracle.value((), spec.query_variable)
     results: Dict[str, ExampleResult] = {}
@@ -53,9 +44,6 @@ def score_scenario(spec: ScenarioSpec, agents: Dict[str, Agent],
             ))
         results[me] = res
 
-    # Q6: decision rule for the designated decision-maker (agent_a), evaluated
-    # against its own beliefs (action_taken) and reported alongside the
-    # normative action implied by the oracle.
     if spec.action_formula and hasattr(agents.get(a), "subjective_oracle"):
         subjective = agents[a].subjective_oracle()
         results[a].action_by_beliefs = (

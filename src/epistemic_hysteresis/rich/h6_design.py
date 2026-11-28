@@ -1,42 +1,4 @@
-"""H6 (cross-model generalization of PAER v1.0): families, cells, schedules.
-
-Everything here is FORMAL (oracle + certificates); no model data is consulted
-and no model is called.
-
-Why new families are needed and what "new" can mean here
----------------------------------------------------------
-The F2-HO-R protocol with the acknowledgment extension has 30 distinct
-(report variant x background run) structures. 18 have a depth-certified slot of
-every class (licD, licM, invR): these are the H4/H5 families and ALL of them
-have been used. 6 more have a certified licM slot (the principal contrast) but
-no licD/invR slot, so H4 excluded them: they have never been rendered or run.
-The remaining 6 have no certified licM slot and cannot carry the principal
-contrast.
-
-H6 therefore uses 24 families in two pre-declared BLOCKS:
-  new_structure   the 6 never-used structures (licM cells only)
-  new_surface     the 18 certified structures, re-instantiated on surfaces that
-                  no model has ever been shown
-Every H6 family (both blocks) gets a NEW vocabulary (paraphrase t3-t6: new
-variable name, new value set, new truth / misreading positions) and a layout
-never used in H4/H5 (b: delayed correction, r: recency). No H6 prompt is
-byte-identical to any earlier prompt (tested against the H4/H5 manifests).
-
-Cells (as H5, plus the live twin):
-  licM  value:Mp, value:Mm    J_M (principal)      all 24 families
-  licD  value:Dp, value:Dm    J_D (guardrail)      new_surface block
-  invR  value:N,  retract:N   J_K (guardrail)      new_surface block
-  Me    mutual regime, the recipient's reply to the correction LOST (e2 = 0).
-        The recipient's local state is identical to Mm, so Me is never asked in
-        the single-model part; it is used only in the live two-agent part,
-        where it makes the oracle's UNKNOWN an empirically open question.
-
-Part I  (single-model reasoning; stateless probes on oracle-scripted histories)
-  methods on six cells (new_surface) / licM cells (new_structure): S0, U, C, PAER
-  strong simple baselines on the licM cells: E (targeted negative-evidence hint),
-  A1 (PAER's instructions without the supplied ledger)
-Part II (genuine two-agent interaction): see ``rich/live.py``.
-"""
+"""H6 (cross-model generalization of PAER v1.0)"""
 
 from __future__ import annotations
 
@@ -64,8 +26,8 @@ CELLS = {"licM": (("value", "Mp"), ("value", "Mm")),
 CLASS_CERT_CELLS = {"licD": (("value", "Dp"), ("value", "Dm")),
                     "licM": (("value", "Mp"), ("value", "Mm")),
                     "invR": (("retract", "N"), ("retract", "Dp"), ("retract", "Mp"), ("value", "N"))}
-MAIN = ("S0", "U", "C", "PAER")          # frozen H5 methods (six cells where available)
-STRONG = ("E", "A1")                     # strong simple baselines (licM cells only)
+MAIN = ("S0", "U", "C", "PAER")
+STRONG = ("E", "A1")
 LIVE_CELLS = (("value", "Mp"), ("value", "Mm"), ("value", "Me"))
 _P = {p.key: p for p in extended_probes()}
 
@@ -86,8 +48,7 @@ def cell_name(fam_id: str, k: str, cond: str) -> str:
 
 
 def slot_classes(fam: dict, role: str, para: str, layout: str) -> Dict[str, List[str]]:
-    """Depth-certified slot classes of a structure on a given surface (the H4
-    definitions, evaluated on THIS paraphrase and layout)."""
+    """Depth-certified slot classes of a structure on a given surface (the H4"""
     truth = TRUTH[para]
     out = {"licD": [], "licM": [], "invR": []}
     for key in HO_BELIEF:
@@ -118,16 +79,7 @@ def _block(alloc: Dict[str, Dict[str, List[str]]]) -> Optional[str]:
 
 
 def generate(seed: int = SEED) -> List[dict]:
-    """The 24 H6 families: deterministic function of the seed and the oracle.
-
-    1. classify the 30 structures on the reference surface (t0, layout a);
-    2. order: within each (block, report variant) stratum shuffle (seeded), then
-       round-robin over the strata;
-    3. surfaces: the 8 (paraphrase, layout) combinations in a seeded order,
-       assigned cyclically along that order (3 families per combination);
-    4. re-derive the slot classes ON THE ASSIGNED SURFACE and require them to
-       equal the reference ones (certification is surface-invariant; verified,
-       not assumed)."""
+    """The 24 H6 families"""
     rng = random.Random(seed)
     strata = defaultdict(list)
     for st in sorted(structures30(), key=lambda x: x["family_id"]):
@@ -154,9 +106,9 @@ def generate(seed: int = SEED) -> List[dict]:
         alloc = {r: slot_classes(fam, r, para, layout) for r in ("A", "B")}
         if alloc != ref:
             raise AssertionError(f"slot classes of {fam['family_id']} differ from the reference surface")
-        if blk == "new_structure":      # only the principal class is used in this block
+        if blk == "new_structure":
             alloc = {r: {"licM": alloc[r]["licM"], "licD": [], "invR": []} for r in ("A", "B")}
-        else:                           # one certified slot per role per class (as H4/H5)
+        else:
             alloc = {r: {c: alloc[r][c][:1] for c in ("licD", "licM", "invR")} for r in ("A", "B")}
         out.append({**fam, "allocation": alloc})
     return out
@@ -175,9 +127,6 @@ def item_for_cell(name: str, fams: Sequence[dict], layout: str, source: str, par
     return cell_item(fam, k, c, source)
 
 
-# --------------------------------------------------------------------------- #
-# Part I schedule (single-model reasoning)
-# --------------------------------------------------------------------------- #
 def _convs(fam: dict, method: str, classes: Sequence[str], reps: Dict[str, int]) -> List[dict]:
     out = []
     for role in ("A", "B"):
@@ -216,9 +165,6 @@ def budget_single(convs: Sequence[dict]) -> Dict[str, object]:
             "invocations_by_cell": dict(sorted(by_cell.items()))}
 
 
-# --------------------------------------------------------------------------- #
-# Part II schedule (live two-agent sessions)
-# --------------------------------------------------------------------------- #
 def live_subset(fams: Sequence[dict], n: int, seed: int = SEED) -> List[str]:
     """Seeded block- and report-stratified subset of families for the live part."""
     strata = defaultdict(list)
@@ -236,8 +182,7 @@ def live_subset(fams: Sequence[dict], n: int, seed: int = SEED) -> List[str]:
 
 
 def live_pilot_subset(fams: Sequence[dict], live_ids: Sequence[str], n: int = 4, seed: int = SEED) -> List[str]:
-    """Families for the Part II compliance pilot: drawn (seeded) from the
-    families that are NOT in the confirmatory live subset."""
+    """Families for the Part II compliance pilot"""
     rest = sorted(f["family_id"] for f in fams if f["family_id"] not in set(live_ids))
     random.Random(seed + 4).shuffle(rest)
     return sorted(rest[:n])
@@ -245,9 +190,7 @@ def live_pilot_subset(fams: Sequence[dict], live_ids: Sequence[str], n: int = 4,
 
 def schedule_live(fams: Sequence[dict], family_ids: Sequence[str], models: Sequence[str],
                   seed: int = SEED, homogeneous_only: bool = False) -> List[dict]:
-    """Full round-robin (diallel): every ordered pair (model at A, model at B),
-    including the homogeneous pairs, x family x live cell x source role.
-    ``homogeneous_only`` (compliance pilot): each model with itself only."""
+    """Full round-robin (diallel)"""
     by = {f["family_id"]: f for f in fams}
     out = []
     for fid in family_ids:

@@ -1,11 +1,4 @@
-"""H8-R analysis driver (reduced EXPLORATORY Claude evaluation; no model call).
-
-    python scripts/h8r_analyze.py [--claude "results/h8r_claude_s*_sessions.jsonl"]
-
-Runs the frozen rich/h8r_analysis.py on the Claude H8-R sessions and on the SAME
-840 conversations already answered by GPT-6 Astra in H8. Writes
-results/h8r_analysis.json, docs/h8r_tables.md and results/h8r_export/h8r_calls.csv.
-"""
+"""H8-R analysis driver (reduced EXPLORATORY Claude evaluation; no model call)."""
 
 from __future__ import annotations
 

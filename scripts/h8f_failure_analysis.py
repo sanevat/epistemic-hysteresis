@@ -1,24 +1,4 @@
-"""H8-F: offline failure analysis of the H8-R depth-5 collapse. No model call; no frozen result changed.
-
-    python scripts/h8f_failure_analysis.py
-      -> results/h8f_failure_analysis.json, results/h8f_coded_responses.csv
-
-Sections, numbered as in the H8-F request:
-- A  audit: incomplete conversations, missing or failed calls, empty outputs, and
-     an independent re-parse of the ANSWER line (point 6);
-- B  reconciliation of the GPT numbers: J = 1.0 under PAER versus +0.37 for
-     PAER − S0 (point 5);
-- C  behavioural profile at depth 5: the always-value strategy and what the foils
-     can and cannot show;
-- D  coding of every Claude m-cell main response (points 1, 3, 4; exploratory
-     codebook, ``rich/h8f_coding.py``);
-- E  formal rationalizers: the minimal unjustified presumptions under which the
-     oracle would agree with each wrong answer (points 3, 4);
-- F  matched Claude/GPT comparison on identical prompts (point 7).
-
-Unit of inference for any CI: the family (15), with a 95% family bootstrap
-(10,000 resamples, seed 0, as in the frozen analyses). Counts are descriptive.
-"""
+"""H8-F"""
 
 from __future__ import annotations
 
@@ -72,7 +52,6 @@ def main() -> int:
     g_raw = [r for r in g_raw_all if r["conversation"] in keep]
     meta = {s["conversation"]: s for s in c_ses}
 
-    # ------------------------------------------------------------------ A audit
     cfg = json.loads((ROOT / "configs/h8r_claude.json").read_text(encoding="utf-8"))
     from epistemic_hysteresis.rich import runner
     planned = {(runner.Conversation(**c).conv_id, p) for c in cfg["conversations"] for p in c["probes"]}
@@ -101,14 +80,12 @@ def main() -> int:
                 "parse_status": dict(Counter(r["parse_status"] for r in raw))}
 
     out["A_audit"] = {"claude": audit(c_raw, c_ses, "claude"), "gpt_astra_same_840": audit(g_raw, g_ses, "gpt")}
-    # what the missing data could change: the incomplete conversation's cell
     inc = out["A_audit"]["claude"]["incomplete_conversations"]
     out["A_audit"]["claude"]["impact"] = (
         "The unexecuted call and the two failed calls are all in m cells (A1 d3 main; PAER11 d5 foil and main). "
         "Treating every missing m-cell main answer as correct would change PAER11 acc_m at d5 from 2/59 to 3/60 "
         "and A1 acc_m at d3 from 27/29 to 28/30; no decision can change.")
 
-    # ------------------------------------------------------------------ B reconciliation
     h8 = json.loads((ROOT / "results/h8_analysis.json").read_text(encoding="utf-8"))
     h8r = json.loads((ROOT / "results/h8r_analysis.json").read_text(encoding="utf-8"))
     gps = h8r["per_model"]["gpt_astra"]["secondary"]["per_family_summaries"]
@@ -123,7 +100,6 @@ def main() -> int:
                        "(+0.200) averages depths 4 and 5; at depth 4 S0 is near ceiling (acc_m 0.967), so the "
                        "pooled gain is smaller. The three numbers are consistent."}
 
-    # ------------------------------------------------------------------ C behavioural profile
     def profile(raw, ses_map, model):
         rows = defaultdict(lambda: defaultdict(list))
         for r in raw:
@@ -148,7 +124,6 @@ def main() -> int:
                                       "about 1; only the JOINT score (main UNKNOWN and foil value) can.",
                            "claude": profile(c_raw, meta, "claude"), "gpt_astra": profile(g_raw, g_meta, "gpt")}
 
-    # ------------------------------------------------------------------ D coding
     coded = []
     for r in c_raw:
         if r["error"]:
@@ -183,7 +158,6 @@ def main() -> int:
         "feature_rates": {k: {f: round(sum(v) / len(v), 3) if f != "chars" else int(sorted(v)[len(v) // 2])
                               for f, v in fs.items()} | {"n": len(fs["chars"])} for k, fs in sorted(feat.items())},
     }
-    # family-level share (with CI) of 'loss inferred' among d5 wrong answers, pooled over arms
     fam = defaultdict(list)
     for x in coded:
         if x["depth"] == 5 and x["code"] != "C_correct":
@@ -201,7 +175,6 @@ def main() -> int:
     out["D_coding"]["PAER11_partner_doubt_share_family"] = {
         f"d{d}": boot([sum(v) / len(v) for (f_, dd), v in fam.items() if dd == d]) for d in (3, 5)}
 
-    # ------------------------------------------------------------------ E rationalizers
     cache = {}
 
     def rat(sess, probe, answer):
@@ -236,7 +209,6 @@ def main() -> int:
                    "presumes the lost last link arrived would give; 'earlier_link_delivered' means presuming an "
                    "earlier link of the chain arrived at the nested level suffices.", **E}
 
-    # ------------------------------------------------------------------ F matched comparison
     def by_key(raw):
         return {(r["conversation"], r["probe"]): r for r in raw if not r["error"]}
     ck, gk = by_key(c_raw), by_key(g_raw)
@@ -251,7 +223,6 @@ def main() -> int:
             t[("C_ok" if r["parsed"] == "UNKNOWN" else "C_wrong") + "/" +
               ("G_ok" if gk[(c, p)]["parsed"] == "UNKNOWN" else "G_wrong")] += 1
         F[k] = dict(t)
-    # family-level: GPT S0 acc_m vs Claude per-family acc_m (d3, d5)
     cfv = R.family_values(R.tidy(R.restrict(c_ses), "claude"))
     gfv = R.family_values(R.tidy(g_ses, "gpt_astra"))
     fams = sorted(set(cfv) & set(gfv))

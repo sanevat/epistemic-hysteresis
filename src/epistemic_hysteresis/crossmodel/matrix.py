@@ -30,12 +30,8 @@ class ExperimentMatrix(BaseModel):
     pairing: PairingPolicy = Field(default_factory=PairingPolicy)
     n_trials: int = 1
     base_seed: int = 0
-    # Safety: 0.0 means "mock only"; the runner refuses to run a non-mock
-    # provider unless this is set to a positive, explicit USD budget.
     cost_limit_usd: float = 0.0
     max_calls: Optional[int] = None
-    # optional per-scenario override of n_trials (e.g. extra same-history
-    # replicates for the primary cells only)
     trials_by_scenario: Dict[str, int] = Field(default_factory=dict)
 
     def expand(self) -> List[RunSpec]:
@@ -53,12 +49,6 @@ class ExperimentMatrix(BaseModel):
         return any(not m.is_mock() for m in self.models)
 
 
-# --------------------------------------------------------------------------- #
-# A ready-to-run, ALL-MOCK default matrix spanning five labeled families.
-# This is for offline infrastructure testing; every model is a mock stand-in and
-# produces NO findings. Swap providers/model_ids + a positive cost limit for a
-# real pilot.
-# --------------------------------------------------------------------------- #
 def default_mock_matrix(scenario_ids: Optional[List[str]] = None, n_trials: int = 20) -> ExperimentMatrix:
     from ..agents.llm import LLMConfig
 
@@ -83,7 +73,6 @@ def default_mock_matrix(scenario_ids: Optional[List[str]] = None, n_trials: int 
         mock("gpt", "gpt"),
         mock("claude", "claude"),
         mock("gemini", "gemini"),
-        # one open-weight family at two sizes, to exercise the scaling analysis
         mock("qwen-7b", "qwen", "7B", 7.0, err={1: 0.05, 2: 0.30, 3: 0.45}),
         mock("qwen-72b", "qwen", "72B", 72.0, err={1: 0.02, 2: 0.12, 3: 0.20}),
         mock("llama", "llama", "70B", 70.0),

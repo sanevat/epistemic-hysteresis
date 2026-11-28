@@ -1,5 +1,4 @@
-"""F2-HO (private-correction higher-order recovery): definitions, receipt /
-acceptance / acknowledgment, equivalence, depth validation, analysis, configs."""
+"""F2-HO (private-correction higher-order recovery)"""
 
 import json
 
@@ -19,9 +18,6 @@ BLOCKS = [(s, p) for s in ROLE_ASSIGNMENTS for p in HO_PARAPHRASES]
 LAGGED = ("HOa", "HOb", "HOr")
 
 
-# --------------------------------------------------------------------------- #
-# Definitions and hand-derived targets
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("spec", ho_scenarios(), ids=lambda s: s.id)
 def test_ho_cells_match_hand_derived_targets(spec):
     cell = ho_cells()[spec.id]
@@ -37,7 +33,7 @@ def test_registered_and_prior_scenarios_intact():
     ids = set(by_id())
     assert set(ho_cells()) <= ids and len(ho_cells()) == 24
     from epistemic_hysteresis.scenarios.f2_ho_ternary import t_cells
-    assert len(ids) == 69 + len(t_cells())  # 45 previous + 24 F2-HO (+ hardened ternary)
+    assert len(ids) == 69 + len(t_cells())
     assert "F2a_timing__srcA__p0" in ids and "F2a_immediate_public_correction" in ids
 
 
@@ -45,12 +41,10 @@ def test_all_three_outcomes_and_factual_recovery():
     t = fe.probe_targets(build_ho_scenario("HOb", "A", "p0"))
     assert t == {"A": "BLUE", "AB": "RED", "ABA": "UNKNOWN",
                  "B": "BLUE", "BA": "UNKNOWN", "BAB": "RED"}
-    # both agents factually recovered; the lag is purely higher-order
 
 
 def test_receipt_acceptance_acknowledgment_distinguished():
-    """r's reminder is RECEIVED by s (s.r) but NOT ACCEPTED (s keeps its verified
-    value); r's early acceptance was ACKNOWLEDGED, making it common."""
+    """r's reminder is RECEIVED by s (s.r) but NOT ACCEPTED (s keeps its verified"""
     spec = build_ho_scenario("HOa", "A", "p0")
     st = fe.build_state(spec, fe.POLICIES[0])
     assert str(st.believed_value(("A", "B"), "loc")) == "RED"   # receipt registered
@@ -85,9 +79,6 @@ def test_positional_design(src, para):
     assert not cells["F2c"].exposed
 
 
-# --------------------------------------------------------------------------- #
-# Equivalence
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("src,para", BLOCKS)
 def test_primary_pair_robustly_equivalent(src, para):
     for c1, c2 in [("HOa", "HOb"), ("HOr", "HOb"), ("HOa", "HOr")]:
@@ -118,9 +109,6 @@ def test_policy_sensitivity_is_localized():
     assert {k for k in cons if cons[k] != coop[k]} == {"BA"} and coop["BA"] == "RED"
 
 
-# --------------------------------------------------------------------------- #
-# Depth validation
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("cond", LAGGED)
 @pytest.mark.parametrize("src,para", BLOCKS)
 def test_effective_depth_equals_order(cond, src, para):
@@ -144,7 +132,7 @@ def test_no_shortcut_solves_higher_order_probes(cond):
     spec = build_ho_scenario(cond, "A", "p0")
     scores = hv.shortcut_scores(spec)
     for h in ("own_first_order_echo", "world_truth", "reality_projection", "truncate_one_level"):
-        assert scores[h] == 0.0, h   # depth shortcuts fail every higher-order probe
+        assert scores[h] == 0.0, h
     assert max(scores.values()) <= 0.5  # no heuristic exceeds 2/4
 
 
@@ -165,9 +153,6 @@ def test_retraction_rendering_names_content_and_legacy_unchanged():
     assert "Agent A retracted an earlier statement (also witnessed by Agent A)." in legacy
 
 
-# --------------------------------------------------------------------------- #
-# Analysis and configs
-# --------------------------------------------------------------------------- #
 def _mock_sessions(conds=HO_CONDITIONS, replicates=(0, 1)):
     from epistemic_hysteresis.agents.controller import ConversationController
     from tests.test_f2_timing import _mock_backends
@@ -183,7 +168,6 @@ def _mock_sessions(conds=HO_CONDITIONS, replicates=(0, 1)):
 
 def test_analysis_target_relative_error_types_and_controls():
     ss = _mock_sessions()
-    # over-attribution: A assumes B recovered (AB target RED); stale: B.A says RED (target UNKNOWN)
     for s in ss:
         if s["scenario_id"] == "HOb_private__srcA__p0" and s["seed"] == 0:
             for p in s["probes"]:

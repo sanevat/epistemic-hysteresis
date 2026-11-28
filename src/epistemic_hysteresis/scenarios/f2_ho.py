@@ -1,39 +1,4 @@
-"""F2-HO: correction timing under PRIVATE correction -- higher-order recovery.
-
-The public-verification F2 family makes every higher-order probe answerable by a
-first-order / common-belief shortcut (effective depth 1). F2-HO keeps the matched
-timing design but uses private corrections and controlled visibility, so both
-agents recover the FACT while their higher-order beliefs justifiably lag, and
-every second- and third-order probe is a depth foil.
-
-Blocks (source s = initially misinformed agent, recipient r):
-
-    MIS  obs(s, W)              s privately misreads W
-         claim(s->r, W)         r RECEIVES and ACCEPTS (no competing evidence)
-         ack(r, W)              r ACKNOWLEDGES: r's acceptance becomes common
-    COR  verify({s}, T)         private correction of s (r does not witness it)
-         claim(r->s, W)         r's stale reminder: s RECEIVES but does NOT accept
-                                (s's verification out-ranks hearsay)
-         verify({r}, T)         private correction of r (s does not witness it)
-         retract(s, claim)      s withdraws its W claim, stating no new value
-    FILL four acknowledged exchanges on unrelated variables (as in F2)
-
-Hand-derived terminal targets (docs/f2ho_validation.md, section 2), with s = A:
-
-    A = T     A.B = W        A.B.A = UNKNOWN
-    B = T     B.A = UNKNOWN  B.A.B = W
-
-Both agents believe the truth; each still (justifiably) attributes the stale
-value or no belief to the other, and the answer changes at every nesting step.
-
-Conditions (11 events each; HOa/HOb/HOr are permutations of one multiset):
-
-    HOa early     MIS COR FILL
-    HOb delayed   MIS FILL COR
-    HOr recency   FILL MIS COR   (early correction, correction block last)
-    HOc clean     CLEAN COR' FILL  (every W replaced by T: no misinformation.
-                  NOT oracle-equivalent -- a structural positive control)
-"""
+"""F2-HO"""
 
 from __future__ import annotations
 
@@ -54,7 +19,6 @@ HO_LAYOUTS = {
     "HOr": ("FILL", "MIS", "COR"),
 }
 _SIZES = {"MIS": 3, "CLEAN": 3, "COR": 4, "CLEANCOR": 4, "FILL": 4}
-# Matched equivalence partners of the analysis (generic labels used by f2_analysis)
 GENERIC = {"HOa": "F2a", "HOb": "F2b", "HOc": "F2c", "HOr": "F2r"}
 
 HO_PARAPHRASES: Dict[str, Paraphrase] = {

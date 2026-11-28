@@ -1,7 +1,4 @@
-"""H1/H2 supplementary report (offline): execution accounting, pre-registered
-sensitivity analyses (exposure, stratum, paraphrase, role) via the frozen
-``analyze``, per-condition answer distributions, segment robustness and full
-failure examples. Adds no new test or decision rule."""
+"""H1/H2 supplementary report (offline)"""
 
 import json
 from collections import Counter, defaultdict
@@ -116,8 +113,7 @@ def segment_robustness(rows_by_seg) -> dict:
 
 
 def failure_examples(raw, rows, per_cat: int = 2) -> List[dict]:
-    """Complete prompt and output for deterministic (first by conversation id)
-    failures of each error category on primary/first-order probes, arms A and B."""
+    """Complete prompt and output for deterministic (first by conversation id)"""
     key = {(r["conv"], r["probe"]): r for r in rows}
     raw_by = {(r["conversation"], r["probe"]): r for r in raw}
     picked, out = Counter(), []

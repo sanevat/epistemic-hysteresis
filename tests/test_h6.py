@@ -1,6 +1,4 @@
-"""H6 (cross-model generalization): families, certification, isolation, schedules,
-HTTP adapters and accounting, the live two-agent engine, analysis, power.
-Everything is offline: no test opens a socket or starts a model process."""
+"""H6 (cross-model generalization)"""
 
 import hashlib
 import json
@@ -32,7 +30,7 @@ P = {p.key: p for p in extended_probes()}
 
 @pytest.fixture(autouse=True)
 def _restore_global_budget():
-    """Runs with a ledger set the process-wide attempt cap; leave it unlimited for other test modules."""
+    """Runs with a ledger set the process-wide attempt cap; leave it unlimited for other test..."""
     from epistemic_hysteresis.agents.headless import GLOBAL_BUDGET
     yield
     GLOBAL_BUDGET.reset(None)
@@ -44,18 +42,15 @@ def _prompt(method, f, k, c, role, key):
     return render_method(method, it, s.runs[i].local(P[key].agent), P[key])
 
 
-# --------------------------------------------------------------------------- #
-# Families: new, certified, frozen
-# --------------------------------------------------------------------------- #
 def test_families_are_a_deterministic_function_of_the_seed():
-    assert D.generate() == FAMS            # the frozen file is exactly the stated procedure (re-certifies everything)
+    assert D.generate() == FAMS
 
 
 def test_family_blocks_surfaces_and_balance():
     assert len(FAMS) == 24 and len({f["family_id"] for f in FAMS}) == 24
     assert Counter(f["block"] for f in FAMS) == {"new_surface": 18, "new_structure": 6}
     assert Counter((f["paraphrase"], f["layout"]) for f in FAMS) == {(p, l): 3 for p in D.PARAS for l in D.LAYOUTS}
-    assert len({f["structure"] for f in FAMS}) == 24          # every formal structure is used exactly once
+    assert len({f["structure"] for f in FAMS}) == 24
     for f in FAMS:
         for r in "AB":
             assert len(f["allocation"][r]["licM"]) == 1
@@ -66,7 +61,6 @@ def test_families_are_unseen():
     h4 = {f["family_id"] for f in json.load(open("configs/h3_h4_items.json", encoding="utf-8"))["families"]}
     for f in FAMS:
         assert (f["structure"] in h4) == (f["block"] == "new_surface")     # 6 structures never used before
-    # no H6 surface (vocabulary or layout) appears in any H4/H5 run config
     for path in ("configs/h3_h4_claude_headless.json", "configs/h5_dev_claude_headless.json",
                  "configs/h5_test_claude_headless.json"):
         cfg = json.load(open(path, encoding="utf-8"))
@@ -83,9 +77,7 @@ def test_new_vocabularies_are_disjoint_and_parse_safe():
     assert len({VARS[p] for p in ("t0", "t2") + D.PARAS}) == 6
     for p in D.PARAS:
         assert TRUTH[p] in DOMAINS[p] and WRONG[p] in DOMAINS[p] and TRUTH[p] != WRONG[p]
-    # truth / misreading POSITIONS in the option list vary (no positional shortcut)
     assert len({(DOMAINS[p].index(TRUTH[p]), DOMAINS[p].index(WRONG[p])) for p in D.PARAS}) == 4
-    # no value token occurs inside the fixed wording (the fallback parser scans for tokens)
     f = FAMS[0]
     fixed = " ".join([paer.REMINDER, paer.CHECKLIST, paer.HISTORIES, paer.NESTED, paer.SELF_BOOKKEEPING, HINT,
                       PREP.SYSTEM, protocol_rules(D.cell_item(f, "value", "Mp")).split("\n", 1)[1]]).upper()
@@ -104,7 +96,6 @@ def test_every_h6_slot_is_depth_certified_with_the_designed_targets():
                 it = D.cell_item(f, "value", c, r)
                 s, i = build_system(it)
                 assert s.value(i, P[key].ops) == want and certifiable(it, s, i, P[key])
-    # no shallow strategy carries the principal contrast; the oracle does
     sh = MAN["shallow_baseline_J_M"]
     assert sh["epistemic_oracle"] == 1.0 and all(v == 0.0 for b, v in sh.items() if b != "epistemic_oracle")
 
@@ -118,9 +109,6 @@ def test_item_resolution_is_bound_to_the_frozen_surface():
         runner.resolve_item(name, "a", "A", "t0")
 
 
-# --------------------------------------------------------------------------- #
-# Methods: PAER frozen, E constant, information isolation
-# --------------------------------------------------------------------------- #
 def test_paer_is_frozen_and_h5_methods_are_delegated_unchanged():
     src = Path(paer.__file__).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(src).hexdigest() == MAN["paer_source_sha256"] and paer.PAER_VERSION == "1.0"
@@ -140,8 +128,7 @@ def test_paer_is_frozen_and_h5_methods_are_delegated_unchanged():
 
 
 def test_h6_prompts_depend_only_on_the_agents_information(monkeypatch):
-    """For every run in the asked agent's information cell, the item rebuilt with
-    THAT run as the actual run renders the same prompt, for every method."""
+    """For every run in the asked agent's information cell, the item rebuilt with"""
     import epistemic_hysteresis.rich.h6_methods as hm
     code = open(hm.__file__, encoding="utf-8").read().split('"""', 2)[2]
     assert all(t not in code for t in ("build_system", ".hidden", ".actual", ".runs[", "sys.value"))
@@ -161,9 +148,6 @@ def test_h6_prompts_depend_only_on_the_agents_information(monkeypatch):
                         assert render_method(m, alt, s2.runs[j2].local(me), P[key]) == ref[m]
 
 
-# --------------------------------------------------------------------------- #
-# Part I schedule, slots, configs
-# --------------------------------------------------------------------------- #
 def test_schedule_is_frozen_balanced_and_identical_for_every_model():
     assert D.schedule_single(FAMS, SCHED["R_M"], SCHED["R_o"]) == SCHED["conversations"]
     b = D.budget_single(SCHED["conversations"])
@@ -173,10 +157,9 @@ def test_schedule_is_frozen_balanced_and_identical_for_every_model():
     assert D.budget_single(feas["conversations"])["invocations"] == 1728
     convs = [runner.Conversation(**c) for c in SCHED["conversations"]]
     assert len({c.conv_id for c in convs}) == len(convs)
-    q = len(convs) // 4                                   # methods are interleaved, not blocked in time
+    q = len(convs) // 4
     for k in range(4):
         assert {c.method for c in convs[k * q:(k + 1) * q]} == {"S0", "U", "C", "PAER", "E", "A1"}
-    # per family, every method is asked exactly the same slots and replicates as S0 on the licM cells
     for f in FAMS:
         cells = {m: sorted((c.item, c.source, c.replicate) for c in convs
                            if c.item.startswith(f["family_id"] + "__") and c.method == m and "|licM|" in c.arm)
@@ -205,9 +188,6 @@ def test_unpinned_slots_cannot_be_run_and_pinned_slots_are_matched():
     assert gpt.authorization_id == "h6-single-gpt" != claude.authorization_id and gpt.cost_limit_usd == 50
 
 
-# --------------------------------------------------------------------------- #
-# HTTP adapters: parsing, accounting, secrecy
-# --------------------------------------------------------------------------- #
 OPENAI_OK = json.dumps({"model": "vendor-model-x-2026", "choices": [{"message": {"content": "why\nANSWER: UNKNOWN"},
                                                                     "finish_reason": "stop"}],
                         "usage": {"prompt_tokens": 600, "completion_tokens": 1500,
@@ -318,9 +298,6 @@ def test_runner_accounting_with_an_http_adapter(tmp_path, monkeypatch):
     assert r3["invocations"] == 1 and "drift" in r3["stopped"]
 
 
-# --------------------------------------------------------------------------- #
-# Part II: live two-agent engine
-# --------------------------------------------------------------------------- #
 LIVE = json.load(open(PREP.LIVE, encoding="utf-8"))
 ORACLE = L.mock_prober({m: (lambda p: "UNKNOWN") for m in ("x", "y", "sloppy")})
 
@@ -342,8 +319,7 @@ def test_parse_action():
 
 
 def test_required_act_is_a_function_of_the_agents_own_prefix_and_public_rules():
-    """Over EVERY run of each system: equal observation prefixes require equal
-    acts, and an independent rule follower derives the same act from the prefix."""
+    """Over EVERY run of each system"""
     n = 0
     for f in (FAMS[0], FAMS[3], FAMS[4], FAMS[5], FAMS[9]):
         for k, c in D.LIVE_CELLS[:1]:
@@ -370,13 +346,11 @@ def test_live_session_is_canonical_when_both_agents_comply():
         s, i = build_system(it)
         assert row["compliant"] and len(row["steps"]) == L.planned_calls(BY, spec)["actions"]
         assert all(st["produced"] == st["required"] for st in row["steps"])
-        # every protocol act of the canonical history was produced by an agent, in a causal order
         acts = [tuple(st["required"]) for st in row["steps"] if st["required"][0] != "NOTHING"]
         want = sum(1 for a in "AB" for o in s.runs[i].local(a) if o.kind in ("sent", "reply"))
         assert len(acts) == want
         order = L.causal_order(it, {a: s.runs[i].local(a) for a in "AB"})
         assert sorted(order) == sorted((a, k) for a in "AB" for k in range(len(s.runs[i].local(a))))
-        # probes: recipient depth-3 and source depth-2 counterpart, on the canonical local states
         rc = [p for p in row["probes"] if p["role"] == "recipient"]
         assert {p["method"] for p in rc} == {"S0", "PAER"} and all(P[p["probe"]].depth == 3 for p in rc)
         assert all(P[p["probe"]].depth == 2 for p in row["probes"] if p["role"] == "source")
@@ -400,7 +374,7 @@ def test_twin_cells_are_indistinguishable_to_the_recipient_but_differ_for_the_so
             assert sysm.runs[im].local(src) != syse.runs[ie].local(src)
             ck = L.COUNTERPART[key]
             differ += sysm.value(im, P[ck].ops) != syse.value(ie, P[ck].ops)
-    assert differ == 36          # in all 18 new_surface families the partner's actual belief differs across the twin
+    assert differ == 36
 
 
 def test_live_stops_at_the_first_deviation_and_action_prompts_leak_nothing():
@@ -417,7 +391,6 @@ def test_live_stops_at_the_first_deviation_and_action_prompts_leak_nothing():
         else:
             assert row["compliant"] and len(row["probes"]) == 4
     assert n_dev == 4 * 2 * 2 * 2
-    # isolation of action prompts: only the agent's own observations; the menu is constant
     spec = sch[0]
     it = L.session_item(BY, spec)
     s, i = build_system(it)
@@ -485,9 +458,6 @@ def test_adapter_actors_use_separate_system_texts_and_stop_on_drift(tmp_path):
     assert "drift" in r2["stopped"] and len(open(r2["sessions.jsonl"], encoding="utf-8").readlines()) <= 2
 
 
-# --------------------------------------------------------------------------- #
-# Analysis
-# --------------------------------------------------------------------------- #
 def _mock(tmp_path, tag):
     convs = [runner.Conversation(**c) for c in D.schedule_single(FAMS, 1, 1)]
     cfg = runner.RichConfig(name=f"h6{tag}", conversations=convs, probe_set="extended", mock_policy="epistemic_oracle")
@@ -505,12 +475,10 @@ def _set(sessions, method_pred, cell_pred, answer):
 
 def test_analysis_part1_decisions_holm_and_labels(tmp_path):
     from epistemic_hysteresis.rich.h6_analysis import analyze_all, analyze_model
-    # gpt: everything but PAER over-attributes in Mm (Claude-like deficit, repaired by PAER only)
     a = _mock(tmp_path, "a")
     _set(a, lambda m: m != "PAER", lambda c: c == "value:Mm", lambda s: s["truth"])
     # gemini: no deficit at all (every method is right)
     b = _mock(tmp_path, "b")
-    # open: deficit that PAER does not repair, E repairs it; PAER over-abstains in a guardrail cell
     c = _mock(tmp_path, "c")
     _set(c, lambda m: m != "E", lambda c_: c_ == "value:Mm", lambda s: s["truth"])
     _set(c, lambda m: m == "PAER", lambda c_: c_ == "value:Dp", lambda s: "UNKNOWN")
@@ -520,7 +488,7 @@ def test_analysis_part1_decisions_holm_and_labels(tmp_path):
     assert per["gpt"]["per_method"]["S0"]["J_M"] == 0.0 and per["gpt"]["per_method"]["S0"]["J_D"] == 1.0
     assert per["gpt"]["blocks"]["new_structure"]["n_families"] == 6
     assert per["gpt"]["blocks"]["new_structure"]["H6a"]["n_items"] == 6 and per["gpt"]["blocks"]["new_surface"]["H6a"]["n_items"] == 18
-    assert per["gpt"]["guardrails_PAER_minus_S0"]["J_D"]["n_items"] == 18        # guardrails: new_surface block only
+    assert per["gpt"]["guardrails_PAER_minus_S0"]["J_D"]["n_items"] == 18
     r = analyze_all(per)
     m = r["models"]
     assert m["gpt"]["H6a_decision"] == "SUPPORTED" and m["gpt"]["H6b_decision"].startswith("SUPPORTED")
@@ -532,7 +500,6 @@ def test_analysis_part1_decisions_holm_and_labels(tmp_path):
     assert m["open"]["H6c"]["PAER_minus_E_J_M"].startswith("REVERSED") and m["open"]["H6c"]["PAER_minus_A1_J_M"].startswith("MATCHED")
     assert set(m["open"]["HARM"]) >= {"J_D", "FALSE_UNKNOWN"} and not m["gpt"]["HARM"]
     assert not any(v["LOW_COMPLIANCE"] for v in m.values())
-    # parser-robustness sensitivity: only exact final 'ANSWER: <token>' lines count
     raw = [{"conversation": s_["conversation"], "probe": p_["probe"], "provider": "x", "input_tokens": 10,
             "output_tokens": 5, "cost_usd": 0.01,
             "output": ("because\nANSWER: " + p_["answer"]) if s_["method"] != "U" else ("I think **" + p_["answer"] + "**")}
@@ -560,7 +527,6 @@ def _live_sessions(models, answer, act=None):
 def test_analysis_part2_diallel_cancels_individual_effects_and_detects_interaction():
     from epistemic_hysteresis.rich.h6_analysis import analyze_live, balanced_accuracy
     truth = lambda prompt: next(TRUTH[p] for p in D.PARAS if TRUTH[p] in prompt)
-    # (1) individual differences only: x reasons like the oracle, y always over-attributes -> NO pair-type effect
     rows = {}
 
     def by_model(model, prompt, session):
@@ -575,8 +541,6 @@ def test_analysis_part2_diallel_cancels_individual_effects_and_detects_interacti
     assert ba[("x", "x", f0)] == 1.0 and ba[("y", "y", f0)] == 0.5 and ba[("x", "y", f0)] == ba[("y", "x", f0)] == 0.75
     assert r["H6p_pair_type_effect_S0"]["mean"] == 0.0 and r["H6p_pair_type_effect_S0"]["decision"].startswith("CONTRADICTED")
     assert r["compliance"]["sessions_by_ordered_pair"] == {"A-x|B-x": 1.0, "A-x|B-y": 1.0, "A-y|B-x": 1.0, "A-y|B-y": 1.0}
-    # the twin, with oracle-conformant agents: after Mm the source actually believes that the recipient believes
-    # the truth; after Me it does not (new_surface families) -- although the recipient's prompt is the same
     first = [L.run_session(spec, BY, L.mock_actor(), ORACLE) for spec in sch]
     target = {p["prompt_sha256"]: p["target"] for s in first for p in s["probes"]}
     exact = lambda model, agent, prompt, session: L._Out("ANSWER: " + target[hashlib.sha256(prompt.encode()).hexdigest()])
@@ -588,7 +552,6 @@ def test_analysis_part2_diallel_cancels_individual_effects_and_detects_interacti
     assert ro["H6p_pair_type_effect_S0"]["mean_balanced_accuracy"] == {"heterogeneous": 1.0, "homogeneous": 1.0}
     pm = ro["cross_agent_prediction_match"]
     assert pm["S0|homogeneous|value:Mp"]["rate"] == 1.0 and pm["S0|homogeneous|value:Mm"]["rate"] == 0.0
-    # (2) a genuine interaction: 'sloppy' never confirms, so pairs with a sloppy SOURCE fail the Mp / Mm sessions
     ses2 = [L.run_session(spec, BY, L.mock_actor(skip=("CONFIRMATION",)), _targets_prober(
         lambda model, prompt, session: truth(prompt) if rows2[session] == "TRUE" else "UNKNOWN"))
         for rows2 in [{s["session"]: ("TRUE" if s["cell"] == "value:Mp" else "UNK")
@@ -598,7 +561,6 @@ def test_analysis_part2_diallel_cancels_individual_effects_and_detects_interacti
     assert r2["compliance"]["by_model_and_required_act"]["sloppy|CONFIRMATION"]["rate"] == 0.0
     assert r2["compliance"]["by_model_and_required_act"]["x|CONFIRMATION"]["rate"] == 1.0
     assert r2["compliance"]["sessions_by_ordered_pair"]["A-sloppy|B-sloppy"] == pytest.approx(1 / 3)
-    # sloppiness of one agent is an additive actor effect here, so the diallel contrast stays at zero
     assert r2["H6p_pair_type_effect_S0"]["mean"] == pytest.approx(0.0)
     assert r2["H6p_pair_type_effect_S0"]["mean_balanced_accuracy"]["homogeneous"] < 1.0
 
@@ -609,7 +571,7 @@ def test_analysis_part2_detects_a_pair_type_effect():
     sch = D.schedule_live(FAMS, LIVE["families"], ["x", "y"])
     info = {s["session"]: s for s in sch}
 
-    def answer(model, prompt, session):          # recipients answer correctly only next to their own kind
+    def answer(model, prompt, session):
         s = info[session]
         right = truth(prompt) if s["cell"] == "value:Mp" else "UNKNOWN"
         wrong = "UNKNOWN" if s["cell"] == "value:Mp" else truth(prompt)

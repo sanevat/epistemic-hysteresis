@@ -1,29 +1,4 @@
-"""CodexHeadlessAdapter -- drive the local OpenAI Codex CLI in headless mode.
-
-The GPT counterpart of :mod:`.headless` (Claude Code headless). Runs
-``codex exec --json`` as an independent, non-persistent subprocess using the
-machine's existing Codex login (ChatGPT subscription) instead of a metered
-OpenAI API key. Each invocation is isolated:
-
-* a fresh, empty temporary working directory (no ``AGENTS.md`` is discovered)
-  and ``--skip-git-repo-check``;
-* ``--ephemeral`` (no session files; nothing shared between agents or calls);
-* ``--ignore-user-config`` and ``--ignore-rules`` (no user config, profiles,
-  MCP servers or exec-policy rules leak in);
-* ``--sandbox read-only`` plus every tool-bearing feature disabled
-  (:data:`_DISABLED_FEATURES`) and web search off -- the experiment needs no
-  tools. Any tool item that still appears in the event stream is a protocol
-  violation: the call is recorded as an error, never as an answer;
-* ``OPENAI_API_KEY`` / ``CODEX_API_KEY`` are **removed** from the child
-  environment, so the CLI can never silently fall back to metered API billing.
-
-The H6 system text is delivered as Codex ``developer_instructions`` (the
-analogue of Claude's ``--append-system-prompt``); the prompt arrives on stdin.
-
-Limitation recorded on every record: ``codex exec --json`` does not echo the
-serving model, so ``model_version`` is the *requested* ``--model`` value and the
-runner's drift guard can only check the request, not the server.
-"""
+"""CodexHeadlessAdapter -- drive the local OpenAI Codex CLI in headless mode."""
 
 from __future__ import annotations
 
@@ -43,19 +18,12 @@ _DISABLED_FEATURES = (
     "in_app_browser", "browser_use", "browser_use_external", "computer_use",
     "sleep_tool", "skill_search", "tool_suggest", "view_image", "multi_agent",
 )
-_ANSWER_ITEMS = {"agent_message", "reasoning"}           # everything else is a tool / side effect
+_ANSWER_ITEMS = {"agent_message", "reasoning"}
 _STRIPPED_ENV = ("OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL")
 
 
 def resolve_cli(cli_path: Optional[str] = None) -> List[str]:
-    """argv prefix that runs Codex WITHOUT going through cmd.exe.
-
-    On Windows npm installs a ``codex.CMD`` shim; cmd.exe re-parses its
-    arguments, so ``<value>`` in the H6 system text becomes an input
-    redirection ("The system cannot find the file specified", found in the
-    first smoke attempt, 2026-11-16). The shim only runs
-    ``node <prefix>/node_modules/@openai/codex/bin/codex.js``; we run that
-    launcher directly with an argv list instead."""
+    """argv prefix that runs Codex WITHOUT going through cmd.exe."""
     if cli_path:
         return [cli_path]
     found = shutil.which("codex") or "codex"
@@ -68,7 +36,7 @@ def resolve_cli(cli_path: Optional[str] = None) -> List[str]:
 
 
 def _toml_str(s: str) -> str:
-    return json.dumps(s)          # a JSON string literal is a valid TOML basic string
+    return json.dumps(s)
 
 
 class CodexHeadlessAdapter:
@@ -83,7 +51,6 @@ class CodexHeadlessAdapter:
         self.timeout_s = float(config.extra.get("timeout_s", 300))
         self.model = config.model
 
-    # -- subprocess boundary (tests override) ------------------------------ #
     @staticmethod
     def _child_env() -> dict:
         return {k: v for k, v in os.environ.items() if k not in _STRIPPED_ENV}
@@ -108,11 +75,10 @@ class CodexHeadlessAdapter:
             argv += ["-c", f"developer_instructions={_toml_str(sys_prompt)}"]
         return argv + ["-"]                               # prompt on stdin
 
-    # ---------------------------------------------------------------------- #
     def complete(self, prompt: str, *, scenario_id: str, agent: str) -> RunRecord:
         last_err: Optional[str] = None
         for attempt in range(1, self.config.max_retries + 1):
-            self.budget.charge()                          # per real subprocess attempt, before spending
+            self.budget.charge()
             start = time.time()
             tmp = tempfile.mkdtemp(prefix="eh_codex_")
             try:
@@ -131,7 +97,7 @@ class CodexHeadlessAdapter:
             if rc != 0 or failure:
                 last_err = f"exit {rc}: {_scrub(failure or err)[:300]}"
                 if _quota_exhausted((failure or "") + err):      # not transient: never retry
-                    raise QuotaExhausted(last_err)                # runner stops; conversation not logged
+                    raise QuotaExhausted(last_err)
                 time.sleep(min(5 * attempt, 30) if _is_rate_limited((failure or "") + err)
                            else min(2 ** (attempt - 1), 8))
                 continue
@@ -143,16 +109,15 @@ class CodexHeadlessAdapter:
             return self._record(scenario_id, agent, prompt, text, usage, latency, attempt, out, error)
         return self._err(scenario_id, agent, prompt, last_err or "unknown failure", self.config.max_retries)
 
-    # ---------------------------------------------------------------------- #
     def _record(self, scenario_id, agent, prompt, text, usage, latency, attempt, raw, error) -> RunRecord:
         return RunRecord(
             scenario_id=scenario_id, agent=agent, provider=self.provider, model=self.model,
             temperature=self.config.temperature, seed=self.config.seed, prompt=prompt,
             output="" if error else text, attempts=attempt, error=error,
-            model_version=self.model,                     # requested id; see module docstring
+            model_version=self.model,
             input_tokens=int(usage.get("input_tokens", estimate_tokens(prompt))),
             output_tokens=int(usage.get("output_tokens", estimate_tokens(text))),
-            cost_usd=0.0,                                 # subscription; not metered per call
+            cost_usd=0.0,
             latency_ms=latency, parse_status="error" if error else "value",
             raw_response=_scrub(raw)[:64000])
 
@@ -162,7 +127,6 @@ class CodexHeadlessAdapter:
                          output="", attempts=attempts, error=_scrub(msg), parse_status="error")
 
 
-# --------------------------------------------------------------------------- #
 def parse_events(stdout: str) -> List[dict]:
     events = []
     for line in (stdout or "").splitlines():

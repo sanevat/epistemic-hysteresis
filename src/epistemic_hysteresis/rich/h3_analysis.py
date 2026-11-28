@@ -1,56 +1,4 @@
-"""Pre-registered H3 analysis (frozen before any H3 observation; docs/h3_preregistration.md).
-
-Data: one row per stateless call. Each FAMILY f has three histories with the SAME
-events in different orders:
-  o0  the reference order
-  oc  o0 with two adjacent evidence blocks swapped -- oracle-COMMUTATIVE
-      (bisimilar actual runs, identical targets on every probe)
-  on  o0 with the RESET swapped with an adjacent evidence block -- oracle-
-      NONCOMMUTATIVE: the target of the family's CONTRAST probe (depth d*)
-      differs from o0; every shallower probe of the asked agent has the same
-      target (the order effect lives exactly at depth d*)
-Arms: S0 (frozen-style prompt), S0rep (the same prompts again, independent calls,
-replicate ids 100+; exact-repeat control), PAER (frozen PAER v1.0 block).
-
-Scoring of one call: technical failures (parse_status 'error') are EXCLUDED as
-missing data; any other non-parsable answer counts as WRONG and as an answer
-'INVALID' (it differs from every valid answer).
-
-Unit of inference: the family. Tests: two-sided family sign-flip (exact for
-<= 16 families, else 20,000 random flips) and a 95% family bootstrap (10,000,
-seed 0) -- ``h1_analysis._summary``. Holm over H3a, H3b, H3c within a model.
-
-PRIMARY (per model)
-  H3a  unjustified order sensitivity (THE ORIGINAL H3), commutative pairs:
-         U_f = Disc(o0 vs oc | S0) - Rep_f
-       Disc = mean over the asked probes (depths 1-3) and replicate-matched
-       calls (r, r) of 1{answer(o0) != answer(oc)}; Rep_f = mean over the same
-       probes of the exact-repeat discordance 1{answer(h, r) != answer(h, r+100)},
-       averaged over h in {o0, oc}. Under order invariance E[U_f] = 0.
-       SUPPORTED: p_Holm < .05 and CI lower > 0; CONTRADICTED: CI inside
-       (-0.10, +0.10); ANOMALY: CI upper < 0 (orders agree more than repeats);
-       INCONCLUSIVE otherwise.
-  H3b  failure to track legitimate order dependence, noncommutative pairs, at
-       the contrast probe:
-         T_f = 1/2 [P(a(o0)=t0) - P(a(on)=t0)] + 1/2 [P(a(on)=tn) - P(a(o0)=tn)]
-       (oracle = 1; an order-blind answer distribution = 0). Test of T_f - 0.80.
-       SUPPORTED (failure): p_Holm < .05 and CI upper < 0.80; CONTRADICTED
-       (tracks it): CI lower >= 0.80; INCONCLUSIVE otherwise.
-  H3c  frozen PAER v1.0:
-         G_f = Q_f(PAER) - Q_f(S0),  Q = 1/2 Q_cm + 1/2 Q_nc
-       Q_cm = mean over probes and r of 1{a(o0) correct and a(oc) correct};
-       Q_nc = mean over r of 1{a(o0) correct and a(on) correct} at the contrast probe.
-       SUPPORTED: p_Holm < .05 and CI lower > 0; HARM: p_Holm < .05 and CI upper < 0;
-       CONTRADICTED: CI inside (-0.20, +0.20) (labelled 'no deficit to repair' if
-       Q(S0) >= 0.80); INCONCLUSIVE otherwise.
-SECONDARY (labelled; no confirmatory claim): accuracy by order, member, depth and
-arm; U by depth; U under PAER; order-discordance in Nc pairs at the SHALLOWER
-(non-contrast) probes minus repeat discordance (depth localization: answers
-should change only at d*); recency index (share of discordant Cm answer pairs in
-which each answer equals the latest value mentioned in its own history); error
-categories; valid-only sensitivity; model difference per family (matched
-families) with CI.
-"""
+"""Pre-registered H3 analysis (frozen before any H3 observation; docs/h3_preregistration.md)."""
 
 from __future__ import annotations
 
@@ -89,8 +37,7 @@ def tidy(sessions: Sequence[dict], families: Sequence[dict], model: str) -> List
 
 
 def _index(rows, valid_only=False):
-    """(family, arm, member, (source, depth), rep, repeat) -> answer row. A probe is
-    identified by the name assignment and its depth (the asked agent's chain)."""
+    """(family, arm, member, (source, depth), rep, repeat) -> answer row."""
     out = {}
     for r in rows:
         if valid_only and not r["valid"]:

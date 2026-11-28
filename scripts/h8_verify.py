@@ -1,21 +1,4 @@
-"""H8 offline pre-execution verification (no model call).
-
-    python scripts/h8_verify.py [--out results/h8_preexecution_verification.txt] [--quick]
-
-1  frozen files: every config and code hash = results/h8_manifest.json; PAER v1.0
-   source unchanged since the H6 freeze; earlier results untouched
-2  regression: every prompt (and oracle target) of every earlier frozen run
-   config re-renders byte-identically after the additive H8 extension
-3  design: 15 families eligible at depths 3-5 in both roles on their surfaces
-   (certified, depth-exact, early/delayed (d+1)-bisimilar, padding inert);
-   targets balanced; foils TRUE; manifest preflight (certificates verified,
-   0 isolation leaks); no prompt identical to an earlier one
-4  PAER: v1.1 = v1.0 on every v1.0 regime; ledger validity (v1.1 0 false claims;
-   v1.0 verbatim: valid at d3, incomplete at d4, one false sentence at d5)
-5  shallow baselines: none discriminates p from m (J = 0)
-6  mock end-to-end: runner (mock provider) -> h8_analysis for 3 policies
-7  runner dry run for both slots; installed CLI versions = pinned
-"""
+"""H8 offline pre-execution verification (no model call)."""
 
 from __future__ import annotations
 

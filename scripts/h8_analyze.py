@@ -1,11 +1,4 @@
-"""H8 analysis driver (no model call): frozen ``h8_analysis`` on the logged sessions,
-the formal mechanism of every distinct error, statistical tables and CSV exports.
-
-    python scripts/h8_analyze.py
-    python scripts/h8_analyze.py --sessions-claude "results/h8_claude_s*_sessions.jsonl" \
-        --sessions-gpt_astra "results/h8_gpt_astra_s*_sessions.jsonl" --out results/h8_analysis.json \
-        --tables docs/h8_tables.md --export results/h8_export --label "H8 main run"
-"""
+"""H8 analysis driver (no model call)"""
 
 from __future__ import annotations
 
@@ -152,8 +145,6 @@ def main(argv=None) -> int:
         return 1
     res = A.analyze(per)
     if len(per) < len(SLOTS):
-        # H8d is defined over BOTH models; with one model the frozen rule's output would be
-        # vacuous ("every model" = one model). Report it as not evaluated, keep the raw rule output.
         g = res["H8d_generalization"]
         g["frozen_rule_output_with_one_model"] = g["decision"]
         g["decision"] = (f"NOT EVALUATED: only {', '.join(sorted(per))} has been run "

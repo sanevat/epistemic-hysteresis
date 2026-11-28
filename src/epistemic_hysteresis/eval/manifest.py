@@ -1,10 +1,4 @@
-"""Reproducible experiment manifests and exact call accounting.
-
-An :class:`ExperimentManifest` captures everything needed to reproduce a run:
-timestamps, git commit, Python/package/CLI versions, the config and its hash,
-seeds, and the exact number of model invocations by provider/model. Serialize it
-alongside the results JSONL.
-"""
+"""Reproducible experiment manifests and exact call accounting."""
 
 from __future__ import annotations
 
@@ -28,10 +22,7 @@ def _git_commit() -> Optional[str]:
 
 
 def _claude_cli_version() -> Optional[str]:
-    """Version of the SAME binary the headless adapter executes. The adapter
-    resolves ``claude`` with ``shutil.which`` (PATHEXT-aware, e.g. npm's
-    claude.CMD); a bare ``subprocess.run(["claude", ...])`` on Windows can hit a
-    different install (found before the F2-HO-R pilot: 2.1.29 vs 2.1.317)."""
+    """Version of the SAME binary the headless adapter executes."""
     import shutil
 
     try:

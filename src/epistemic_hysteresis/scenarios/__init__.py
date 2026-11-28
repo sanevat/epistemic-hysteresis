@@ -1,4 +1,4 @@
-"""Typed scenarios: schema, C0-C3 protocol builders, hand-verified library."""
+"""Typed scenarios"""
 
 from .schema import EventSpec, ScenarioSpec, VariableSpec
 from .library import all_scenarios, by_id

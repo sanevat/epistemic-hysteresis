@@ -54,7 +54,6 @@ def test_projection_and_equivalence():
     s1.add_support(("A",), "loc", Support("RED", 10, 0, "e", frozenset({"A"})))
     assert not s1.equivalent_to(s2)
     s2.add_support(("A",), "loc", Support("RED", 99, 5, "e2", frozenset({"A"})))
-    # same believed value at every path -> equivalent, even though provenance differs
     assert s1.equivalent_to(s2)
     proj = s1.project()
     assert proj[(("A",), "loc")] == "RED"

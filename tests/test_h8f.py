@@ -1,4 +1,4 @@
-"""Offline tests for H8-F (failure analysis), PAER v2 (proposed) and the H8-V design. No model call."""
+"""Offline tests for H8-F (failure analysis), PAER v2 (proposed) and the H8-V design."""
 
 import hashlib
 import json
@@ -113,8 +113,7 @@ def test_h8v_frozen_budget_families_and_vocabulary():
 
 
 def test_h8v_hook_is_additive_and_trivial_strategies_fail_guardrails():
-    """With the hook installed, earlier prompts are unchanged (spot check on H8-R prompts), and the
-    frozen analysis rejects always-value, always-UNKNOWN and the counting shortcut."""
+    """With the hook installed, earlier prompts are unchanged (spot check on H8-R prompts),..."""
     from epistemic_hysteresis.rich import h8v_analysis as A
     from epistemic_hysteresis.rich import h8v_runner, runner
     h8v_runner.install(str(ROOT / "configs/h8v_families.json"))

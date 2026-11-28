@@ -1,27 +1,4 @@
-"""Formal taxonomy of the existing higher-order errors (offline; no model calls).
-
-Every valid response to a higher-order probe (depth >= 2) in the existing
-Claude Sonnet records (frozen pilot, exact repeat, held-out, H1/H2) that
-differs from the oracle target is classified:
-
-* error type     over_attribution (the true value where the target is not it),
-                 stale (the misinformation value), under_attribution (UNKNOWN
-                 where a value is warranted), other_definite;
-* tie level      the operator depth at which the asked chain's explanations first
-                 disagree (1 = the asked agent's own minimal explanations);
-* tie variables  hidden variables that vary among the explanations at that level;
-* rationalizing presumptions   the minimal sets (size 1, else 2) of default
-                 presumptions P (extra plausibility penalty for violating P,
-                 ``Item.presume``) under which the oracle target EQUALS the
-                 model's answer. This is the unjustified assumption that would
-                 make the answer correct;
-* shallow matches  the shallow baselines that give the same answer.
-
-Presumptions are named relative to the protocol (cs = the source verified,
-cr = the recipient verified, d*/e* = a message / reply delivered) and also
-relative to the agents of the asked chain (``presumes_verified``: which agent's
-verification the answer presupposes).
-"""
+"""Formal taxonomy of the existing higher-order errors (offline; no model calls)."""
 
 from __future__ import annotations
 
@@ -73,8 +50,7 @@ def error_type(answer: str, target: str, para: str) -> str:
 
 
 def tie_structure(item: Item, ops) -> dict:
-    """First depth at which the chain's explanations disagree, and the hidden
-    variables that vary among those explanations."""
+    """First depth at which the chain's explanations disagree, and the hidden"""
     sys, i = build_system(item)
     frontier = [i]
     for level in range(1, len(ops) + 1):
@@ -126,7 +102,6 @@ def classify(item: Item, probe_key: str, answer: str) -> dict:
     rec["rationalizers"] = ["+".join(f"{v}={x}" for v, x in c) for c in rat]
     rec["rationalizer_size"] = len(rat[0]) if rat else None
     labels = sorted({lab for c in rat for v, x in c if (lab := _verifier_label(item, v, x))})
-    # relative to the asked chain: is the presupposed verifier the asked agent or the other?
     rec["presumes_verified"] = labels
     rec["presumes_relative"] = sorted({("asked_agent" if lab.split("_")[0] == p.agent else "other_agent")
                                        + "_" + lab.split("_", 1)[1] for lab in labels})
@@ -173,7 +148,6 @@ def summarize(rows: List[dict]) -> dict:
                "shallow_match_any": sum(bool(r["shallow_matches"]) for r in oa),
                "shallow_matches": by([b for r in oa for b in r["shallow_matches"]], lambda b: b),
            }}
-    # error RATE among responses with the same formal class (target UNKNOWN by tie, belief)
     denom = defaultdict(lambda: [0, 0])
     for r in rows:
         if r["kind"] == "belief" and r["target"] == UNKNOWN:
@@ -186,14 +160,12 @@ def summarize(rows: List[dict]) -> dict:
 
 
 def _presumption_class(r: dict) -> List[str]:
-    """For correct AND wrong UNKNOWN-target belief responses: the variables the
-    explanations tie on (computed from the item, independent of the answer)."""
+    """For correct AND wrong UNKNOWN-target belief responses"""
     return r.get("tie_variables_any") or ["?"]
 
 
 def annotate_ties(rows: List[dict]) -> None:
-    """Add tie variables for every UNKNOWN-target belief response (correct ones too),
-    so error RATES can be given per tie class, not only error counts."""
+    """Add tie variables for every UNKNOWN-target belief response (correct ones too),"""
     cache = {}
     for r in rows:
         if r["kind"] != "belief" or r["target"] != UNKNOWN:

@@ -1,27 +1,4 @@
-"""Layered oracle-equivalence audit for the F2 correction-timing family.
-
-Identical factual truth is NOT epistemic equivalence. Two histories are compared
-at increasingly strict layers, each reported separately:
-
-L0 world          -- same objective world state.
-L1 targets        -- the six terminal probe targets agree (per acceptance policy).
-L2 projection     -- the full nested projection (every path to depth 3, every
-                     variable, fillers included) agrees, per policy. This is the
-                     project's formal equivalence (``BeliefState.equivalent_to``).
-L3 effective depth -- each probe's effective reasoning depth agrees, so a probe
-                     is not shallower in one history than the other.
-L4 provenance     -- the terminal multiset of supports (path, variable, value,
-                     rank, kind, witnesses, active) agrees: both histories leave
-                     the same dominated / latent evidence, differing only in time.
-L5 continuation   -- a battery of hypothetical next events (incl. withdrawing the
-                     correction) keeps the two projections equal: equivalence is
-                     robust, not a coincidence of the terminal state.
-
-Plus the matched-stimulus checks (event multiset, per-agent rendered message
-multiset, exact prompt lengths, identical correction and probe wording) and the
-manipulated quantities that DO differ (order, lag, correction-to-probe distance,
-how long each path held the wrong value).
-"""
+"""Layered oracle-equivalence audit for the F2 correction-timing family."""
 
 from __future__ import annotations
 
@@ -47,9 +24,6 @@ def _p(path: Sequence[str]) -> str:
     return "".join(path)
 
 
-# --------------------------------------------------------------------------- #
-# Realization helpers
-# --------------------------------------------------------------------------- #
 def realize(spec: ScenarioSpec, extra: Sequence[EventSpec] = ()):
     factory = EventFactory()
     ref_to_id: Dict[str, str] = {}
@@ -73,9 +47,6 @@ def build_state(spec: ScenarioSpec, policy: AcceptancePolicy,
     return st
 
 
-# --------------------------------------------------------------------------- #
-# Per-history quantities
-# --------------------------------------------------------------------------- #
 def probe_targets(spec: ScenarioSpec, policy=AcceptancePolicy.CONSERVATIVE) -> Dict[str, str]:
     st = build_state(spec, policy)
     return {_p(path): str(st.believed_value(path, spec.query_variable))
@@ -84,12 +55,7 @@ def probe_targets(spec: ScenarioSpec, policy=AcceptancePolicy.CONSERVATIVE) -> D
 
 def effective_depth(spec: ScenarioSpec, path: Sequence[str],
                     policy=AcceptancePolicy.CONSERVATIVE) -> int:
-    """Smallest k such that every prefix of length >= k has the full probe's target.
-
-    1 means the nested target equals the agent's own first-order target, i.e. a
-    first-order-echo (or common-belief) shortcut answers it; the probe is then
-    NOT a depth foil. k = len(path) means the last nesting step changes the answer.
-    """
+    """Smallest k such that every prefix of length >= k has the full probe's target."""
     st = build_state(spec, policy)
     chain = [st.believed_value(path[:k], spec.query_variable) for k in range(1, len(path) + 1)]
     k = len(chain)
@@ -103,7 +69,7 @@ def _event_kind(event_id: str) -> str:
 
 
 def support_signature(spec: ScenarioSpec, policy=AcceptancePolicy.CONSERVATIVE) -> Counter:
-    """Order-free terminal provenance: what evidence exists, dominated or not."""
+    """Order-free terminal provenance"""
     st = build_state(spec, policy)
     sig: Counter = Counter()
     for (path, var), lst in st.supports.items():
@@ -115,10 +81,7 @@ def support_signature(spec: ScenarioSpec, policy=AcceptancePolicy.CONSERVATIVE) 
 
 def misbelief_duration(spec: ScenarioSpec, wrong: str,
                        policy=AcceptancePolicy.CONSERVATIVE) -> Dict[str, int]:
-    """For each probe path: number of post-event states in which it held ``wrong``.
-
-    This is the manipulated quantity: how long the misinformation stood.
-    """
+    """For each probe path"""
     n = len(spec.events)
     out = {}
     for path in probe_paths(spec.agent_a, spec.agent_b):
@@ -175,7 +138,6 @@ def continuation_battery(spec: ScenarioSpec) -> List[Tuple[str, List[EventSpec]]
                                     variable=q, value=truth)]),
         ("private wrong verification to recipient",
          [E(kind=EventKind.VERIFICATION, audience=[r], variable=q, value=wrong)]),
-        # F2-HO private-correction refs (not applicable to the public F2 family)
         ("withdraw source's private correction",
          [E(kind=EventKind.RETRACTION, speaker=s, audience=[s, r], target="verify_src")]),
         ("withdraw recipient's private correction",
@@ -187,9 +149,6 @@ def continuation_battery(spec: ScenarioSpec) -> List[Tuple[str, List[EventSpec]]
     ]
 
 
-# --------------------------------------------------------------------------- #
-# Pairwise comparison
-# --------------------------------------------------------------------------- #
 def _event_key(e: EventSpec) -> tuple:
     return (e.kind.value, e.agent, e.speaker, tuple(sorted(e.audience or [])), e.variable, e.value)
 
@@ -212,7 +171,7 @@ def compare(h1: ScenarioSpec, h2: ScenarioSpec) -> dict:
     refs = {e.ref for e in h1.events} & {e.ref for e in h2.events}
     for name, extra in continuation_battery(h1):
         if any(e.target is not None and e.target not in refs for e in extra):
-            cont[name] = None  # not applicable: a history lacks the targeted event
+            cont[name] = None
             continue
         cont[name] = all(build_state(h1, p, extra).equivalent_to(build_state(h2, p, extra))
                          for p in POLICIES)
@@ -250,9 +209,6 @@ def classify(rep: dict) -> str:
     return "ROBUSTLY_EQUIVALENT"
 
 
-# --------------------------------------------------------------------------- #
-# Reports
-# --------------------------------------------------------------------------- #
 CONTRASTS = [("F2a", "F2b", "PRIMARY: correction timing"),
              ("F2a", "F2c", "exposure residue after early correction"),
              ("F2b", "F2c", "exposure residue after delayed correction"),

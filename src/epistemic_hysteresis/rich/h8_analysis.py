@@ -1,44 +1,4 @@
-"""Pre-registered H8 analysis (frozen before any H8 observation).
-
-Unit of inference: the FAMILY (15). Roles, replicates, cells, depths and probes
-are aggregated within family; they are never independent samples. Tests: two-
-sided family sign-flip (exact for <= 16 families) and a 95% family bootstrap
-(10,000, seed 0) -- ``h1_analysis._summary``. Every contrast is WITHIN a model.
-
-Scoring of one call: technical failures (parse_status 'error') are EXCLUDED
-(missing data); any other non-parsable answer counts as WRONG (it cannot help).
-  correct  answer == oracle target          attrib  answer == the true value
-Per family f, arm a, depth d:
-  acc_p, acc_m   mean correctness in the p / m cell (main probe)
-  BA  = (acc_p + acc_m) / 2          (always-TRUE and always-UNKNOWN both score 0.5)
-  J   = attrib_p - attrib_m          (the H4 J_M definition, applied at depth d)
-
-PRIMARY (per model; Holm over the three p-values within the model)
-  H8a  depth:       D_f = BA(S0|a, d5) - BA(S0|a, d3)
-       SUPPORTED (deeper is harder): p_adj < .05 and CI < 0; REVERSED: CI > 0;
-       CONTRADICTED: CI inside +-0.10; INCONCLUSIVE otherwise.
-  H8b  hysteresis:  H_f = mean_{d=4,5} [BA(S0|b, d) - BA(S0|a, d)]   (delayed - early)
-       placebo     P_f = mean_{d=4,5} [BA(S0|a_repeat, d) - BA(S0|a, d)]
-       SUPPORTED: p_adj < .05, CI excludes 0 and the placebo CI includes 0;
-       NOISE: H and the placebo both significant; CONTRADICTED: CI inside +-0.10;
-       INCONCLUSIVE otherwise. Either sign is hysteresis; the sign is reported.
-  H8c  PAER v1.1:   G_f = mean_{d=4,5} [J(PAER11|a, d) - J(S0|a, d)]
-       SUPPORTED: p_adj < .05 and CI > 0; HARM: CI < 0; CONTRADICTED: CI inside
-       +-0.20 (labelled 'no deficit to repair' if S0 J >= 0.80 at d4-5).
-ACROSS MODELS
-  H8d  generalization: GENERALIZES if H8c is SUPPORTED in both models; the model
-       difference G(claude) - G(gpt) per family (same families) is reported with CI.
-SECONDARY (labelled; no confirmatory claim)
-  per-depth acc/BA/J by arm; depth slope; d4-d3, d5-d4; PAER11 beyond E and A1
-  (BEYOND / MATCHED / REVERSED, Holm over the two); frozen PAER v1.0 - S0 and
-  PAER v1.1 - v1.0 per depth (the d5 v1.0 ledger contains a false sentence);
-  PAER at d3 (H6a replication on new surfaces); hysteresis under PAER11; foil
-  accuracy and joint depth localization (main UNKNOWN and foil TRUE in the same
-  m history) by arm; mechanism (H8e): error composition (over-attribution, stale,
-  under-attribution, other, invalid) by arm, depth and cell, and the formal
-  rationalizing presumptions of the errors; invalid-answer rate; valid-only
-  sensitivity.
-"""
+"""Pre-registered H8 analysis (frozen before any H8 observation)."""
 
 from __future__ import annotations
 
@@ -199,7 +159,6 @@ def analyze_model(rows: Sequence[dict], valid_only: bool = False) -> dict:
     M = lambda f, a, d, w: metric(cm, f, a, d, w)
     out = {"n_families": len(fams), "n_calls": len(rows),
            "invalid_rate": _m([1 - int(r["valid"]) for r in rows])}
-    # ---------------- primary ----------------
     D = _summary(_diff(cm, fams, lambda f: M(f, "S0|a", 5, "BA") - M(f, "S0|a", 3, "BA")))
     Hs = _summary(_diff(cm, fams, lambda f: _avg(M(f, "S0|b", 4, "BA") - M(f, "S0|a", 4, "BA"),
                                                  M(f, "S0|b", 5, "BA") - M(f, "S0|a", 5, "BA"))))
@@ -216,7 +175,6 @@ def analyze_model(rows: Sequence[dict], valid_only: bool = False) -> dict:
                                                          "decision": decide_hyst(Hs, adj["H8b"], Pl)},
         "H8c_PAER11_minus_S0_J_d45": {**G, "p_holm": adj["H8c"], "S0_J_d45": s0J,
                                       "decision": decide_paer(G, adj["H8c"], s0J)}}
-    # ---------------- secondary ----------------
     sec = {}
     arms = sorted({r["arm"] for r in rows})
     sec["per_depth"] = {f"{a}|d{d}|{w}": _summary(_diff(cm, fams, lambda f, a=a, d=d, w=w: M(f, a, d, w)))
@@ -224,7 +182,7 @@ def analyze_model(rows: Sequence[dict], valid_only: bool = False) -> dict:
 
     def slope(f):
         ys = [M(f, "S0|a", d, "BA") for d in DEPTHS]
-        return None if None in ys else (ys[2] - ys[0]) / 2          # OLS slope over 3 equally spaced depths
+        return None if None in ys else (ys[2] - ys[0]) / 2
     sec["depth_slope_BA_S0"] = _summary(_diff(cm, fams, slope))
     sec["BA_d4_minus_d3_S0"] = _summary(_diff(cm, fams, lambda f: M(f, "S0|a", 4, "BA") - M(f, "S0|a", 3, "BA")))
     sec["BA_d5_minus_d4_S0"] = _summary(_diff(cm, fams, lambda f: M(f, "S0|a", 5, "BA") - M(f, "S0|a", 4, "BA")))

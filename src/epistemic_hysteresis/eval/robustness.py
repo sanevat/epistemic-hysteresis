@@ -1,16 +1,4 @@
-"""Paraphrase-robustness harness and higher-order depth-foil validation.
-
-* ``paraphrase_prompts`` renders k semantically-equivalent paraphrases of a probe
-  (varying instruction wording), for checking that a model's answer is stable to
-  surface form rather than cued by it.
-* ``answer_stability`` reports the agreement rate of a set of answers (1.0 = all
-  identical). A real-model robustness run queries the paraphrases and feeds the
-  answers here; with deterministic mocks that read structured state, stability is
-  trivially 1.0 (the harness itself is validated offline).
-* ``is_depth_foil`` / ``depth_discrimination`` identify probes where the correct
-  higher-order answer DIFFERS from the agent's own first-order answer, so a
-  first-order-echo shortcut cannot score — the HopToM-style effective-depth check.
-"""
+"""Paraphrase-robustness harness and higher-order depth-foil validation."""
 
 from __future__ import annotations
 
@@ -36,14 +24,12 @@ def answer_stability(answers: Sequence[str]) -> Optional[float]:
 
 
 def is_depth_foil(first_order_oracle: str, higher_order_oracle: str) -> bool:
-    """True when the higher-order target differs from the first-order target, so a
-    first-order-echo heuristic would fail — the probe genuinely tests depth."""
+    """True when the higher-order target differs from the first-order target, so a"""
     return str(first_order_oracle) != str(higher_order_oracle)
 
 
 def depth_discrimination(probes: Sequence[dict], first_order_by_agent: Dict[str, str]) -> Optional[float]:
-    """Among higher-order probes, the fraction that are depth foils (oracle higher-order
-    value differs from the predicting agent's first-order oracle value)."""
+    """Among higher-order probes, the fraction that are depth foils (oracle higher-order"""
     foils = []
     for p in probes:
         if p["order"] < 2:

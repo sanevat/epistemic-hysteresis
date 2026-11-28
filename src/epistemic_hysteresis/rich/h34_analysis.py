@@ -1,43 +1,4 @@
-"""Pre-registered H4 / Protocol-Invariance analysis (frozen before any observation).
-
-Naming: "PI" (Protocol Invariance) is the epistemically-equivalent protocol
-comparison. It is NOT the programme's original H3 (update-order
-noncommutativity), which this experiment does not test. File and command names
-keep the historical "h3_h4"/"h34" prefix.
-
-Unit of inference: the FAMILY. Every response of a family enters one family-level
-mean per cell and slot class; roles, probes and replicates are never treated as
-independent replications. Tests: two-sided sign-flip over families; 95% family
-bootstrap CIs (``h1_analysis._summary``).
-
-attrib(r) = 1 if the answer is the TRUE value; err(r) = answer != oracle target.
-
-PRIMARY
-  H4a  J_D = attrib(value:Dp) - attrib(value:Dm)      on licD slots
-  H4b  J_M = attrib(value:Mp) - attrib(value:Mm)      on licM slots
-  H4c  J_K = attrib(value:N)  - attrib(retract:N)     on invR slots
-       (Holm-adjusted over the three)  decision per J:
-         SUPPORTED     adjusted p < .05 and CI lower bound > 0
-                       (the model's attributions track the evidence)
-         REVERSED      adjusted p < .05 and CI upper bound < 0
-                       (attributions move AGAINST the evidence)
-         CONTRADICTED  CI inside [-0.20, +0.20] (evidence practically ignored)
-         INCONCLUSIVE  otherwise
-       A fixed delivery presumption gives J = 0; the oracle gives J = 1.
-  PI   Delta_PI = err(retract:Mp) - err(retract:N)    on invR slots
-       (same target AND same explanation structure in both cells)
-       placebo (validity gate): err(retract:N, replicates >= R3/2) -
-                                err(retract:N, replicates < R3/2)
-         INVALID       placebo p < .05
-         INCONCLUSIVE  |placebo| >= 0.10
-         SUPPORTED     p < .05, CI excludes 0, |placebo| < |Delta|
-         CONTRADICTED  CI inside [-0.10, +0.10]
-         INCONCLUSIVE  otherwise
-SECONDARY (reported, not decisive): H4d J_D - J_M; PI with retract:Dp; raw error
-per named protocol and its composition/within-class decomposition; error types
-and rationalizing presumptions (h3_taxonomy); within-cell same-history
-disagreement; baselines on the same slots; alternative plausibility; exposure.
-"""
+"""Pre-registered H4 / Protocol-Invariance analysis (frozen before any observation)."""
 
 from __future__ import annotations
 
@@ -135,10 +96,7 @@ def _pi_decision(h, pl):
 
 
 def decomposition(rows) -> dict:
-    """Raw error difference of each named protocol vs ordinary correction, split
-    into composition (target mix; legitimate knowledge) and within-class
-    (performance at fixed target type). Reference class error = pooled over the
-    design; classes = target is the true value / UNKNOWN."""
+    """Raw error difference of each named protocol vs ordinary correction, split"""
     v = [r for r in rows if r["valid"]]
     tclass = lambda r: "UNKNOWN" if r["target"] == UNKNOWN else "value"
     ref = {c: statistics.fmean([r["err"] for r in v if tclass(r) == c] or [0]) for c in ("value", "UNKNOWN")}
@@ -245,8 +203,7 @@ def error_types(rows) -> dict:
 
 
 def baseline_agreement(rows, fams) -> dict:
-    """Share of the model's valid responses that each baseline reproduces, per
-    slot class x cell (which mechanism the answers are consistent with)."""
+    """Share of the model's valid responses that each baseline reproduces, per"""
     from .h34_baselines import ALL, answers
     cache, agg = {}, defaultdict(lambda: defaultdict(list))
     for r in rows:
@@ -262,8 +219,7 @@ def baseline_agreement(rows, fams) -> dict:
 
 
 def alternative_pi(rows, fams) -> dict:
-    """PI (retract:Mp - retract:N on invR) re-graded under the alternative
-    plausibility settings, and how many invR targets they change."""
+    """PI (retract:Mp - retract:N on invR) re-graded under the alternative"""
     out = {}
     for pl in ("uniform", "reliable_channel"):
         cache, alt, changed = {}, [], 0
@@ -296,7 +252,7 @@ def _exposure_sensitivity(sessions, fams, R3) -> dict:
 
 
 def subgroups(sessions, fams) -> dict:
-    """Pre-registered descriptive subgroups: report variant, paraphrase, role."""
+    """Pre-registered descriptive subgroups"""
     fam_of = lambda s: fams[s["item"].split("__")[0]]
     out = {}
     for rv in ("none", "value", "flag"):

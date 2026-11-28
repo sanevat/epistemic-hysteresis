@@ -1,46 +1,4 @@
-"""PAER -- Provenance-Aware Epistemic Repair (H5), and the comparison prompting methods.
-
-PAER is a PROMPTING method for the evaluated agent. Its only inputs are what the
-agent is already shown: the publicly stated protocol rules (fixed by the item's
-protocol variant: correction kind, report kind, acknowledgment regime) and the
-agent's OWN local observations. It never receives the hidden actual run, other
-agents' observations, oracle targets or any other experimental state, so every
-PAER prompt is a function of the agent's information cell (tested in
-``tests/test_h5.py``: the renderer is evaluated with ``build_system`` disabled,
-and prompts are constant on every agent's cells).
-
-Components (each can be ablated):
-  L  provenance LEDGER -- a deterministic re-listing of the agent's own
-     communication: every content message sent or received, its sender and
-     recipient, and its type (claim / correction stating a value / bare
-     retraction / verification report / verification flag).
-  F  delivery FLAGS -- for each entry, whether the rules make a reply or
-     confirmation EXPECTED, and whether the agent has OBSERVED it. An expected
-     but unobserved acknowledgment is flagged explicitly. (Derived from the
-     public rules + the agent's own observations; this is the negative evidence
-     the H4 error mechanism ignored.)
-  H  alternative HISTORIES -- an instruction to enumerate the communication
-     histories consistent with the observations that have the fewest unusual
-     failures, counting a lost message and a lost reply as equally unusual, and
-     treating a missing expected acknowledgment as evidence that some failure
-     occurred.
-  N  NESTED attribution and the UNKNOWN rule -- work through the question's
-     agents from the outside in, using each agent's own observations and its own
-     fewest-failure explanations in each kept history; give a value only if it
-     holds in every kept history at every level, else UNKNOWN.
-
-Methods (all share the frozen F2-HO-R prompt: header, rules, observations,
-question and answer line, in that order; a method adds ONE block between the
-observations and the question):
-  S0     standard prompting (the frozen prompt, byte-identical)
-  U      explicit uncertainty reminder (one paragraph)
-  C      generic structured-reasoning checklist (no provenance bookkeeping)
-  PAER   L + F + H + N
-  A1     PAER without L and F (the agent must do its own bookkeeping: H + N)
-  A2     PAER without H (L + F + N)
-  A3     PAER without F (L + H + N)
-  A4     ledger only (L + F; no reasoning instructions)
-"""
+"""PAER -- Provenance-Aware Epistemic Repair (H5), and the comparison prompting methods."""
 
 from __future__ import annotations
 
@@ -102,11 +60,7 @@ def _is_correction(o: Obs) -> bool:
 
 
 def ledger(item: Item, local: Sequence[Obs], me: str, flags: bool = True) -> List[str]:
-    """Provenance ledger from the agent's own observations and the public rules.
-
-    Only fields the agent already sees are used: the observation texts and
-    structured features of ITS OWN observations, and the protocol variant
-    (correction kind, report kind, acknowledgment regime) stated in the rules."""
+    """Provenance ledger from the agent's own observations and the public rules."""
     other = "B" if me == "A" else "A"
     local = list(local)
     out, n = [], 0
@@ -175,8 +129,7 @@ def method_block(method: str, item: Item, local: Sequence[Obs], probe: Probe) ->
 
 
 def render_method(method: str, item: Item, local: Sequence[Obs], probe: Probe, variant: int = 0) -> str:
-    """The frozen prompt with the method's block inserted between the
-    observations and the question. S0 is byte-identical to ``render_prompt``."""
+    """The frozen prompt with the method's block inserted between the"""
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}")
     base = render_prompt(item, local, probe, variant)

@@ -1,30 +1,4 @@
-"""PAER v1.1 -- PAER v1.0 with the provenance ledger generalized to confirmation
-chains (H8). PAER v1.0 (``rich/paer.py``) is NOT modified and stays the frozen
-reference; this module only adds a new, separately versioned method.
-
-Why a new version (docs/h8_preregistration.md)
-----------------------------------------------
-Genuine depth-4 and depth-5 items need a confirmation chain longer than the
-single "mutual" confirmation PAER v1.0 was written for. Rendered verbatim on such
-items, v1.0's ledger is incomplete for the source (it does not list the later
-confirmations) and, for the recipient, contains a FALSE sentence: it says that
-whether the recipient's reply arrived "is not directly observable", although a
-received confirmation shows that it arrived (formal check:
-``h8_design.ledger_validity``).
-
-What changes
-------------
-ONLY the ledger line of the correction under the chain regimes "mutual2" and
-"mutual3". It describes every link the agent took part in, with the same flag
-vocabulary as v1.0 ("confirmation observed: yes, so ... was delivered" /
-"NO -- EXPECTED BUT NOT OBSERVED" / "is not answered, so its delivery is
-unobservable"). Every other line, the H (histories) and N (nested attribution)
-blocks, the block position and every method other than PAER are byte-identical
-to v1.0; on the v1.0 regimes (none / delivery / mutual) v1.1 renders exactly the
-v1.0 prompt (tested on every earlier frozen prompt).
-
-Like v1.0, v1.1 reads only the public rules and the agent's own observations.
-"""
+"""PAER v1.1 -- PAER v1.0 with the provenance ledger generalized to confirmation"""
 
 from __future__ import annotations
 
@@ -41,11 +15,7 @@ _CHAIN_REGIMES = ("mutual2", "mutual3")
 
 
 def _chain_tail(item: Item, local: Sequence[Obs], idx: int, me_is_source: bool, other: str) -> str:
-    """Sentences for the confirmation links after the reply to the correction.
-
-    Links j = 2 .. C+1: f2 source->recipient, f3 recipient->source, f4 source->recipient.
-    The agent describes each link it SENT; whether that link was confirmed is read
-    from its own later observations (the next link, ``ack{j+1}``)."""
+    """Sentences for the confirmation links after the reply to the correction."""
     C = chain_len(item)
     after = local[idx + 1:]
     got = {int(x.act[3:]) for x in after if x.kind == "recv" and (x.act or "").startswith("ack") and x.act[3:].isdigit()}
@@ -68,7 +38,7 @@ def _chain_tail(item: Item, local: Sequence[Obs], idx: int, me_is_source: bool, 
 
 def ledger(item: Item, local: Sequence[Obs], me: str, flags: bool = True) -> List[str]:
     if item.ack not in _CHAIN_REGIMES:
-        return paer.ledger(item, local, me, flags)          # v1.0 regimes: identical by construction
+        return paer.ledger(item, local, me, flags)
     other = "B" if me == "A" else "A"
     local = list(local)
     out, n = [], 0
@@ -118,7 +88,7 @@ def method_block(item: Item, local: Sequence[Obs], probe: Probe) -> str:
 
 
 def render_method(method: str, item: Item, local: Sequence[Obs], probe: Probe, variant: int = 0) -> str:
-    """PAER v1.1: the frozen prompt with the v1.1 block between observations and question."""
+    """PAER v1.1"""
     if method != "PAER11":
         raise ValueError(f"unknown PAER v1.1 method {method!r}")
     base = render_prompt(item, local, probe, variant)

@@ -1,15 +1,4 @@
-"""Full pre-specified exact-repeat stability report.
-
-Written and committed BEFORE the repeat run was executed. Extends
-``stability.py`` with the outcomes requested by the stability authorization:
-disagreement by order / certified depth / kind / tie, accuracy and
-UNKNOWN<->definite transitions, per-item and per-conversation instability,
-item- and conversation-cluster bootstrap CIs, a paired item-level comparison of
-role-mirror divergence against exact-repeat divergence, and a drift section.
-
-Claude Code headless exposes no seed or temperature control: this measures
-sampling variability under byte-identical inputs, not seeded reproducibility.
-"""
+"""Full pre-specified exact-repeat stability report."""
 
 from __future__ import annotations
 
@@ -44,8 +33,7 @@ def _boot_rate(rows, pred, unit, n_boot=4000, seed=2):
 
 
 def mirror_by_item(sessions: Sequence[dict]) -> Dict[str, List[int]]:
-    """Role-mirror divergence per item within ONE run: source-A vs source-B
-    answers under the agent-name swap (isomorphic, not identical, prompts)."""
+    """Role-mirror divergence per item within ONE run"""
     table = str.maketrans("AB", "BA")
     pairs = defaultdict(dict)
     for s in sessions:

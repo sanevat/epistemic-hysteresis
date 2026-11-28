@@ -1,5 +1,0 @@
-ordered_pair,session_compliance
-A-claude|B-claude,1.0
-A-gpt_astra|B-gpt_astra,1.0
-A-claude|B-gpt_astra,1.0
-A-gpt_astra|B-claude,0.9583333333333334

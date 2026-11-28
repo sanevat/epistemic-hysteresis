@@ -1,5 +1,0 @@
-ordered_pair,action_calls_max,probe_calls_max
-A-claude|B-gpt_astra,444,288
-A-claude|B-claude,444,288
-A-gpt_astra|B-gpt_astra,444,288
-A-gpt_astra|B-claude,444,288

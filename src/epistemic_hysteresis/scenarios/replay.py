@@ -1,11 +1,4 @@
-"""Counterfactual scenario replay.
-
-Build a variant of a scenario and compare it, under the symbolic oracle, to the
-original. Used to construct matched counterfactuals (e.g. the same updates in a
-different order, or with one event removed) and to decide whether a behavioural
-difference is *justified* (the oracle predicts a different state) or *unjustified*
-(the oracle says the two are equivalent).
-"""
+"""Counterfactual scenario replay."""
 
 from __future__ import annotations
 
@@ -20,7 +13,7 @@ def variant(spec: ScenarioSpec, events: Sequence[EventSpec], suffix: str) -> Sce
     data = spec.model_dump()
     data["id"] = f"{spec.id}__{suffix}"
     data["events"] = [e.model_dump() for e in events]
-    data["expected"] = {}  # expectations do not carry over to a counterfactual
+    data["expected"] = {}
     return ScenarioSpec.model_validate(data)
 
 
@@ -47,14 +40,7 @@ def counterfactual_pair(spec: ScenarioSpec, order: Sequence[int]):
 
 
 def relabel(spec: ScenarioSpec, var_map: dict, value_map: dict, suffix: str = "relabel") -> ScenarioSpec:
-    """Return a structurally-identical scenario in a different surface domain.
-
-    ``var_map`` renames variables, ``value_map`` renames values. The formal
-    structure (event kinds, audiences, dependencies, ordering) is preserved, so
-    the oracle projection is isomorphic under the mapping -- a semantics-preserving
-    linguistic/domain paraphrase, useful to show results are not a cover-story
-    artefact.
-    """
+    """Return a structurally-identical scenario in a different surface domain."""
     data = spec.model_dump()
     data["id"] = f"{spec.id}__{suffix}"
     data["expected"] = {}
@@ -79,7 +65,6 @@ def projection_isomorphic(a: ScenarioSpec, b: ScenarioSpec, value_map: dict) -> 
     def mv(x):
         return x if x is UNKNOWN else value_map.get(x, x)
 
-    # compare the query-variable projection under the value mapping
     pa_q = {path: mv(val) for (path, var), val in pa.items() if var == a.query_variable}
     pb_q = {path: val for (path, var), val in pb.items() if var == b.query_variable}
     return pa_q == pb_q

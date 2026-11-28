@@ -1,22 +1,4 @@
-"""Simulation-based power analysis for the H1 timing experiment (pure stdlib).
-
-Generative model per response (primary tie-UNKNOWN belief questions):
-  item i:            p_i = p0 + u_i,            u_i ~ N(0, sigma_item)   [difficulty]
-                     + paraphrase offset         ~ N(0, sigma_para)   [between items]
-  role r of item i:  + w_ir                      ~ N(0, sigma_role)
-  probe position j:  + v_irj                     ~ N(0, sigma_pos)
-  arm B (delayed):   + Delta_i,                Delta_i ~ N(Delta, tau) [effect heterogeneity]
-  response:          Bernoulli(clip(p)), independent given p (supported by the
-                     exact-repeat calibration: same-history agreement matched the
-                     i.i.d. Bernoulli prediction).
-Arms A and C share the same history and hence the same p (C validates the test's
-type-I error under the clustering). The primary-probe counts per (item, role)
-are the ACTUAL counts of the frozen allocation.
-
-Test (pre-registered): item-level paired difference d_i = mean error(B) - mean
-error(A) over all of item i's primary responses; two-sided sign-flip
-permutation test over items (Monte Carlo); alpha = 0.05.
-"""
+"""Simulation-based power analysis for the H1 timing experiment (pure stdlib)."""
 
 from __future__ import annotations
 
@@ -25,12 +7,11 @@ import statistics
 from typing import Dict, List, Sequence, Tuple
 
 SCENARIOS = {
-    # calibrated: sigma_item from the existing records (0.26); small within-item terms
     "central":     {"sigma_item": 0.26, "sigma_para": 0.05, "sigma_role": 0.03, "sigma_pos": 0.05, "tau": 0.05},
     "optimistic":  {"sigma_item": 0.15, "sigma_para": 0.0, "sigma_role": 0.0, "sigma_pos": 0.0, "tau": 0.0},
     "pessimistic": {"sigma_item": 0.30, "sigma_para": 0.10, "sigma_role": 0.05, "sigma_pos": 0.10, "tau": 0.10},
 }
-P0 = 0.337   # tie-UNKNOWN belief error rate (h1_calibration)
+P0 = 0.337
 
 
 def _clip(p: float) -> float:
@@ -48,7 +29,7 @@ def _signflip_p(d: Sequence[float], rng: random.Random, n_perm: int) -> float:
 
 def simulate_once(k: Sequence[Tuple[int, int]], reps: int, delta: float, sc: Dict[str, float],
                   rng: random.Random, p0: float = P0, compare: str = "BA") -> List[float]:
-    """k = [(primary count role A, primary count role B) per item]. Returns d_i."""
+    """k = [(primary count role A, primary count role B) per item]."""
     d = []
     for (ka, kb) in k:
         base = p0 + rng.gauss(0, sc["sigma_item"]) + rng.gauss(0, sc["sigma_para"])
@@ -93,8 +74,7 @@ def grid(rows: List[dict], n_items=(16, 24, 32, 48, 64), reps=(2, 3, 4, 6), delt
 
 
 def type1(rows: List[dict], n_items: int, reps: int, scenario="central", n_sims=400, seed=1) -> dict:
-    """Empirical false-positive rate of the item-level sign-flip test, both for the
-    true null (B vs A at delta 0) and the same-history placebo (C vs A)."""
+    """Empirical false-positive rate of the item-level sign-flip test, both for the"""
     k = [(len(r["allocation"]["A"]["primary"]), len(r["allocation"]["B"]["primary"]))
          for r in rows[:n_items]]
     return {"BA_null": power(k, reps, 0.0, scenario, n_sims, 199, seed),

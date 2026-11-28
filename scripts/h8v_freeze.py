@@ -1,15 +1,4 @@
-"""Freeze H8-V (validation of PAER v2 on unseen families). No model call.
-
-    python scripts/h8v_freeze.py           # write the frozen files and the manifest
-    python scripts/h8v_freeze.py --check   # verify that the frozen files are up to date
-
-Writes:
-- configs/h8v_families.json (screened families on the new surfaces);
-- configs/h8v_claude.json (run config: seeded order, pins and cap);
-- results/h8v_power.json (simulation, 1,000 runs per point);
-- results/h8v_manifest.json (sha256 of every config and code file, every prompt sha256 and target,
-  the budget, and the sha256 of the H8 and H8-R manifests).
-"""
+"""Freeze H8-V (validation of PAER v2 on unseen families)."""
 
 from __future__ import annotations
 

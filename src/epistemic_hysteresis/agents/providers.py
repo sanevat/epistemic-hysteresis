@@ -1,29 +1,4 @@
-"""Provider-specific LLM adapters (OpenAI, Anthropic, Google, OpenAI-compatible).
-
-Each adapter subclasses :class:`RemoteAdapter` and implements only ``_invoke``:
-make the SDK call, return ``(text, usage_dict)``. All retry/backoff, latency,
-token/cost accounting, credential gating and failure reporting are inherited.
-
-Principles honored:
-* **No credentials assumed** -- the key is read from the environment at call time
-  via ``config.resolve_api_key()``; a missing key yields an error RunRecord, not
-  a crash and not a fabricated answer.
-* **No invented model identifiers** -- ``config.model`` is user-supplied and
-  passed through verbatim. These adapters never default to a guessed model name.
-* **Lazy imports** -- SDKs are imported inside ``_invoke`` so the package (and
-  the whole offline test suite) works without any provider SDK installed; a
-  missing SDK produces a clear, actionable error.
-
-Covered backends:
-  anthropic            -> Anthropic Messages API (SDK: `anthropic`)
-  openai               -> OpenAI Chat Completions (SDK: `openai`)
-  google               -> Google Gemini (SDK: `google-generativeai`)
-  deepseek             -> DeepSeek via its OpenAI-compatible endpoint
-  ollama               -> local models (Llama/Qwen/DeepSeek) via Ollama's
-                          OpenAI-compatible server (no key required)
-  openai_compatible    -> any OpenAI-compatible endpoint (Qwen/DashScope-compat,
-                          Together, Groq, vLLM, LM Studio, ...): set base_url
-"""
+"""Provider-specific LLM adapters (OpenAI, Anthropic, Google, OpenAI-compatible)."""
 
 from __future__ import annotations
 
@@ -31,7 +6,6 @@ from typing import Tuple
 
 from .llm import LLMAdapter, LLMConfig, RemoteAdapter
 
-# Well-known OpenAI-compatible base URLs (used only when base_url is not set).
 _DEFAULT_BASE_URLS = {
     "deepseek": "https://api.deepseek.com",
     "ollama": "http://localhost:11434/v1",
@@ -83,7 +57,7 @@ class OpenAICompatibleAdapter(RemoteAdapter):
 
 class GeminiAdapter(RemoteAdapter):
     def _invoke(self, prompt: str) -> Tuple[str, dict]:
-        import google.generativeai as genai  # lazy; pip install google-generativeai
+        import google.generativeai as genai
 
         genai.configure(api_key=self.config.resolve_api_key())
         model = genai.GenerativeModel(self.config.model)
@@ -116,18 +90,16 @@ def adapter_for(config: LLMConfig) -> LLMAdapter:
         from .headless import ClaudeHeadlessAdapter
 
         return ClaudeHeadlessAdapter(config)
-    if config.provider == "codex_headless":   # GPT via the Codex CLI (ChatGPT login, no API key)
+    if config.provider == "codex_headless":
         from .codex_headless import CodexHeadlessAdapter
 
         return CodexHeadlessAdapter(config)
-    if config.provider in ("openai_http", "gemini_http"):   # stdlib adapters with budget/ledger accounting
+    if config.provider in ("openai_http", "gemini_http"):
         from .http_api import HTTP_ADAPTERS
 
         return HTTP_ADAPTERS[config.provider](config)
     cls = _ADAPTERS.get(config.provider)
     if cls is None:
-        # Unknown provider: fall back to the base RemoteAdapter, whose _invoke
-        # raises a clear NotImplementedError rather than guessing an API shape.
         return RemoteAdapter(config)
     return cls(config)
 

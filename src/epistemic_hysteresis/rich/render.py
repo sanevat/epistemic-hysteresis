@@ -1,9 +1,4 @@
-"""Prompt rendering for F2-HO-R probes: protocol rules + the agent's local state.
-
-The prompt is a function of (agent, local state, protocol variant, probe) only,
-so every target is computable from what the evaluated agent is shown
-(accessibility; checked in ``validation.accessibility``).
-"""
+"""Prompt rendering for F2-HO-R probes"""
 
 from __future__ import annotations
 

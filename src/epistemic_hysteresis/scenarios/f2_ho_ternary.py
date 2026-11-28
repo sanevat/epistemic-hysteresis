@@ -1,40 +1,4 @@
-"""Hardened F2-HO: non-binary (ternary) private-correction histories.
-
-Binary RED/BLUE F2-HO (``f2_ho.py``) is kept as a diagnostic baseline. Its known
-construct risks: a retraction of RED pragmatically implies BLUE ("binary
-elimination"), and its single target profile can be memorised as a pattern
-(e.g. "UNKNOWN at depth 3"). The hardened family fixes both.
-
-* Every query variable has THREE factual values: truth T, the misinformation W
-  and a third value D. UNKNOWN is never a domain value; it is offered only as
-  "no justified belief", i.e. epistemic uncertainty, not a factual state.
-  Answer options are listed in alphabetical order, so their position does not
-  reveal which is the truth, the misinformation or the third value.
-* Two target profiles, with the same matched timing design:
-
-  U (uncertainty)  as in binary F2-HO; the retraction of W leaves TWO live
-                   alternatives, so it implies none. D never appears in any event.
-      MIS  obs(s,W)  claim(s->r,W)  ack(r,W)
-      COR  verify({s},T)  claim(r->s,W)  verify({r},T)  retract(s, its W claim)
-      targets (s=A):  A=T  AB=W  ABA=UNKNOWN | B=T  BA=UNKNOWN  BAB=W
-
-  D (definite)     no retraction at all; every higher-order target is a definite
-                   value and the three factual values occupy different depths.
-      MIS  obs(s,W)  claim(s->r,W)  ack(r,W)  obs(r,D)  claim(r->s,D)
-      COR  verify({s},T)  verify({r},T)
-      targets (s=A):  A=T  AB=D  ABA=W | B=T  BA=W  BAB=D
-
-* Conditions (11 events each): a early (MIS COR FILL), b delayed (MIS FILL COR),
-  r recency (FILL MIS COR); a and b are permutations of one multiset, and so is r.
-  n is the NATURAL clean control: the same event kinds with every misleading
-  value replaced by T, and (profile U) the retraction replaced by one neutral
-  event of comparable length, so no true claim is retracted. c (profile U only)
-  is the structural clean control that does retract a true claim, kept for
-  comparability with binary HOc. w is the WITNESS-CONTRAST control: identical to
-  a except that the source's verification is witnessed by both agents, so every
-  nested target becomes T. It is the minimal pair that separates witness-aware
-  reasoning from tracking the other agent's last public stance.
-"""
+"""Hardened F2-HO"""
 
 from __future__ import annotations
 
@@ -55,7 +19,6 @@ TITLES = {"a": "early private correction", "b": "delayed private correction",
 LAYOUTS = {"a": ("MIS", "COR", "FILL"), "b": ("MIS", "FILL", "COR"),
            "r": ("FILL", "MIS", "COR"), "c": ("CLEAN", "CLEANCOR", "FILL"),
            "n": ("CLEAN", "NATCOR", "FILL"), "w": ("MIS", "WITCOR", "FILL")}
-# Neutral variable used by the natural clean control (and by certificate edits).
 NEUTRAL = VariableSpec(name="copies", domain=("TWO", "FOUR"), world_value="TWO")
 
 
@@ -76,7 +39,6 @@ class TernaryParaphrase:
 T_PARAPHRASES: Dict[str, TernaryParaphrase] = {
     "t0": TernaryParaphrase("t0", "loc", "BLUE", "RED", "GREEN", 0),
     "t1": TernaryParaphrase("t1", "loc", "BLUE", "RED", "GREEN", 1),
-    # equal-length tokens: clean controls are character-matched in t2
     "t2": TernaryParaphrase("t2", "room", "MAPLE", "CEDAR", "BIRCH", 2),
 }
 
@@ -176,8 +138,6 @@ def t_expected_targets(profile: str, condition: str, source: str,
     s, r = source, ("B" if source == "A" else "A")
     T, W, D, U = P.truth, P.wrong, P.distractor, "UNKNOWN"
     if condition in ("n", "w"):
-        # n: no misinformation; w: the source's verification is witnessed by both,
-        # so T is common belief and out-ranks every stance at every nested path
         by = {s: T, s + r: T, s + r + s: T, r: T, r + s: T, r + s + r: T}
     elif profile == "U":
         lag = T if condition == "c" else W

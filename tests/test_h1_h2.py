@@ -1,4 +1,4 @@
-"""H1/H2 correction-timing experiment: frozen design, budget, power, analysis."""
+"""H1/H2 correction-timing experiment"""
 
 import json
 from collections import Counter
@@ -59,7 +59,6 @@ def test_schedule_and_exact_budget():
         al = next(r for r in ROWS if r["item_id"] == c["item"])["allocation"][c["source"]]
         if c["replicate"] % 100 != 0 or c["arm"] in ("C", "D"):
             assert c["probes"] == al["primary"]
-    # arms interleaved over time: each quarter of the order contains every arm
     q = len(convs) // 4
     for k in range(4):
         assert set(c["arm"] for c in convs[k * q:(k + 1) * q]) == {"A", "B", "C", "D"}
@@ -96,9 +95,6 @@ def test_power_simulation_properties():
     assert hi > lo and null <= 0.10
 
 
-# --------------------------------------------------------------------------- #
-# Analysis
-# --------------------------------------------------------------------------- #
 def _mock_sessions(tmp_path, n_items=4, reps=2, policy="epistemic_oracle"):
     convs = [runner.Conversation(**c) for c in schedule(ROWS, n_items, reps)]
     cfg = runner.RichConfig(name="h1mock", conversations=convs, probe_set="extended",
@@ -137,14 +133,14 @@ def test_analysis_detects_timing_effect_and_keeps_H2_separate(tmp_path):
 
 
 def test_analysis_placebo_failure_invalidates(tmp_path):
-    ss = _mock_sessions(tmp_path, n_items=6)   # >= 6 items: exact sign-flip can reach p < .05
+    ss = _mock_sessions(tmp_path, n_items=6)
     _corrupt(ss, "C", lambda p, a: p["probe"] in a["primary"], lambda s: s["truth"])
     r = analyze(ss, load_allocation())
     assert r["H1_decision"].startswith("INVALID")
 
 
 def test_large_nonsignificant_placebo_blocks_contradiction(tmp_path):
-    ss = _mock_sessions(tmp_path, n_items=4)   # min p = 0.125: placebo cannot be "significant"
+    ss = _mock_sessions(tmp_path, n_items=4)
     _corrupt(ss, "C", lambda p, a: p["probe"] in a["primary"], lambda s: s["truth"])
     r = analyze(ss, load_allocation())
     assert r["H1_decision"].startswith("INCONCLUSIVE")

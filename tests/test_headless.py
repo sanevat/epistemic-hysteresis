@@ -1,9 +1,4 @@
-"""Unit tests for ClaudeHeadlessAdapter (no real CLI calls).
-
-The subprocess boundary ``_run`` is monkeypatched so these tests exercise
-parsing, error handling, retries, budget enforcement, credential stripping, and
-information isolation deterministically and offline.
-"""
+"""Unit tests for ClaudeHeadlessAdapter (no real CLI calls)."""
 
 import subprocess
 
@@ -115,8 +110,7 @@ def test_scrub_redacts_credentials():
 
 
 def test_isolation_prompt_excludes_other_agents_private_info():
-    """Through the controller, agent A's headless prompt must never contain B's
-    private observation (and vice versa)."""
+    """Through the controller, agent A's headless prompt must never contain B's"""
     from epistemic_hysteresis.agents.controller import ConversationController
     from epistemic_hysteresis.crossmodel.backends import LLMBackend
     from epistemic_hysteresis.crossmodel.models import ModelSpec
@@ -146,8 +140,6 @@ def test_isolation_prompt_excludes_other_agents_private_info():
     spec = by_id()["S5_private_correction_justified_lag"]
     backends = {"A": make_capturing_backend("A"), "B": make_capturing_backend("B")}
     ConversationController(spec, backends, seed=0).run()
-    # In S5 only A has a PRIVATE_OBSERVATION; B never witnessed it, so B's prompts
-    # must not contain the private-observation framing, while A's must.
     joined_a, joined_b = "\n".join(prompts["A"]), "\n".join(prompts["B"])
     assert prompts["A"] and prompts["B"]
     assert "privately observed" in joined_a

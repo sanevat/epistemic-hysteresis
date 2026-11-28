@@ -1,13 +1,9 @@
-"""Tests for the evaluation-validity milestone: acceptance policies, the three
-targets, reanalysis, free-form communication, paraphrase/depth, and manifests."""
+"""Tests for the evaluation-validity milestone"""
 
 from epistemic_hysteresis.formal.transitions import AcceptancePolicy as P
 from epistemic_hysteresis.scenarios.library import by_id
 
 
-# --------------------------------------------------------------------------- #
-# Acceptance policies (Task 4)
-# --------------------------------------------------------------------------- #
 def test_acceptance_policy_sensitivity_table():
     exp = {
         "C0_clean_baseline": ("BLUE", "BLUE", "BLUE"),
@@ -28,11 +24,7 @@ def test_default_policy_is_conservative_unchanged():
     assert s.build_state().project() == s.build_state(policy=P.CONSERVATIVE).project()
 
 
-# --------------------------------------------------------------------------- #
-# Three targets + reanalysis (Tasks 1, 2)
-# --------------------------------------------------------------------------- #
 def _fake_session():
-    # a hand-made session mirroring C1's structure (A:BLUE/BLUE/BLUE, B:BLUE/BLUE/RED)
     probes = [
         {"agent": "A", "path": "A", "order": 1, "agent_value": "BLUE"},
         {"agent": "A", "path": "AB", "order": 2, "agent_value": "BLUE"},
@@ -48,7 +40,6 @@ def test_prediction_outcomes_cross_agent():
     from epistemic_hysteresis.eval.targets import prediction_outcomes, prediction_accuracy
 
     outs = prediction_outcomes(_fake_session()["probes"])
-    # A.B predicts B.B (BLUE == BLUE) -> correct; B.AB predicts A.B... build map
     by = {o.path: o for o in outs}
     assert by["AB"].correct is True            # A predicts B's first-order BLUE
     assert by["BAB"].target_value == "BLUE"    # target is A's elicited A.B = BLUE
@@ -65,15 +56,11 @@ def test_reanalysis_on_real_logs_if_present():
         pytest.skip("no recorded sessions present")
     r = summarize()
     assert r["n_probes"] == 24
-    # cooperative warrant >= conservative warrant (coop is the most permissive)
     cons = int(r["warrant_totals"]["conservative"].split("/")[0])
     coop = int(r["warrant_totals"]["cooperative"].split("/")[0])
     assert coop >= cons
 
 
-# --------------------------------------------------------------------------- #
-# Free-form communication (Task 3)
-# --------------------------------------------------------------------------- #
 def test_speech_act_parsing_and_ambiguity():
     from epistemic_hysteresis.agents.speech_acts import parse_message, ActKind
 
@@ -96,8 +83,7 @@ def test_freeform_full_recovery_and_isolation():
     log = FreeFormController(Variable("loc", ("RED", "BLUE"))).run(
         agents, schedule=[(0, "A", "RED", 2), (2, "A", "BLUE", 3)], max_turns=10)
     assert log.final_beliefs["A"] == "BLUE" and log.final_beliefs["B"] == "BLUE"
-    assert log.typed_events  # messages were parsed into typed events
-    # isolation: B is never delivered A's private environment input
+    assert log.typed_events
     b_delivered = [m for m in log.transcript if m["to"] == "B"]
     assert all("PRIVATE_OBSERVATION" not in m["text"] and "VERIFICATION" not in m["text"]
                for m in b_delivered)
@@ -110,12 +96,9 @@ def test_freeform_ambiguous_message_not_applied():
 
     ctrl = FreeFormController(Variable("loc", ("RED", "BLUE")))
     act = parse_message("maybe blue, not sure", "loc", ("RED", "BLUE"))
-    assert act.status == "tentative"  # would be logged in `unapplied`, not applied
+    assert act.status == "tentative"
 
 
-# --------------------------------------------------------------------------- #
-# Paraphrase robustness + depth foils (Task 6)
-# --------------------------------------------------------------------------- #
 def test_paraphrases_distinct_but_equivalent():
     from epistemic_hysteresis.eval.robustness import paraphrase_prompts, answer_stability
     from epistemic_hysteresis.formal.language import Variable
@@ -135,13 +118,10 @@ def test_paraphrases_distinct_but_equivalent():
 def test_depth_foil_detection():
     from epistemic_hysteresis.eval.robustness import is_depth_foil
 
-    assert is_depth_foil("BLUE", "RED") is True     # higher-order differs -> genuine depth
+    assert is_depth_foil("BLUE", "RED") is True
     assert is_depth_foil("BLUE", "BLUE") is False
 
 
-# --------------------------------------------------------------------------- #
-# Manifest / call accounting (Task 6)
-# --------------------------------------------------------------------------- #
 def test_manifest_and_accounting():
     from epistemic_hysteresis.eval.manifest import CallAccount, build_manifest
 

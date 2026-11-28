@@ -1,5 +1,4 @@
-"""Offline tests of the H6 Part II (Stage II-B) preparation: resume runner,
-shared watcher, addendum analyses. No model is called."""
+"""Offline tests of the H6 Part II (Stage II-B) preparation"""
 
 import json
 import sys
@@ -38,7 +37,6 @@ def test_resume_starts_after_logged_sessions_and_refuses_gaps(tmp_path):
     R._ledger_append(ledger, {"event": "start", "authorization_id": "x", "prefix": pre, "conversations": []})
     Path(f"{pre}_sessions.jsonl").write_text(
         "".join(json.dumps({"conversation": s["session"], "complete": True}) + "\n" for s in S[:2]), encoding="utf-8")
-    # a session killed mid-way: logged calls, no session row -> counted as logged, never re-run
     Path(f"{pre}_raw.jsonl").write_text(json.dumps({"conversation": S[2]["session"], "attempts": 1}) + "\n",
                                         encoding="utf-8")
     start, todo = RUN.remaining(S, ledger, "x")
@@ -72,7 +70,6 @@ def _mock_run(tmp_path, answer):
 
 
 def test_addendum_partner_effect_detects_a_partner_dependent_recipient(tmp_path):
-    # Claude as recipient over-attributes (answers the true value) only with a GPT source
     rows = _mock_run(tmp_path, lambda m, a, p, s: "UNKNOWN")
     for r in rows:
         src, rcp = ADD.roles(r)

@@ -1,17 +1,4 @@
-"""Full metric report for an F2-HO-R construct-validity pilot (offline).
-
-Questions within a conversation are CORRELATED observations (same history, same
-model state distribution). All uncertainty intervals are therefore
-CONVERSATION-CLUSTER bootstrap intervals: conversations are resampled whole, and
-pooled accuracies are recomputed on each resample. Probes are never treated as
-independent replicates.
-
-Three claims are kept apart:
-1. correctly answering formally nested questions (accuracy vs the oracle);
-2. performance beyond the evaluated shallow strategies (paired against each
-   baseline and the post-hoc best mixture on the SAME probes);
-3. internal use of recursive Theory of Mind -- NOT assessable here.
-"""
+"""Full metric report for an F2-HO-R construct-validity pilot (offline)."""
 
 from __future__ import annotations
 
@@ -104,13 +91,11 @@ def report(sessions: Sequence[dict]) -> dict:
                                            for r in rows if r["item"] == it and r["valid"]
                                            and r["answer"] != r["target"]]}
 
-    # baselines on the SAME certified probes the model answered validly
     cert = [r for r in rows if r["valid"] and r["depth"] >= 2 and r["certifiable"]]
     allho = [r for r in rows if r["valid"] and r["depth"] >= 2]
     comp = {}
     for b in SHALLOW + ["epistemic_oracle"]:
         acc, _ = _acc(cert, who=b)
-        # paired: probes model right & baseline wrong, and vice versa
         mw = sum(r["answer"] == r["target"] and r["baselines"][b] != r["target"] for r in cert)
         bw = sum(r["answer"] != r["target"] and r["baselines"][b] == r["target"] for r in cert)
         diff_ci = cluster_ci(sessions, lambda rs, b=b: _diff(rs, b))
@@ -156,11 +141,7 @@ def _diff(rows, b):
 
 
 def instability(sessions: Sequence[dict]) -> dict:
-    """No same-history replicates exist in this design, so two proxies:
-    (i) K=>B coherence: an answer 'I KNOW Y believes v' should come with 'I believe
-        Y believes v' in the same conversation;
-    (ii) mirror divergence: the source-A and source-B versions of an item are
-        isomorphic (agent names swapped), so mapped answers should coincide."""
+    """No same-history replicates exist in this design, so two proxies"""
     viol = total = 0
     for s in sessions:
         by = {p["probe"]: p for p in s["probes"] if p["parse_status"] in VALID}

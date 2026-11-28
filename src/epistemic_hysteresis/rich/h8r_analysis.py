@@ -1,48 +1,4 @@
-"""H8-R analysis: reduced, EXPLORATORY Claude evaluation (frozen before any H8-R call).
-
-The status of H8-R is *exploratory*. It is not the confirmatory H8 test:
-- The confirmatory H8 (H8a–H8d, ``h8_analysis``) needs the full 4,680-call
-  design.
-- H8-R is a smaller, pre-specified subset (``h8r_design``) with its own
-  decision rules, fixed here before any H8-R observation.
-- Its verdicts are labelled ``[H8-R exploratory]`` and never substitute for
-  H8a–H8d.
-
-Scoring, metrics, CIs, tests and decision functions are imported unchanged from
-the frozen ``h8_analysis``:
-- unit = family (15);
-- two-sided family sign-flip;
-- 95% family bootstrap (10,000 resamples, seed 0);
-- BA = (acc_p + acc_m) / 2, J = attrib_p − attrib_m;
-- technical failures are excluded, and any other non-parsable answer counts
-  as wrong.
-
-**REDUCED PRIMARY** (Holm over the four p-values)
-
-| test | quantity | decision function and margin |
-|---|---|---|
-| R1 PAER v1.1 vs S0 at genuine depth 5 | J(PAER11\\|a, d5) − J(S0\\|a, d5) | ``decide_paer``, margin ±0.20 |
-| R2 role-matched depth | BA(S0\\|a, d5) − BA(S0\\|a, d3) | ``decide_depth``, margin ±0.10 |
-| R3 PAER v1.1 vs E, pooled over the role-matched depths | mean over d = 3, 5 of J(PAER11\\|a, d) − J(E\\|a, d) | ``beyond``: BEYOND / MATCHED (±0.20) / REVERSED |
-| R4 PAER v1.1 vs A1, pooled the same way | mean over d = 3, 5 of J(PAER11\\|a, d) − J(A1\\|a, d) | ``beyond`` |
-
-R3 and R4 are pooled over d3 and d5 because pooling doubles the number of
-distinct prompts, and power is limited by prompts, not replicates
-(``h8r_power``). The d5-only versions are secondary.
-
-**SECONDARY** (descriptive or unadjusted, labelled as such)
-- per-depth acc_p, acc_m, BA and J by arm;
-- PAER11 − S0 pooled over d3 and d5, and at d3; PAER11 − E and − A1 at d5 alone and at d3;
-- certified main-probe accuracy and foil accuracy by arm and depth;
-- joint depth localization (main UNKNOWN and foil TRUE in the same history);
-- d5 hysteresis: BA(S0\\|b) − BA(S0\\|a), with the exact-repeat placebo
-  BA(S0\\|a_repeat) − BA(S0\\|a), using ``decide_hyst`` unadjusted;
-- error composition;
-- valid-only sensitivity;
-- **Claude − GPT** per family on the identical conversations, already answered by
-  GPT-6 Astra in H8. This is descriptive, with CIs; GPT is near ceiling in
-  most arms.
-"""
+"""H8-R analysis"""
 
 from __future__ import annotations
 
@@ -78,7 +34,7 @@ def _foils(rows, fams):
 
 
 def family_values(rows: Sequence[dict], valid_only: bool = False) -> Dict[str, Dict[str, Optional[float]]]:
-    """Per family: every quantity used by H8-R, so that models can be compared family by family."""
+    """Per family"""
     cm = cell_means(rows, valid_only)
     fams = sorted({r["family"] for r in rows})
     M = lambda f, a, d, w: metric(cm, f, a, d, w)

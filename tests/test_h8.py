@@ -1,4 +1,4 @@
-"""H8 offline tests: depth ladder, PAER v1.1 vs frozen v1.0, isolation, schedule, analysis."""
+"""H8 offline tests"""
 
 import json
 from pathlib import Path
@@ -114,7 +114,6 @@ def test_prompts_are_functions_of_the_agents_own_observations(monkeypatch):
     mine = {o.text for o in loc}
     for t in texts.values():
         assert not [o.text for o in s.runs[i].local(other) if o.text not in mine and o.text in t]
-    # every run in the agent's information cell gives the same local state, hence the same prompt
     assert len({s.runs[j].local(me) for j in s.cell(me, i)}) == 1
 
 
@@ -134,11 +133,11 @@ def test_schedule_structure_and_budget():
         assert (len(c["probes"]) == 2) == (cell == "m" and c["arm"] in ("S0|a", "PAER11|a", "PAER10|a", "E|a", "A1|a"))
         if c["arm"] == "S0|a_repeat":
             assert c["replicate"] >= D.REPEAT_OFFSET
-    assert D.schedule(f) == sch                       # deterministic, identical for every model
+    assert D.schedule(f) == sch
 
 
 def _rows(policy):
-    """Synthetic call rows for the analysis: policy(depth, cell, foil, arm) -> answer."""
+    """Synthetic call rows for the analysis"""
     rows = []
     for fam in range(15):
         for d in D.DEPTHS:

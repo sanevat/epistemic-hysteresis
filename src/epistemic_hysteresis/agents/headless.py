@@ -1,29 +1,4 @@
-"""ClaudeHeadlessAdapter -- drive the local Claude Code CLI in headless mode.
-
-Runs ``claude -p`` as an independent, non-persistent subprocess using the
-machine's existing Claude Code login (OAuth subscription), instead of a
-separately billed Anthropic API key. Each invocation is isolated:
-
-* a fresh temporary working directory (no project ``CLAUDE.md`` is discovered);
-* ``--strict-mcp-config`` (no MCP servers) and a broad ``--disallowedTools`` list
-  (the experiment needs no tools);
-* ``--no-session-persistence`` and no ``--continue``/``--resume`` (nothing shared
-  between agents or calls);
-* ``ANTHROPIC_API_KEY`` / ``ANTHROPIC_AUTH_TOKEN`` are **removed** from the child
-  environment, so the CLI uses the subscription login and can never silently
-  fall back to metered API billing. If the login is unavailable the call fails
-  and is reported; it never switches billing modes.
-
-``--bare`` is intentionally NOT used: it forces API-key auth and would break
-subscription login.
-
-Robustness: subprocess timeout, bounded retries with backoff for timeouts /
-nonzero exits / rate limits / malformed JSON; raw CLI JSON is preserved on the
-:class:`RunRecord` for independent audit; no credentials are ever logged.
-
-A process-wide :class:`InvocationBudget` hard-caps the number of real model
-calls (used to enforce the smoke-test limit).
-"""
+"""ClaudeHeadlessAdapter -- drive the local Claude Code CLI in headless mode."""
 
 from __future__ import annotations
 
@@ -38,7 +13,6 @@ from typing import List, Optional
 
 from .llm import LLMConfig, RunRecord, estimate_tokens
 
-# Built-in tools denied for the experiment (pure Q&A; no tool use required).
 _DISALLOWED_TOOLS = (
     "Bash Edit Write Read Glob Grep WebFetch WebSearch NotebookEdit Task "
     "TodoWrite MultiEdit"
@@ -50,12 +24,7 @@ class BudgetExceeded(RuntimeError):
 
 
 class QuotaExhausted(RuntimeError):
-    """The provider's subscription usage limit is reached (not transient).
-
-    Raised by an adapter INSTEAD of returning an error record, so the runner
-    stops at once and the conversation is NOT logged as failed: under the
-    missing-data rule a failed conversation is never re-run, whereas an
-    unlogged one is simply executed after the limit resets."""
+    """The provider's subscription usage limit is reached (not transient)."""
 
 
 @dataclass
@@ -75,7 +44,6 @@ class InvocationBudget:
         self.used = 0
 
 
-# A single process-wide budget the runner/CLI configures before a real run.
 GLOBAL_BUDGET = InvocationBudget()
 
 
@@ -87,20 +55,13 @@ class ClaudeHeadlessAdapter:
         self.timeout_s = float(config.extra.get("timeout_s", 120))
         self.model = config.model if config.model and config.model != "mock-deterministic" else "sonnet"
 
-    # ------------------------------------------------------------------ #
-    # subprocess boundary (overridable in tests to avoid real calls)
-    # ------------------------------------------------------------------ #
     @staticmethod
     def _child_env() -> dict:
-        """Child environment with API-key vars stripped, forcing OAuth login so
-        the CLI can never silently switch to metered API billing."""
+        """Child environment with API-key vars stripped, forcing OAuth login so"""
         return {k: v for k, v in os.environ.items()
                 if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
 
     def _run(self, argv: List[str], cwd: str, prompt: str) -> tuple[int, str, str]:
-        # The prompt is delivered on STDIN, never as an argv element: on Windows
-        # the `claude.CMD` shim mangles multi-line argv values (splitting the
-        # prompt and corrupting later flags). stdin is robust cross-platform.
         env = self._child_env()
         proc = subprocess.run(
             argv, cwd=cwd, env=env, input=prompt,
@@ -116,21 +77,18 @@ class ClaudeHeadlessAdapter:
             "--strict-mcp-config",
             "--no-session-persistence",
             "--disallowedTools", _DISALLOWED_TOOLS,
-            "--setting-sources", "user",  # skip project/local CLAUDE.md, hooks, memory
+            "--setting-sources", "user",
         ]
         sys_prompt = self.config.extra.get("append_system_prompt")
         if sys_prompt:
             argv += ["--append-system-prompt", sys_prompt]
         return argv
 
-    # ------------------------------------------------------------------ #
     def complete(self, prompt: str, *, scenario_id: str, agent: str) -> RunRecord:
         argv = self._argv()
         last_err: Optional[str] = None
         for attempt in range(1, self.config.max_retries + 1):
-            # Charge the budget per ACTUAL subprocess attempt, so the hard cap
-            # counts failed calls and retries, not just logical probes.
-            self.budget.charge()  # raises BudgetExceeded past the cap (before spending)
+            self.budget.charge()
             start = time.time()
             tmp = tempfile.mkdtemp(prefix="eh_headless_")
             try:
@@ -170,7 +128,6 @@ class ClaudeHeadlessAdapter:
         return self._err_record(scenario_id, agent, prompt,
                                 last_err or "unknown failure", self.config.max_retries)
 
-    # ------------------------------------------------------------------ #
     def _from_json(self, scenario_id, agent, prompt, parsed, latency, attempt, error=None) -> RunRecord:
         text = parsed.get("result", "") or ""
         mu = parsed.get("modelUsage") or {}
@@ -199,7 +156,6 @@ class ClaudeHeadlessAdapter:
         )
 
 
-# --------------------------------------------------------------------------- #
 def _safe_json(text: str) -> Optional[dict]:
     text = (text or "").strip()
     if not text:
@@ -207,7 +163,6 @@ def _safe_json(text: str) -> Optional[dict]:
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        # tolerate trailing/leading noise: take the last balanced {...}
         start = text.rfind("{")
         while start != -1:
             try:

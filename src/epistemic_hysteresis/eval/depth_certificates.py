@@ -1,44 +1,4 @@
-"""Machine-verifiable effective-depth certificates via bounded bisimulation.
-
-Claim certified for a probe p = (X, Y, ...) of nesting depth k in history H:
-
-    No answering rule that depends only on X's DEPTH-(k-1) epistemic theory about
-    the query variable can answer p correctly on both H and some well-formed
-    history H'. Hence answering p correctly requires depth-k information.
-
-Proof obligations, all checked mechanically:
-
-C1  H' is a well-formed history: it realizes, and every retraction and
-    acknowledgment refers to an earlier event.
-C2  LOWER-DEPTH EQUIVALENCE. The pointed models (M_H, X) and (M_H', X) are
-    (k-2)-bisimilar. Equivalently, every formula Bel_X(psi) with modal depth
-    <= k-1 has the same truth value in H and H' (Hennessy-Milner for these finite
-    models).
-C3  TARGET DIFFERENCE. The depth-k target formula tau_p (Bel_p[q=v], or, for an
-    UNKNOWN target, the conjunction over v of not-Bel_p[q=v]) is true in H and
-    false in H'. So the models are NOT (k-1)-bisimilar; this is also checked
-    directly as a consistency test.
-C4  INDEPENDENT FORMULA CHECK. A bounded enumeration of Bel_X(psi) formulas of
-    depth <= k-1 is evaluated with the project's own SymbolicOracle. All agree on
-    H and H', and tau_p disagrees. This guards the Kripke translation below
-    against modelling errors.
-
-Optionally, SURFACE MATCH: every heuristic in the shortcut battery gives the same
-answer on H and H', and X's view has the same length. A surface-matched
-certificate therefore also proves that each listed heuristic is wrong on at
-least one of the two histories.
-
-Kripke translation. The oracle's state is a value assignment on normalized
-agent paths. Worlds = normalized paths of length <= D plus a SINK world (beyond
-the tracked depth every value is UNKNOWN, as in ``BeliefState.add_support``).
-R_Z(w) = {normalize(w + Z)}, so each agent has exactly one successor;
-R_Z(w) = {w} when w ends in Z, which encodes K45 introspection. The valuation of
-w is the believed value of the query variable at w. ``Bel_Z(phi)`` holds at w
-iff phi holds at the R_Z-successor, which is exactly ``SymbolicOracle._holds``.
-
-A certificate is a plain JSON dict; ``verify_certificate`` re-derives every
-obligation from the stored event lists alone.
-"""
+"""Machine-verifiable effective-depth certificates via bounded bisimulation."""
 
 from __future__ import annotations
 
@@ -58,9 +18,6 @@ from .f2_equivalence import POLICIES, build_state
 SINK = ("<sink>",)
 
 
-# --------------------------------------------------------------------------- #
-# Finite Kripke structures + bounded bisimulation (generic)
-# --------------------------------------------------------------------------- #
 @dataclass
 class Kripke:
     worlds: List[tuple]
@@ -84,7 +41,7 @@ def kripke_from_state(state, var: str) -> Kripke:
 
 
 def bisimulation_levels(m1: Kripke, m2: Kripke, n: int) -> List[set]:
-    """Z_0 .. Z_n: Z_j = pairs (u, v) that are j-bisimilar (forth and back)."""
+    """Z_0 .."""
     z = {(u, v) for u in m1.worlds for v in m2.worlds if m1.val[u] == m2.val[v]}
     levels = [z]
     for _ in range(n):
@@ -112,14 +69,9 @@ def bisimilar(m1: Kripke, w1: tuple, m2: Kripke, w2: tuple, n: int) -> bool:
     return (w1, w2) in bisimulation_levels(m1, m2, n)[n]
 
 
-# --------------------------------------------------------------------------- #
-# Formula enumeration (independent check through the oracle)
-# --------------------------------------------------------------------------- #
 def lower_language(agent: str, agents: Sequence[str], var: str, domain: Sequence[str],
                    max_inner_depth: int) -> List[Formula]:
-    """Bel_agent(psi) for psi drawn from a bounded fragment of modal depth
-    <= max_inner_depth: literals, Bel-chains over them, negations of those, and
-    pairwise conjunctions at depth 0."""
+    """Bel_agent(psi) for psi drawn from a bounded fragment of modal depth"""
     atoms = [Fact(var, v) for v in domain]
     level: List[Formula] = atoms + [Not(a) for a in atoms]
     level += [And((x, y)) for x, y in combinations(atoms, 2)]
@@ -144,9 +96,6 @@ def target_formula(path: Sequence[str], var: str, value: str, domain: Sequence[s
     return wrap(Fact(var, value))
 
 
-# --------------------------------------------------------------------------- #
-# Shortcut battery (surface features of X's own view)
-# --------------------------------------------------------------------------- #
 def _mentions(view, var):
     out = []
     for e in view:
@@ -159,11 +108,7 @@ def _mentions(view, var):
 
 def heuristic_answers(spec: ScenarioSpec, path: Sequence[str],
                       reference_roles: Optional[Dict[str, str]] = None) -> Dict[str, str]:
-    """Answers of non-higher-order heuristics for probe ``path``.
-
-    ``reference_roles`` (optional) maps probe role keys to target roles learnt from
-    another profile ("pattern transfer"); see ``hardening.pattern_transfer``.
-    """
+    """Answers of non-higher-order heuristics for probe ``path``."""
     from ..agents.base import agent_view
     from .f2_equivalence import probe_targets, realize
 
@@ -200,15 +145,10 @@ def heuristic_answers(spec: ScenarioSpec, path: Sequence[str],
         "majority_value_seen": Counter(vals).most_common(1)[0][0] if vals else "UNKNOWN",
         "always_unknown_when_nested": "UNKNOWN",
         "retraction_implies_complement": implicature,
-        # shallow commitment tracking: the attributed agent's last public stance in
-        # X's view (UNKNOWN once that agent retracted it); ignores fact events
         "innermost_last_public_stance": "UNKNOWN" if retracted else last_stance,
     }
 
 
-# --------------------------------------------------------------------------- #
-# Candidate counterfactual histories (event count preserved)
-# --------------------------------------------------------------------------- #
 def _neutral_for(e: EventSpec, idx: int) -> EventSpec:
     if e.kind in (EventKind.PRIVATE_OBSERVATION,):
         return EventSpec(kind=EventKind.PRIVATE_OBSERVATION, agent=e.agent, variable="copies",
@@ -246,14 +186,12 @@ def _single_edits(spec: ScenarioSpec) -> List[Tuple[str, List[EventSpec]]]:
         # neutralize: same speaker/audience, unrelated variable
         n = ev[:i] + [_neutral_for(e, i)] + ev[i + 1:]
         out.append((f"neutralize[{i}:{e.kind.value}]", n))
-        # revalue (verifications stay veridical: a "trusted verification" of a
-        # false value would be an unnatural counterfactual)
         if e.value is not None and e.kind != EventKind.VERIFICATION:
             for v in dom:
                 if v != e.value:
                     rv = [x.model_copy() for x in ev]
                     rv[i] = e.model_copy(update={"value": v})
-                    for j, x in enumerate(rv):   # keep retraction wording consistent
+                    for j, x in enumerate(rv):
                         if x.kind == EventKind.RETRACTION and x.target == e.ref and x.note:
                             rv[j] = x.model_copy(update={"note": f"{q}={v}"})
                     out.append((f"revalue[{i}:{e.kind.value}->{v}]", rv))
@@ -275,16 +213,11 @@ def _variant(spec: ScenarioSpec, events: List[EventSpec], tag: str) -> ScenarioS
     data["events"] = [e.model_dump() for e in events]
     data["expected"] = {}
     if not any(v["name"] == "copies" for v in data["variables"]):
-        # neutralized events use the unrelated variable `copies`; declaring it is
-        # inert for the query variable (the certificate language is over q only)
         data["variables"].append({"name": "copies", "domain": ("TWO", "FOUR"),
                                   "world_value": "TWO"})
     return ScenarioSpec.model_validate(data)
 
 
-# --------------------------------------------------------------------------- #
-# Checking obligations
-# --------------------------------------------------------------------------- #
 def check_pair(h: ScenarioSpec, h2: ScenarioSpec, path: Sequence[str],
                policy: AcceptancePolicy = AcceptancePolicy.CONSERVATIVE) -> dict:
     q = h.query_variable

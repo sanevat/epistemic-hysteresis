@@ -1,5 +1,4 @@
-"""F2-HO-R: interpreted-system semantics, accessibility, bounded bisimulation,
-depth certificates, baselines, hysteresis equivalence, runner and analysis."""
+"""F2-HO-R"""
 
 import json
 from collections import defaultdict
@@ -26,9 +25,6 @@ def v(item, key):
     return s.value(i, P[key].ops)
 
 
-# --------------------------------------------------------------------------- #
-# Semantics
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("item", [Item("a", correction="value", reports=False),
                                   Item("b", correction="retract", reports=True, report_kind="flag"),
                                   Item("c", correction="value", reports=True, actual=(("d2", 0),))],
@@ -38,15 +34,14 @@ def test_kd45_belief_s5_knowledge(item):
 
 
 def test_coordinated_attack_structure():
-    """All messages and replies delivered: B believes A believes B believes the
-    truth, but B cannot KNOW it -- its own reply might have been lost."""
+    """All messages and replies delivered"""
     it = Item("full", correction="value", reports=False)
     assert v(it, "BAB") == "BLUE" and v(it, "KBAB") == "UNKNOWN"
     assert v(it, "KAB") == "BLUE"  # A got B's reply to the correction
 
 
 def test_false_belief_and_knowledge_differ():
-    """Correction lost, B did not verify: B FALSELY believes RED; it does not know it."""
+    """Correction lost, B did not verify"""
     it = Item("x", correction="value", reports=False, actual=(("d2", 0), ("cr", 0)))
     s, i = build_system(it)
     assert s.value(i, (("B", "B"),)) == "RED" != s.runs[i].fact("loc")
@@ -54,8 +49,7 @@ def test_false_belief_and_knowledge_differ():
 
 
 def test_higher_order_revision_by_conditioning():
-    """B (verified) believes A still believes RED when no correction arrived, and
-    revises to BLUE when the correction is delivered."""
+    """B (verified) believes A still believes RED when no correction arrived, and"""
     lost = Item("x", correction="value", reports=False, actual=(("d2", 0),))
     got = Item("y", correction="value", reports=False)
     assert v(lost, "BA") == "RED" and v(got, "BA") == "BLUE"
@@ -75,9 +69,6 @@ def test_uniform_plausibility_collapses_belief_into_knowledge():
                s.value(i, (("K", a), ("B", "B" if a == "A" else "A")))
 
 
-# --------------------------------------------------------------------------- #
-# Accessibility
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("name", ["S1_value_flag_corrloss", "S4_retract_norep_full"])
 def test_accessibility(name):
     r = accessibility(selected_item(name))
@@ -93,9 +84,6 @@ def test_local_state_baselines_depend_only_on_local_state():
         assert len(answers) == 1
 
 
-# --------------------------------------------------------------------------- #
-# Bisimulation and depth certificates
-# --------------------------------------------------------------------------- #
 def test_partition_refinement_matches_pairwise_checker():
     s1, _ = build_system(Item("x", correction="value", reports=False))
     s2, _ = build_system(Item("y", correction="value", reports=False, layout="b"))
@@ -151,16 +139,12 @@ def _depth3_bearing_groups(item, key):
 
 
 def test_value_reports_collapse_depth3_and_flag_reports_restore_it():
-    """Construct finding: with value-carrying or no reports, A.B.A is never
-    depth-bearing (its target is fixed by A's depth-2 theory); 'flag' reports fix it."""
+    """Construct finding"""
     for rep, kind in ((False, "value"), (True, "value")):
         assert _depth3_bearing_groups(Item("x", correction="value", reports=rep, report_kind=kind), "ABA") == 0
     assert _depth3_bearing_groups(Item("x", correction="value", reports=True, report_kind="flag"), "ABA") > 0
 
 
-# --------------------------------------------------------------------------- #
-# Hysteresis design
-# --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("name", ["S1_value_flag_corrloss", "S5_retract_rep_full"])
 def test_early_delayed_recency_globally_bisimilar(name):
     it = selected_item(name)
@@ -178,9 +162,6 @@ def test_role_mirror():
         assert a[0].value(a[1], p.ops) == b[0].value(b[1], P[swap(key)].ops)
 
 
-# --------------------------------------------------------------------------- #
-# Baselines
-# --------------------------------------------------------------------------- #
 def test_frozen_selection_defeats_every_baseline_and_mixture():
     rows = [r for n in SELECTED for it in [selected_item(n)]
             for r in item_rows(it) + item_rows(it.with_(source="B"))]
@@ -203,9 +184,6 @@ def test_existing_oracle_and_results_untouched():
     assert agreement(specs)["rate"] == 1.0
 
 
-# --------------------------------------------------------------------------- #
-# Runner + analysis
-# --------------------------------------------------------------------------- #
 def test_real_config_exact_and_guarded(tmp_path):
     cfg = runner.load("configs/f2r_pilot_claude_headless.json")
     pl = runner.plan(cfg)
@@ -256,9 +234,6 @@ def test_runner_with_stub_adapter_logs_everything(tmp_path):
     assert m["error_types"].get("OVER_ATTRIBUTION", 0) > 0   # BLUE where UNKNOWN/RED warranted
 
 
-# --------------------------------------------------------------------------- #
-# 160-call construct pilot: config, budget stop, report
-# --------------------------------------------------------------------------- #
 def test_pilot160_config_exact():
     cfg = runner.load("configs/f2r_pilot160_claude_headless.json")
     pl = runner.plan(cfg)
@@ -286,7 +261,7 @@ def test_runner_stops_cleanly_at_attempt_cap(tmp_path):
     try:
         res = runner.run(cfg, str(tmp_path / "c"), approve_spend=True, adapter_factory=lambda c: Charging())
     finally:
-        GLOBAL_BUDGET.reset(None)   # the budget is process-wide: never leak a cap into other tests
+        GLOBAL_BUDGET.reset(None)
     assert res["invocations"] == 13 and res["budget_charged"] == 13 and "cap" in res["stopped"]
     sess = [json.loads(l) for l in open(res["sessions.jsonl"], encoding="utf-8")]
     assert [s["complete"] for s in sess] == [True, False]
