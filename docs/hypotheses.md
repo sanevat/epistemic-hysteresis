@@ -60,7 +60,7 @@ The text above is the original statement and is kept unchanged. Current status:
 |---|---|---|
 | H1 path dependence | CONTRADICTED | `docs/h1_h2_results.md` |
 | H2 higher-order persistence | CONTRADICTED | `docs/h1_h2_results.md` |
-| H3 update-order sensitivity (original) | Feasibility stage only (12 families, R = 1): H3a CONTRADICTED for Claude Sonnet 5.5, INCONCLUSIVE for GPT-6 Astra; H3b INCONCLUSIVE for both; full design frozen, not run; reduced confirmatory execution H3-R (1,920 calls/model) proposed, not authorized | `docs/h3f_results.md`, `docs/h3_preregistration.md`, `docs/h3r_execution_plan.md` |
+| H3 update-order sensitivity (original) | H3-R confirmatory (24 families, R = 2, new calls): H3a CONTRADICTED for both models (order-invariant); H3b SUPPORTED for GPT-6 Astra (T = 0.51, under-tracking via UNKNOWN in the reference order), CONTRADICTED for Claude Sonnet 5.5 (T = 0.93); H3c CONTRADICTED for both (PAER v1.0 no repair beyond margin for GPT; no deficit for Claude). Feasibility stage separately reported; full design frozen, not run | `docs/h3r_results.md`, `docs/h3f_results.md`, `docs/h3_preregistration.md`, `docs/h3r_execution_plan.md` |
 | H4 explicit acknowledgment (H4a, H4b, H4c) | SUPPORTED | `docs/h3_h4_results.md` |
 | H5 provenance-aware repair (H5a, H5b) | SUPPORTED, Claude Sonnet 5.5 only | `docs/h5_results.md` |
 | H6 cross-model generalization and model-pair heterogeneity | PREPARED, not executed | `docs/h6_preregistration.md` |
