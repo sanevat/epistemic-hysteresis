@@ -1,0 +1,17 @@
+H3-R design verified against results/h3r_manifest.json
+frozen H3 design verified against results/h3_manifest.json
+h3r-claude: model sonnet (expected claude-sonnet-5-5, CLI 2.1.317)
+authorization h3r-claude: cap 2112, charged 642, left 1470
+frozen order: 768 conversations; resume at index 258; 510 to run
+first: H3_09_value_retract_delivery_d10e11cr1d31e31_t12__oc__MRXC__srcB__t12__r10__mPAER
+{
+ "invocations": 815,
+ "subprocess_attempts": 817,
+ "budget_charged": 819,
+ "cost_usd": 50.2951285,
+ "cli_version": "2.1.317 (Claude Code) [C:\\Users\\User\\AppData\\Roaming\\npm\\claude.CMD]",
+ "elapsed_s": 5509.2,
+ "stopped": "usage limit: 3 consecutive technical failures (watcher): exit 1: ",
+ "sessions.jsonl": "results/h3r_claude_s2_sessions.jsonl",
+ "raw.jsonl": "results/h3r_claude_s2_raw.jsonl"
+}
