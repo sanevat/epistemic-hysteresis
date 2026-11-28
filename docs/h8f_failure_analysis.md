@@ -7,8 +7,8 @@
 - No claim is made about the models' internal states. Every "mechanism" below is a behavioural or textual description.
 
 **Inputs.**
-- Committed H8-R Claude data (`9e76792`).
-- The same 840 conversations from the committed GPT-6 Astra H8 run (`02f0486`).
+- Committed H8-R Claude data (`826588d`).
+- The same 840 conversations from the committed GPT-6 Astra H8 run (`a61ad72`).
 
 **Code and outputs.**
 

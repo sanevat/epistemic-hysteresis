@@ -3,7 +3,7 @@ PASS sha256 configs/h6_single_schedule.json
 PASS sha256 configs/h6_single_schedule_feasibility.json
 PASS sha256 configs/h6_models.json
 PASS sha256 configs/h6_live_design.json
-PASS PAER v1.0 source sha256 (= 70cf82d)
+PASS PAER v1.0 source sha256 (= 7012d1f)
 PASS baseline E text sha256
 PASS system text unchanged
 PASS 3,456 conversations, 1 probe each

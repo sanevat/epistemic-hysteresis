@@ -1,6 +1,6 @@
 PASS every frozen H8 config and code file = manifest sha256  [17 code, 4 configs; changed: []]
 PASS PAER v1.0 source unchanged (sha256 = H6 freeze)
-PASS no earlier result file changed since fb4b9c7 (only new h8_* files)  [[]]
+PASS no earlier result file changed since 92a4565 (only new h8_* files)  [[]]
 PASS every earlier frozen prompt and target re-renders identically after the H8 extension  [27 run configs, 25958 prompts; differ: []]
 PASS 15 families, 5 per report variant  [{"flag": 5, "none": 5, "value": 5}]
 PASS every family on its surface: certified, depth-exact, early/delayed (d+1)-bisimilar, padding inert (<= 3)  [15 families x 2 roles x 3 depths; failing: []]

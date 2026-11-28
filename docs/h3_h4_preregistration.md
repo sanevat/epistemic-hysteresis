@@ -1,7 +1,7 @@
 # H4 / Protocol-Invariance Repair-Protocol Experiment — Pre-Registration
 
 Fixed before any observation of this experiment.
-- **First frozen:** commit `d1a6de0`.
+- **First frozen:** commit `cc310d0`.
 - **This revision** (before execution) does two things:
   1. relabels the invariance contrast as **Protocol Invariance (PI)**;
   2. writes out the exact definitions, and adds the REVERSED outcome for a

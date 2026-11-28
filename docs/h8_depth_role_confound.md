@@ -1,6 +1,6 @@
 # H8 addendum: depth and the asked agent's protocol role are confounded
 
-**Written 2026-11-24, before any H8 model call.** This is a documentation-only addendum. It changes no preregistered hypothesis, outcome, metric, margin, decision rule, schedule, prompt, analysis code or manifest hash. The frozen design is still commit `1d2cff7`, verified by `results/h8_manifest.json`.
+**Written 2026-11-24, before any H8 model call.** This is a documentation-only addendum. It changes no preregistered hypothesis, outcome, metric, margin, decision rule, schedule, prompt, analysis code or manifest hash. The frozen design is still commit `d0afd5e`, verified by `results/h8_manifest.json`.
 
 ## The confound
 

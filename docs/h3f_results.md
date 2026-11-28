@@ -12,8 +12,8 @@ These results are labelled as a feasibility stage. They do not replace the full 
 
 | model | commit | conversations | calls | technical failures | other checks |
 |---|---|---|---|---|---|
-| GPT-6 Astra (Codex CLI 0.167.2) | `9ad2980` | 120/120 | 360/360 | 0 | Codex watchdog: 0 kills |
-| Claude Sonnet 5.5 (Claude Code 2.1.317) | `e83721b` | 120/120 | 360/360 | 0 | run after the concurrent H8V run had ended |
+| GPT-6 Astra (Codex CLI 0.167.2) | `c30a8da` | 120/120 | 360/360 | 0 | Codex watchdog: 0 kills |
+| Claude Sonnet 5.5 (Claude Code 2.1.317) | `75604b4` | 120/120 | 360/360 | 0 | run after the concurrent H8V run had ended |
 
 - Every prompt matched its manifest hash.
 - 0 invalid answers.

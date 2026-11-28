@@ -16,7 +16,7 @@
   model families.
 - **Order:**
   1. offline gate (518 tests);
-  2. pre-registration commit `a73e311`, which fixed the protocol, all 160 prompt
+  2. pre-registration commit `57e5590`, which fixed the protocol, all 160 prompt
      hashes and the analysis;
   3. **smoke test**: conversation 1 (S1, source A), 10 calls, counted toward the
      budget;

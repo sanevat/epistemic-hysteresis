@@ -13,7 +13,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   (the H4/H5 manifest hash tests pass): four new vocabularies in
   `rich/protocol.py`, H6 item resolution in `rich/heldout.py`, method dispatch
   through `rich/h6_methods.py` in `rich/runner.py`, two HTTP providers in
-  `agents/providers.py`. `rich/paer.py` is byte-identical to `70cf82d`.
+  `agents/providers.py`. `rich/paer.py` is byte-identical to `7012d1f`.
 
 ## Stage 0 (pin and smoke) — GPT slot, 2026-11-16 (authorized by the author: 3-call smoke)
 
@@ -110,7 +110,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   Tests: `tests/test_h6_part1_run.py`.
 - **Offline verification** (`scripts/h6_part1_verify.py`, output
   `results/h6_part1_preexecution_verification.txt`): 22/22 checks pass —
-  manifest hashes of the five frozen configs, PAER v1.0 source (= `70cf82d`),
+  manifest hashes of the five frozen configs, PAER v1.0 source (= `7012d1f`),
   baseline E text, system text; every scheduled prompt re-rendered matches its
   frozen SHA-256 and oracle target; preflight all OK, 0 isolation leaks, all
   certificates verified (768 surface-matched, 384 plain), 0 prompts equal to
@@ -130,7 +130,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 
 - **Authorization:** "Proceed with H6 Part I — GPT main evaluation, without an
   additional smoke test" (3,456 planned invocations, cap 3,801; Claude main run
-  and Part II not authorized). Run from commit `21b0cb9`.
+  and Part II not authorized). Run from commit `df556f2`.
 - **Execution in four segments** (same config, same frozen order, automatic
   resume; no conversation asked twice):
 
@@ -165,7 +165,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 
 - **Authorization:** "Proceed with H6 Part I — Claude main evaluation only"
   (3,456 planned calls, cap 3,801, on the author's Claude Code subscription; Part
-  II and H7 not authorized). Run from commit `0b47beb` after re-running the
+  II and H7 not authorized). Run from commit `a6cc610` after re-running the
   offline verification (`results/h6_part1_claude_preexecution_verification.txt`,
   22/22 PASS). The Claude Stage 0 smoke (`h6-smoke-claude`) was not run; the
   main run started directly, as for GPT.
@@ -258,7 +258,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   cap of 3,220 attempts, on the existing Claude Code and Codex CLI
   subscriptions only.
 - **Pre-execution checks** (2026-11-20, before the first call):
-  - HEAD `bd14d46`;
+  - HEAD `19b004f`;
   - `h6_part2_verify.py` 44/44 PASS;
   - full offline test suite passed;
   - `h6_part2_prepare.py --check` up to date;

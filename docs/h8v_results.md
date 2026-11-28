@@ -8,8 +8,8 @@ On 9 unseen depth-5 contrast structures, PAER v2 does not raise Claude's J above
 
 Like H8-R, this is a negative result, and it is reported in full.
 
-- **Design.** `docs/h8v_design.md` (frozen in 4829ea0, before any call).
-- **Raw data.** Commit 3ef3cae.
+- **Design.** `docs/h8v_design.md` (frozen in 47b72c6, before any call).
+- **Raw data.** Commit 94439ee.
 - **Analysis.** `scripts/h8v_analyze.py --segments s1,s2,s3` writes `results/h8v_analysis.json` and `docs/h8v_tables.md`.
 - **Figure.** `fig_h8v_results`.
 

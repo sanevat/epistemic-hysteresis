@@ -1,7 +1,7 @@
 # H4 / Protocol-Invariance Repair-Protocol Experiment — Results
 
 **Status:** complete, analyzed with the frozen pre-registered code.
-- Pre-registration: `docs/h3_h4_preregistration.md` (frozen at `76275e1`).
+- Pre-registration: `docs/h3_h4_preregistration.md` (frozen at `9bd49b3`).
 - Verification: `results/h3_h4_preexecution_verification.json`.
 - Model: Claude Sonnet 5.5 (`claude-sonnet-5-5`) via Claude Code headless 2.1.317,
   subscription auth (claude.ai, firstParty).

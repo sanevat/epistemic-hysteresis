@@ -53,8 +53,8 @@ generalization.
 
 ### Pre-execution verification (not a deviation)
 - `results/h5_test_preexecution_verification.json` — all checks pass, no model
-  call made: HEAD `70cf82d`; `src/`, `configs/`, `tests/` byte-identical to the
-  preparation commit `2f7d0b6` (PAER v1.0, analysis code and thresholds
+  call made: HEAD `7012d1f`; `src/`, `configs/`, `tests/` byte-identical to the
+  preparation commit `d73cc00` (PAER v1.0, analysis code and thresholds
   unchanged); config hashes match the frozen manifest; 12 test families, 4 per
   report variant, disjoint from dev; the regenerated schedule is identical to the
   frozen randomized order; 2,304/2,304 planned prompts match the frozen manifest
@@ -108,9 +108,9 @@ generalization.
   (`H34_none_d11e11cr1d31e31`). Each affected family × method × cell keeps 7 of 8
   responses; family rates are means over valid responses, as pre-registered.
 - **2026-11-11 — Analysis, no deviations.** Raw data were committed first
-  (`181c895`). Ran `eh h5-analyze --stage test` with the three session files
+  (`28a7fa7`). Ran `eh h5-analyze --stage test` with the three session files
   and `--raw` for the cost outcome (`results/h5_test_analysis.json`), using the
-  analysis code unchanged since `2f7d0b6`. PAER, prompts, items and thresholds
+  analysis code unchanged since `d73cc00`. PAER, prompts, items and thresholds
   were not modified after any Stage B response was observed.
 - **2026-11-11 — Supplementary report (post-run addition, not a deviation).**
   `rich/h5_supplement.py` was written after the confirmatory analysis and

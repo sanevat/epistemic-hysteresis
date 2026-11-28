@@ -13,7 +13,7 @@ reminder), **C** (structured checklist) and **PAER** on all six cells, with the
 > control; the confirmatory decision is reserved for Stage B on the 12 disjoint
 > TEST families. Nothing here confirms or refutes H5. The split, method (PAER
 > v1.0), prompts, metrics and revision rule were frozen before this run
-> (`results/h5_manifest.json`, commit `2f7d0b6`).
+> (`results/h5_manifest.json`, commit `d73cc00`).
 
 ## Execution integrity
 | property | value |
@@ -28,7 +28,7 @@ reminder), **C** (structured checklist) and **PAER** on all six cells, with the
 
 Pre-execution verification (579/579 offline tests, config hashes, isolation,
 model/auth/caps) is recorded in
-`results/h5_dev_preexecution_verification.json` (commit `2a88a92`).
+`results/h5_dev_preexecution_verification.json` (commit `d7b3873`).
 
 ## Headline (family means over the 6 dev families)
 | method | J_M | J_D | J_K | ACC | FALSE_UNKNOWN | UNJUST_DEF |

@@ -13,7 +13,7 @@
 
 | area | result |
 |---|---|
-| frozen artifacts | config hashes = manifest; PAER v1.0 source = `70cf82d`; `h6_analysis`, `h6_design`, `h6_methods`, `h6_power`, `paer` unchanged since the freeze `c886abc`; `live.py` changed only by the logged QuotaExhausted stop (`e0d1051`); Part I results unchanged since `eab6512` |
+| frozen artifacts | config hashes = manifest; PAER v1.0 source = `7012d1f`; `h6_analysis`, `h6_design`, `h6_methods`, `h6_power`, `paer` unchanged since the freeze `38e9844`; `live.py` changed only by the logged QuotaExhausted stop (`f7ade9e`); Part I results unchanged since `7eb2468` |
 | schedule | 288 sessions = 12 families × 4 ordered pairs × 3 cells × 2 source roles, each once, in the frozen seeded order; live families disjoint from the 4 pilot families; both models pass the Part I gate (Claude 0.17%, GPT 0.06% invalid) |
 | genuine exchange | in all 288 designed runs every message an agent receives was produced earlier by its partner's own move (1,032 receipts, 0 exceptions); a rule-following stand-in complies at all 1,776 decision points |
 | private histories, isolation | 0 partner-private observations (reading, verification, undelivered messages) in any action or probe prompt; every prompt is rendered from the acting agent's own observations and the public rules |

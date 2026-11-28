@@ -11,14 +11,14 @@
   invocations, a hard global ceiling of 317 attempts, subscription
   authentication.
 - **Frozen state verified before execution:**
-  - commits `657b609` (code) and `a0e5120` (preflight artifacts), checked
+  - commits `0634e68` (code) and `9a31892` (preflight artifacts), checked
     present;
   - the preflight regenerated from code and compared field by field with
-    `a0e5120`: items, **all 288 prompt hashes**, oracle and veridical targets,
+    `9a31892`: items, **all 288 prompt hashes**, oracle and veridical targets,
     certificates, isolation (0 leaks), frozen baselines and tie table were all
     identical;
   - offline suite: **533 tests passed**.
-- **Restart-safety fix (`24d95b4`), committed before any call:**
+- **Restart-safety fix (`2e79be1`), committed before any call:**
   - a ledger `start` entry is written before the first call;
   - a killed run is charged from its raw log, plus a retry allowance;
   - conversations already logged under the same authorization are refused.

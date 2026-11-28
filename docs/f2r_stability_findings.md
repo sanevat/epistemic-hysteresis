@@ -10,17 +10,17 @@
 - **Authorization:** the exact-repeat stability experiment only. 160 planned
   invocations, a hard global ceiling of 176 attempts, subscription only.
 - **Pre-execution checks:**
-  - repository clean at `eeffdc1`;
+  - repository clean at `22d8a84`;
   - the original pilot raw logs and sessions byte-identical to their committed
     blobs;
   - **535 offline tests passed**;
   - all **160/160 repeat prompts** identical to the frozen preflight
-    (`a0e5120`) and **byte-identical to the executed pilot prompts** (SHA-256);
+    (`9a31892`) and **byte-identical to the executed pilot prompts** (SHA-256);
   - 160/160 original oracle targets reproduced;
   - CLI 2.1.317 and `authMethod: claude.ai`, with no API credential in the
     environment;
   - stability ledger empty;
-  - the full analysis committed **before** any repeat call (`f65c5b0`).
+  - the full analysis committed **before** any repeat call (`c997802`).
 - **Execution incident (my error; no rule effectively violated):**
   - I issued the smoke test piped through `Select-Object -First 3`, chained with
     a second command that was meant only to demonstrate duplicate refusal.

@@ -8,7 +8,7 @@ and the analysis code are unchanged.
 - **What happened:** the first main run (prefix `results/h1_h2_main`) was killed
   at about 22:15 CEST by the controlling Claude Code session's memory-pressure
   reaper. It was not an integrity failure, and no model or CLI drift occurred.
-  Details: `results/h1_h2_run_status.json`, commit `c9c5348`.
+  Details: `results/h1_h2_run_status.json`, commit `2fac728`.
 - **Completed:** schedule conversations 0–274. 0 is the smoke test
   (`results/h1_h2_smoke`); 1–274 are `results/h1_h2_main`, in exact schedule
   order.
@@ -55,7 +55,7 @@ and the analysis code are unchanged.
   the subscription usage limit being reached; the CLI gave no message, so the
   cause is inferred.
 - **Action:** the runner was stopped manually (PID killed) after 21 consecutive
-  failures. Data preserved in commit `6eaa9db`.
+  failures. Data preserved in commit `18c9c5d`.
 - **Completed:** schedule conversations 276–502 have session rows.
 - **Affected conversations:** 22 failed probe responses (all `parse_status`
   error, 2 attempts each) in schedule conversations 493–502:

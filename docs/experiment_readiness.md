@@ -1,6 +1,6 @@
 # Real-Model Experiment Readiness Report
 
-Preparation milestone (from `f3a9830`). **No live model calls were made.** Scope:
+Preparation milestone (from `6185e50`). **No live model calls were made.** Scope:
 validate the instrument, strengthen the dataset, and pre-register the campaign.
 
 ## 1. Instrument audit (all exercised by the 110-test offline suite)

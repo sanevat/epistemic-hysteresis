@@ -1,6 +1,6 @@
 # H8-R results — reduced exploratory Claude evaluation [H8-R exploratory]
 
-**Status: EXPLORATORY.** H8-R is the reduced, pre-specified Claude subset of H8 (`docs/h8r_design.md`, frozen at `b1ad89d` before any H8-R call). Its decisions are labelled `[H8-R exploratory]`. They do **not** substitute for the confirmatory H8a–H8d, which need the full 4,680-call design.
+**Status: EXPLORATORY.** H8-R is the reduced, pre-specified Claude subset of H8 (`docs/h8r_design.md`, frozen at `860fd41` before any H8-R call). Its decisions are labelled `[H8-R exploratory]`. They do **not** substitute for the confirmatory H8a–H8d, which need the full 4,680-call design.
 
 **What was compared.** Claude Sonnet 5.5, run through Claude Code (`claude -p`), against GPT-6 Astra, from the H8 GPT run, on the **identical 840 conversations**:
 - same prompts (sha256 identical);
@@ -14,7 +14,7 @@
 
 ## Execution and integrity
 
-- **Raw data:** commit `9e76792`, made before any analysis.
+- **Raw data:** commit `826588d`, made before any analysis.
 - **Integrity:** `scripts/h8r_integrity.py` reports **ALL PASS** (`results/h8r_claude_integrity.txt`).
 - **Conversations:** 840 / 840, logged once each, in the frozen order. No duplicate call.
 - **Prompts:** every executed prompt sha256 equals both the H8-R and the H8 manifest; every target equals the oracle.

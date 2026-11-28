@@ -3,7 +3,7 @@
 - **Models:** Claude Sonnet 5.5 (`claude-sonnet-5-5`, Claude Code 2.1.317) and
   GPT-6 Astra (`gpt-6-astra`, Codex CLI 0.167.2, effort medium).
 - **Run:** 2026-11-20 to 2026-11-23, authorized by the author.
-- **Raw data:** commit `c4a3367`, made before any analysis.
+- **Raw data:** commit `06f3d7b`, made before any analysis.
 - **Unchanged:** the frozen design (`docs/h6_preregistration.md`, Part II), the
   addendum (`docs/h6_part2_addendum_preregistration.md`, registered before the
   run), PAER v1.0 and all Part I results.

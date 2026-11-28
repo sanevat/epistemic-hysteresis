@@ -6,7 +6,7 @@ Status: **Part I complete for both slots.** GPT (`gpt_astra`) analysed
 
 Sources: `results/h6_part1_analysis.json` (frozen `eh h6-analyze`, unchanged
 code, both models; the GPT per-model block is identical to the GPT-only
-version of `0b47beb`), raw data
+version of `a6cc610`), raw data
 `results/h6_single_{gpt_astra,claude}_s{1..4}_{raw,sessions}.jsonl`, integrity
 `results/h6_part1_{gpt_astra,claude}_integrity.txt`, exploratory matched
 comparison `results/h6_part1_compare.json` (`scripts/h6_part1_compare.py`),

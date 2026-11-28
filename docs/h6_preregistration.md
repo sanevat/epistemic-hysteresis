@@ -2,7 +2,7 @@
 
 Fixed before any H6 observation. No model has been called for H6.
 - Method under test: PAER v1.0, frozen (`docs/h5_paer_method.md`, `rich/paer.py`,
-  unchanged since `70cf82d`).
+  unchanged since `7012d1f`).
 - Protocol, access, budget and risks: `docs/h6_experiment_protocol.md`.
 - Design code: `rich/h6_design.py`, `rich/h6_methods.py`, `rich/live.py`.
 - Analysis code: `rich/h6_analysis.py`. Power: `rich/h6_power.py`.

@@ -1,7 +1,7 @@
 # H8 results — GPT-6 Astra stage
 
 - **Run:** 2026-11-24/25, segment `results/h8_gpt_astra_s1`. Raw data were committed before analysis.
-- **Design:** frozen at commit `1d2cff7`; preregistration in `docs/h8_preregistration.md`.
+- **Design:** frozen at commit `d0afd5e`; preregistration in `docs/h8_preregistration.md`.
 - **Authorization:** GPT-6 Astra slot only. The Claude Sonnet 5.5 slot of H8 has **not** been run, so **H8d (generalization across models) is not evaluated**.
 - **Sources:** all numbers below are read from `results/h8_analysis.json`, produced by the frozen `rich/h8_analysis.py`. Full tables are in `docs/h8_tables.md`.
 
