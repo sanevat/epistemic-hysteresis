@@ -9,7 +9,7 @@ description = "A reproducible research instrument for higher-order belief dynami
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Martin Stamenov" }]
+authors = [{ name = "Teodora Saneva" }]
 dependencies = [
     "pydantic>=2",
     "typer>=0.9",
