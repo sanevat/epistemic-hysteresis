@@ -21,7 +21,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   each agent's first call created its thread, later moves resumed it (uncached
   input grew turn by turn), all 4 probes ran on forks; session compliant; every
   thread store deleted afterwards.
-- **Main 2026-11-16** (`results/h7_dev`, slice 1:, authorized by the user):
+- **Main 2026-11-16** (`results/h7_dev`, slice 1:, authorized by the author):
   228 calls, 0 errors, all `claude-sonnet-5-5`, clean `finish` in the ledger
   (the ledger's `config` field reads `h6-live`: `run_live` hard-codes that label;
   the authorization id `h7-dev` is the identifier). Stage A total: 240 calls,

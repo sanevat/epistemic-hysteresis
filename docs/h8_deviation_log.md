@@ -2,7 +2,7 @@
 
 ## Preparation and freeze — 2026-11-23 (NO model call)
 
-- **Request:** the user asked to prepare H8 (higher-order epistemic hysteresis
+- **Request:** the author asked to prepare H8 (higher-order epistemic hysteresis
   and PAER beyond depth 3) with Claude Sonnet 5.5 and GPT-6 Astra, to run
   offline tests, compute the exact budget, freeze the design in Git and stop for
   authorization. No live call was made.
@@ -16,7 +16,7 @@
     (C = 2) and 5 (C = 3).
 
   The confirmation chain was adopted.
-- **Decision by the user (2026-11-23):** PAER v1.0 rendered verbatim is
+- **Decision by the author (2026-11-23):** PAER v1.0 rendered verbatim is
   incomplete at depth 4 and contains a false ledger sentence at depth 5. The
   user chose **"v1.1 primary, v1.0 secondary"**. PAER v1.1 is a new, separately
   versioned module. `rich/paer.py` (v1.0) is unchanged.
@@ -47,7 +47,7 @@
   Claude H8 portion, H7, H3 and any other experiment are **not** authorized.
   H8d (generalization across models) therefore cannot be evaluated in this
   stage and will be reported as "not evaluated", not as a verdict.
-- **Codex watchdog (authorized by the user).** New operational tool:
+- **Codex watchdog (authorized by the author).** New operational tool:
   `src/epistemic_hysteresis/agents/codex_watchdog.py` and
   `scripts/codex_watchdog.py`. It is a separate detached process attached to
   the runner PID.
@@ -119,7 +119,7 @@
 
 ## H8-R: reduced exploratory Claude design — 2026-11-25 (NO model call)
 
-- **Request:** the user judged the 4,680-call Claude H8 too expensive and asked
+- **Request:** the author judged the 4,680-call Claude H8 too expensive and asked
   for a smaller, statistically defensible Claude evaluation of about
   1,000–1,500 calls.
 - **Design:** H8-R, documented in `docs/h8r_design.md`, frozen in
@@ -130,14 +130,13 @@
     preregistration are unchanged.
   - PAER v1.0 and v1.1 are unchanged.
 - **Verification:** `scripts/h8r_verify.py` gives 22 PASS and 0 FAIL.
-- **Interruption:** a first freeze-and-verify run was stopped by Claude Code
+- **Interruption:** a first freeze-and-verify run was stopped by the host
   under low memory after the freeze files were written. Verification was
-  re-run detached at the user's request.
+  re-run detached at the author's request.
 
 ## H8-R authorization and launch — 2026-11-25
 
-- **Authorization:** the user authorized H8-R ("odobruvam H8-R, pushti go
-  izvrshuvanjeto"): 1,200 planned calls, cap 1,320 (ledger `h8r-claude`),
+- **Authorization:** the author authorized H8-R: 1,200 planned calls, cap 1,320 (ledger `h8r-claude`),
   Claude Code subscription.
 - **Launch:** segment `results/h8r_claude_s1`, detached. The dry run passed
   first. The first calls were served by `claude-sonnet-5-5`.
@@ -155,8 +154,7 @@
     a partially answered conversation as `complete: false` and does not re-run
     it, so the probe is missing data. It is **not** re-run: doing so would need
     a new authorization and would break the frozen resume rule.
-- **Segment s2:** after the user confirmed that the limit had reset ("limitot
-  se resetira, prodolzi go izvrshuvanjeto"), the run resumed at index 512.
+- **Segment s2:** after the author confirmed that the limit had reset, the run resumed at index 512.
   It covered 328 conversations and 474 invocations, with 0 failures.
 - **Total:** 840 / 840 conversations and 1,199 / 1,200 calls; 1,197 answered.
   1,203 attempts were charged against the 1,320 cap.
@@ -168,7 +166,7 @@
 
 ## H8-F offline failure analysis and H8-V proposal — 2026-11-25 (no model call)
 
-- **Request:** the user asked for a rigorous offline failure analysis of the H8-R depth-5 collapse, a PAER v2 proposal and a validation design. No LLM call was allowed, earlier results were not to be modified, and H7 and H3 were not to be started.
+- **Request:** the author asked for a rigorous offline failure analysis of the H8-R depth-5 collapse, a PAER v2 proposal and a validation design. No LLM call was allowed, earlier results were not to be modified, and H7 and H3 were not to be started.
 - **Verification:** an independent re-implementation of the oracle (`rich/h8f_oracle.py`) agrees with the frozen oracle on all 22,320 compared (item, chain) pairs. Semantics, effective-depth certificates and the PAER v1.1 ledger (538 sentences) all check out (`results/h8f_oracle_verification.txt`).
 - **Analysis:** `docs/h8f_failure_analysis.md`. No H8 or H8-R number or decision changes. Two interpretations in `docs/h8r_results.md` are corrected by an appended erratum, with the original text kept:
   - depth-5 foil accuracy as evidence of localization (withdrawn);
@@ -180,7 +178,7 @@
 
 ## H8-V frozen — 2026-11-25 (no model call)
 
-- **Request.** The user asked to:
+- **Request.** The author asked to:
   - finish the offline work;
   - correct `papers/thesis.tex` (not committed: user draft);
   - freeze an H8-V validation of PAER v2 against PAER v1.1, REC and LVL, with controls against trivial UNKNOWN strategies, a realistic power analysis and exact invocation limits;
@@ -198,12 +196,12 @@
 
 ## H8-V authorization and launch — 2026-11-25
 
-- **Authorization.** The user authorized H8-V ("odobruvam H8-V, pushti go izvrshuvanjeto"): 1,428 planned calls, cap 1,571 (ledger `h8v-claude`), Claude Code subscription.
+- **Authorization.** The author authorized H8-V: 1,428 planned calls, cap 1,571 (ledger `h8v-claude`), Claude Code subscription.
 - **Launch.** Segment `results/h8v_claude_s1` (PID 35972), started detached through `scripts/h8v_run.py`. The frozen-design guard passed. The first call was served by `claude-sonnet-5-5`.
 - **Usage-limit stop (s1).** Segment s1 stopped on the Claude usage limit after 111 conversations, 173 invocations and 177 attempts charged. The watcher fired on 3 consecutive `exit 1:` failures. The two logged failures are excluded under the missing-data rule.
-- **Resume (s2).** After the user reported that the limit had reset, the run resumed as `results/h8v_claude_s2` (PID 16184) from the first unlogged conversation. The first call was served by `claude-sonnet-5-5`.
+- **Resume (s2).** After the author reported that the limit had reset, the run resumed as `results/h8v_claude_s2` (PID 16184) from the first unlogged conversation. The first call was served by `claude-sonnet-5-5`.
 - **Usage-limit stop (s2).** Segment s2 stopped on the Claude usage limit after 969 invocations, 620 conversations and 973 attempts charged. The watcher fired on 3 consecutive `exit 1:` failures. The two logged failures are excluded under the missing-data rule. Charged so far: 1,150 of the 1,571 cap.
-- **Resume (s3).** After the user reported that the limit had reset, the run resumed as `results/h8v_claude_s3` (PID 32668) from the first unlogged conversation. The first call succeeded.
+- **Resume (s3).** After the author reported that the limit had reset, the run resumed as `results/h8v_claude_s3` (PID 32668) from the first unlogged conversation. The first call succeeded.
 - **Completion (s3).** Segment s3 finished with no stop: 286 invocations and 286 attempts charged.
   - Over the three segments, 912 of 912 conversations and 1,428 of 1,428 scheduled calls are logged. 4 technical failures (2 at each usage-limit stop) are excluded under the missing-data rule.
   - Ledger `h8v-claude`: 1,436 attempts charged, against the 1,571 cap.

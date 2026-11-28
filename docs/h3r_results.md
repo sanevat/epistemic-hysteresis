@@ -1,6 +1,6 @@
 # H3 — Noncommutativity of Epistemic Updates — H3-R Confirmatory Results
 
-**Stage.** This is **H3-R**, the reduced confirmatory execution of the frozen H3 design (plan `docs/h3r_execution_plan.md`, commit `62e6afa`). The user authorized it on 2026-11-26.
+**Stage.** This is **H3-R**, the reduced confirmatory execution of the frozen H3 design (plan `docs/h3r_execution_plan.md`, commit `62e6afa`). The author authorized it on 2026-11-26.
 
 | what H3-R keeps from the frozen design | what H3-R changes |
 |---|---|

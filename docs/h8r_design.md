@@ -4,7 +4,7 @@
 - **Labelling:** every H8-R result carries the label `[H8-R exploratory]` and never substitutes for H8a–H8d.
 - **No model call** has been made for H8-R.
 
-**Why a reduced design.** The user judged the 4,680-call Claude H8 too expensive in time and subscription use (2026-11-25), and asked for a smaller design of about 1,000–1,500 calls, if statistically defensible, with these priorities:
+**Why a reduced design.** The author judged the 4,680-call Claude H8 too expensive in time and subscription use (2026-11-25), and asked for a smaller design of about 1,000–1,500 calls, if statistically defensible, with these priorities:
 1. genuine depth 5;
 2. PAER v1.1 vs S0, E and A1;
 3. depth 3 vs depth 5 with matched roles;
@@ -37,7 +37,7 @@
 
 **What is left out, and why**
 - **Depth 4.** The asked agent is the *source* of the correction there, which confounds depth with role (`docs/h8_depth_role_confound.md`). At d3 and d5 it is the recipient, so the depth contrast is role-matched.
-- **PAER v1.0.** For GPT it equalled v1.1 at every depth. It is not among the user's priorities.
+- **PAER v1.0.** For GPT it equalled v1.1 at every depth. It is not among the author's priorities.
 - **PAER11\|b and hysteresis at d3.**
 - **Replicate r2.**
 

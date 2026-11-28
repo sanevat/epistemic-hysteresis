@@ -2,7 +2,7 @@
 
 - **Models:** Claude Sonnet 5.5 (`claude-sonnet-5-5`, Claude Code 2.1.317) and
   GPT-6 Astra (`gpt-6-astra`, Codex CLI 0.167.2, effort medium).
-- **Run:** 2026-11-20 to 2026-11-23, authorized by the user.
+- **Run:** 2026-11-20 to 2026-11-23, authorized by the author.
 - **Raw data:** commit `c4a3367`, made before any analysis.
 - **Unchanged:** the frozen design (`docs/h6_preregistration.md`, Part II), the
   addendum (`docs/h6_part2_addendum_preregistration.md`, registered before the
@@ -41,7 +41,7 @@ Every number below is produced by `scripts/h6_part2_analyze.py`
 - GPT complied at every decision point.
 
 **Operational events:** a regular Codex latency pattern, and one hung Codex
-call that the assistant killed by hand. Both are in `docs/h6_deviation_log.md`.
+call that was killed by hand. Both are in `docs/h6_deviation_log.md`.
 They did not change any prompt, schedule, budget or call.
 
 ### What PAER means here

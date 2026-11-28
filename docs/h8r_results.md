@@ -26,7 +26,7 @@
   - a PAER11 d5 foil.
 
   The main probe of that PAER11 conversation was **never executed**. The frozen runner stops at the third failure and does not re-run a partially answered conversation, so that probe is missing data. It was not re-run (`docs/h8_deviation_log.md`).
-- **Segment s2:** resumed at index 512 after the user confirmed the limit had reset. It made 474 calls with 0 failures.
+- **Segment s2:** resumed at index 512 after the author confirmed the limit had reset. It made 474 calls with 0 failures.
 - **Parsing:** 0 invalid answers. The valid-only sensitivity analysis gives the same four decisions for both models.
 
 ## Reduced primary tests [H8-R exploratory]

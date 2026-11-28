@@ -11,7 +11,7 @@
 
 The runner (`scripts/h8_run.py`) refuses to start if any hash differs.
 
-**Scope.** H8 is requested by the user and limited to *scripted* epistemic reasoning:
+**Scope.** H8 is requested by the author and limited to *scripted* epistemic reasoning:
 - stateless probes on oracle-scripted histories;
 - no persistent memory (H7) and no live agents (H6 Part II).
 
@@ -26,7 +26,7 @@ The runner (`scripts/h8_run.py`) refuses to start if any hash differs.
 |---|---|---|
 | Q1 | Does higher epistemic depth increase reasoning errors? | H8a |
 | Q2 | Does early vs delayed correction produce hysteresis at depths 4–5? | H8b |
-| Q3 | Does PAER improve reasoning at these depths? | H8c, with PAER v1.1 primary and v1.0 secondary (user decision, §4) |
+| Q3 | Does PAER improve reasoning at these depths? | H8c, with PAER v1.1 primary and v1.0 secondary (author decision, §4) |
 | Q4 | Do the improvements generalize across Claude and GPT? | H8d |
 | Q5 | Do higher-order errors reflect stale beliefs, over-attribution or other mechanisms? | H8e |
 
@@ -118,7 +118,7 @@ Families are the H3/H4 structures (report variant × background run of the chann
 | E | the H6 targeted negative-evidence hint (frozen text) | strong simple baseline |
 | A1 | PAER's H + N instructions without the ledger (frozen H5) | strong simple baseline; valid on any protocol |
 
-**Why there is a PAER v1.1.** This was the user's decision on 2026-11-23, before freezing. The frozen PAER v1.0 ledger was written for the none / delivery / mutual regimes. Each factual claim of the ledger was checked against the asked agent's information cell (`h8_design.ledger_validity`; 15 families × 2 roles × 2 cells × 2 layouts = 120 prompts per depth):
+**Why there is a PAER v1.1.** This was the author's decision on 2026-11-23, before freezing. The frozen PAER v1.0 ledger was written for the none / delivery / mutual regimes. Each factual claim of the ledger was checked against the asked agent's information cell (`h8_design.ledger_validity`; 15 families × 2 roles × 2 cells × 2 layouts = 120 prompts per depth):
 
 | | depth 3 | depth 4 | depth 5 |
 |---|---|---|---|

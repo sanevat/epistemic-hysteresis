@@ -42,7 +42,7 @@ and the analysis code are unchanged.
 
 ## D4. Execution safeguards added for the resumed segment (no design change)
 - **Updates:** the runner is started with `DISABLE_AUTOUPDATER=1`, inherited by
-  every headless CLI child. The same variable is set in the user's Claude Code
+  every headless CLI child. The same variable is set in the local Claude Code
   settings `env`.
 - **Memory:** the runner runs as a detached process, not a background shell of
   the controlling session, so the session's memory reaper cannot kill it.

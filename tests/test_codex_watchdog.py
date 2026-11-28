@@ -58,7 +58,7 @@ def test_kill_after_must_exceed_adapter_timeout():
 def test_only_stale_descendants_of_root_are_killed():
     node = Proc(20, 10, "node.exe", 1001.0)
     codex = Proc(21, 20, "codex.exe", 1001.5)
-    foreign = Proc(30, 5, "codex.exe", 1001.0)            # the user's own Codex session
+    foreign = Proc(30, 5, "codex.exe", 1001.0)            # an unrelated interactive Codex session
     table, clock, wd = make([ROOT, node, codex, foreign])
     clock.t = 1100
     assert wd.poll() and table.terminated == []            # young: untouched

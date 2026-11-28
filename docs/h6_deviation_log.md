@@ -15,12 +15,12 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   through `rich/h6_methods.py` in `rich/runner.py`, two HTTP providers in
   `agents/providers.py`. `rich/paer.py` is byte-identical to `70cf82d`.
 
-## Stage 0 (pin and smoke) — GPT slot, 2026-11-16 (authorized by the user: 3-call smoke)
+## Stage 0 (pin and smoke) — GPT slot, 2026-11-16 (authorized by the author: 3-call smoke)
 
 - **Deviation (access path):** GPT is run through the Codex CLI in headless mode
   (`codex exec --json`, ChatGPT subscription login, provider `codex_headless`,
   `agents/codex_headless.py`) instead of the pre-registered metered
-  `openai_http` slot. Requested by the user. The frozen `configs/h6_models.json`
+  `openai_http` slot. Requested by the author. The frozen `configs/h6_models.json`
   is unchanged; the new slot `gpt_codex` lives in `configs/h6_models_codex.json`.
 - **Pinned:** `gpt-6-astra` ("Frontier intelligence for the most demanding work"
   in `codex debug models`), `model_reasoning_effort = "medium"`, codex-cli 0.167.2.
@@ -46,7 +46,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   9:36 AM"). The adapter now stops immediately on quota errors instead of
   retrying. **Smoke not passed; Stage I for GPT is blocked** until the limit
   resets (or the plan is upgraded) and a new smoke passes.
-- **Re-pin (user request, same day):** `gpt-6-astra` → `gpt-6-luna` ("Fast and
+- **Re-pin (author request, same day):** `gpt-6-astra` → `gpt-6-luna` ("Fast and
   affordable model for easier tasks"), effort still `medium`, to fit the
   ChatGPT Plus limit. No `gpt-6-astra` call had returned an answer. This departs
   from the pre-registered "current OpenAI flagship reasoning model": a GPT
@@ -126,7 +126,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   (licM) is unaffected; guardrail answers in those pairs are not independent
   across the two families. Analysis unchanged.
 
-### GPT main run (`gpt_astra`) — authorized by the user 2026-11-17
+### GPT main run (`gpt_astra`) — authorized by the author 2026-11-17
 
 - **Authorization:** "Proceed with H6 Part I — GPT main evaluation, without an
   additional smoke test" (3,456 planned invocations, cap 3,801; Claude main run
@@ -137,7 +137,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   | segment | conversations | first – last call (local time) | how it ended |
   |---|---|---|---|
   | `s1` | 800 | 2026-11-17 09:10 – 12:43 | Claude Code killed its background shell (host low on memory) |
-  | `s2` | 249 | 2026-11-17 16:56 – 17:38 | same (memory); restarted on the user's instruction |
+  | `s2` | 249 | 2026-11-17 16:56 – 17:38 | same (memory); restarted on the author's instruction |
   | `s3` | 214 | 2026-11-17 18:07 – 19:50 | watcher: 3 consecutive Codex failures `Reconnecting... 2/5 (workspace routing discovery failed)` (network/backend, not a quota message) |
   | `s4` | 2,193 | 2026-11-17 19:58 – 2026-11-18 03:20 | completed |
 
@@ -161,10 +161,10 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   SHA-256 equals the frozen manifest. Budget: 3,470 attempts charged of 3,801.
   Tokens 35.9 M in / 0.35 M out; cost reported 0 USD (ChatGPT subscription).
 
-### Claude main run (`claude`, anchor) — authorized by the user 2026-11-18
+### Claude main run (`claude`, anchor) — authorized by the author 2026-11-18
 
 - **Authorization:** "Proceed with H6 Part I — Claude main evaluation only"
-  (3,456 planned calls, cap 3,801, on the user's Claude Code subscription; Part
+  (3,456 planned calls, cap 3,801, on the author's Claude Code subscription; Part
   II and H7 not authorized). Run from commit `0b47beb` after re-running the
   offline verification (`results/h6_part1_claude_preexecution_verification.txt`,
   22/22 PASS). The Claude Stage 0 smoke (`h6-smoke-claude`) was not run; the
@@ -207,7 +207,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 
 ### Stage II-B preparation (claude × gpt_astra) — 2026-11-19, NO model call
 
-- **Request:** the user asked to prepare H6 Part II (confirmatory live
+- **Request:** the author asked to prepare H6 Part II (confirmatory live
   two-agent interaction) without live calls and to stop for authorization.
 - **Models (pre-registered gate):** both Part I models pass the invalid-rate
   gate (Claude 0.17%, GPT 0.06%), so k = 2. Gemini and the open-weight slot are
@@ -252,9 +252,9 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - **Plan:** `docs/h6_part2_execution_plan.md`. Stage II-B awaits explicit
   authorization.
 
-### Stage II-B main run (claude × gpt_astra) — authorized by the user 2026-11-20, run 2026-11-20 to 2026-11-23
+### Stage II-B main run (claude × gpt_astra) — authorized by the author 2026-11-20, run 2026-11-20 to 2026-11-23
 
-- **Authorization:** the user authorized 2,928 planned invocations with a hard
+- **Authorization:** the author authorized 2,928 planned invocations with a hard
   cap of 3,220 attempts, on the existing Claude Code and Codex CLI
   subscriptions only.
 - **Pre-execution checks** (2026-11-20, before the first call):
@@ -280,7 +280,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   - On 2026-11-20 at 18:21 a Codex call (`codex.exe` under `node.exe`) hung and
     the `subprocess.run` timeout did not return. This is a known Windows
     behaviour when a grandchild process keeps the pipe open.
-  - The run was idle until 2026-11-23 10:28. The assistant then killed only
+  - The run was idle until 2026-11-23 10:28. That stalled pair was then killed by hand:
     that `node.exe` / `codex.exe` pair.
   - The adapter treated it as a timed-out attempt and retried it, exactly as a
     timeout. The session continued.
@@ -307,9 +307,9 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
 - **Raw data committed before any analysis.**
 
 
-### Heterogeneous pilot Claude ↔ GPT (gpt-6-astra) — NOT pre-registered; authorized by the user 2026-11-16
+### Heterogeneous pilot Claude ↔ GPT (gpt-6-astra) — NOT pre-registered; authorized by the author 2026-11-16
 
-- The pre-registered II-A pilot is homogeneous only. At the user's request a
+- The pre-registered II-A pilot is homogeneous only. At the author's request a
   heterogeneous pilot is added, **descriptive only**: both ordered pairs
   (A-claude/B-gpt and A-gpt/B-claude) on the same 4 compliance-pilot families,
   in the seeded order of `schedule_live` over (claude, gpt), heterogeneous
@@ -334,9 +334,9 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   GPT 8/16 (with GPT 8/16); PAER 16/16 for both. Recipient depth-3 equals the
   partner's actual depth-2 answer in 60/94 (Claude–Claude 32/48, GPT–GPT 31/48).
 
-### II-A compliance pilot, GPT flagship (gpt-6-astra) — authorized by the user 2026-11-16
+### II-A compliance pilot, GPT flagship (gpt-6-astra) — authorized by the author 2026-11-16
 
-- After the `gpt-6-luna` pilot the user asked for a stronger GPT. New slot
+- After the `gpt-6-luna` pilot the author asked for a stronger GPT. New slot
   `gpt_astra` (`gpt-6-astra`, medium, Codex headless) in
   `configs/h6_models_codex.json`; this is the model class the pre-registration
   names ("current OpenAI flagship"). The luna slot and data are kept separate.
@@ -350,7 +350,7 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   revised. Descriptive only: recipient depth-3 S0 Mp 8/8, Mm 4/8, Me 4/8; PAER
   24/24; source depth-2 S0 23/24 (Me 7/8), PAER 24/24.
 
-### II-A compliance pilot, GPT–GPT (gpt-6-luna) — authorized by the user 2026-11-16
+### II-A compliance pilot, GPT–GPT (gpt-6-luna) — authorized by the author 2026-11-16
 
 - Same deviation as the Claude pilot (before Stage I). Slot `gpt_codex`
   (`gpt-6-luna`, medium, Codex headless). The frozen k=3 pilot order is filtered
@@ -369,10 +369,10 @@ analysis. Absence of an entry means the frozen protocol was followed exactly.
   Mp 4/6, Mm 5/6, Me 1/4; PAER 5/6, 5/6, 2/4. Source depth-2 S0 3/6, 3/6, 3/4;
   PAER 1/6, 2/6, 4/4.
 
-### II-A compliance pilot, Claude–Claude — authorized by the user 2026-11-16
+### II-A compliance pilot, Claude–Claude — authorized by the author 2026-11-16
 
 - **Deviation (order):** run BEFORE Stage I, for the Claude anchor only (the
-  protocol puts Part II after the Part I gates). Requested by the user; the GPT
+  protocol puts Part II after the Part I gates). Requested by the author; the GPT
   slot is blocked by its usage limit. II-A is non-confirmatory (4 pilot
   families), so no confirmatory result depends on this order. The Claude Part I
   gate (invalid-response rate ≤ 10%) is not yet checked; Claude's H5 Stage B

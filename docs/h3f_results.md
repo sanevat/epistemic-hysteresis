@@ -1,6 +1,6 @@
 # H3 — Noncommutativity of Epistemic Updates — Feasibility-Stage Results
 
-**Stage.** This is the pre-registered **feasibility option** (`docs/h3_preregistration.md` §5), authorized by the user on 2026-11-25:
+**Stage.** This is the pre-registered **feasibility option** (`docs/h3_preregistration.md` §5), authorized by the author on 2026-11-25:
 - the first 12 of the 24 frozen families;
 - R = 1;
 - arms S0 and S0rep (exact repeat) only, so **H3c (PAER) was not run**;

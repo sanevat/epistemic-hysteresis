@@ -1,7 +1,7 @@
 # H7 — Memory and Epistemic Hysteresis — Pre-Registration
 
 Fixed before any H7 observation (the frozen design is `results/h7_manifest.json`;
-code hashes are checked before every run). Requested by the user on 2026-11-16.
+code hashes are checked before every run). Requested by the author on 2026-11-16.
 
 - Design, arms and analysis: `src/epistemic_hysteresis/rich/h7.py`.
 - Memory mechanism: `src/epistemic_hysteresis/agents/threads.py`.

@@ -24,7 +24,7 @@ Like H8-R, this is a negative result, and it is reported in full.
 | integrity | `scripts/h8v_integrity.py`: **ALL PASS**. Checks: frozen order; no duplicate or unscheduled call; prompt sha256 = manifest; targets = independent oracle (`results/h8v_claude_integrity.txt`) |
 | unparseable answers | 0 (invalid rate 0.000) |
 
-The deviations are logged in `docs/h8_deviation_log.md`. They are the two usage-limit stops and the resumes after the user reported that the limit had reset. No frozen file changed.
+The deviations are logged in `docs/h8_deviation_log.md`. They are the two usage-limit stops and the resumes after the author reported that the limit had reset. No frozen file changed.
 
 ## Primary tests (unit = structure, n = 9; item bootstrap 95% CI; sign-flip test; Holm over 3)
 
